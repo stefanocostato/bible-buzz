@@ -495,11 +495,16 @@ function infoRete() {
   if (!INFO) return '<p class="nota">📶 Wi-Fi attivo…</p>';
   var ip = INFO.ip && INFO.ip[0], porta = INFO.porta;
   return '<p class="nota">📶 <b>Wi-Fi attivo.</b> I capisquadra aprono sul telefono (stessa rete Wi-Fi):</p>' +
-    (ip ? '<div class="url">' + ip + ":" + porta + "/b</div>" : '<p class="nota">Rete non trovata: controlla il Wi-Fi del PC.</p>') +
+    (ip ? '<div class="url">' + linkTel(ip, porta, "b") + "</div>" : '<p class="nota">Rete non trovata: controlla il Wi-Fi del PC.</p>') +
     '<p class="nota">Telefoni collegati: ' + nomeC("A") + " " + (INFO.cap.A ? "✔ " + INFO.cap.A : "—") + " &nbsp; " + nomeC("B") + " " + (INFO.cap.B ? "✔ " + INFO.cap.B : "—") +
-    (ip ? "<br>TV: apri <b>" + ip + ":" + porta + "/tv</b> (oppure premi 📺)<br>🤫 Risposte sul tuo telefono: <b>" + ip + ":" + porta + "/r</b>" : "") + "</p>" +
+    (ip ? "<br>TV: apri <b>" + linkTel(ip, porta, "tv") + "</b> (oppure premi 📺)<br>🤫 Risposte sul tuo telefono: <b>" + linkTel(ip, porta, "r") + "</b>" : "") + "</p>" +
     (ip ? '<div class="riga">' + btn("copia", "b", "📋 Copia link capisquadra") + btn("copia", "r", "📋 Copia link risposte") + btn("copia", "tv", "📋 Copia link TV") + "</div>" : "") +
     '<p class="nota">Senza TV? Premi <b>🎭</b>: questo schermo diventa quello che vedono tutti, le risposte spariscono e le leggi sul telefono dal link 🤫.</p>';
+}
+/* indirizzo cliccabile: si apre in una nuova scheda */
+function linkTel(ip, porta, x) {
+  var u = "http://" + ip + ":" + porta + "/" + x;
+  return '<a href="' + u + '" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">' + ip + ":" + porta + "/" + x + "</a>";
 }
 /* copia negli appunti il link completo (b = capisquadra, r = risposte, tv = TV) */
 function copiaLink(x, el) {

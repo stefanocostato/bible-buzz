@@ -37,7 +37,8 @@ Gioco a squadre per serate tra giovani (14–30 anni, 2 squadre da 4–10 person
 
 ## GitHub (sincronizzazione tra PC in VPN e Surface)
 - La cartella è un repository git (ramo `main`), gestito dall'utente con **GitHub Desktop**. Su git di questo PC non c'è nome/email: i salvataggi (commit) li fa GitHub Desktop, non Claude, salvo richiesta esplicita.
-- Regola d'uso da ricordare all'utente: **prima di lavorare "Pull/Fetch origin", dopo aver lavorato "Commit" + "Push origin"**, su qualunque dei due computer.
+- **Sincronizzazione automatica fatta da Claude** (l'utente l'ha chiesta il 20/12/2026): all'inizio di ogni chat, come primo passo, esegui `git pull` (se ci sono modifiche locali non salvate, dillo all'utente prima di fare altro). Quando un blocco di lavoro è finito, o l'utente dice che chiude, fai `git add -A`, commit con un titolo chiaro in italiano e `git push`, poi dillo in una riga. Se `git` sul computer non ha nome/email o non riesce a fare push (credenziali), non insistere: spiega all'utente cosa manca e guidalo, oppure digli di usare GitHub Desktop. Non fare mai `push --force`.
+- Regola d'uso da ricordare all'utente (se non è Claude a farlo): **prima di lavorare "Pull/Fetch origin", dopo aver lavorato "Commit" + "Push origin"**, su qualunque dei due computer.
 - `.gitignore` esclude `.claude/settings.local.json`, `__pycache__`, file di sistema. La cartella `python/` (~26 MB) è inclusa apposta, così il Surface funziona subito dopo il clone.
 
 ## Dove siamo (20/12/2026)

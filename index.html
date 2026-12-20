@@ -56,6 +56,7 @@ main{padding:1.4rem clamp(.8rem,3vw,2.5rem) 3rem;max-width:1200px;margin:0 auto}
 .riga{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.7rem}
 .links a{text-decoration:none;padding:.55em .8em;border:1px solid rgba(245,200,76,.45);border-radius:12px}
 .nota{font-size:.85em;color:var(--mut);line-height:1.45}
+.arch{margin:.8rem 0}.arch summary{cursor:pointer;font-weight:700}.arch ul{margin:.4rem 0;padding-left:1.2rem}
 .url{font-family:ui-monospace,Consolas,monospace;font-size:1.15em;color:var(--oro);font-weight:700;word-break:break-all}
 .scal{list-style:none;padding:0;margin:0 0 .6rem;display:grid;gap:.4rem}
 .scal li{display:flex;align-items:center;gap:.5rem;background:var(--pan2);border-radius:12px;padding:.35em .5em;border:2px solid transparent}
@@ -292,7 +293,7 @@ var FINALI = ["filo", "tutto", "lampoF"];
 function scalettaBase() { return ["chi", "ruota", "lampo", "scala", "contrario", "lampo", "finale"].map(function (k) { return { k: k, fatto: false }; }); }
 
 function nuovoStato() {
-  return { serata: SB.serate(G)[0] || "1", nomi: { A: "Squadra Blu", B: "Squadra Arancio" }, punti: { A: 0, B: 0 },
+  return { serata: "T", nomi: { A: "Squadra Blu", B: "Squadra Arancio" }, punti: { A: 0, B: 0 },
     log: [], risposte: false, palco: false, audio: true, schermo: "home", spiega: null, inCorso: null, timer: { fine: 0, suonato: true },
     scaletta: scalettaBase(), passo: -1, usate: {}, profilo: "misto", ang: 0,
     buzz: { id: 0, aperto: false, escluse: [], primo: null }, seg: null, sceglie: null,
@@ -308,7 +309,7 @@ function carica() {
     if (x && x.ptr && !x.usate) for (var p in x.ptr) { d.usate[p] = []; for (var i = 0; i < x.ptr[p]; i++) d.usate[p].push(i); }
   } catch (e) {}
   if (!PROFILI[d.profilo]) d.profilo = "misto";
-  if (SB.serate(G).indexOf(String(d.serata)) < 0) d.serata = SB.serate(G)[0] || "1";
+  if (String(d.serata) !== "T" && SB.serate(G).indexOf(String(d.serata)) < 0) d.serata = "T";
   return d;
 }
 var S = carica();
@@ -361,27 +362,62 @@ function ctrl(html) { if (RACC) { RACC.push(html); return ""; } return TV ? "" :
 /* pulsanti che servono solo sul telecomando (sullo schermo del Surface sono già altrove) */
 function soloTel(html) { if (RACC && html) RACC.push(html); return ""; }
 function fermaTimer() { S.timer = { fine: 0, suonato: true }; }
-function pool(k) { return SB.perSerata(G[FONTI[k]], S.serata, true); } /* domande della serata + riserve in coda */
+/* ARCHIVIO E PESCA A CASO
+   S.serata = "T" (predefinito): si pesca a caso da TUTTO l'archivio, senza guardare il campo "serata".
+   S.serata = "1", "2"...: set fisso di quella serata + riserve in coda (come prima, utile con i PDF).
+   STORICO: in localStorage (bibleBuzz.storico) restano le domande uscite nelle serate passate;
+   con la pesca a caso si usano solo quando non c'è più niente di nuovo del livello giusto. */
+var CASO = "T", CHIAVE_ST = "bibleBuzz.storico";
+function aCaso() { return String(S.serata) === CASO; }
+function nomeSerata() { return aCaso() ? "Domande a caso" : "Serata " + esc(S.serata); }
+function pool(k) { return aCaso() ? (G[FONTI[k]] || []) : SB.perSerata(G[FONTI[k]], S.serata, true); }
+function chiaveDom(x) {
+  if (!x) return "";
+  var d = x.domande && x.domande[0];
+  return String(x.nome || x.domanda || x.d || x.parola || (d ? (x.squadra || "") + "|" + d.d : "") || JSON.stringify(x).slice(0, 80));
+}
+function storico() { try { return JSON.parse(localStorage.getItem(CHIAVE_ST)) || {}; } catch (e) { return {}; } }
+function giaGiocata(k, x, st) { var l = st[k]; return !!(l && l.indexOf(chiaveDom(x)) >= 0); }
+function segnaStorico(k, lista) {
+  if (TV || !lista.length) return;
+  var st = storico(), l = st[k] || (st[k] = []);
+  lista.forEach(function (x) { var c = chiaveDom(x); if (l.indexOf(c) < 0) l.push(c); });
+  try { localStorage.setItem(CHIAVE_ST, JSON.stringify(st)); } catch (e) {}
+}
+/* quante voci di una sezione non sono mai uscite nelle serate passate */
+function maiGiocate(k) { var st = storico(), P = G[FONTI[k]] || []; return P.filter(function (x) { return !giaGiocata(k, x, st); }).length; }
 /* LIVELLI: ogni domanda ha livello facile / media / difficile (se manca vale "media").
    Il profilo della serata decide quale livello pescare per primo:
    facile → prima le facili; difficile → prima le difficili; misto → a giro facile, media, difficile, media. */
 var LIV = { facile: 0, media: 1, difficile: 2 }, CICLO = [0, 1, 2, 1];
 function livDi(x) { var l = LIV[x && x.livello]; return l == null ? 1 : l; }
-/* costo = distanza dal livello cercato; le riserve costano 1,5 in più, così si usano
-   prima le domande della serata e una riserva solo se manca qualcosa di adatto */
-function ordinaPerLivello(lista, gia) {
-  var lib = [], out = [], pos = gia.length;
+/* costo = distanza dal livello cercato. Set fisso: le riserve costano 1,5 in più, così si usano
+   prima le domande della serata. Pesca a caso (k = sezione): le domande già uscite nelle serate
+   passate costano 3 in più. A parità di costo si sceglie a caso. */
+function ordinaPerLivello(lista, gia, k) {
+  var lib = [], out = [], pos = gia.length, st = k && aCaso() ? storico() : null;
   for (var i = 0; i < lista.length; i++) if (gia.indexOf(i) < 0) lib.push(i);
-  function costo(x, ob) { return Math.abs(livDi(x) - ob) + (x && String(x.serata) === "R" ? 1.5 : 0); }
+  function costo(x, ob) {
+    return Math.abs(livDi(x) - ob) + (!aCaso() && x && String(x.serata) === "R" ? 1.5 : 0) + (st && giaGiocata(k, x, st) ? 3 : 0);
+  }
   while (lib.length) {
-    var ob = S.profilo === "facile" ? 0 : (S.profilo === "difficile" ? 2 : CICLO[pos % CICLO.length]), m = 0;
-    for (var j = 1; j < lib.length; j++) if (costo(lista[lib[j]], ob) < costo(lista[lib[m]], ob)) m = j;
+    var ob = S.profilo === "facile" ? 0 : (S.profilo === "difficile" ? 2 : CICLO[pos % CICLO.length]), m = 0, pari = 1;
+    for (var j = 1; j < lib.length; j++) {
+      var cj = costo(lista[lib[j]], ob), cm = costo(lista[lib[m]], ob);
+      if (cj < cm) { m = j; pari = 1; }
+      else if (cj === cm && Math.random() * ++pari < 1) m = j; /* a parità sceglie a caso (uno su "pari") */
+    }
     out.push(lib.splice(m, 1)[0]); pos++;
   }
   return out;
 }
 function usate(k) { if (!S.usate) S.usate = {}; return S.usate[k] || (S.usate[k] = []); }
-function prendi(k, n) { var r = ordinaPerLivello(pool(k), usate(k)).slice(0, n); S.usate[k] = usate(k).concat(r); return r; }
+function prendi(k, n) {
+  var P = pool(k), r = ordinaPerLivello(P, usate(k), k).slice(0, n);
+  S.usate[k] = usate(k).concat(r);
+  segnaStorico(k, r.map(function (i) { return P[i]; }));
+  return r;
+}
 function rimaste(k) { return pool(k).length - usate(k).length; }
 function livPill(l) { l = LIV[l] != null ? l : "media"; return '<span class="pill liv ' + l + '">' + l + "</span>"; }
 function svantaggio() { return S.punti.A < S.punti.B ? "A" : (S.punti.B < S.punti.A ? "B" : null); }
@@ -459,7 +495,7 @@ function squadra(q) {
 function topbar() {
   var t = titolo();
   return '<header class="top"><div class="brand">' + (TV ? "" : '<button class="ico" data-a="menu" title="Menu e scaletta">☰</button>') +
-    '<div><div class="logo">BIBLE BUZZ</div><div class="sub">Serata ' + esc(S.serata) + (t ? " · " + t : "") + "</div></div></div>" +
+    '<div><div class="logo">BIBLE BUZZ</div><div class="sub">' + [aCaso() ? "" : nomeSerata(), t].filter(Boolean).join(" · ") + "</div></div></div>" +
     '<div class="score">' + squadra("A") + '<div class="vs">VS</div>' + squadra("B") + "</div>" +
     (TV ? "" : '<div class="strum">' +
       '<span class="rete' + (RETE.conn ? " on" : "") + '" title="Collegamento con i telefoni">' + (RETE.online ? (RETE.conn ? "📶 Wi-Fi" : "📶 …") : "📵 senza Wi-Fi") + "</span>" +
@@ -552,10 +588,19 @@ function vHome() {
     var ip = INFO && INFO.ip && INFO.ip[0], jj = prossimo();
     soloTel(S.inCorso ? btn("riprendi", null, "▶ Riprendi: " + titoloDi(S.inCorso), "pri big") :
       (jj >= 0 ? btn("avvia", jj, "▶ " + nomeVoce(S.scaletta[jj]), "pri big") : btn("aVincitore", null, "🏆 Classifica finale", "pri big")));
-    return '<main class="tvhome"><div class="big-logo">BIBLE<br>BUZZ</div><p class="lead">Serata ' + esc(S.serata) + "</p>" + percorso() +
+    return '<main class="tvhome"><div class="big-logo">BIBLE<br>BUZZ</div><p class="lead">' + (aCaso() ? "" : nomeSerata()) + "</p>" + percorso() +
       (ip ? '<p class="lead">📱 Capisquadra, aprite sul telefono:</p><div class="url" style="font-size:2em">' + ip + ":" + INFO.porta + "/b</div>" : "") + "</main>";
   }
-  var ser = SB.serate(G).map(function (s) { return "<option" + (String(s) === String(S.serata) ? " selected" : "") + ">" + s + "</option>"; }).join("");
+  var ser = '<option value="T"' + (aCaso() ? " selected" : "") + ">🎲 A caso da tutto l’archivio</option>" +
+    SB.serate(G).map(function (s) { return '<option value="' + s + '"' + (String(s) === String(S.serata) ? " selected" : "") + ">Serata " + s + " (domande fisse)</option>"; }).join("");
+  /* archivio: quante voci per gioco e quante mai uscite nelle serate passate */
+  var NOMI_ARC = { chi: "Chi sono", ruota: "Ruota", scala: "Scale", contrario: "Al Contrario", lampo: "Lampo", tutto: "Tutto o Niente", filo: "Filo d’Oro" };
+  var arch = Object.keys(NOMI_ARC).map(function (k) {
+    var tot = (G[FONTI[k]] || []).length, nuove = maiGiocate(k);
+    return "<li>" + NOMI_ARC[k] + ": <b>" + nuove + "</b> nuove su " + tot + "</li>";
+  }).join("");
+  var archivio = '<details class="arch"><summary>📚 Archivio domande</summary><p class="nota">“Nuove” = mai uscite nelle serate passate su questo computer. Con la pesca a caso escono prima le nuove; le già giocate tornano solo quando le nuove sono finite.</p>' +
+    '<ul class="nota">' + arch + "</ul>" + '<div class="riga">' + btn("dimentica", null, "🧹 Dimentica le serate passate") + "</div></details>";
   var righe = S.scaletta.map(function (v, i) {
     var cl = (i === S.passo ? "cur " : "") + (v.fatto ? "fatto " : "") + (v.k === "lampo" ? "lampo " : "") + (v.k === "finale" ? "fin" : "");
     return '<li class="' + cl + '"><span class="n">' + (i + 1) + '</span><button class="nm" data-a="avvia" data-x="' + i + '" title="Gioca questa adesso">' + nomeVoce(v) + (v.fatto ? " ✔" : "") + "</button>" +
@@ -572,11 +617,11 @@ function vHome() {
       '<p class="nota">Poco tempo? Scegli un gioco: si parte da 0 punti e alla fine c’è la classifica. La scaletta della serata non si perde.</p>') +
     '<div class="agg">' + soli + "</div></section>";
   return '<main class="home"><div><section class="pan setup"><h2>Preparazione</h2>' +
-    '<label>Serata (set di domande)<select data-c="serata">' + ser + "</select></label>" +
+    '<label>Domande<select data-c="serata">' + ser + "</select></label>" +
     '<label>Livello delle domande<select data-c="profilo">' + Object.keys(PROFILI).map(function (p) { return '<option value="' + p + '"' + (p === S.profilo ? " selected" : "") + ">" + PROFILI[p] + "</option>"; }).join("") + "</select></label>" +
     '<label>Nome squadra blu<input data-c="nomeA" value="' + nome("A") + '"></label>' +
     '<label>Nome squadra arancio<input data-c="nomeB" value="' + nome("B") + '"></label>' +
-    '<div class="riga">' + btn("azzera", null, "Azzera punteggi") + btn("ricomincia", null, "Ricomincia la serata") + "</div>" +
+    '<div class="riga">' + btn("azzera", null, "Azzera punteggi") + btn("ricomincia", null, "Ricomincia la serata") + "</div>" + archivio +
     '<div class="riga links"><a href="regolamento.html" target="_blank">📜 Regolamento</a><a href="card-stampabili.html" target="_blank">🖨 Card stampabili</a></div></section>' +
     '<section class="pan"><h3>Telefoni e TV</h3><div id="info">' + infoRete() + "</div></section>" +
     '<section class="pan"><p class="nota"><b>🙈 / 👁</b> nasconde o mostra le risposte su questo schermo. <b>↶</b> annulla l’ultimo punteggio. Il gioco si salva da solo.</p></section></div>' +
@@ -1135,6 +1180,7 @@ function azzeraSerata() {
   S.scaletta.forEach(function (v) { v.fatto = false; delete v.scelta; });
   S.passo = -1; S.schermo = "home"; S.punti = { A: 0, B: 0 }; S.log = []; chiudiBuzz(); fermaTimer();
 }
+AZ.dimentica = function () { if (confirm("Dimenticare quali domande sono uscite nelle serate passate? Tutte le domande torneranno “nuove”.")) { try { localStorage.removeItem(CHIAVE_ST); } catch (e) {} } };
 AZ.ricomincia = function () { if (confirm("Ricominciare la serata da capo? Punteggi e domande già usate verranno azzerati.")) azzeraSerata(); };
 AZ.tv = function () {
   var u = RETE.online ? location.origin + "/index.html?tv=1" : location.href.split("#")[0].split("?")[0] + "?tv=1";

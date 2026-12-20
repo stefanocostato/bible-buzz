@@ -1,0 +1,9 @@
+# Fine riga uguali su tutti i PC
+* text=auto
+*.bat text eol=crlf
+
+# File binari (Python incluso nella cartella python/)
+*.dll binary
+*.pyd binary
+*.exe binary
+*.zip binary

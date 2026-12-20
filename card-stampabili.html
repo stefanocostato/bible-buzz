@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bible Buzz · Card stampabili (riserva)</title>
+<style>
+@page{size:A4;margin:10mm}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1d1d1d;background:#e9e6de}
+.barra{position:sticky;top:0;background:#0a1230;color:#f5f1e6;padding:.8rem 1rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;z-index:2}
+.barra b{color:#f5c84c;letter-spacing:.1em}
+.barra select,.barra button{font:inherit;padding:.4em .8em;border-radius:8px;border:0}
+.barra button{background:#f5c84c;font-weight:700;cursor:pointer}
+.barra label{font-size:.9em}
+.fogli{max-width:190mm;margin:1rem auto;display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.card{background:#fff;border:1.5px dashed #9a937f;border-radius:4mm;padding:4mm 5mm;break-inside:avoid;page-break-inside:avoid;font-size:10pt;line-height:1.35}
+.card.larga{grid-column:1 / -1}
+.card h3{margin:0 0 2mm;font-size:12pt;display:flex;justify-content:space-between;gap:2mm;align-items:baseline}
+.card h3 small{font-weight:600;color:#7a6a2a;font-size:8pt;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
+.tag{display:inline-block;font-size:7.5pt;font-weight:700;padding:.2mm 2mm;border-radius:2mm;background:#f2ead0;color:#5b4a10;margin-right:1mm}
+.risp{margin-top:2mm;padding:1.5mm 2.5mm;background:#eef6ee;border-left:3px solid #2e8b57;font-weight:700}
+.rif{color:#7a6a2a;font-size:8pt;font-weight:400}
+ol,ul{margin:1mm 0;padding-left:5mm}
+li{margin:.6mm 0}
+.pt{font-weight:800;color:#7a6a2a}
+.giusta{font-weight:800;text-decoration:underline}
+table{width:100%;border-collapse:collapse;font-size:9pt}
+td,th{border-bottom:1px solid #ddd;padding:1mm 1.5mm;text-align:left;vertical-align:top}
+th{font-size:8pt;text-transform:uppercase;color:#7a6a2a}
+.dire{font-weight:800;color:#b0303f}
+.sezione{grid-column:1 / -1;font-size:14pt;font-weight:900;margin:4mm 0 0;color:#0a1230;letter-spacing:.05em}
+@media print{body{background:#fff}.barra{display:none}.fogli{margin:0;max-width:none}.sezione{break-after:avoid}}
+</style>
+</head>
+<body>
+<div class="barra"><b>BIBLE BUZZ · CARD</b>
+  <label>Serata <select id="ser"></select></label>
+  <label><input type="checkbox" id="ris"> includi le riserve</label>
+  <button onclick="window.print()">🖨 Stampa / salva PDF</button>
+  <span style="font-size:.85em;opacity:.8">Queste card sono per il conduttore: contengono le risposte. Ritaglia lungo il tratteggio.</span>
+</div>
+<div id="fogli" class="fogli"></div>
+<script src="dati/domande.js"></script>
+<script src="js/comune.js"></script>
+<script>
+(function () {
+  var G = window.GIOCO, esc = SB.esc, sel = document.getElementById("ser"), ris = document.getElementById("ris");
+  if (!G) { document.getElementById("fogli").innerHTML = "<p>Errore: il file dati/domande.js manca o contiene un errore.</p>"; return; }
+  SB.serate(G).forEach(function (s) { var o = document.createElement("option"); o.textContent = s; sel.appendChild(o); });
+  var VAL = [50, 40, 30, 20, 10], VS = [10, 20, 40, 80, 150, 250];
+  function r(x) { return x ? ' <span class="rif">(' + esc(x) + ")</span>" : ""; }
+  function et(s) { return String(s) === "R" ? "Riserva" : "Serata " + s; }
+  function disegna() {
+    var s = sel.value, c = ris.checked, h = "";
+    var L = function (k) { return SB.perSerata(G[k], s, c); };
+
+    h += '<div class="sezione">1 · CHI SONO?</div>';
+    L("chiSono").forEach(function (p, n) {
+      h += '<div class="card"><h3>Personaggio ' + (n + 1) + "<small>Chi sono? · " + et(p.serata) + "</small></h3><ol>" +
+        p.indizi.map(function (x, j) { return '<li><span class="pt">' + VAL[j] + "</span> · " + esc(x.t) + r(x.rif) + "</li>"; }).join("") +
+        '</ol><div class="risp">Risposta: ' + esc(p.nome) + "</div></div>";
+    });
+
+    h += '<div class="sezione">2 · LA RUOTA DELLA PAROLA</div>';
+    L("ruota").forEach(function (q, n) {
+      h += '<div class="card"><h3>Domanda ' + (n + 1) + "<small>Ruota · " + et(q.serata) + '</small></h3><span class="tag">' + esc(q.tipo) + '</span><span class="tag">' + esc(q.livello) + "</span>" +
+        "<p>" + esc(q.domanda) + '</p><div class="risp">' + esc(q.risposta) + r(q.rif) + "</div></div>";
+    });
+
+    h += '<div class="sezione">3 · LA SCALA</div>';
+    L("scala").forEach(function (set, n) {
+      h += '<div class="card larga"><h3>Scala ' + (n + 1) + " (consigliata per squadra " + esc(set.squadra) + ")<small>La Scala · " + et(set.serata) + "</small></h3><table><tr><th>Gradino</th><th>Domanda</th><th>Opzioni (giusta sottolineata)</th></tr>" +
+        set.domande.map(function (q, j) {
+          return "<tr><td><b>" + (j + 1) + "</b> · " + VS[j] + (j === 2 ? " 🛡" : "") + "</td><td>" + esc(q.d) + r(q.rif) + "</td><td>" +
+            q.opzioni.map(function (o, k) { return k === q.giusta ? '<span class="giusta">' + esc(o) + "</span>" : esc(o); }).join(" · ") + "</td></tr>";
+        }).join("") + "</table></div>";
+    });
+
+    h += '<div class="sezione">4 · AL CONTRARIO</div>';
+    L("contrario").forEach(function (set, n) {
+      h += '<div class="card larga"><h3>Serie ' + (n + 1) + " (consigliata per squadra " + esc(set.squadra) + ")<small>Al Contrario · " + et(set.serata) + "</small></h3>" +
+        "<p>Leggi la domanda e le due risposte (in ordine sparso). La squadra deve dire quella <b>sbagliata</b>.</p>" +
+        "<table><tr><th>#</th><th>Domanda</th><th>Giusta</th><th>Da dire (sbagliata)</th></tr>" +
+        set.domande.map(function (q, j) { return "<tr><td>" + (j + 1) + "</td><td>" + esc(q.d) + r(q.rif) + "</td><td>" + esc(q.giusta) + '</td><td class="dire">' + esc(q.sbagliata) + "</td></tr>"; }).join("") +
+        "</table></div>";
+    });
+
+    h += '<div class="sezione">5 · IL FILO D’ORO (FINALE)</div>';
+    L("finale").forEach(function (f, n) {
+      h += '<div class="card larga"><h3>Finale ' + (n + 1) + "<small>Il Filo d’Oro · " + et(f.serata) + "</small></h3><table><tr><th>#</th><th>Coppia</th><th>Perché</th></tr>" +
+        f.coppie.map(function (p, j) { return "<tr><td>" + (j + 1) + '</td><td><span class="giusta">' + esc(p.giusta) + "</span> / " + esc(p.altra) + "</td><td>" + esc(p.spiegazione) + r(p.rif) + "</td></tr>"; }).join("") +
+        '</table><div class="risp">Parola misteriosa: ' + esc(f.parola) + "</div></div>";
+    });
+
+    h += '<div class="sezione">FOGLIO PUNTEGGI</div><div class="card larga"><table><tr><th>Manche</th><th>Squadra 1: ______________</th><th>Squadra 2: ______________</th></tr>' +
+      ["1 · Chi sono?", "2 · La Ruota della Parola", "3 · La Scala", "4 · Al Contrario", "5 · Il Filo d’Oro", "TOTALE"].map(function (m) { return '<tr><td style="height:11mm"><b>' + m + "</b></td><td></td><td></td></tr>"; }).join("") +
+      "</table></div>";
+    document.getElementById("fogli").innerHTML = h;
+  }
+  sel.onchange = ris.onchange = disegna;
+  disegna();
+})();
+</script>
+</body>
+</html>

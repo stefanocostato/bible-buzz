@@ -1,0 +1,398 @@
+/* =====================================================================
+   ARCHIVIO DOMANDE — "BIBLE BUZZ"
+   ---------------------------------------------------------------------
+   Questo è l'unico file da modificare per aggiungere o cambiare domande.
+   Fonte unica: la Bibbia (Traduzione del Nuovo Mondo, rev. 2017) su
+   jw.org / wol.jw.org. Ogni domanda ha il suo riferimento ("rif"):
+   l'app lo trasforma automaticamente in un link a wol.jw.org.
+
+   serata: 1, 2, 3...  oppure "R" = riserva (usata se servono domande extra)
+   Regole di scrittura:
+     - testi tra virgolette doppie "..."; se ti serve un apostrofo usa ’
+     - ogni elemento termina con una virgola, tranne l'ultimo di una lista
+   ===================================================================== */
+
+window.GIOCO = {
+
+  /* -------------------------------------------------------------------
+     MANCHE 1 — CHI SONO?
+     5 indizi, dal più difficile al più facile. Valore: 50-40-30-20-10.
+     ------------------------------------------------------------------- */
+  chiSono: [
+    { serata: 1, nome: "Giuseppe (figlio di Giacobbe)", indizi: [
+      { t: "Fui venduto per 20 pezzi d’argento.", rif: "Genesi 37:28" },
+      { t: "Finii in prigione ingiustamente, accusato dalla moglie del mio padrone.", rif: "Genesi 39:19, 20" },
+      { t: "In prigione interpretai i sogni del coppiere e del panettiere.", rif: "Genesi 40:8, 12, 13" },
+      { t: "Il faraone mi mise a capo di tutto il paese d’Egitto.", rif: "Genesi 41:41" },
+      { t: "Mio padre mi regalò una veste speciale e i miei fratelli mi odiarono.", rif: "Genesi 37:3, 4" }
+    ]},
+    { serata: 1, nome: "Ester", indizi: [
+      { t: "Avevo anche un altro nome: Adàssa.", rif: "Ester 2:7" },
+      { t: "Rimasta orfana, fui cresciuta da mio cugino Mardocheo.", rif: "Ester 2:7" },
+      { t: "Organizzai dei banchetti per smascherare il malvagio Àman.", rif: "Ester 5:4, 8; 7:6" },
+      { t: "Andai dal re senza essere chiamata, rischiando la vita: “Se dovrò morire, morirò”.", rif: "Ester 4:16" },
+      { t: "Diventai regina di Persia al posto di Vasti.", rif: "Ester 2:17" }
+    ]},
+    { serata: 1, nome: "Elia", indizi: [
+      { t: "Nella Valle del Cherìt i corvi mi portavano pane e carne.", rif: "1 Re 17:5, 6" },
+      { t: "Una vedova di Sarèpta mi ospitò e la sua farina non finì.", rif: "1 Re 17:9, 16" },
+      { t: "Sul monte Carmelo sfidai 450 profeti di Baal.", rif: "1 Re 18:19, 22" },
+      { t: "Il mio successore fu Eliseo, sul quale gettai la mia veste ufficiale.", rif: "1 Re 19:16, 19" },
+      { t: "Fui portato via in un turbine, mentre apparivano un carro di fuoco e cavalli di fuoco.", rif: "2 Re 2:11" }
+    ]},
+    { serata: 1, nome: "Pietro", indizi: [
+      { t: "Gesù guarì mia suocera dalla febbre.", rif: "Matteo 8:14, 15" },
+      { t: "Mio fratello si chiamava Andrea e insieme facevamo i pescatori.", rif: "Matteo 4:18" },
+      { t: "Camminai sull’acqua, ma poi ebbi paura e cominciai ad affondare.", rif: "Matteo 14:29, 30" },
+      { t: "Rinnegai Gesù tre volte, prima che il gallo cantasse.", rif: "Matteo 26:74, 75" },
+      { t: "Il mio primo nome era Simone ed ero un apostolo di Gesù.", rif: "Matteo 10:2" }
+    ]},
+    { serata: 1, nome: "Rut", indizi: [
+      { t: "Sono una delle antenate di Gesù.", rif: "Matteo 1:5" },
+      { t: "Andai a spigolare nel campo di un uomo di nome Bòaz.", rif: "Rut 2:3" },
+      { t: "Ero moabita e rimasi vedova.", rif: "Rut 1:4, 5" },
+      { t: "Dissi a mia suocera: “Il tuo popolo sarà il mio popolo, e il tuo Dio il mio Dio”.", rif: "Rut 1:16" },
+      { t: "Un libro della Bibbia porta il mio nome e mia suocera si chiamava Naomi.", rif: "Rut 1:22" }
+    ]},
+    { serata: 1, nome: "Daniele", indizi: [
+      { t: "A Babilonia mi diedero il nome di Baltassàr.", rif: "Daniele 1:7" },
+      { t: "Chiesi di non mangiare i cibi del re e di ricevere solo cibi vegetali e acqua.", rif: "Daniele 1:8, 12" },
+      { t: "Lessi e spiegai la misteriosa scritta apparsa sul muro durante un banchetto.", rif: "Daniele 5:25-28" },
+      { t: "Pregavo tre volte al giorno davanti alle finestre aperte verso Gerusalemme.", rif: "Daniele 6:10" },
+      { t: "Fui gettato nella fossa dei leoni, ma un angelo chiuse loro la bocca.", rif: "Daniele 6:16, 22" }
+    ]},
+
+    { serata: 2, nome: "Mosè", indizi: [
+      { t: "Fuggii nel paese di Madian e lì feci il pastore.", rif: "Esodo 2:15; 3:1" },
+      { t: "Mio fratello Aronne parlava al popolo al posto mio.", rif: "Esodo 4:14-16" },
+      { t: "Vidi un roveto che bruciava ma non si consumava.", rif: "Esodo 3:2" },
+      { t: "Da neonato fui nascosto in una cesta di papiro tra le canne del Nilo.", rif: "Esodo 2:3" },
+      { t: "Guidai Israele fuori dall’Egitto e attraverso il Mar Rosso.", rif: "Esodo 14:21, 22" }
+    ]},
+    { serata: 2, nome: "Davide", indizi: [
+      { t: "Ero il più giovane dei figli di Iesse.", rif: "1 Samuele 16:11" },
+      { t: "Suonavo la cetra per dare sollievo al re Sàul.", rif: "1 Samuele 16:23" },
+      { t: "Il mio amico più caro era Gionatan, il figlio del re.", rif: "1 Samuele 18:1" },
+      { t: "Da pastore uccisi un leone e un orso per difendere il gregge.", rif: "1 Samuele 17:34-36" },
+      { t: "Sconfissi il gigante Golia con una fionda e una pietra.", rif: "1 Samuele 17:49, 50" }
+    ]},
+    { serata: 2, nome: "Abigàil", indizi: [
+      { t: "La Bibbia mi descrive come una donna saggia e bella.", rif: "1 Samuele 25:3" },
+      { t: "Mio marito Nàbal era rude e malvagio.", rif: "1 Samuele 25:3" },
+      { t: "Caricai sugli asini pagnotte, vino, uva passa e fichi secchi.", rif: "1 Samuele 25:18" },
+      { t: "Con le mie parole impedii a Davide di vendicarsi da solo.", rif: "1 Samuele 25:32, 33" },
+      { t: "Dopo la morte di Nàbal diventai moglie di Davide.", rif: "1 Samuele 25:42" }
+    ]},
+    { serata: 2, nome: "Paolo", indizi: [
+      { t: "Ero della tribù di Beniamino ed ero fariseo.", rif: "Filippesi 3:5" },
+      { t: "Per mantenermi fabbricavo tende, come Aquila e Priscilla.", rif: "Atti 18:2, 3" },
+      { t: "Assistetti all’uccisione di Stefano e custodii i mantelli di chi lo lapidava.", rif: "Atti 7:58; 22:20" },
+      { t: "Sulla strada per Damasco fui accecato da una luce dal cielo.", rif: "Atti 9:3, 8" },
+      { t: "Prima mi chiamavo Sàulo e perseguitavo i discepoli di Gesù.", rif: "Atti 13:9" }
+    ]},
+    { serata: 2, nome: "Giona", indizi: [
+      { t: "Ero figlio di Amittài.", rif: "Giona 1:1" },
+      { t: "Dio fece crescere una zucca a fiasco per farmi ombra, poi mandò un verme a farla seccare.", rif: "Giona 4:6, 7" },
+      { t: "Dio mi mandò a Nìnive, ma io scappai su una nave diretta a Tàrsis.", rif: "Giona 1:2, 3" },
+      { t: "Durante una tempesta i marinai mi gettarono in mare.", rif: "Giona 1:15" },
+      { t: "Rimasi tre giorni e tre notti nel ventre di un grosso pesce.", rif: "Giona 1:17" }
+    ]},
+    { serata: 2, nome: "Noè", indizi: [
+      { t: "La Bibbia mi chiama “predicatore di giustizia”.", rif: "2 Pietro 2:5" },
+      { t: "Mio padre si chiamava Làmec.", rif: "Genesi 5:28, 29" },
+      { t: "Mandai fuori un corvo e poi una colomba.", rif: "Genesi 8:7, 8" },
+      { t: "I miei figli si chiamavano Sem, Cam e Iàfet.", rif: "Genesi 6:10" },
+      { t: "Costruii un’arca per salvare la mia famiglia e gli animali dal Diluvio.", rif: "Genesi 6:14; 7:7" }
+    ]},
+
+    { serata: "R", nome: "Abraamo", indizi: [
+      { t: "Partii dalla città di Ur dei caldei.", rif: "Genesi 11:31" },
+      { t: "Mio nipote si chiamava Lot.", rif: "Genesi 12:5" },
+      { t: "Sono chiamato “amico di Geova”.", rif: "Giacomo 2:23" },
+      { t: "Mia moglie Sara mi diede un figlio, Isacco, quando avevo 100 anni.", rif: "Genesi 21:2, 5" },
+      { t: "Prima il mio nome era Abramo.", rif: "Genesi 17:5" }
+    ]},
+    { serata: "R", nome: "Gedeone", indizi: [
+      { t: "Battevo il grano nel torchio per il vino per nasconderlo ai madianiti.", rif: "Giudici 6:11" },
+      { t: "Chiesi a Dio un segno usando un vello di lana.", rif: "Giudici 6:37" },
+      { t: "Il mio esercito fu ridotto da 32.000 a soli 300 uomini.", rif: "Giudici 7:3, 7" },
+      { t: "I miei uomini avevano corni e grosse giare con dentro delle torce.", rif: "Giudici 7:16" },
+      { t: "Sconfissi i madianiti e il paese fu in pace per 40 anni.", rif: "Giudici 8:28" }
+    ]}
+  ],
+
+  /* -------------------------------------------------------------------
+     MANCHE 2 — LA RUOTA DELLA PAROLA
+     Si gira la ruota, poi si risponde. livello: facile / media / difficile
+     ------------------------------------------------------------------- */
+  ruota: [
+    { serata: 1, tipo: "Completa il versetto", livello: "facile", domanda: "“In principio Dio creò i ____ e la ____.”", risposta: "cieli, terra", rif: "Genesi 1:1" },
+    { serata: 1, tipo: "Completa il versetto", livello: "facile", domanda: "“Dio è ____.”", risposta: "amore", rif: "1 Giovanni 4:8" },
+    { serata: 1, tipo: "Completa il versetto", livello: "facile", domanda: "“C’è più felicità nel ____ che nel ____.”", risposta: "dare, ricevere", rif: "Atti 20:35" },
+    { serata: 1, tipo: "Completa il versetto", livello: "facile", domanda: "“Tutti sappiano che tu, il cui nome è ____, tu solo sei l’Altissimo su tutta la terra!”", risposta: "Geova", rif: "Salmo 83:18" },
+    { serata: 1, tipo: "Chi l’ha detto?", livello: "media", domanda: "“Quanto a me e alla mia casa, serviremo Geova.”", risposta: "Giosuè", rif: "Giosuè 24:15" },
+    { serata: 1, tipo: "Chi l’ha detto?", livello: "media", domanda: "“Ecco la schiava di Geova!”", risposta: "Maria, la madre di Gesù", rif: "Luca 1:38" },
+    { serata: 1, tipo: "Chi l’ha detto?", livello: "media", domanda: "“Eccomi! Manda me!”", risposta: "Isaia", rif: "Isaia 6:8" },
+    { serata: 1, tipo: "Dove si trova?", livello: "media", domanda: "In quale libro biblico si parla del “frutto dello spirito”: amore, gioia, pace...?", risposta: "Galati", rif: "Galati 5:22, 23" },
+    { serata: 1, tipo: "Dove si trova?", livello: "media", domanda: "La preghiera modello che inizia con “Padre nostro che sei nei cieli” si trova in Matteo. In quale capitolo?", risposta: "Matteo 6", rif: "Matteo 6:9" },
+    { serata: 1, tipo: "Completa il versetto", livello: "media", domanda: "“Confida in Geova con tutto il tuo ____.”", risposta: "cuore", rif: "Proverbi 3:5" },
+    { serata: 1, tipo: "Completa il versetto", livello: "media", domanda: "“Avvicinatevi a Dio, ed egli si ____ a voi.”", risposta: "avvicinerà", rif: "Giacomo 4:8" },
+    { serata: 1, tipo: "Chi l’ha scritto?", livello: "difficile", domanda: "Quale profeta scrisse che il Messia sarebbe venuto da Betlemme?", risposta: "Michea", rif: "Michea 5:2" },
+
+    { serata: 2, tipo: "Completa il versetto", livello: "facile", domanda: "“Conoscerete la ____, e la ____ vi renderà liberi.”", risposta: "verità, verità", rif: "Giovanni 8:32" },
+    { serata: 2, tipo: "Chi l’ha detto?", livello: "facile", domanda: "“Dove andrai tu andrò anch’io.”", risposta: "Rut", rif: "Rut 1:16" },
+    { serata: 2, tipo: "Completa il versetto", livello: "facile", domanda: "Dio “asciugherà ogni ____ dai loro occhi, e la morte non ci sarà più”.", risposta: "lacrima", rif: "Rivelazione 21:4" },
+    { serata: 2, tipo: "Completa il versetto", livello: "facile", domanda: "“Questa buona notizia del ____ sarà predicata in tutta la terra abitata.”", risposta: "Regno", rif: "Matteo 24:14" },
+    { serata: 2, tipo: "Chi l’ha detto?", livello: "media", domanda: "“Signore, da chi ce ne andremo? Tu hai parole di vita eterna.”", risposta: "Pietro", rif: "Giovanni 6:68" },
+    { serata: 2, tipo: "Chi l’ha detto?", livello: "media", domanda: "“Il mio cibo è fare la volontà di colui che mi ha mandato.”", risposta: "Gesù", rif: "Giovanni 4:34" },
+    { serata: 2, tipo: "Completa il versetto", livello: "media", domanda: "“Gettate su di lui tutte le vostre ____, perché egli ha cura di voi.”", risposta: "preoccupazioni", rif: "1 Pietro 5:7" },
+    { serata: 2, tipo: "Dove si trova?", livello: "media", domanda: "In quale libro si legge: “Chi cammina con i saggi diventerà saggio”?", risposta: "Proverbi", rif: "Proverbi 13:20" },
+    { serata: 2, tipo: "Completa il versetto", livello: "media", domanda: "“Felici quelli che sono consapevoli del loro bisogno ____.”", risposta: "spirituale", rif: "Matteo 5:3" },
+    { serata: 2, tipo: "Dove si trova?", livello: "difficile", domanda: "Quale lettera di Paolo dice: “Tutta la Scrittura è ispirata da Dio”?", risposta: "2 Timoteo", rif: "2 Timoteo 3:16" },
+    { serata: 2, tipo: "Chi l’ha detto?", livello: "difficile", domanda: "Quale re disse a Daniele: “Il vostro Dio è veramente un Dio di dèi”?", risposta: "Nabucodonosor", rif: "Daniele 2:47" },
+    { serata: 2, tipo: "Completa il versetto", livello: "difficile", domanda: "“La fede è la ____ che quello che si spera si realizzerà.”", risposta: "certezza", rif: "Ebrei 11:1" },
+
+    { serata: "R", tipo: "Chi l’ha detto?", livello: "media", domanda: "“Parla, il tuo servitore ascolta.”", risposta: "Samuele", rif: "1 Samuele 3:10" },
+    { serata: "R", tipo: "Completa il versetto", livello: "media", domanda: "“La tua parola è una ____ per il mio piede.”", risposta: "lampada", rif: "Salmo 119:105" },
+    { serata: "R", tipo: "Chi l’ha detto?", livello: "media", domanda: "“Che cos’è la verità?”", risposta: "Pilato", rif: "Giovanni 18:38" },
+    { serata: "R", tipo: "Completa il versetto", livello: "difficile", domanda: "“Trasformeranno le loro spade in ____.”", risposta: "vomeri", rif: "Isaia 2:4" }
+  ],
+
+  /* -------------------------------------------------------------------
+     MANCHE 3 — LA SCALA
+     6 gradini di difficoltà crescente, 3 opzioni. "giusta" = 0, 1 o 2
+     (0 = prima opzione). L'app mescola le opzioni da sola.
+     ------------------------------------------------------------------- */
+  scala: [
+    { serata: 1, squadra: "A", domande: [
+      { d: "Chi fu il primo uomo?", opzioni: ["Adamo", "Abele", "Set"], giusta: 0, rif: "1 Corinti 15:45" },
+      { d: "Per quanti giorni e quante notti piovve durante il Diluvio?", opzioni: ["7", "40", "100"], giusta: 1, rif: "Genesi 7:12" },
+      { d: "Quale apostolo era un esattore di tasse?", opzioni: ["Matteo", "Tommaso", "Filippo"], giusta: 0, rif: "Matteo 9:9" },
+      { d: "In quale città nacque Gesù?", opzioni: ["Nazaret", "Betlemme", "Gerusalemme"], giusta: 1, rif: "Luca 2:4-7" },
+      { d: "Quanti anni visse Matusalemme?", opzioni: ["912", "950", "969"], giusta: 2, rif: "Genesi 5:27" },
+      { d: "Come si chiamava il padre di Giovanni Battista?", opzioni: ["Zaccaria", "Zaccheo", "Simeone"], giusta: 0, rif: "Luca 1:13" }
+    ]},
+    { serata: 1, squadra: "B", domande: [
+      { d: "Chi rimase nel ventre di un grosso pesce?", opzioni: ["Elia", "Giona", "Amos"], giusta: 1, rif: "Giona 1:17" },
+      { d: "Quanti apostoli scelse Gesù?", opzioni: ["7", "12", "70"], giusta: 1, rif: "Luca 6:13" },
+      { d: "Chi costruì il tempio di Gerusalemme?", opzioni: ["Davide", "Saul", "Salomone"], giusta: 2, rif: "1 Re 6:1, 14" },
+      { d: "Quale fu la prima piaga d’Egitto?", opzioni: ["Le rane", "L’acqua cambiata in sangue", "Le locuste"], giusta: 1, rif: "Esodo 7:20" },
+      { d: "Come si chiamava la moglie di Isacco?", opzioni: ["Rachele", "Rebecca", "Lea"], giusta: 1, rif: "Genesi 24:67" },
+      { d: "Su quale isola si trovava Giovanni quando ricevette la Rivelazione?", opzioni: ["Creta", "Patmo", "Cipro"], giusta: 1, rif: "Rivelazione 1:9" }
+    ]},
+    { serata: 2, squadra: "A", domande: [
+      { d: "Quale animale parlò a Eva nel giardino di Eden?", opzioni: ["Il serpente", "Il leone", "L’asino"], giusta: 0, rif: "Genesi 3:1" },
+      { d: "Chi tradì Gesù?", opzioni: ["Pietro", "Giuda Iscariota", "Tommaso"], giusta: 1, rif: "Matteo 26:14-16" },
+      { d: "Quante persone si salvarono nell’arca?", opzioni: ["6", "8", "12"], giusta: 1, rif: "1 Pietro 3:20" },
+      { d: "Per quanti anni Israele vagò nel deserto?", opzioni: ["40", "70", "400"], giusta: 0, rif: "Numeri 14:33" },
+      { d: "Chi era il fratello gemello di Giacobbe?", opzioni: ["Ismaele", "Esaù", "Ruben"], giusta: 1, rif: "Genesi 25:24-26" },
+      { d: "Quale re di Salem e sacerdote benedisse Abramo?", opzioni: ["Abimelec", "Ietro", "Melchisedec"], giusta: 2, rif: "Genesi 14:18, 19" }
+    ]},
+    { serata: 2, squadra: "B", domande: [
+      { d: "Chi uccise Abele?", opzioni: ["Caino", "Set", "Lamec"], giusta: 0, rif: "Genesi 4:8" },
+      { d: "Quale mare attraversò Israele uscendo dall’Egitto?", opzioni: ["Il Mar Morto", "Il Mar Rosso", "Il Mar di Galilea"], giusta: 1, rif: "Esodo 15:4" },
+      { d: "Qual è il primo miracolo di Gesù narrato nei Vangeli?", opzioni: ["Camminare sull’acqua", "Moltiplicare i pani", "Cambiare l’acqua in vino a Cana"], giusta: 2, rif: "Giovanni 2:11" },
+      { d: "Chi fu il primo re d’Israele?", opzioni: ["Davide", "Saul", "Samuele"], giusta: 1, rif: "1 Samuele 10:1, 24" },
+      { d: "Quanti figli maschi ebbe Giacobbe?", opzioni: ["10", "12", "13"], giusta: 1, rif: "Genesi 35:22" },
+      { d: "Come si chiamava lo schiavo a cui Pietro tagliò l’orecchio?", opzioni: ["Malco", "Barabba", "Cornelio"], giusta: 0, rif: "Giovanni 18:10" }
+    ]},
+    { serata: "R", squadra: "A", domande: [
+      { d: "Chi ricevette da Dio le tavole con i Dieci Comandamenti?", opzioni: ["Aronne", "Mosè", "Giosuè"], giusta: 1, rif: "Esodo 34:28, 29" },
+      { d: "Le mura di quale città crollarono dopo che Israele vi marciò intorno?", opzioni: ["Gerico", "Ai", "Babilonia"], giusta: 0, rif: "Giosuè 6:20" },
+      { d: "Chi fu gettato nella fornace insieme a Sadrac e Abednego?", opzioni: ["Daniele", "Mesac", "Ezechiele"], giusta: 1, rif: "Daniele 3:20" },
+      { d: "Quale profetessa giudicava Israele ai giorni di Barac?", opzioni: ["Miriam", "Debora", "Anna"], giusta: 1, rif: "Giudici 4:4" },
+      { d: "Chi prese il posto di Giuda Iscariota tra i 12 apostoli?", opzioni: ["Barnaba", "Sila", "Mattia"], giusta: 2, rif: "Atti 1:26" },
+      { d: "Quale re di Giuda iniziò a regnare a 8 anni?", opzioni: ["Giosia", "Ezechia", "Ioas"], giusta: 0, rif: "2 Re 22:1" }
+    ]}
+  ],
+
+  /* -------------------------------------------------------------------
+     MANCHE 4 — AL CONTRARIO
+     Si deve dire la risposta SBAGLIATA. 60 secondi per squadra.
+     ------------------------------------------------------------------- */
+  contrario: [
+    { serata: 1, squadra: "A", domande: [
+      { d: "Chi costruì l’arca?", giusta: "Noè", sbagliata: "Mosè", rif: "Genesi 6:13, 14" },
+      { d: "Chi costruì un altare a Geova appena uscito dall’arca?", giusta: "Noè", sbagliata: "Abraamo", rif: "Genesi 8:20" },
+      { d: "Chi era il gigante sconfitto da Davide?", giusta: "Golia", sbagliata: "Sansone", rif: "1 Samuele 17:4, 50" },
+      { d: "Qual è il primo libro della Bibbia?", giusta: "Genesi", sbagliata: "Esodo", rif: "Genesi 1:1" },
+      { d: "Chi fu gettato nella fossa dei leoni?", giusta: "Daniele", sbagliata: "Davide", rif: "Daniele 6:16" },
+      { d: "Come si chiamava la moglie di Abraamo?", giusta: "Sara", sbagliata: "Rachele", rif: "Genesi 17:15" },
+      { d: "In quale città crebbe Gesù?", giusta: "Nazaret", sbagliata: "Betlemme", rif: "Luca 2:39, 40" },
+      { d: "Chi rinnegò Gesù tre volte?", giusta: "Pietro", sbagliata: "Giovanni", rif: "Matteo 26:75" },
+      { d: "Le mura di quale città crollarono?", giusta: "Gerico", sbagliata: "Babilonia", rif: "Giosuè 6:20" },
+      { d: "Chi era il fratello di Mosè?", giusta: "Aronne", sbagliata: "Giosuè", rif: "Esodo 4:14" },
+      { d: "Chi fu venduto dai suoi fratelli?", giusta: "Giuseppe", sbagliata: "Beniamino", rif: "Genesi 37:28" },
+      { d: "Qual è l’ultimo libro della Bibbia?", giusta: "Rivelazione", sbagliata: "Giuda", rif: "Rivelazione 1:1" },
+      { d: "Come si chiamava la madre di Samuele?", giusta: "Anna", sbagliata: "Peninna", rif: "1 Samuele 1:20" },
+      { d: "Quale uccello tornò da Noè con una foglia d’olivo?", giusta: "La colomba", sbagliata: "Il corvo", rif: "Genesi 8:11" },
+      { d: "Chi scrisse la lettera ai Romani?", giusta: "Paolo", sbagliata: "Pietro", rif: "Romani 1:1" }
+    ]},
+    { serata: 1, squadra: "B", domande: [
+      { d: "Chi fu il primo figlio di Adamo ed Eva?", giusta: "Caino", sbagliata: "Set", rif: "Genesi 4:1" },
+      { d: "La forza di quale giudice era legata ai suoi capelli?", giusta: "Sansone", sbagliata: "Saul", rif: "Giudici 16:17" },
+      { d: "Quale re era famoso per la sua sapienza?", giusta: "Salomone", sbagliata: "Acab", rif: "1 Re 4:29, 30" },
+      { d: "Chi era il padre di Davide?", giusta: "Iesse", sbagliata: "Isacco", rif: "1 Samuele 17:12" },
+      { d: "In quale città Gesù cambiò l’acqua in vino?", giusta: "Cana", sbagliata: "Cafarnao", rif: "Giovanni 2:1, 9" },
+      { d: "Come si chiamava il figlio di Abraamo e Sara?", giusta: "Isacco", sbagliata: "Ismaele", rif: "Genesi 21:3" },
+      { d: "Chi battezzò Gesù?", giusta: "Giovanni Battista", sbagliata: "Pietro", rif: "Matteo 3:13-16" },
+      { d: "Chi perse figli e beni ma rimase fedele a Dio?", giusta: "Giobbe", sbagliata: "Lot", rif: "Giobbe 1:22" },
+      { d: "Quale profeta fu portato via in un turbine?", giusta: "Elia", sbagliata: "Eliseo", rif: "2 Re 2:11" },
+      { d: "In che cosa si trasformò la moglie di Lot?", giusta: "Una colonna di sale", sbagliata: "Una statua d’oro", rif: "Genesi 19:26" },
+      { d: "Chi salì su un albero per vedere Gesù?", giusta: "Zaccheo", sbagliata: "Nicodemo", rif: "Luca 19:2-4" },
+      { d: "Su quale monte Mosè ricevette la Legge?", giusta: "Sinai", sbagliata: "Carmelo", rif: "Esodo 19:20" },
+      { d: "Quante piaghe colpirono l’Egitto?", giusta: "10", sbagliata: "7", rif: "Esodo 7:20–12:29" },
+      { d: "Chi era il padre di Salomone?", giusta: "Davide", sbagliata: "Saul", rif: "2 Samuele 12:24" },
+      { d: "Come si chiamava la prima donna?", giusta: "Eva", sbagliata: "Sara", rif: "Genesi 3:20" }
+    ]},
+    { serata: 2, squadra: "A", domande: [
+      { d: "Da che cosa Dio formò la donna?", giusta: "Da una costola dell’uomo", sbagliata: "Dalla polvere del suolo", rif: "Genesi 2:22" },
+      { d: "Quale figlio ebbero Adamo ed Eva dopo la morte di Abele?", giusta: "Set", sbagliata: "Enoc", rif: "Genesi 4:25" },
+      { d: "Quale torre fu costruita per “arrivare fino ai cieli”?", giusta: "Babele", sbagliata: "Gerico", rif: "Genesi 11:4, 9" },
+      { d: "Chi stese la mano sul Mar Rosso prima che le acque si dividessero?", giusta: "Mosè", sbagliata: "Aronne", rif: "Esodo 14:21" },
+      { d: "Quale apostolo dubitò della risurrezione di Gesù?", giusta: "Tommaso", sbagliata: "Andrea", rif: "Giovanni 20:24, 25" },
+      { d: "Chi uccise un leone e un orso per difendere il gregge?", giusta: "Davide", sbagliata: "Gionatan", rif: "1 Samuele 17:34-36" },
+      { d: "Che cosa mangiarono gli israeliti nel deserto?", giusta: "La manna", sbagliata: "I datteri", rif: "Esodo 16:35" },
+      { d: "Quale regina andò a far visita a Salomone?", giusta: "La regina di Saba", sbagliata: "La regina Vasti", rif: "1 Re 10:1" },
+      { d: "Quanti uomini sfamò Gesù con 5 pani e 2 pesci?", giusta: "Circa 5.000", sbagliata: "Circa 500", rif: "Matteo 14:21" },
+      { d: "In quale fiume fu battezzato Gesù?", giusta: "Il Giordano", sbagliata: "Il Nilo", rif: "Marco 1:9" },
+      { d: "Chi è chiamato “il medico amato”?", giusta: "Luca", sbagliata: "Marco", rif: "Colossesi 4:14" },
+      { d: "Quale figlio di Davide si ribellò contro di lui?", giusta: "Absalom", sbagliata: "Salomone", rif: "2 Samuele 15:10" },
+      { d: "Qual è il nome di Dio?", giusta: "Geova", sbagliata: "Baal", rif: "Salmo 83:18" },
+      { d: "In quale città predicò Giona?", giusta: "Ninive", sbagliata: "Tiro", rif: "Giona 3:3, 4" },
+      { d: "Chi era il padre di Isacco?", giusta: "Abraamo", sbagliata: "Giacobbe", rif: "Genesi 21:3" }
+    ]},
+    { serata: 2, squadra: "B", domande: [
+      { d: "Quale nuovo nome Dio diede a Giacobbe?", giusta: "Israele", sbagliata: "Giuda", rif: "Genesi 32:28" },
+      { d: "Chi guidò Israele dopo la morte di Mosè?", giusta: "Giosuè", sbagliata: "Caleb", rif: "Giosuè 1:1, 2" },
+      { d: "Quale animale parlò a Balaam?", giusta: "L’asina", sbagliata: "Il cammello", rif: "Numeri 22:28" },
+      { d: "Chi lavò i piedi agli apostoli?", giusta: "Gesù", sbagliata: "Pietro", rif: "Giovanni 13:5" },
+      { d: "Dove fu messo Mosè da neonato?", giusta: "In una cesta sul Nilo", sbagliata: "In un pozzo", rif: "Esodo 2:3" },
+      { d: "Chi fu risuscitato da Gesù dopo quattro giorni nella tomba?", giusta: "Lazzaro", sbagliata: "Giairo", rif: "Giovanni 11:39, 44" },
+      { d: "Come si chiamavano le sorelle di Lazzaro?", giusta: "Marta e Maria", sbagliata: "Rut e Orpa", rif: "Giovanni 11:1" },
+      { d: "Quale re fece gettare tre giovani ebrei nella fornace?", giusta: "Nabucodonosor", sbagliata: "Ciro", rif: "Daniele 3:19, 20" },
+      { d: "Che cosa vide Giacobbe in sogno?", giusta: "Una scala", sbagliata: "Un carro", rif: "Genesi 28:12" },
+      { d: "Con che cosa Davide colpì Golia?", giusta: "Una pietra", sbagliata: "Una lancia", rif: "1 Samuele 17:49" },
+      { d: "Quanti giorni digiunò Gesù nel deserto?", giusta: "40", sbagliata: "3", rif: "Matteo 4:2" },
+      { d: "Chi spiegò i sogni del faraone?", giusta: "Giuseppe", sbagliata: "Mosè", rif: "Genesi 41:25" },
+      { d: "Su quale strada Saulo vide una luce dal cielo?", giusta: "Per Damasco", sbagliata: "Per Gerico", rif: "Atti 9:3" },
+      { d: "Chi era la nuora fedele di Naomi?", giusta: "Rut", sbagliata: "Ester", rif: "Rut 1:16" },
+      { d: "Quale profeta sfidò i profeti di Baal sul monte Carmelo?", giusta: "Elia", sbagliata: "Geremia", rif: "1 Re 18:19-21" }
+    ]}
+  ],
+
+  /* -------------------------------------------------------------------
+     LAMPO — domande secche a prenotazione (pulsante sul telefono).
+     Servono per gli intermezzi Lampo e per la finale "Lampo Finale".
+     L'app le usa in ordine e non ripete quelle già uscite nella serata.
+     ------------------------------------------------------------------- */
+  lampo: [
+    { serata: 1, d: "Come si chiamava il giardino dove vivevano Adamo ed Eva?", r: "Eden", rif: "Genesi 2:8" },
+    { serata: 1, d: "Quale segno mise Dio nel cielo dopo il Diluvio?", r: "L’arcobaleno", rif: "Genesi 9:13" },
+    { serata: 1, d: "La Bibbia la chiama “profetessa, sorella di Aronne”: chi era?", r: "Miriam", rif: "Esodo 15:20" },
+    { serata: 1, d: "Che lavoro facevano Pietro e Andrea prima di seguire Gesù?", r: "I pescatori", rif: "Matteo 4:18" },
+    { serata: 1, d: "Per quanti giorni e quante notti Giona rimase nel ventre del pesce?", r: "3 giorni e 3 notti", rif: "Giona 1:17" },
+    { serata: 1, d: "Quale strumento suonava Davide per calmare Saul?", r: "La cetra", rif: "1 Samuele 16:23" },
+    { serata: 1, d: "Come si chiamava la madre di Giovanni Battista?", r: "Elisabetta", rif: "Luca 1:13" },
+    { serata: 1, d: "Quale profeta vide in visione delle ossa secche tornare in vita?", r: "Ezechiele", rif: "Ezechiele 37:1-10" },
+    { serata: 1, d: "In quale città i discepoli furono chiamati cristiani per la prima volta?", r: "Antiochia", rif: "Atti 11:26" },
+    { serata: 1, d: "Come si chiamava il padre degli apostoli Giacomo e Giovanni?", r: "Zebedeo", rif: "Matteo 4:21" },
+    { serata: 1, d: "Quanti anni aveva Abraamo quando nacque Isacco?", r: "100", rif: "Genesi 21:5" },
+    { serata: 1, d: "Su quali monti si fermò l’arca?", r: "Sui monti di Araràt", rif: "Genesi 8:4" },
+    { serata: 1, d: "Con che cosa Sansone abbatté mille uomini?", r: "Con una mascella d’asino", rif: "Giudici 15:15" },
+    { serata: 1, d: "Quale discepolo fu ucciso a sassate dopo aver parlato davanti al Sinedrio?", r: "Stefano", rif: "Atti 7:59, 60" },
+    { serata: 1, d: "Durante il banchetto di quale re apparve una scritta misteriosa sul muro?", r: "Baldassarre", rif: "Daniele 5:1, 5" },
+    { serata: 1, d: "Di che cosa erano fatti i piedi della statua sognata da Nabucodonosor?", r: "In parte di ferro e in parte di argilla", rif: "Daniele 2:33" },
+    { serata: 1, d: "Quale donna consegnò Sansone ai filistei?", r: "Dalila", rif: "Giudici 16:18, 19" },
+    { serata: 1, d: "Quanti cesti di avanzi si raccolsero dopo che Gesù sfamò circa 5.000 uomini?", r: "12", rif: "Matteo 14:20" },
+    { serata: 1, d: "Quale discepola di Ioppe fu risuscitata da Pietro?", r: "Tabìta", rif: "Atti 9:36, 40" },
+    { serata: 1, d: "Chi fece il vitello d’oro nel deserto?", r: "Aronne", rif: "Esodo 32:4" },
+    { serata: 1, d: "Quanti figli maschi aveva Noè?", r: "3", rif: "Genesi 6:10" },
+    { serata: 1, d: "Come si chiamava il cieco guarito da Gesù vicino a Gerico?", r: "Bartimeo", rif: "Marco 10:46" },
+    { serata: 1, d: "Quale re regnava in Giudea quando nacque Gesù?", r: "Erode", rif: "Matteo 2:1" },
+    { serata: 1, d: "Quale profeta unse Davide come re?", r: "Samuele", rif: "1 Samuele 16:13" },
+    { serata: 1, d: "In quale città Gesù risuscitò il figlio di una vedova durante un funerale?", r: "Nain", rif: "Luca 7:11, 12" },
+
+    { serata: 2, d: "Che cosa fece Dio il settimo giorno?", r: "Iniziò a riposarsi", rif: "Genesi 2:2" },
+    { serata: 2, d: "Chi era il nonno di Davide?", r: "Obed", rif: "Rut 4:17" },
+    { serata: 2, d: "Su quale animale Gesù entrò a Gerusalemme?", r: "Un asinello", rif: "Giovanni 12:14" },
+    { serata: 2, d: "In quale giorno della creazione furono fatti il sole e la luna?", r: "Il quarto", rif: "Genesi 1:16, 19" },
+    { serata: 2, d: "Come si chiamava la moglie di Mosè?", r: "Zippora", rif: "Esodo 2:21" },
+    { serata: 2, d: "Come si chiamava il suocero di Mosè?", r: "Ietro (chiamato anche Reuèl)", rif: "Esodo 3:1" },
+    { serata: 2, d: "Quale profeta fece venire a galla il ferro di una scure?", r: "Eliseo", rif: "2 Re 6:5, 6" },
+    { serata: 2, d: "Quanti anni aveva Gesù quando fu trovato nel tempio tra i maestri?", r: "12", rif: "Luca 2:42, 46" },
+    { serata: 2, d: "Quale sacerdote pensò che Anna, la madre di Samuele, fosse ubriaca?", r: "Eli", rif: "1 Samuele 1:13, 14" },
+    { serata: 2, d: "Quale città fu distrutta dal fuoco insieme a Sodoma?", r: "Gomorra", rif: "Genesi 19:24" },
+    { serata: 2, d: "Quale ragazzo cadde da una finestra mentre Paolo parlava?", r: "Eutico", rif: "Atti 20:9" },
+    { serata: 2, d: "Che cosa vendette Esaù a Giacobbe per una minestra?", r: "I suoi diritti di primogenito", rif: "Genesi 25:33, 34" },
+    { serata: 2, d: "Quale donna vide Gesù risuscitato e pensò che fosse il custode del giardino?", r: "Maria Maddalena", rif: "Giovanni 20:1, 15, 16, 18" },
+    { serata: 2, d: "Di quale metallo era il serpente che Mosè mise su un palo?", r: "Di rame", rif: "Numeri 21:9" },
+    { serata: 2, d: "Come si chiamava il marito di Priscilla?", r: "Aquila", rif: "Atti 18:2" },
+    { serata: 2, d: "In quale città Gesù incontrò Zaccheo?", r: "Gerico", rif: "Luca 19:1, 2" },
+    { serata: 2, d: "Quanti lebbrosi guarì Gesù, quando uno solo tornò a ringraziarlo?", r: "10", rif: "Luca 17:12, 17" },
+    { serata: 2, d: "Quale profetessa anziana parlò di Gesù bambino nel tempio?", r: "Anna", rif: "Luca 2:36-38" },
+    { serata: 2, d: "Chi era il padre di Matusalemme?", r: "Enoc", rif: "Genesi 5:21" },
+    { serata: 2, d: "A quale re Dio aggiunse 15 anni di vita?", r: "Ezechia", rif: "2 Re 20:5, 6" },
+    { serata: 2, d: "Che cosa suonavano i sacerdoti girando intorno a Gerico?", r: "I corni", rif: "Giosuè 6:4" },
+    { serata: 2, d: "Come si chiamava la donna che nascose le spie a Gerico?", r: "Raab", rif: "Giosuè 2:1, 4" },
+    { serata: 2, d: "Chi fu il primo re delle dieci tribù d’Israele?", r: "Geroboamo", rif: "1 Re 12:20" },
+    { serata: 2, d: "Quale apostolo fu ucciso con la spada per ordine del re Erode?", r: "Giacomo, fratello di Giovanni", rif: "Atti 12:1, 2" },
+    { serata: 2, d: "Come si chiamava la madre di Timoteo?", r: "Eunice", rif: "2 Timoteo 1:5" },
+
+    { serata: "R", d: "Quale profeta fu calato in una cisterna piena di fango?", r: "Geremia", rif: "Geremia 38:6" },
+    { serata: "R", d: "Come si chiamava la moglie del re Acab?", r: "Izebel", rif: "1 Re 16:31" },
+    { serata: "R", d: "Quale tribù si prendeva cura del tabernacolo?", r: "La tribù di Levi (i leviti)", rif: "Numeri 1:50" },
+    { serata: "R", d: "Come si chiamava il fratello di Andrea?", r: "Simon Pietro", rif: "Giovanni 1:40" },
+    { serata: "R", d: "In quale città Paolo parlò in mezzo all’Areopago?", r: "Atene", rif: "Atti 17:22" },
+    { serata: "R", d: "Quante pietre lisce prese Davide dal torrente?", r: "5", rif: "1 Samuele 17:40" },
+    { serata: "R", d: "Quale re fece una statua d’oro nella pianura di Dura?", r: "Nabucodonosor", rif: "Daniele 3:1" },
+    { serata: "R", d: "Come si chiamava la nonna di Timoteo?", r: "Loide", rif: "2 Timoteo 1:5" },
+    { serata: "R", d: "Quale profeta era un allevatore di pecore di Tecoa?", r: "Amos", rif: "Amos 1:1" },
+    { serata: "R", d: "Per quanti anni regnò Davide in tutto?", r: "40", rif: "1 Re 2:11" }
+  ],
+
+  /* -------------------------------------------------------------------
+     FINALE — TUTTO O NIENTE
+     Una domanda difficile: ogni squadra punta in segreto una parte dei
+     suoi punti. Se ci sono più domande, le altre servono per lo spareggio.
+     ------------------------------------------------------------------- */
+  tuttoONiente: [
+    { serata: 1, d: "Quanti anni aveva Mosè quando andò a parlare al faraone?", r: "80", rif: "Esodo 7:7" },
+    { serata: 1, d: "Come si chiamava il servitore di Eliseo che fu colpito dalla lebbra?", r: "Gheazi", rif: "2 Re 5:25-27" },
+    { serata: 1, d: "Quale re di Persia permise agli ebrei di tornare a ricostruire il tempio di Gerusalemme?", r: "Ciro", rif: "Esdra 1:1-3" },
+    { serata: 2, d: "Quanti anni aveva Noè quando cominciò il Diluvio?", r: "600", rif: "Genesi 7:6" },
+    { serata: 2, d: "Come si chiamava il proconsole di Cipro che diventò credente ascoltando Paolo?", r: "Sergio Paolo", rif: "Atti 13:7, 12" },
+    { serata: 2, d: "Come si chiamava il padre di Giosuè?", r: "Nun", rif: "Giosuè 1:1" },
+    { serata: "R", d: "Come si chiamava il re di Moab ucciso dal giudice Eud?", r: "Eglon", rif: "Giudici 3:15, 21" },
+    { serata: "R", d: "In quale anno del suo regno Salomone iniziò a costruire il tempio?", r: "Nel 4° anno", rif: "1 Re 6:1" }
+  ],
+
+  /* -------------------------------------------------------------------
+     FINALE — IL FILO D'ORO
+     5 coppie di parole: in ogni coppia una sola è collegata alla
+     parola misteriosa. Alla fine si indovina la parola misteriosa.
+     ------------------------------------------------------------------- */
+  finale: [
+    { serata: 1, parola: "PANE", coppie: [
+      { giusta: "Vita", altra: "Ruggine", spiegazione: "Gesù disse: “Io sono il pane della vita”.", rif: "Giovanni 6:35" },
+      { giusta: "Lievito", altra: "Sale", spiegazione: "A Pasqua si mangiava pane senza lievito.", rif: "Esodo 12:8" },
+      { giusta: "Cielo", altra: "Mare", spiegazione: "Gesù parlò del “pane dal cielo”.", rif: "Giovanni 6:32" },
+      { giusta: "Spezzare", altra: "Cucire", spiegazione: "Durante la Cena del Signore Gesù prese un pane e lo spezzò.", rif: "Luca 22:19" },
+      { giusta: "Pietre", altra: "Spine", spiegazione: "Il Tentatore disse a Gesù: “Comanda a queste pietre di diventare pani”.", rif: "Matteo 4:3" }
+    ]},
+    { serata: 2, parola: "ACQUA", coppie: [
+      { giusta: "Vino", altra: "Olio", spiegazione: "A Cana Gesù cambiò l’acqua in vino.", rif: "Giovanni 2:9" },
+      { giusta: "Roccia", altra: "Sabbia", spiegazione: "Dalla roccia uscì acqua per il popolo nel deserto.", rif: "Esodo 17:6" },
+      { giusta: "Samaritana", altra: "Filistea", spiegazione: "Gesù parlò di “acqua viva” alla donna samaritana al pozzo.", rif: "Giovanni 4:7, 10" },
+      { giusta: "Camminare", altra: "Correre", spiegazione: "Pietro scese dalla barca e camminò sulle acque verso Gesù.", rif: "Matteo 14:29" },
+      { giusta: "Sangue", altra: "Avorio", spiegazione: "Nella prima piaga l’acqua del Nilo diventò sangue.", rif: "Esodo 7:20" }
+    ]},
+    { serata: "R", parola: "LUCE", coppie: [
+      { giusta: "Mondo", altra: "Tempio", spiegazione: "“Voi siete la luce del mondo.”", rif: "Matteo 5:14" },
+      { giusta: "Lampada", altra: "Spada", spiegazione: "“La tua parola è una lampada per il mio piede e una luce sul mio cammino.”", rif: "Salmo 119:105" },
+      { giusta: "Damasco", altra: "Gerico", spiegazione: "Sulla strada per Damasco Saulo fu avvolto da una luce dal cielo.", rif: "Atti 9:3" },
+      { giusta: "Tenebre", altra: "Silenzio", spiegazione: "“La luce risplende nelle tenebre.”", rif: "Giovanni 1:5" },
+      { giusta: "Figli", altra: "Servi", spiegazione: "“Continuate a comportarvi come figli della luce.”", rif: "Efesini 5:8" }
+    ]}
+  ]
+};

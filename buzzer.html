@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0a1230">
+<title>Bible Buzz · Pulsante</title>
+<style>
+:root{--bg:#0a1230;--pan:#131f4a;--oro:#f5c84c;--A:#2f9bff;--B:#ff7a3a;--ok:#2ecc71;--ko:#ff4d5e;--txt:#f5f1e6;--mut:#a9b3d6;--c:var(--oro)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+body.A{--c:var(--A);background:radial-gradient(circle at 50% 30%,#123d70,var(--bg) 70%)}
+body.B{--c:var(--B);background:radial-gradient(circle at 50% 30%,#6a2c10,var(--bg) 70%)}
+button{font:inherit;border:0;border-radius:16px;padding:.8em 1em;font-weight:800;color:#fff;background:var(--pan);cursor:pointer}
+header{display:flex;justify-content:space-between;align-items:center;padding:.6rem .9rem;font-size:.95rem;background:rgba(0,0,0,.35)}
+header .p{font-weight:800}
+.dot{width:.7em;height:.7em;border-radius:50%;background:var(--ko);display:inline-block;margin-right:.3em}
+.dot.on{background:var(--ok)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;padding:1rem;text-align:center}
+h1{margin:0;font-size:1.6rem}
+.tit{color:var(--mut);font-size:1rem;min-height:1.2em}
+.scegli{display:grid;gap:1rem;width:100%;max-width:420px}
+.scegli button{font-size:1.5rem;padding:1.2em}
+.bA{background:var(--A)} .bB{background:var(--B)}
+.tasto{width:min(78vw,62vh);height:min(78vw,62vh);border-radius:50%;font-size:clamp(2rem,10vw,3.6rem);font-weight:900;letter-spacing:.05em;background:radial-gradient(circle at 35% 30%,#fff6,transparent 40%),var(--c);box-shadow:0 14px 0 rgba(0,0,0,.45),0 0 60px var(--c);transition:transform .05s}
+.tasto:active,.tasto.giu{transform:translateY(10px);box-shadow:0 4px 0 rgba(0,0,0,.45),0 0 30px var(--c)}
+.tasto:disabled{filter:grayscale(.85) brightness(.55);box-shadow:0 8px 0 rgba(0,0,0,.4)}
+.tasto.vinto,.tasto.vinto:disabled{filter:none;color:#06210f;background:var(--ok);box-shadow:0 0 90px var(--ok);animation:pulsa .8s infinite}
+.msg{font-size:1.5rem;font-weight:800;min-height:2.2em}
+.msg small{display:block;font-size:.95rem;color:var(--mut);font-weight:400}
+.gira{background:var(--oro);color:#222}
+.opz{display:grid;gap:1rem;width:100%;max-width:460px}
+.opz button{font-size:1.7rem;padding:1em;background:var(--pan);border:3px solid var(--c)}
+.opz button.sel{background:var(--c);color:#fff}
+.num{display:flex;align-items:center;gap:.6rem;justify-content:center}
+.num button{font-size:1.6rem;width:3em}
+.num input{font:inherit;font-size:2.2rem;font-weight:900;width:5em;text-align:center;border-radius:14px;border:2px solid var(--c);background:#0c1640;color:#fff;padding:.3em}
+.conf{background:var(--ok);color:#06210f;font-size:1.4rem;padding:.9em 2em}
+.fin{display:grid;gap:.8rem;width:100%;max-width:460px}
+.fin button{text-align:left;background:var(--pan);border:2px solid var(--oro);font-size:1.2rem}
+.fin small{display:block;font-weight:400;color:var(--mut);font-size:.9rem}
+footer{padding:.5rem;text-align:center}
+footer button{background:none;color:var(--mut);font-weight:400;font-size:.9rem;text-decoration:underline;box-shadow:none}
+@keyframes pulsa{50%{transform:scale(1.04)}}
+</style>
+</head>
+<body>
+<header><span><span class="dot" id="dot"></span><span id="sq">Bible Buzz</span></span><span class="p" id="pt"></span></header>
+<main id="m"><h1>Collegamento…</h1></main>
+<footer><button id="cambia" style="display:none">Cambia squadra</button></footer>
+<script src="js/rete.js"></script>
+<script>
+(function () {
+var pub = null, buzz = { aperto: false, escluse: [], primo: null, id: 0 }, sq = null, premuto = 0;
+var mieScelte = {};
+try { sq = localStorage.getItem("bibleBuzz.squadra"); mieScelte = JSON.parse(localStorage.getItem("bibleBuzz.scelte") || "{}"); } catch (e) {}
+if (sq !== "A" && sq !== "B") sq = null;
+var M = document.getElementById("m");
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+function nome(q) { return pub ? esc(pub.nomi[q]) : (q === "A" ? "Squadra Blu" : "Squadra Arancio"); }
+function salvaScelte() { try { localStorage.setItem("bibleBuzz.scelte", JSON.stringify(mieScelte)); } catch (e) {} }
+function vibra(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
+
+function render() {
+  document.body.className = sq || "";
+  document.getElementById("cambia").style.display = sq ? "" : "none";
+  document.getElementById("sq").textContent = sq ? (pub ? pub.nomi[sq] : "") : "Bible Buzz";
+  document.getElementById("pt").textContent = pub ? pub.nomi.A.split(" ").pop() + " " + pub.punti.A + " · " + pub.nomi.B.split(" ").pop() + " " + pub.punti.B : "";
+  if (!RETE.online) { M.innerHTML = "<h1>Non collegato</h1><p class='tit'>Apri questa pagina dall’indirizzo che compare sul PC del conduttore, con il telefono sulla stessa rete Wi-Fi.</p>"; return; }
+  if (!sq) {
+    M.innerHTML = "<h1>Di quale squadra sei il caposquadra?</h1><div class='scegli'><button class='bA' data-sq='A'>" + nome("A") + "</button><button class='bB' data-sq='B'>" + nome("B") + "</button></div>";
+    return;
+  }
+  var tit = "<div class='tit'>" + (pub && pub.titolo ? esc(pub.titolo) : "") + "</div>";
+  // scelta della finale
+  if (pub && pub.finale && (pub.finale === sq || pub.finale === "AB")) {
+    M.innerHTML = "<h1>🏆 Scegliete la finale!</h1><div class='fin'>" + pub.finali.map(function (f) {
+      return "<button data-fin='" + f.k + "'>" + f.ico + " " + esc(f.n) + "<small>" + esc(f.breve) + "</small></button>";
+    }).join("") + "</div>";
+    return;
+  }
+  if (pub && pub.finale) { M.innerHTML = tit + "<h1>L’altra squadra sta scegliendo la finale…</h1>"; return; }
+  // risposta segreta: scelta tra due parole
+  var g = pub && pub.seg;
+  if (g && g.tipo === "scelta") {
+    var mia = mieScelte[g.id];
+    M.innerHTML = tit + "<h1>Quale parola è collegata?</h1><div class='opz'>" + g.opzioni.map(function (o) {
+      return "<button data-scelta='" + esc(o) + "' class='" + (mia === o ? "sel" : "") + "'>" + esc(o) + "</button>";
+    }).join("") + "</div><div class='msg'>" + (g.fatto[sq] ? "✔ Scelta inviata<small>Potete cambiarla finché il conduttore non rivela.</small>" : "") + "</div>";
+    return;
+  }
+  // puntata segreta
+  if (g && g.tipo === "puntata") {
+    var max = g.max[sq], v = mieScelte[g.id] != null ? mieScelte[g.id] : 0;
+    M.innerHTML = tit + "<h1>🎯 La vostra puntata</h1><div class='tit'>da 0 a " + max + " punti</div>" +
+      "<div class='num'><button data-piu='-10'>−</button><input id='pv' type='number' inputmode='numeric' min='0' max='" + max + "' step='10' value='" + v + "'><button data-piu='10'>+</button></div>" +
+      "<button class='conf' data-punta='1'>Conferma puntata</button><div class='msg'>" + (g.fatto[sq] ? "✔ Puntata inviata<small>Potete cambiarla finché il conduttore non mostra la domanda.</small>" : "") + "</div>";
+    return;
+  }
+  // GIRA la ruota
+  if (pub && pub.gira === sq) {
+    M.innerHTML = tit + "<button class='tasto gira' data-gira='1'>🎡<br>GIRA!</button><div class='msg'>Tocca a voi: girate la ruota!</div>";
+    return;
+  }
+  // pulsante di prenotazione
+  var escluso = buzz.escluse.indexOf(sq) >= 0, attivo = buzz.aperto && !escluso;
+  var testo = "BUZZ", msg = "";
+  if (buzz.primo === sq) { testo = "PRIMI!"; msg = "🔔 Tocca a voi: rispondete!"; }
+  else if (buzz.primo) msg = "Più veloce: " + nome(buzz.primo);
+  else if (attivo) msg = "Premi quando sai la risposta!";
+  else if (buzz.aperto && escluso) msg = "Ora può rispondere solo l’altra squadra";
+  else msg = "Aspettate la prossima domanda…";
+  M.innerHTML = tit + "<button class='tasto" + (buzz.primo === sq ? " vinto" : "") + "' data-buzz='1'" + (attivo ? "" : " disabled") + ">" + testo + "</button><div class='msg'>" + msg + "</div>";
+}
+
+/* tocchi: pointerdown per essere il più veloci possibile */
+document.addEventListener("pointerdown", function (e) {
+  var b = e.target.closest("[data-buzz]");
+  if (!b || b.disabled) return;
+  e.preventDefault();
+  b.classList.add("giu"); vibra(60);
+  var id = buzz.id;
+  if (premuto === id) return;
+  premuto = id;
+  RETE.post("/api/premi", { sq: sq, id: id }).then(function (r) { if (r && r.vinto) vibra([80, 60, 160]); });
+});
+document.addEventListener("click", function (e) {
+  var t = e.target.closest("button"); if (!t) return;
+  if (t.getAttribute("data-sq")) { sq = t.getAttribute("data-sq"); try { localStorage.setItem("bibleBuzz.squadra", sq); } catch (x) {} RETE.riapri("&sq=" + sq); render(); return; }
+  if (t.id === "cambia") { if (confirm("Cambiare squadra?")) { sq = null; try { localStorage.removeItem("bibleBuzz.squadra"); } catch (x) {} RETE.riapri(""); render(); } return; }
+  if (t.getAttribute("data-gira")) { vibra(80); t.disabled = true; RETE.post("/api/cmd", { sq: sq, tipo: "gira" }); return; }
+  if (t.getAttribute("data-fin")) { if (confirm("Confermi questa finale?")) RETE.post("/api/cmd", { sq: sq, tipo: "finale", valore: t.getAttribute("data-fin") }); return; }
+  var g = pub && pub.seg;
+  if (t.hasAttribute("data-scelta") && g) { var v = t.getAttribute("data-scelta"); mieScelte[g.id] = v; salvaScelte(); vibra(40); RETE.post("/api/cmd", { sq: sq, tipo: "seg", id: g.id, valore: v }); render(); return; }
+  if (t.getAttribute("data-piu") && g) {
+    var inp = document.getElementById("pv"), n = Math.max(0, Math.min(g.max[sq], (+inp.value || 0) + (+t.getAttribute("data-piu"))));
+    inp.value = n; mieScelte[g.id] = n; salvaScelte(); return;
+  }
+  if (t.getAttribute("data-punta") && g) {
+    var n2 = Math.max(0, Math.min(g.max[sq], Math.round(+document.getElementById("pv").value || 0)));
+    mieScelte[g.id] = n2; salvaScelte(); vibra(60);
+    RETE.post("/api/cmd", { sq: sq, tipo: "seg", id: g.id, valore: n2 });
+  }
+});
+document.addEventListener("input", function (e) { if (e.target.id === "pv" && pub && pub.seg) { mieScelte[pub.seg.id] = +e.target.value || 0; salvaScelte(); } });
+
+function puoiRidisegnare() { var a = document.activeElement; return !(a && a.id === "pv"); }
+RETE.on.pub = function (p) { pub = p; if (puoiRidisegnare()) render(); else { document.getElementById("pt").textContent = p.nomi.A.split(" ").pop() + " " + p.punti.A + " · " + p.nomi.B.split(" ").pop() + " " + p.punti.B; } };
+RETE.on.buzz = function (b) { var prima = buzz.primo; buzz = b; if (b.primo === sq && prima !== sq) vibra([80, 60, 160]); if (puoiRidisegnare()) render(); };
+RETE.on.conn = function (on) { document.getElementById("dot").className = "dot" + (on ? " on" : ""); };
+RETE.avvia("cap", sq ? "&sq=" + sq : "", function () { render(); });
+render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Bible Buzz - pagina di stampa</title>
+<!--
+  Pagina di stampa: legge dati/domande.js e prepara le domande pronte per diventare PDF
+  (con le risposte, per il conduttore).
+  Uso:  stampa.html?g=chiSono&s=1
+        g = sezione (anche più d'una, separate da virgola), s = serata (1, 2, R)
+        n=1 = una sola domanda per gioco (serve per la PROVA)
+-->
+<style>
+  @page { size: A4; margin: 14mm 13mm; }
+  * { box-sizing: border-box; }
+  body { font: 11pt/1.35 "Segoe UI", Arial, sans-serif; color: #1a1a1a; margin: 0; }
+  .sez { break-after: page; }
+  .sez:last-child { break-after: auto; }
+  header { border-bottom: 3px solid #1a1a1a; padding-bottom: 6px; margin-bottom: 10px; }
+  header .logo { font-weight: 800; letter-spacing: .08em; font-size: 10pt; }
+  header h1 { margin: 2px 0 0; font-size: 20pt; }
+  header p { margin: 4px 0 0; font-size: 10pt; color: #444; }
+  h2 { font-size: 13pt; margin: 14px 0 6px; padding: 3px 8px; background: #1a1a1a; color: #fff; break-after: avoid; }
+  .box { border: 1.5px solid #1a1a1a; border-radius: 6px; padding: 7px 10px; margin: 0 0 8px; break-inside: avoid; }
+  .box h3 { margin: 0 0 4px; font-size: 12pt; }
+  .rif { color: #555; font-size: 9pt; }
+  .risp { font-weight: 700; }
+  .r { border-left: 4px solid #1a1a1a; background: #eee; padding: 2px 8px; margin-top: 3px; }
+  ol, ul { margin: 0; padding-left: 20px; }
+  li { margin: 2px 0; }
+  .liv { font-size: 9pt; text-transform: uppercase; letter-spacing: .05em; color: #555; }
+  .giusta { font-weight: 800; }
+  .giusta::after { content: " \2714"; }
+  table { width: 100%; border-collapse: collapse; }
+  td { padding: 3px 6px 3px 0; vertical-align: top; }
+  .num { width: 24px; font-weight: 700; }
+  .vuoto { padding: 40px; text-align: center; color: #777; }
+  footer { margin-top: 10px; font-size: 8.5pt; color: #666; border-top: 1px solid #bbb; padding-top: 4px; }
+</style>
+</head>
+<body>
+<div id="out"></div>
+<script src="../dati/domande.js"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var gs = (q.get("g") || "chiSono").split(","), s = q.get("s") || "1";
+  var N = parseInt(q.get("n"), 10) || 0;
+  var G = window.GIOCO || {};
+  var nomeSerata = s === "R" ? "Domande di riserva" : "Serata " + s;
+
+  function esc(x) { return String(x == null ? "" : x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function rif(x) { return x ? ' <span class="rif">(' + esc(x) + ")</span>" : ""; }
+
+  var T = {
+    chiSono:      { t: "Chi sono?", r: "Si legge un indizio alla volta, dal più difficile al più facile. Risponde chi si prenota per primo: 50 – 40 – 30 – 20 – 10 punti." },
+    ruota:        { t: "La Ruota della Parola", r: "La squadra gira la ruota, poi il conduttore legge la domanda del tipo e della difficoltà uscita." },
+    scala:        { t: "La Scala", r: "6 gradini di difficoltà crescente, 3 opzioni. La risposta giusta è in grassetto con il segno ✔. Ogni squadra ha la sua scala." },
+    contrario:    { t: "Al Contrario", r: "La squadra deve dire la risposta SBAGLIATA. Il conduttore legge la domanda e controlla che la risposta sia davvero sbagliata." },
+    lampo:        { t: "Lampo", r: "Domande secche a prenotazione: risponde chi si prenota per primo." },
+    tuttoONiente: { t: "Finale: Tutto o Niente", r: "Ogni squadra punta in segreto una parte dei suoi punti. Le altre domande servono per lo spareggio." },
+    finale:       { t: "Finale: Il Filo d’Oro", r: "5 coppie di parole: in ogni coppia una sola è collegata alla parola misteriosa. Alla fine si indovina la parola." }
+  };
+
+  function sezione(g) {
+    var lista = (G[g] || []).filter(function (x) { return String(x.serata) === String(s); });
+    if (N) {
+      if (g === "scala" || g === "contrario") {
+        lista = lista.slice(0, 1).map(function (sq) { return { squadra: sq.squadra, domande: sq.domande.slice(0, N) }; });
+      } else lista = lista.slice(0, N);
+    }
+    if (!lista.length) return "";
+    var info = T[g] || { t: g, r: "" }, h = "";
+
+    if (g === "chiSono") {
+      var pt = [50, 40, 30, 20, 10];
+      lista.forEach(function (p, i) {
+        h += '<div class="box"><h3>' + (i + 1) + ". " + esc(p.nome) + "</h3><ol>";
+        p.indizi.forEach(function (z, k) { h += "<li><b>" + pt[k] + "</b> · " + esc(z.t) + rif(z.rif) + "</li>"; });
+        h += "</ol></div>";
+      });
+    } else if (g === "ruota") {
+      ["facile", "media", "difficile"].forEach(function (lv) {
+        var sub = lista.filter(function (x) { return x.livello === lv; });
+        if (!sub.length) return;
+        h += "<h2>Livello " + lv + "</h2>";
+        sub.forEach(function (x) {
+          h += '<div class="box"><span class="liv">' + esc(x.tipo) + "</span><br>" + esc(x.domanda) +
+               '<div class="r">Risposta: <span class="risp">' + esc(x.risposta) + "</span>" + rif(x.rif) + "</div></div>";
+        });
+      });
+    } else if (g === "scala") {
+      lista.forEach(function (sq) {
+        h += "<h2>Squadra " + esc(sq.squadra) + "</h2>";
+        sq.domande.forEach(function (d, i) {
+          h += '<div class="box"><b>Gradino ' + (i + 1) + ".</b> " + esc(d.d) + "<ul>";
+          d.opzioni.forEach(function (o, k) { h += "<li" + (k === d.giusta ? ' class="giusta"' : "") + ">" + esc(o) + "</li>"; });
+          h += "</ul><div class=\"rif\">" + esc(d.rif) + "</div></div>";
+        });
+      });
+    } else if (g === "contrario") {
+      lista.forEach(function (sq) {
+        h += "<h2>Squadra " + esc(sq.squadra) + "</h2>";
+        sq.domande.forEach(function (d, i) {
+          h += '<div class="box"><b>' + (i + 1) + ".</b> " + esc(d.d) +
+               '<div class="r">Giusta: ' + esc(d.giusta) + " &nbsp;·&nbsp; Da dire (sbagliata): <span class=\"risp\">" + esc(d.sbagliata) + "</span>" + rif(d.rif) + "</div></div>";
+        });
+      });
+    } else if (g === "lampo" || g === "tuttoONiente") {
+      lista.forEach(function (x, i) {
+        h += '<div class="box"><b>' + (i + 1) + ".</b> " + esc(x.d) +
+             '<div class="r">Risposta: <span class="risp">' + esc(x.r) + "</span>" + rif(x.rif) + "</div></div>";
+      });
+    } else if (g === "finale") {
+      lista.forEach(function (p) {
+        h += '<div class="box"><h3>Parola misteriosa: ' + esc(p.parola) + "</h3><table>";
+        p.coppie.forEach(function (c, i) {
+          h += '<tr><td class="num">' + (i + 1) + '.</td><td><span class="risp">' + esc(c.giusta) + " ✔</span> &nbsp;oppure&nbsp; " + esc(c.altra) +
+               '<br><span class="rif">' + esc(c.spiegazione) + " (" + esc(c.rif) + ")</span></td></tr>";
+        });
+        h += "</table></div>";
+      });
+    }
+
+    return '<section class="sez"><header><div class="logo">BIBLE BUZZ · COPIA DEL CONDUTTORE (con risposte)</div><h1>' +
+      esc(info.t) + " — " + esc(nomeSerata) + (N ? " (PROVA)" : "") + "</h1><p>" + esc(info.r) + "</p></header>" + h +
+      "<footer>Fonte unica: Bibbia, Traduzione del Nuovo Mondo (rev. 2017), jw.org e wol.jw.org. Non mostrare questa pagina alle squadre.</footer></section>";
+  }
+
+  var tutto = gs.map(sezione).join("");
+  var out = document.getElementById("out");
+  if (!tutto) {
+    out.innerHTML = '<div class="vuoto">Nessuna domanda per questa serata.</div>';
+    document.body.setAttribute("data-vuoto", "1");
+  } else out.innerHTML = tutto;
+})();
+</script>
+</body>
+</html>

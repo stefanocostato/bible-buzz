@@ -236,11 +236,22 @@ class Gestore(SimpleHTTPRequestHandler):
         self.json({"errore": "sconosciuto"}, 404)
 
 
+class ServerUnico(ThreadingHTTPServer):
+    """Su Windows tiene la porta in esclusiva: un secondo BIBLE BUZZ non può aprirla."""
+
+    def server_bind(self):
+        if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
+
 def main():
     ThreadingHTTPServer.daemon_threads = True
-    ThreadingHTTPServer.allow_reuse_address = True
+    # Su Windows "reuse" permetterebbe a più server di aprire la stessa porta insieme:
+    # i telefoni finirebbero su server diversi e i comandi si perderebbero.
+    ThreadingHTTPServer.allow_reuse_address = os.name != "nt"
     try:
-        srv = ThreadingHTTPServer(("0.0.0.0", PORTA), Gestore)
+        srv = ServerUnico(("0.0.0.0", PORTA), Gestore)
     except OSError:
         print("\n  La porta %d è già occupata: forse BIBLE BUZZ è già acceso." % PORTA)
         print("  Chiudi l'altra finestra oppure avvia con un'altra porta:  python server.py 8080\n")

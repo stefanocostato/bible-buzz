@@ -87,6 +87,10 @@ class Gestore(SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(corpo)
 
+    def locale(self):
+        """True se la richiesta arriva dallo stesso PC del server (lo schermo del gioco)."""
+        return self.client_address[0] in ("127.0.0.1", "::1", "::ffff:127.0.0.1")
+
     def leggi(self):
         n = int(self.headers.get("Content-Length") or 0)
         try:
@@ -135,6 +139,11 @@ class Gestore(SimpleHTTPRequestHandler):
                 sq = parte[3:]
             if parte.startswith("id="):
                 pid = parte[3:]
+        if ruolo == "cond" and not self.locale():
+            # lo schermo del gioco è solo quello del PC dove gira il server (un telefono non può farlo)
+            self.send_response(403)
+            self.end_headers()
+            return
         # per il conduttore "sq" contiene l'id della pagina: ci può essere un solo schermo del gioco
         voce = (ruolo, pid if ruolo == "cond" else sq, queue.Queue())
         coda = voce[2]
@@ -176,6 +185,8 @@ class Gestore(SimpleHTTPRequestHandler):
     def do_POST(self):
         percorso = self.path.split("?")[0]
         d = self.leggi()
+        if percorso in ("/api/stato", "/api/buzz") and not self.locale():
+            return self.json({"errore": "solo dal PC del gioco"}, 403)
         if percorso == "/api/stato":  # dal conduttore
             with blocco:
                 if "stato" in d:

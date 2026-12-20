@@ -296,6 +296,7 @@ function nuovoStato() {
     log: [], risposte: false, palco: false, audio: true, schermo: "home", spiega: null, inCorso: null, timer: { fine: 0, suonato: true },
     scaletta: scalettaBase(), passo: -1, usate: {}, profilo: "misto", ang: 0,
     buzz: { id: 0, aperto: false, escluse: [], primo: null }, seg: null, sceglie: null,
+    singolo: false, scalettaSalvata: null, /* modalità "solo un gioco": la scaletta della serata resta da parte */
     attesa: false, /* true = la prossima domanda è pronta ma i partecipanti non la vedono finché il presentatore non preme "Mostra" */
     chi: null, ruota: null, scala: null, contrario: null, lampo: null, filo: null, tutto: null };
 }
@@ -484,7 +485,8 @@ function avviaPasso(i) {
   chiudiBuzz(); S.seg = null; fermaTimer(); S.inCorso = null; S.attesa = false;
   S.passo = i;
   var v = S.scaletta[i];
-  if (v.k === "finale") { S.sceglie = svantaggio(); S.schermo = "sceltaFinale"; }
+  if (v.k === "finale" && v.fissa) { S.spiega = v.scelta; S.schermo = "spiega"; }
+  else if (v.k === "finale") { S.sceglie = svantaggio(); S.schermo = "sceltaFinale"; }
   else { S.spiega = v.k; S.schermo = "spiega"; }
 }
 function bottoneProssima() {
@@ -563,6 +565,12 @@ function vHome() {
   var via = S.inCorso ? btn("riprendi", null, "▶ Riprendi: " + titoloDi(S.inCorso), "pri big") :
     (j >= 0 ? btn("avvia", j, (S.scaletta.some(function (v) { return v.fatto; }) ? "▶ Continua: " : "▶ Inizia: ") + nomeVoce(S.scaletta[j]), "pri big") : btn("aVincitore", null, "🏆 Classifica finale", "pri big"));
   var agg = MANCHE.concat(["lampo", "finale"]).map(function (k) { return btn("agg", k, "+ " + CAT[k].ico + " " + CAT[k].n); }).join("");
+  var soli = MANCHE.concat(["lampo"]).concat(FINALI).map(function (k) { return btn("solo", k, CAT[k].ico + " " + CAT[k].n); }).join("");
+  var solo = '<section class="pan"><h2>🎮 Solo un gioco</h2>' +
+    (S.singolo ? '<p class="nota"><b>Stai giocando un solo gioco.</b> La scaletta della serata è messa da parte: la riprendi con il pulsante qui sotto.</p>' +
+      '<div class="riga">' + btn("tornaSerata", null, "↩ Torna alla scaletta della serata") + "</div>" :
+      '<p class="nota">Poco tempo? Scegli un gioco: si parte da 0 punti e alla fine c’è la classifica. La scaletta della serata non si perde.</p>') +
+    '<div class="agg">' + soli + "</div></section>";
   return '<main class="home"><div><section class="pan setup"><h2>Preparazione</h2>' +
     '<label>Serata (set di domande)<select data-c="serata">' + ser + "</select></label>" +
     '<label>Livello delle domande<select data-c="profilo">' + Object.keys(PROFILI).map(function (p) { return '<option value="' + p + '"' + (p === S.profilo ? " selected" : "") + ">" + PROFILI[p] + "</option>"; }).join("") + "</select></label>" +
@@ -572,11 +580,11 @@ function vHome() {
     '<div class="riga links"><a href="regolamento.html" target="_blank">📜 Regolamento</a><a href="card-stampabili.html" target="_blank">🖨 Card stampabili</a></div></section>' +
     '<section class="pan"><h3>Telefoni e TV</h3><div id="info">' + infoRete() + "</div></section>" +
     '<section class="pan"><p class="nota"><b>🙈 / 👁</b> nasconde o mostra le risposte su questo schermo. <b>↶</b> annulla l’ultimo punteggio. Il gioco si salva da solo.</p></section></div>' +
-    '<section class="pan"><h2>Scaletta della serata</h2><p class="nota">Tocca una voce per giocarla subito. Prima di ogni manche compare la spiegazione. La finale la sceglie la squadra in svantaggio.</p>' +
+    '<div>' + solo + '<section class="pan"><h2>' + (S.singolo ? "Gioco scelto" : "Scaletta della serata") + '</h2><p class="nota">Tocca una voce per giocarla subito. Prima di ogni manche compare la spiegazione. La finale la sceglie la squadra in svantaggio.</p>' +
     '<ol class="scal">' + righe + "</ol>" +
     '<div class="riga">' + via + "</div>" +
     '<div class="riga">' + btn("sorteggia", null, "🎲 Sorteggia la serata") + btn("base", null, "Scaletta classica") + btn("sorpresa", null, "⚡ Lampo a sorpresa") + "</div>" +
-    '<p class="nota" style="margin-top:1rem">Aggiungi alla scaletta:</p><div class="agg">' + agg + "</div></section></main>";
+    '<p class="nota" style="margin-top:1rem">Aggiungi alla scaletta:</p><div class="agg">' + agg + "</div></section></div></main>";
 }
 function titoloDi(sch) { var o = S.schermo; S.schermo = sch; var t = titolo(); S.schermo = o; return t; }
 
@@ -1056,7 +1064,7 @@ function vVinc() {
   var a = S.punti.A, b = S.punti.B, w = a === b ? null : (a > b ? "A" : "B");
   return '<main class="centro"><div class="trofeo">🏆</div><h1 class="domanda">' + (w ? "Vince " + nomeC(w) + "!" : "Parità!") + "</h1>" +
     '<p class="invito">' + nomeC("A") + " " + a + " &nbsp;·&nbsp; " + nomeC("B") + " " + b + "</p>" +
-    '<p class="lead">Grazie a tutti per aver giocato!</p>' + ctrl((w ? "" : btn("spareggio", null, "⚡ Spareggio", "pri")) + btn("menu", null, "Torna al menu")) + "</main>";
+    '<p class="lead">Grazie a tutti per aver giocato!</p>' + ctrl((w ? "" : btn("spareggio", null, "⚡ Spareggio", "pri")) + (S.singolo ? btn("menu", null, "🎮 Un altro gioco") : btn("menu", null, "Torna al menu"))) + "</main>";
 }
 
 /* ---------- azioni generali ---------- */
@@ -1097,8 +1105,21 @@ AZ.agg = function (k) {
   var L = S.scaletta, ultimo = L.length && L[L.length - 1].k === "finale" && k !== "finale";
   L.splice(ultimo ? L.length - 1 : L.length, 0, { k: k, fatto: false });
 };
-AZ.sorteggia = function () { if (S.scaletta.some(function (v) { return v.fatto; }) && !confirm("La serata è già iniziata: sostituire la scaletta con una nuova?")) return; S.scaletta = sorteggia(); S.passo = -1; };
-AZ.base = function () { S.scaletta = scalettaBase(); S.passo = -1; };
+AZ.sorteggia = function () { if (S.scaletta.some(function (v) { return v.fatto; }) && !confirm("La serata è già iniziata: sostituire la scaletta con una nuova?")) return; S.scaletta = sorteggia(); S.passo = -1; S.singolo = false; S.scalettaSalvata = null; };
+AZ.base = function () { S.scaletta = scalettaBase(); S.passo = -1; S.singolo = false; S.scalettaSalvata = null; };
+/* "Solo un gioco": mette da parte la scaletta, azzera i punti e parte subito con la spiegazione del gioco scelto */
+AZ.solo = function (k) {
+  if ((S.punti.A || S.punti.B) && !confirm("Giocare solo «" + CAT[k].n + "»? I punteggi ripartono da 0.")) return;
+  if (!S.singolo) S.scalettaSalvata = S.scaletta;
+  S.singolo = true;
+  S.scaletta = [FINALI.indexOf(k) >= 0 ? { k: "finale", scelta: k, fissa: true, fatto: false } : { k: k, fatto: false }];
+  S.punti = { A: 0, B: 0 }; S.log = [];
+  avviaPasso(0);
+};
+AZ.tornaSerata = function () {
+  if (S.scalettaSalvata) S.scaletta = S.scalettaSalvata;
+  S.singolo = false; S.scalettaSalvata = null; S.passo = -1; S.inCorso = null;
+};
 AZ.pren = function (q) { if (prenotato(q)) inviaBuzz(); };
 AZ.pt = function (x) { var p = x.split(":"); dai(p[0], +p[1], "Manuale"); };
 AZ.annulla = function () { var l = S.log.pop(); if (l) S.punti[l.q] -= l.d; };

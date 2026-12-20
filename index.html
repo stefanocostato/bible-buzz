@@ -498,7 +498,27 @@ function infoRete() {
     (ip ? '<div class="url">' + ip + ":" + porta + "/b</div>" : '<p class="nota">Rete non trovata: controlla il Wi-Fi del PC.</p>') +
     '<p class="nota">Telefoni collegati: ' + nomeC("A") + " " + (INFO.cap.A ? "✔ " + INFO.cap.A : "—") + " &nbsp; " + nomeC("B") + " " + (INFO.cap.B ? "✔ " + INFO.cap.B : "—") +
     (ip ? "<br>TV: apri <b>" + ip + ":" + porta + "/tv</b> (oppure premi 📺)<br>🤫 Risposte sul tuo telefono: <b>" + ip + ":" + porta + "/r</b>" : "") + "</p>" +
+    (ip ? '<div class="riga">' + btn("copia", "b", "📋 Copia link capisquadra") + btn("copia", "r", "📋 Copia link risposte") + btn("copia", "tv", "📋 Copia link TV") + "</div>" : "") +
     '<p class="nota">Senza TV? Premi <b>🎭</b>: questo schermo diventa quello che vedono tutti, le risposte spariscono e le leggi sul telefono dal link 🤫.</p>';
+}
+/* copia negli appunti il link completo (b = capisquadra, r = risposte, tv = TV) */
+function copiaLink(x, el) {
+  var ip = INFO && INFO.ip && INFO.ip[0]; if (!ip) return;
+  var url = "http://" + ip + ":" + INFO.porta + "/" + x, testo = el ? el.textContent : "";
+  /* la schermata viene ridisegnata dopo ogni clic: il pulsante va cercato di nuovo */
+  function pulsante() { return document.querySelector('[data-a="copia"][data-x="' + x + '"]'); }
+  function fatto(ok) {
+    var p = pulsante(); if (!p) return;
+    p.textContent = ok ? "✔ Copiato!" : "Copia a mano: " + url;
+    setTimeout(function () { var q = pulsante(); if (q) q.textContent = testo; }, ok ? 1500 : 6000);
+  }
+  function vecchio() {
+    var t = document.createElement("textarea"); t.value = url; t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select(); var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    t.remove(); fatto(ok);
+  }
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(function () { fatto(true); }, vecchio); else vecchio();
 }
 function vHome() {
   if (TV) {
@@ -604,6 +624,7 @@ function vChi() {
   return "<main>" + h + testa + (fatto ? "" : buzzBox()) + '<ol class="indizi">' + ind + "</ol>" + (fatto ? "" : sol(esc(c.nome))) + ctrl(cc) + "</main>";
 }
 var AZ = {};
+AZ.copia = copiaLink;
 AZ.chiOk = function () { var s = S.chi, q = S.buzz.primo, v = VAL_CHI[s.ind]; if (!q) return; dai(q, v, "Chi sono?"); s.esito = q; s.punti = v; chiudiBuzz(); fermaTimer(); suono("ok"); };
 AZ.chiKo = function () {
   var s = S.chi, q = S.buzz.primo; if (!q) return; suono("ko"); fermaTimer();

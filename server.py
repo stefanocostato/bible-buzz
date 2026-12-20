@@ -171,7 +171,7 @@ class Gestore(SimpleHTTPRequestHandler):
                 try:
                     msg = coda.get(timeout=15)
                 except queue.Empty:
-                    msg = ": ping\n\n"
+                    msg = "event: ping\ndata: {}\n\n"  # i telefoni capiscono così di essere ancora collegati
                 self.wfile.write(msg.encode("utf-8"))
                 self.wfile.flush()
         except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError, OSError):

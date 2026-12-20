@@ -30,8 +30,14 @@
     if (R.es) { try { R.es.close(); } catch (e) {} }
     var es = new EventSource("/api/eventi?ruolo=" + ruolo + extra);
     R.es = es;
-    es.onopen = function () { R.conn = true; if (R.on.conn) R.on.conn(true); };
-    es.onerror = function () { R.conn = false; if (R.on.conn) R.on.conn(false); };
+    R.ultimo = Date.now();
+    es.onopen = function () { R.ultimo = Date.now(); R.conn = true; if (R.on.conn) R.on.conn(true); };
+    es.onerror = function () {
+      R.conn = false; if (R.on.conn) R.on.conn(false);
+      /* se il browser rinuncia a ricollegarsi (succede sui telefoni), riprova noi */
+      if (es.readyState === 2 && R.es === es && R.online) setTimeout(function () { if (R.es === es && R.online) apri(); }, 2000);
+    };
+    es.addEventListener("ping", function () { R.ultimo = Date.now(); });
     /* un altro schermo del gioco si è collegato dopo di noi: questa pagina smette di comandare */
     es.addEventListener("sostituito", function () {
       try { es.close(); } catch (x) {}
@@ -40,6 +46,7 @@
     });
     ["stato", "pub", "buzz", "cmd"].forEach(function (t) {
       es.addEventListener(t, function (e) {
+        R.ultimo = Date.now();
         var d; try { d = JSON.parse(e.data); } catch (x) { return; }
         if (R.on[t]) R.on[t](d);
       });
@@ -53,6 +60,12 @@
       R.online = true;
       apri();
       setInterval(function () { sincronizza().catch(function () {}); }, 30000);
+      /* il server manda un "ping" ogni 15 s: se tace da più di 35 s il collegamento è morto
+         (telefono in standby, server riavviato…) e lo riapriamo */
+      setInterval(function () { if (R.online && Date.now() - R.ultimo > 35000) apri(); }, 5000);
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden && R.online && Date.now() - R.ultimo > 20000) apri();
+      });
       if (fatto) fatto(true);
     }).catch(function () { if (fatto) fatto(false); });
   };

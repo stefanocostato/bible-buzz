@@ -1182,8 +1182,7 @@ function avvisoAltroDispositivo() {
   return '<div style="background:#c0392b;color:#fff;padding:1em;text-align:center;font-size:1.1em">' +
     "⚠️ Questa è la pagina per lo <b>schermo del gioco</b> (il Surface), non per il telefono.<br>" +
     'Se sei il presentatore apri il <a href="/r" style="color:#fff;font-weight:bold;font-size:1.2em">🎮 Telecomando (/r)</a>' +
-    ' &nbsp; oppure, se sei un caposquadra, il <a href="/b" style="color:#fff;font-weight:bold">pulsante (/b)</a>.' +
-    ' <button onclick="NASCONDI_AVVISO_OFF()" style="margin-left:1em">Sono lo schermo del gioco: nascondi</button></div>';
+    ' &nbsp; oppure, se sei un caposquadra, il <a href="/b" style="color:#fff;font-weight:bold">pulsante (/b)</a>.</div>';
 }
 var AVVIA_COND = null;
 window.NASCONDI_AVVISO_OFF = function () { NASCONDI_AVVISO = true; render(); if (AVVIA_COND) AVVIA_COND(); };

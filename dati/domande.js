@@ -205,7 +205,7 @@ window.GIOCO = {
       { t: "Cantai con Bàrac un canto di vittoria.", rif: "Giudici 5:1" }
     ]},
     { serata: "R", livello: "difficile", nome: "Naàman", indizi: [
-      { t: "Mi arrabbiai quando mi fu detto di lavarmi nel fiume, perché pensavo che i fiumi del mio paese fossero migliori.", rif: "2 Re 5:11, 12" },
+      { t: "Mi arrabbiai quando mi fu detto di lavarmi nel Giordano, perché pensavo che l’Abàna e il Farpàr, i fiumi di Damasco, fossero migliori di tutte le acque d’Israele.", rif: "2 Re 5:10-12" },
       { t: "Una ragazzina israelita, catturata in guerra, servì mia moglie e parlò di un profeta a Samarìa.", rif: "2 Re 5:2, 3" },
       { t: "Portai al re d’Israele una lettera del mio re, insieme a dei doni.", rif: "2 Re 5:5, 6" },
       { t: "Dopo essermi immerso sette volte nel Giordano la mia carne tornò come quella di un ragazzino.", rif: "2 Re 5:14" },
@@ -222,7 +222,7 @@ window.GIOCO = {
       { t: "Mio marito si chiamava Hèber, ed era chenita.", rif: "Giudici 4:17" },
       { t: "C’era pace tra la famiglia di mio marito e Iàbin, re di Cànaan.", rif: "Giudici 4:17" },
       { t: "Accolsi nella mia tenda un capo militare in fuga e gli diedi da bere.", rif: "Giudici 4:17-19" },
-      { t: "Dèbora aveva detto a Bàrac che la gloria della vittoria sarebbe andata a una donna.", rif: "Giudici 4:9" },
+      { t: "Debora aveva detto a Bàrac che Geova avrebbe consegnato Sìsera nelle mani di una donna.", rif: "Giudici 4:9" },
       { t: "Presi un piolo della tenda e lo conficcai nella tempia di Sìsera mentre dormiva.", rif: "Giudici 4:21" }
     ]},
     { serata: "R", livello: "difficile", nome: "Ioiachìn", indizi: [
@@ -230,7 +230,7 @@ window.GIOCO = {
       { t: "Diventai re di Giuda a 18 anni e regnai solo tre mesi a Gerusalemme.", rif: "2 Re 24:8" },
       { t: "Mi arresi a Nabucodònosor e fui portato in esilio a Babilonia insieme a mia madre e ai miei funzionari.", rif: "2 Re 24:12, 15" },
       { t: "Al mio posto fu fatto re mio zio Mattanìa, che prese il nome di Sedechìa.", rif: "2 Re 24:17" },
-      { t: "Dopo 37 anni di esilio il re Evìl-Meròdac mi fece uscire di prigione e mangiai alla sua tavola.", rif: "2 Re 25:27-29" }
+      { t: "Nel 37º anno del mio esilio il re Evìl-Meròdac mi liberò dalla prigione, e da allora mangiai alla sua presenza per tutta la vita.", rif: "2 Re 25:27-29" }
     ]},
     { serata: "R", livello: "media", nome: "Ezechìa", indizi: [
       { t: "Mia madre si chiamava Abi, figlia di Zaccarìa.", rif: "2 Re 18:2" },
@@ -241,7 +241,7 @@ window.GIOCO = {
     ]},
     { serata: "R", livello: "media", nome: "Lidia", indizi: [
       { t: "Venivo da una città chiamata Tiàtira.", rif: "Atti 16:14" },
-      { t: "Vivevo a Filippi, in Macedonia, e ascoltavo la predicazione presso un fiume.", rif: "Atti 16:12, 13" },
+      { t: "A Filippi, in Macedonia, ero con le donne radunate per pregare lungo il fiume quando arrivò Paolo.", rif: "Atti 16:12, 13" },
       { t: "Vendevo stoffe color porpora.", rif: "Atti 16:14" },
       { t: "Geova mi aprì il cuore perché capissi ciò che diceva Paolo.", rif: "Atti 16:14" },
       { t: "Mi battezzai con la mia famiglia e insistetti perché Paolo e i suoi compagni restassero a casa mia.", rif: "Atti 16:15" }
@@ -341,14 +341,14 @@ window.GIOCO = {
     { serata: "R", tipo: "Dove si trova?", livello: "media", domanda: "In quale lettera si legge: “Indossate la completa armatura di Dio per poter rimanere saldi contro le insidie del Diavolo”?", risposta: "Efesini", rif: "Efesini 6:11" },
     { serata: "R", tipo: "Chi l’ha scritto?", livello: "media", domanda: "Quale scrittore biblico, “schiavo di Dio e del Signore Gesù Cristo”, scrisse: “Così anche la fede senza opere è morta”?", risposta: "Giacomo", rif: "Giacomo 1:1; 2:26" },
     { serata: "R", tipo: "Vero o falso?", livello: "facile", domanda: "Davide sconfisse Golia con una fionda e una pietra, anche se non aveva una spada in mano.", risposta: "Vero", rif: "1 Samuele 17:50" },
-    { serata: "R", tipo: "Storia e organizzazione", livello: "facile", domanda: "Come si chiamavano i Testimoni di Geova prima di adottare questo nome nel 1931?", risposta: "Studenti Biblici", rif: "jw.org: «Ninety Years Embracing the Name Jehovah’s Witnesses»" },
+    { serata: "R", tipo: "Storia e organizzazione", livello: "facile", domanda: "Come si chiamavano i Testimoni di Geova prima di adottare questo nome nel 1931?", risposta: "Studenti Biblici", rif: "jw.org: «Testimoni di Geova: un nome che portiamo da 90 anni»" },
     { serata: "R", tipo: "Storia e organizzazione", livello: "facile", domanda: "Quale parola significa “casa di Dio” e indica le sedi delle filiali dei Testimoni di Geova?", risposta: "Betel", rif: "Genesi 28:19; jw.org: «Cos’è la Betel?»" },
-    { serata: "R", tipo: "Storia e organizzazione", livello: "media", domanda: "In quale città americana, nell’Ohio, nel 1931 fu adottato il nome “Testimoni di Geova”?", risposta: "Columbus", rif: "jw.org: «Ninety Years Embracing the Name Jehovah’s Witnesses»" },
-    { serata: "R", tipo: "Storia e organizzazione", livello: "media", domanda: "Quale profeta scrisse le parole “Voi siete i miei testimoni”, su cui si basa il nome adottato nel 1931?", risposta: "Isaia", rif: "Isaia 43:10-12; jw.org: «Ninety Years Embracing the Name Jehovah’s Witnesses»" },
-    { serata: "R", tipo: "Storia e organizzazione", livello: "media", domanda: "Come si chiama la rivista che Charles Taze Russell iniziò a pubblicare nel 1879 e che oggi è La Torre di Guardia?", risposta: "La Torre di Guardia (all’inizio “Zion’s Watch Tower”)", rif: "jw.org: «Proclaiming the Lord’s Return (1870-1914)»" },
-    { serata: "R", tipo: "Storia e organizzazione", livello: "media", domanda: "Quale scuola, aperta nel 1943, prepara missionari dei Testimoni di Geova?", risposta: "Galaad", rif: "jw.org: «La Scuola di Galaad…»" },
-    { serata: "R", tipo: "Storia e organizzazione", livello: "media", domanda: "Nel 1950 fu presentata la prima parte della Traduzione del Nuovo Mondo. Quali Scritture conteneva?", risposta: "Le Scritture Greche Cristiane", rif: "jw.org: «New World Translation of the Christian Greek Scriptures First Released 75 Years Ago»" },
-    { serata: "R", tipo: "Storia e organizzazione", livello: "difficile", domanda: "In quale anno uscì la Traduzione del Nuovo Mondo completa, con tutta la Bibbia?", risposta: "1961", rif: "jw.org: «New World Translation of the Christian Greek Scriptures First Released 75 Years Ago»" }
+    { serata: "R", tipo: "Storia e organizzazione", livello: "media", domanda: "In quale città americana, nell’Ohio, nel 1931 fu adottato il nome “Testimoni di Geova”?", risposta: "Columbus", rif: "jw.org: «Testimoni di Geova: un nome che portiamo da 90 anni»" },
+    { serata: "R", tipo: "Storia e organizzazione", livello: "media", domanda: "Quale profeta scrisse le parole “Voi siete i miei testimoni”, su cui si basa il nome adottato nel 1931?", risposta: "Isaia", rif: "Isaia 43:10-12; jw.org: «Testimoni di Geova: un nome che portiamo da 90 anni»" },
+    { serata: "R", tipo: "Storia e organizzazione", livello: "media", domanda: "Come si chiama la rivista che Charles Taze Russell iniziò a pubblicare nel 1879 e che oggi è La Torre di Guardia?", risposta: "La Torre di Guardia (all’inizio “Zion’s Watch Tower”)", rif: "Proclamatori, cap. 5: «Proclamato il ritorno del Signore (1870-1914)»" },
+    { serata: "R", tipo: "Storia e organizzazione", livello: "media", domanda: "Quale scuola, aperta nel 1943, prepara missionari dei Testimoni di Geova?", risposta: "Galaad", rif: "Proclamatori, cap. 8: «Annunciata senza posa la buona notizia (1942-1975)»" },
+    { serata: "R", tipo: "Storia e organizzazione", livello: "media", domanda: "Nel 1950 fu presentata la prima parte della Traduzione del Nuovo Mondo. Quali Scritture conteneva?", risposta: "Le Scritture Greche Cristiane", rif: "jw.org: «Presentata 75 anni fa la prima edizione della Traduzione del Nuovo Mondo delle Scritture Greche Cristiane»" },
+    { serata: "R", tipo: "Storia e organizzazione", livello: "difficile", domanda: "In quale anno uscì la Traduzione del Nuovo Mondo completa, con tutta la Bibbia?", risposta: "1961", rif: "jw.org: «Presentata 75 anni fa la prima edizione della Traduzione del Nuovo Mondo delle Scritture Greche Cristiane»" }
   ],
 
   /* -------------------------------------------------------------------
@@ -462,12 +462,12 @@ window.GIOCO = {
       { d: "Come si chiamava la madre di Timoteo?", opzioni: ["Loide", "Eunice", "Lidia"], giusta: 1, rif: "2 Timoteo 1:5" }
     ]},
     { serata: "R", squadra: "A", domande: [
-      { d: "Quale nome adottarono nel 1931 gli Studenti Biblici?", opzioni: ["Cristiani Uniti", "Testimoni di Geova", "Russelliti"], giusta: 1, rif: "jw.org: «Ninety Years Embracing the Name Jehovah’s Witnesses»" },
-      { d: "Come si chiama il luogo di adunanza di ogni congregazione?", opzioni: ["Sala del Regno", "Tempio", "Basilica"], giusta: 0, rif: "wol.jw.org" },
+      { d: "Quale nome adottarono nel 1931 gli Studenti Biblici?", opzioni: ["Cristiani Uniti", "Testimoni di Geova", "Russelliti"], giusta: 1, rif: "jw.org: «Testimoni di Geova: un nome che portiamo da 90 anni»" },
+      { d: "Come si chiama il luogo di adunanza di ogni congregazione?", opzioni: ["Sala del Regno", "Tempio", "Basilica"], giusta: 0, rif: "jw.org: «Un’attività di costruzione che onora Geova»" },
       { d: "Che cosa significa “Betel”?", opzioni: ["Città di pace", "Casa di Dio", "Torre di Geova"], giusta: 1, rif: "Genesi 28:19; wol.jw.org" },
-      { d: "Quale scuola per missionari aprì nel 1943?", opzioni: ["Sion", "Betania", "Galaad"], giusta: 2, rif: "wol.jw.org" },
-      { d: "Quale presidente della Società Torre di Guardia presentò nel 1950 la Traduzione del Nuovo Mondo delle Scritture Greche Cristiane?", opzioni: ["Charles Taze Russell", "Joseph F. Rutherford", "Nathan H. Knorr"], giusta: 2, rif: "jw.org: «New World Translation of the Christian Greek Scriptures First Released 75 Years Ago»" },
-      { d: "Quante copie aveva il primo numero di Zion’s Watch Tower, nel 1879?", opzioni: ["600", "6.000", "60.000"], giusta: 1, rif: "jw.org: «Proclaiming the Lord’s Return (1870-1914)»" }
+      { d: "Quale scuola per missionari aprì nel 1943?", opzioni: ["Sion", "Betania", "Galaad"], giusta: 2, rif: "Proclamatori, cap. 8: «Annunciata senza posa la buona notizia (1942-1975)»" },
+      { d: "Quale presidente della Società Torre di Guardia presentò nel 1950 la Traduzione del Nuovo Mondo delle Scritture Greche Cristiane?", opzioni: ["Charles Taze Russell", "Joseph F. Rutherford", "Nathan H. Knorr"], giusta: 2, rif: "jw.org: «Presentata 75 anni fa la prima edizione della Traduzione del Nuovo Mondo delle Scritture Greche Cristiane»" },
+      { d: "Quante copie aveva il primo numero di Zion’s Watch Tower, nel 1879?", opzioni: ["600", "6.000", "60.000"], giusta: 1, rif: "Proclamatori, cap. 5: «Proclamato il ritorno del Signore (1870-1914)»" }
     ]}
   ],
 
@@ -565,7 +565,7 @@ window.GIOCO = {
       { d: "Di quale regina era funzionario l’etiope incontrato da Filippo?", giusta: "Candàce", sbagliata: "Ester", rif: "Atti 8:27", livello: "media" },
       { d: "Quale parte del corpo di Mosè fu colpita dalla lebbra come segno?", giusta: "La mano", sbagliata: "Il piede", rif: "Esodo 4:6", livello: "media" },
       { d: "Da quale animaletto Proverbi dice al pigro di andare a imparare?", giusta: "Dalla formica", sbagliata: "Dall’ape", rif: "Proverbi 6:6", livello: "facile" },
-      { d: "Come si chiama la scuola per missionari aperta nel 1943?", giusta: "Galaad", sbagliata: "Silo", rif: "wol.jw.org", livello: "facile" },
+      { d: "Come si chiama la scuola per missionari aperta nel 1943?", giusta: "Galaad", sbagliata: "Silo", rif: "Proclamatori, cap. 8: «Annunciata senza posa la buona notizia (1942-1975)»", livello: "facile" },
       { d: "Che cosa vide Mosè bruciare senza consumarsi?", giusta: "Un roveto", sbagliata: "Un albero di fico", rif: "Esodo 3:2", livello: "facile" },
       { d: "Quanti giorni e notti Giona rimase nel ventre del pesce?", giusta: "3", sbagliata: "7", rif: "Giona 1:17", livello: "facile" },
       { d: "Quale profetessa giudicava Israele al tempo di Barac?", giusta: "Debora", sbagliata: "Miriam", rif: "Giudici 4:4", livello: "media" },
@@ -573,7 +573,7 @@ window.GIOCO = {
       { d: "Chi vide Geremia lavorare al tornio?", giusta: "Un vasaio", sbagliata: "Un fabbro", rif: "Geremia 18:3", livello: "facile" },
       { d: "Contro quale nazione è la visione di Abdia?", giusta: "Èdom", sbagliata: "Moab", rif: "Abdia 1", livello: "media" },
       { d: "Chi scelse Paolo come compagno di viaggio dopo la separazione da Bàrnaba?", giusta: "Sila", sbagliata: "Marco", rif: "Atti 15:39, 40", livello: "media" },
-      { d: "Chi presentò la Traduzione del Nuovo Mondo delle Scritture Greche Cristiane nel 1950?", giusta: "Nathan H. Knorr", sbagliata: "Joseph F. Rutherford", rif: "jw.org: «New World Translation of the Christian Greek Scriptures First Released 75 Years Ago»", livello: "media" },
+      { d: "Chi presentò la Traduzione del Nuovo Mondo delle Scritture Greche Cristiane nel 1950?", giusta: "Nathan H. Knorr", sbagliata: "Joseph F. Rutherford", rif: "jw.org: «Presentata 75 anni fa la prima edizione della Traduzione del Nuovo Mondo delle Scritture Greche Cristiane»", livello: "media" },
       { d: "Che cosa vide Ezechiele nella pianura della visione che tornò in vita?", giusta: "Ossa secche", sbagliata: "Alberi secchi", rif: "Ezechiele 37:1-10", livello: "facile" }
     ]},
     { serata: "R", squadra: "B", domande: [
@@ -604,11 +604,11 @@ window.GIOCO = {
       { d: "Di chi è il Cantico dei Cantici?", giusta: "Di Salomone", sbagliata: "Di Davide", rif: "Cantico dei Cantici 1:1", livello: "facile" },
       { d: "Chi era il gemello di Giacobbe, nato per primo?", giusta: "Esaù", sbagliata: "Giuseppe", rif: "Genesi 25:25, 26", livello: "facile" },
       { d: "Che animale Abraamo offrì al posto di Isacco?", giusta: "Un montone", sbagliata: "Un agnello", rif: "Genesi 22:13", livello: "media" },
-      { d: "Dove si tenne nel 1931 l’assemblea in cui fu adottato il nome Testimoni di Geova?", giusta: "Columbus", sbagliata: "Cleveland", rif: "jw.org: «Ninety Years Embracing the Name Jehovah’s Witnesses» (Cleveland ospitò invece l’assemblea del 1946, dove uscì Svegliatevi!)", livello: "difficile" },
+      { d: "Dove si tenne nel 1931 l’assemblea in cui fu adottato il nome Testimoni di Geova?", giusta: "Columbus", sbagliata: "Cleveland", rif: "jw.org: «Testimoni di Geova: un nome che portiamo da 90 anni» (Cleveland ospitò invece l’assemblea del 1946, dove uscì Svegliatevi!)", livello: "difficile" },
       { d: "Come si chiamava la commerciante di porpora di Tiàtira che ascoltò Paolo a Filippi?", giusta: "Lidia", sbagliata: "Priscilla", rif: "Atti 16:14", livello: "media" },
       { d: "Chi fu lapidato e morì dicendo “Signore Gesù, ricevi il mio spirito”?", giusta: "Stefano", sbagliata: "Filippo", rif: "Atti 7:58-60", livello: "facile" },
       { d: "Qual è il primo nome della genealogia di 1 Cronache?", giusta: "Adamo", sbagliata: "Noè", rif: "1 Cronache 1:1", livello: "facile" },
-      { d: "In quale stadio fu presentata la prima parte della Traduzione del Nuovo Mondo?", giusta: "Yankee Stadium", sbagliata: "Stadio Olimpico", rif: "jw.org: «New World Translation of the Christian Greek Scriptures First Released 75 Years Ago»", livello: "media" },
+      { d: "In quale stadio fu presentata la prima parte della Traduzione del Nuovo Mondo?", giusta: "Yankee Stadium", sbagliata: "Stadio Olimpico", rif: "jw.org: «Presentata 75 anni fa la prima edizione della Traduzione del Nuovo Mondo delle Scritture Greche Cristiane»", livello: "media" },
       { d: "Per quante monete d’argento Giuda tradì Gesù?", giusta: "30", sbagliata: "50", rif: "Matteo 26:15", livello: "facile" },
       { d: "Di che metallo era la testa della statua del sogno di Nabucodonosor?", giusta: "Oro", sbagliata: "Argento", rif: "Daniele 2:32", livello: "media" },
       { d: "In quanti giorni furono completate le mura di Gerusalemme ai tempi di Neemia?", giusta: "52", sbagliata: "40", rif: "Neemia 6:15", livello: "difficile" },
@@ -623,7 +623,7 @@ window.GIOCO = {
       { d: "Quante ali aveva ciascun serafino visto da Isaia?", giusta: "Sei", sbagliata: "Quattro", rif: "Isaia 6:2", livello: "media" },
       { d: "Quale nome ebraico aveva Ester?", giusta: "Adàssa", sbagliata: "Rut", rif: "Ester 2:7", livello: "difficile" },
       { d: "Di che cereale erano i pani del ragazzo con cui Gesù sfamò la folla?", giusta: "Orzo", sbagliata: "Grano", rif: "Giovanni 6:9", livello: "difficile" },
-      { d: "Come si chiama il luogo di adunanza di ogni congregazione?", giusta: "Sala del Regno", sbagliata: "Tempio del Regno", rif: "wol.jw.org", livello: "facile" },
+      { d: "Come si chiama il luogo di adunanza di ogni congregazione?", giusta: "Sala del Regno", sbagliata: "Tempio del Regno", rif: "jw.org: «Un’attività di costruzione che onora Geova»", livello: "facile" },
       { d: "Chi fu appeso al palo che aveva preparato per Mardochèo?", giusta: "Àman", sbagliata: "Assuero", rif: "Ester 7:10", livello: "facile" },
       { d: "Quale profeta fu decapitato in prigione per la richiesta della figlia di Erodiade?", giusta: "Giovanni Battista", sbagliata: "Elia", rif: "Matteo 14:6-10", livello: "media" },
       { d: "Che segnale diede Giuda a chi veniva ad arrestare Gesù?", giusta: "Un bacio", sbagliata: "Un abbraccio", rif: "Matteo 26:48, 49", livello: "facile" },
@@ -631,7 +631,7 @@ window.GIOCO = {
       { d: "Che cosa tirarono a sorte i soldati ai piedi di Gesù?", giusta: "La sua tunica", sbagliata: "I suoi sandali", rif: "Giovanni 19:23, 24", livello: "media" },
       { d: "Quale giovane si addormentò mentre Paolo parlava e cadde dalla finestra?", giusta: "Èutico", sbagliata: "Timoteo", rif: "Atti 20:9", livello: "media" },
       { d: "Chi morì per aver steso la mano verso l’Arca del vero Dio?", giusta: "Uzza", sbagliata: "Aronne", rif: "2 Samuele 6:6, 7", livello: "media" },
-      { d: "Come si chiamano le sedi delle filiali dei Testimoni di Geova?", giusta: "Betel", sbagliata: "Betania", rif: "wol.jw.org", livello: "facile" },
+      { d: "Come si chiamano le sedi delle filiali dei Testimoni di Geova?", giusta: "Betel", sbagliata: "Betania", rif: "jw.org: «Cos’è la Betel?»", livello: "facile" },
       { d: "Quanti figli maschi aveva Giobbe all’inizio?", giusta: "Sette", sbagliata: "Dodici", rif: "Giobbe 1:2", livello: "difficile" },
       { d: "Quale regina rifiutò di presentarsi davanti al re Assuero?", giusta: "Vasti", sbagliata: "Ester", rif: "Ester 1:12", livello: "facile" },
       { d: "Quanti anni di grande abbondanza sognò il faraone?", giusta: "7", sbagliata: "3", rif: "Genesi 41:26, 27", livello: "media" }
@@ -639,7 +639,7 @@ window.GIOCO = {
     { serata: "R", squadra: "A", domande: [
       { d: "Chi chiese a Pilato il corpo di Gesù?", giusta: "Giuseppe di Arimatea", sbagliata: "Nicodemo", rif: "Giovanni 19:38", livello: "media" },
       { d: "Che cosa accadde a Zaccaria perché non credette all’angelo?", giusta: "Rimase muto", sbagliata: "Divenne cieco", rif: "Luca 1:20", livello: "media" },
-      { d: "Chi pubblicò la rivista Zion’s Watch Tower nel 1879?", giusta: "Charles Taze Russell", sbagliata: "Joseph F. Rutherford", rif: "jw.org: «Proclaiming the Lord’s Return (1870-1914)»", livello: "media" },
+      { d: "Chi pubblicò la rivista Zion’s Watch Tower nel 1879?", giusta: "Charles Taze Russell", sbagliata: "Joseph F. Rutherford", rif: "Proclamatori, cap. 5: «Proclamato il ritorno del Signore (1870-1914)»", livello: "media" },
       { d: "In quale fiume si immerse sette volte Naaman per guarire dalla lebbra?", giusta: "Il Giordano", sbagliata: "Il Nilo", rif: "2 Re 5:14", livello: "facile" },
       { d: "Quale nome babilonese fu dato a Daniele?", giusta: "Baltassàr", sbagliata: "Mèsac", rif: "Daniele 1:7", livello: "difficile" },
       { d: "Quale re disse a Paolo: “In poco tempo mi persuaderesti a diventare cristiano”?", giusta: "Agrìppa", sbagliata: "Erode", rif: "Atti 26:1, 28", livello: "media" },
@@ -652,7 +652,7 @@ window.GIOCO = {
       { d: "Chi scrisse nel rotolo le parole dettate da Geremia?", giusta: "Bàruc", sbagliata: "Neemia", rif: "Geremia 36:4", livello: "media" },
       { d: "Come si chiamavano la nonna e la madre di Timoteo?", giusta: "Lòide ed Eunìce", sbagliata: "Lidia e Priscilla", rif: "2 Timoteo 1:5", livello: "difficile" },
       { d: "Che lavoro faceva Matteo quando Gesù lo chiamò?", giusta: "L’esattore delle tasse", sbagliata: "Il pescatore", rif: "Matteo 9:9", livello: "facile" },
-      { d: "Quante volte all’anno si celebra la Commemorazione della morte di Gesù?", giusta: "Una volta", sbagliata: "Ogni mese", rif: "Luca 22:19; wol.jw.org", livello: "facile" },
+      { d: "Quante volte all’anno si celebra la Commemorazione della morte di Gesù?", giusta: "Una volta", sbagliata: "Ogni mese", rif: "Luca 22:19; jw.org: «Glossario e norme redazionali»", livello: "facile" },
       { d: "Per quanto tempo non piovve ai giorni di Elia?", giusta: "Tre anni e sei mesi", sbagliata: "Sette anni", rif: "Giacomo 5:17", livello: "difficile" },
       { d: "Chi costruì la casa (il tempio) di Geova a Gerusalemme?", giusta: "Salomone", sbagliata: "Davide", rif: "1 Re 6:1, 2", livello: "facile" }
     ]},
@@ -708,13 +708,13 @@ window.GIOCO = {
       { d: "Come si chiama in ebraico il luogo dove saranno radunati i re della terra?", giusta: "Armaghedòn", sbagliata: "Gerico", rif: "Rivelazione 16:16", livello: "media" },
       { d: "Quante volte al giorno pregava Daniele?", giusta: "Tre", sbagliata: "Sette", rif: "Daniele 6:10", livello: "media" },
       { d: "Con quale animale starà il lupo, secondo la profezia di Isaia sul paradiso?", giusta: "L’agnello", sbagliata: "Il serpente", rif: "Isaia 11:6", livello: "facile" },
-      { d: "In quale cittadina è oggi la sede mondiale dei Testimoni di Geova?", giusta: "Warwick", sbagliata: "Brooklyn", rif: "wol.jw.org", livello: "media" },
-      { d: "In che anno fu adottato il nome “Testimoni di Geova”?", giusta: "1931", sbagliata: "1941", rif: "jw.org: «Ninety Years Embracing the Name Jehovah’s Witnesses»", livello: "facile" },
+      { d: "In quale cittadina è oggi la sede mondiale dei Testimoni di Geova?", giusta: "Warwick", sbagliata: "Brooklyn", rif: "jw.org: «Acquistata l’ultima proprietà dei Testimoni di Geova in vendita a Brooklyn» (sede a Warwick dal 2016)", livello: "media" },
+      { d: "In che anno fu adottato il nome “Testimoni di Geova”?", giusta: "1931", sbagliata: "1941", rif: "jw.org: «Testimoni di Geova: un nome che portiamo da 90 anni»", livello: "facile" },
       { d: "Come si chiamava la moglie del re Acab?", giusta: "Ìzebel", sbagliata: "Atalia", rif: "1 Re 16:31", livello: "media" },
       { d: "Quale re di Persia fu spinto da Geova a proclamare che gli ebrei potevano tornare a Gerusalemme?", giusta: "Ciro", sbagliata: "Nabucodonosor", rif: "Esdra 1:1", livello: "media" },
       { d: "Quale re voleva uccidere il bambino Gesù?", giusta: "Erode", sbagliata: "Pilato", rif: "Matteo 2:13", livello: "facile" },
       { d: "Su quale monte salì Mosè per vedere il paese promesso?", giusta: "Nebo", sbagliata: "Sinai", rif: "Deuteronomio 34:1", livello: "difficile" },
-      { d: "In che anno è partita la trasmissione JW Broadcasting?", giusta: "2014", sbagliata: "1994", rif: "jw.org: «JW Broadcasting»", livello: "media" }
+      { d: "In che anno è partita la trasmissione JW Broadcasting?", giusta: "2014", sbagliata: "1994", rif: "Annuario 2016: «JW Broadcasting ci piace tantissimo!»", livello: "media" }
     ]}
   ],
 
@@ -793,18 +793,18 @@ window.GIOCO = {
     { serata: "R", livello: "difficile", d: "Come si chiamava la nonna di Timoteo?", r: "Loide", rif: "2 Timoteo 1:5" },
     { serata: "R", livello: "difficile", d: "Quale profeta era un allevatore di pecore di Tecoa?", r: "Amos", rif: "Amos 1:1" },
     { serata: "R", livello: "media", d: "Per quanti anni regnò Davide in tutto?", r: "40", rif: "1 Re 2:11" },
-    { serata: "R", livello: "facile", d: "In che anno fu adottato il nome “Testimoni di Geova”?", r: "1931", rif: "jw.org: «Ninety Years Embracing the Name Jehovah’s Witnesses»" },
-    { serata: "R", livello: "facile", d: "Come si chiama la scuola per missionari dei Testimoni di Geova?", r: "Galaad", rif: "wol.jw.org" },
+    { serata: "R", livello: "facile", d: "In che anno fu adottato il nome “Testimoni di Geova”?", r: "1931", rif: "jw.org: «Testimoni di Geova: un nome che portiamo da 90 anni»" },
+    { serata: "R", livello: "facile", d: "Come si chiama la scuola per missionari dei Testimoni di Geova?", r: "Galaad", rif: "Proclamatori, cap. 8: «Annunciata senza posa la buona notizia (1942-1975)»" },
     { serata: "R", livello: "facile", d: "Come si chiama il luogo dove si riunisce ogni congregazione?", r: "Sala del Regno", rif: "jw.org: «Un’attività di costruzione che onora Geova»" },
-    { serata: "R", livello: "facile", d: "Quante volte all’anno si celebra la Commemorazione della morte di Gesù?", r: "Una volta", rif: "Luca 22:19; jw.org: «Il Pasto Serale del Signore: con che frequenza va celebrato?»" },
+    { serata: "R", livello: "facile", d: "Quante volte all’anno si celebra la Commemorazione della morte di Gesù?", r: "Una volta", rif: "Luca 22:19; jw.org: «Glossario e norme redazionali»" },
     { serata: "R", livello: "facile", d: "Come si chiamano le sedi delle filiali dei Testimoni di Geova?", r: "Betel", rif: "jw.org: «Cos’è la Betel?»" },
-    { serata: "R", livello: "media", d: "Chi era il presidente della Società Torre di Guardia quando nel 1931 fu adottato il nome Testimoni di Geova?", r: "Joseph F. Rutherford", rif: "jw.org: «Ninety Years Embracing the Name Jehovah’s Witnesses»" },
-    { serata: "R", livello: "media", d: "In che anno aprì la scuola di Galaad?", r: "1943", rif: "wol.jw.org" },
-    { serata: "R", livello: "media", d: "Quanti studenti c’erano nella prima classe di Galaad?", r: "100", rif: "jw.org: «Declaring the Good News Without Letup (1942-1975)»" },
-    { serata: "R", livello: "media", d: "In che anno è partita la trasmissione JW Broadcasting?", r: "2014", rif: "jw.org: «JW Broadcasting»" },
-    { serata: "R", livello: "media", d: "In quale cittadina dello stato di New York c’è oggi la sede mondiale dei Testimoni di Geova?", r: "Warwick", rif: "wol.jw.org" },
-    { serata: "R", livello: "media", d: "Chi era l’editore della rivista Zion’s Watch Tower, uscita nel 1879?", r: "Charles Taze Russell", rif: "jw.org: «Proclaiming the Lord’s Return (1870-1914)»" },
-    { serata: "R", livello: "difficile", d: "In che anno uscì il primo numero di Svegliatevi!, all’assemblea di Cleveland?", r: "1946", rif: "jw.org: «Declaring the Good News Without Letup (1942-1975)»" }
+    { serata: "R", livello: "media", d: "Chi era il presidente della Società Torre di Guardia quando nel 1931 fu adottato il nome Testimoni di Geova?", r: "Joseph F. Rutherford", rif: "jw.org: «Testimoni di Geova: un nome che portiamo da 90 anni»" },
+    { serata: "R", livello: "media", d: "In che anno aprì la scuola di Galaad?", r: "1943", rif: "Proclamatori, cap. 8: «Annunciata senza posa la buona notizia (1942-1975)»" },
+    { serata: "R", livello: "media", d: "Quanti studenti c’erano nella prima classe di Galaad?", r: "100", rif: "Proclamatori, cap. 8: «Annunciata senza posa la buona notizia (1942-1975)»" },
+    { serata: "R", livello: "media", d: "In che anno è partita la trasmissione JW Broadcasting?", r: "2014", rif: "Annuario 2016: «JW Broadcasting ci piace tantissimo!»" },
+    { serata: "R", livello: "media", d: "In quale cittadina dello stato di New York c’è oggi la sede mondiale dei Testimoni di Geova?", r: "Warwick", rif: "jw.org: «Acquistata l’ultima proprietà dei Testimoni di Geova in vendita a Brooklyn» (sede a Warwick dal 2016)" },
+    { serata: "R", livello: "media", d: "Chi era l’editore della rivista Zion’s Watch Tower, uscita nel 1879?", r: "Charles Taze Russell", rif: "Proclamatori, cap. 5: «Proclamato il ritorno del Signore (1870-1914)»" },
+    { serata: "R", livello: "difficile", d: "In che anno uscì il primo numero di Svegliatevi! (in inglese), all’assemblea di Cleveland?", r: "1946", rif: "Proclamatori, cap. 8: «Annunciata senza posa la buona notizia (1942-1975)»" }
   ],
 
   /* -------------------------------------------------------------------
@@ -833,10 +833,10 @@ window.GIOCO = {
     { serata: "R", livello: "difficile", d: "Come si chiamava la moglie di Hèber il chenita che uccise Sìsera con un piolo da tenda?", r: "Iàel", rif: "Giudici 4:17, 21" },
     { serata: "R", livello: "difficile", d: "Chi fu scelto a sorte per prendere il posto di Giuda Iscariota tra i 12 apostoli?", r: "Mattia", rif: "Atti 1:26" },
     { serata: "R", livello: "difficile", d: "Come si chiamava la serva che si avvicinò alla porta quando Pietro bussò, dopo essere stato liberato dal carcere?", r: "Roda", rif: "Atti 12:13" },
-    { serata: "R", livello: "difficile", d: "In che anno uscì “Il Divino Piano delle Età”, il primo volume della serie di Russell?", r: "1886", rif: "jw.org: «Proclaiming the Lord’s Return (1870-1914)»" },
-    { serata: "R", livello: "difficile", d: "Quante persone erano presenti allo Yankee Stadium nel 1950 quando fu presentata la prima parte della Traduzione del Nuovo Mondo?", r: "82.075", rif: "jw.org: «New World Translation of the Christian Greek Scriptures First Released 75 Years Ago»" },
-    { serata: "R", livello: "difficile", d: "In quante occasioni la Traduzione del Nuovo Mondo del 1950 (Scritture Greche Cristiane) ripristinò il nome Geova?", r: "237", rif: "jw.org: «New World Translation of the Christian Greek Scriptures First Released 75 Years Ago»" },
-    { serata: "R", livello: "difficile", d: "In quale giorno e mese del 1931, a Columbus, Rutherford presentò la risoluzione “Un nuovo nome”?", r: "26 luglio", rif: "jw.org: «Ninety Years Embracing the Name Jehovah’s Witnesses»" }
+    { serata: "R", livello: "difficile", d: "In che anno uscì “Il Divin Piano delle Età”, il primo volume della serie di Russell?", r: "1886", rif: "Proclamatori, cap. 5: «Proclamato il ritorno del Signore (1870-1914)»" },
+    { serata: "R", livello: "difficile", d: "Quante persone erano presenti allo Yankee Stadium nel 1950 quando fu presentata la prima parte della Traduzione del Nuovo Mondo?", r: "82.075", rif: "jw.org: «Presentata 75 anni fa la prima edizione della Traduzione del Nuovo Mondo delle Scritture Greche Cristiane»" },
+    { serata: "R", livello: "difficile", d: "In quante occasioni la Traduzione del Nuovo Mondo del 1950 (Scritture Greche Cristiane) ripristinò il nome Geova?", r: "237", rif: "jw.org: «Presentata 75 anni fa la prima edizione della Traduzione del Nuovo Mondo delle Scritture Greche Cristiane»" },
+    { serata: "R", livello: "difficile", d: "In quale giorno e mese del 1931, a Columbus, Rutherford presentò la risoluzione “Un nuovo nome”?", r: "26 luglio", rif: "jw.org: «Testimoni di Geova: un nome che portiamo da 90 anni»" }
   ],
 
   /* -------------------------------------------------------------------

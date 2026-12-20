@@ -1,0 +1,32 @@
+/* AL CONTRARIO — bozza B4: 28 domande da Atti, lettere e Rivelazione.
+   Tutte verificate su wol.jw.org (TNM rev. 2017, italiano). Da distribuire nelle serie. */
+[
+  { d: "Chi fu scelto a sorte per sostituire Giuda Iscariota tra gli apostoli?", giusta: "Mattia", sbagliata: "Barsabba", rif: "Atti 1:26", livello: "facile" },
+  { d: "Quale coppia morì per aver mentito sul prezzo di un campo venduto?", giusta: "Ananìa e Saffìra", sbagliata: "Aquila e Priscilla", rif: "Atti 5:1-10", livello: "facile" },
+  { d: "Quanti uomini furono scelti per distribuire il cibo alle vedove?", giusta: "7", sbagliata: "12", rif: "Atti 6:3-5", livello: "media" },
+  { d: "Chi fu lapidato e morì dicendo “Signore Gesù, ricevi il mio spirito”?", giusta: "Stefano", sbagliata: "Filippo", rif: "Atti 7:58-60", livello: "facile" },
+  { d: "Di quale regina era funzionario l’etiope incontrato da Filippo?", giusta: "Candàce", sbagliata: "Ester", rif: "Atti 8:27", livello: "media" },
+  { d: "Quale discepola di Ioppe fu risuscitata da Pietro?", giusta: "Tabìta", sbagliata: "Lidia", rif: "Atti 9:36-41", livello: "media" },
+  { d: "Come si chiamava il centurione di Cesarea che ascoltò Pietro?", giusta: "Cornelio", sbagliata: "Nicodemo", rif: "Atti 10:1", livello: "facile" },
+  { d: "In quale città i discepoli furono chiamati cristiani per la prima volta?", giusta: "Antiòchia", sbagliata: "Gerusalemme", rif: "Atti 11:26", livello: "media" },
+  { d: "Come si chiamava la serva che riconobbe la voce di Pietro alla porta?", giusta: "Roda", sbagliata: "Maria", rif: "Atti 12:13, 14", livello: "difficile" },
+  { d: "Chi scelse Paolo come compagno di viaggio dopo la separazione da Bàrnaba?", giusta: "Sila", sbagliata: "Marco", rif: "Atti 15:39, 40", livello: "media" },
+  { d: "Come si chiamava la commerciante di porpora di Tiàtira che ascoltò Paolo a Filippi?", giusta: "Lidia", sbagliata: "Priscilla", rif: "Atti 16:14", livello: "media" },
+  { d: "In quale città Paolo parlò all’Areòpago?", giusta: "Atene", sbagliata: "Roma", rif: "Atti 17:19, 22", livello: "facile" },
+  { d: "Che mestiere avevano Aquila, Priscilla e Paolo?", giusta: "Fabbricanti di tende", sbagliata: "Pescatori", rif: "Atti 18:3", livello: "media" },
+  { d: "Quale giovane si addormentò mentre Paolo parlava e cadde dalla finestra?", giusta: "Èutico", sbagliata: "Timoteo", rif: "Atti 20:9", livello: "media" },
+  { d: "Quale governatore si spaventò quando Paolo parlò di giustizia e autocontrollo?", giusta: "Felice", sbagliata: "Pilato", rif: "Atti 24:24, 25", livello: "media" },
+  { d: "Quale re disse a Paolo: “In poco tempo mi persuaderesti a diventare cristiano”?", giusta: "Agrìppa", sbagliata: "Erode", rif: "Atti 26:1, 28", livello: "media" },
+  { d: "Qual è la più grande tra fede, speranza e amore?", giusta: "L’amore", sbagliata: "La fede", rif: "1 Corinti 13:13", livello: "facile" },
+  { d: "Che cosa è il salario del peccato?", giusta: "La morte", sbagliata: "La vita eterna", rif: "Romani 6:23", livello: "facile" },
+  { d: "Che cosa è “la spada dello spirito”?", giusta: "La parola di Dio", sbagliata: "La fede", rif: "Efesini 6:17", livello: "media" },
+  { d: "Come si chiamavano la nonna e la madre di Timoteo?", giusta: "Lòide ed Eunìce", sbagliata: "Lidia e Priscilla", rif: "2 Timoteo 1:5", livello: "difficile" },
+  { d: "Come si chiamava lo schiavo per cui Paolo intercedette presso Filemone?", giusta: "Onèsimo", sbagliata: "Tìchico", rif: "Filemone 10", livello: "difficile" },
+  { d: "Per quanto tempo non piovve ai giorni di Elia?", giusta: "Tre anni e sei mesi", sbagliata: "Sette anni", rif: "Giacomo 5:17", livello: "difficile" },
+  { d: "A quale animale è paragonato il Diavolo in 1 Pietro?", giusta: "Un leone ruggente", sbagliata: "Un lupo", rif: "1 Pietro 5:8", livello: "facile" },
+  { d: "Quale arcangelo ebbe una controversia con il Diavolo per il corpo di Mosè?", giusta: "Michele", sbagliata: "Gabriele", rif: "Giuda 9", livello: "difficile" },
+  { d: "In quale isola si trovava Giovanni quando ricevette la Rivelazione?", giusta: "Pàtmos", sbagliata: "Creta", rif: "Rivelazione 1:9", livello: "facile" },
+  { d: "A quante congregazioni scrisse Giovanni nella Rivelazione?", giusta: "7", sbagliata: "12", rif: "Rivelazione 1:11", livello: "facile" },
+  { d: "Come si chiama in ebraico il luogo dove saranno radunati i re della terra?", giusta: "Armaghedòn", sbagliata: "Gerico", rif: "Rivelazione 16:16", livello: "media" },
+  { d: "Che cosa asciugherà Dio dagli occhi degli uomini?", giusta: "Ogni lacrima", sbagliata: "Il sudore", rif: "Rivelazione 21:4", livello: "facile" }
+]

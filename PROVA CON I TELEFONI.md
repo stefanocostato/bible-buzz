@@ -15,6 +15,16 @@ Spunta ogni casella. Se qualcosa non va, scrivilo in fondo, alla voce **Problemi
 - [ ] Almeno 2 telefoni per i capisquadra (uno per squadra). Meglio se uno è Android e uno iPhone
 - [ ] (Facoltativo) un terzo dispositivo, o la TV, per la vista TV
 
+## 0. Prima prova, da fare a casa: l'hotspot funziona SENZA internet?
+Nella sala potrebbe non esserci internet. Windows a volte non accende l'hotspot se il Surface non è collegato a internet.
+- [ ] Sul Surface stacca internet (scollega il Wi-Fi di casa, oppure attiva la modalità aereo e poi riaccendi solo il Wi-Fi)
+- [ ] Prova ad accendere **Hotspot mobile** (vedi punto 1)
+- [ ] Si accende? Allora tutto ok: fai la prova completa così, **senza internet**, come in sala
+- [ ] Non si accende (pulsante grigio o messaggio di errore)? Usa una soluzione di riserva:
+  - **Hotspot di un telefono Android** (anche con i dati spenti): collega a quella rete il Surface e tutti gli altri telefoni. L'indirizzo da usare è quello scritto nella finestra nera
+  - Oppure un **piccolo router da viaggio** (20–30 €), che crea un Wi-Fi anche senza internet
+- [ ] Scrivi in fondo quale soluzione ha funzionato
+
 ## 1. Accendere la rete (hotspot del Surface)
 - [ ] Sul Surface: **Impostazioni → Rete e Internet → Hotspot mobile → Attivato**
 - [ ] Annota il nome della rete e la password (sono nella stessa pagina)

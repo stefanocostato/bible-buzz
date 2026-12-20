@@ -1174,13 +1174,26 @@ document.addEventListener("change", function (e) {
 });
 
 /* ---------- disegno e orologio ---------- */
+/* la pagina del gioco aperta da un telefono (non dal Surface) diventerebbe un secondo conduttore:
+   avvisa e offre il telecomando /r */
+var NASCONDI_AVVISO = false;
+function avvisoAltroDispositivo() {
+  if (TV || NASCONDI_AVVISO || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === "file:") return "";
+  return '<div style="background:#c0392b;color:#fff;padding:1em;text-align:center;font-size:1.1em">' +
+    "⚠️ Questa è la pagina per lo <b>schermo del gioco</b> (il Surface), non per il telefono.<br>" +
+    'Se sei il presentatore apri il <a href="/r" style="color:#fff;font-weight:bold;font-size:1.2em">🎮 Telecomando (/r)</a>' +
+    ' &nbsp; oppure, se sei un caposquadra, il <a href="/b" style="color:#fff;font-weight:bold">pulsante (/b)</a>.' +
+    ' <button onclick="NASCONDI_AVVISO_OFF()" style="margin-left:1em">Sono lo schermo del gioco: nascondi</button></div>';
+}
+var AVVIA_COND = null;
+window.NASCONDI_AVVISO_OFF = function () { NASCONDI_AVVISO = true; render(); if (AVVIA_COND) AVVIA_COND(); };
 var VISTE = { home: vHome, spiega: vSpiega, sceltaFinale: vSceltaFinale, chi: vChi, ruota: vRuota, scala: vScala, contrario: vContrario, lampo: vLampo, filo: vFilo, tutto: vTutto, vincitore: vVinc };
 function render() {
   document.body.classList.toggle("tv", !SUGG && (TV || !!S.palco));
   if (SUGG) { document.getElementById("app").innerHTML = vSugg(); return; }
   var v = VISTE[S.schermo] || vHome;
   var a = document.activeElement, foc = a && a.getAttribute && a.getAttribute("data-c");
-  document.getElementById("app").innerHTML = topbar() + timerBar() + v();
+  document.getElementById("app").innerHTML = avvisoAltroDispositivo() + topbar() + timerBar() + v();
   if (foc) { var el = document.querySelector('[data-c="' + foc + '"]'); if (el) el.focus(); }
   if (S.schermo === "ruota") animaRuota();
 }
@@ -1219,9 +1232,14 @@ if (TV) {
 } else {
   RETE.on.buzz = function (b) { if (b && b.id === S.buzz.id && b.primo && S.buzz.aperto && prenotato(b.primo)) save(); };
   RETE.on.cmd = function (c) { var f = CMD[c.tipo]; if (f && f(c)) save(); };
-  RETE.avvia("cond", "", function (ok) {
-    if (ok) { inviaBuzz(); save(); aggiornaInfo(); setInterval(aggiornaInfo, 4000); }
-  });
+  AVVIA_COND = function () {
+    if (AVVIA_COND.fatto) return; AVVIA_COND.fatto = true;
+    RETE.avvia("cond", "", function (ok) {
+      if (ok) { inviaBuzz(); save(); aggiornaInfo(); setInterval(aggiornaInfo, 4000); }
+    });
+  };
+  /* da un telefono non ci si collega come conduttore finché non si conferma (vedi avvisoAltroDispositivo) */
+  if (!avvisoAltroDispositivo()) AVVIA_COND();
 }
 render();
 })();

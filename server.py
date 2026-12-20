@@ -127,19 +127,27 @@ class Gestore(SimpleHTTPRequestHandler):
 
     def eventi(self):
         q = self.path.split("?", 1)[1] if "?" in self.path else ""
-        ruolo, sq = "cap", ""
+        ruolo, sq, pid = "cap", "", ""
         for parte in q.split("&"):
             if parte.startswith("ruolo="):
                 ruolo = parte[6:]
             if parte.startswith("sq="):
                 sq = parte[3:]
-        voce = (ruolo, sq, queue.Queue())
+            if parte.startswith("id="):
+                pid = parte[3:]
+        # per il conduttore "sq" contiene l'id della pagina: ci può essere un solo schermo del gioco
+        voce = (ruolo, pid if ruolo == "cond" else sq, queue.Queue())
         coda = voce[2]
         self.send_response(200)
         self.send_header("Content-Type", "text/event-stream; charset=utf-8")
         self.send_header("Connection", "keep-alive")
         self.end_headers()
         with blocco:
+            if ruolo == "cond":
+                # l'ultimo schermo del gioco aperto vince: gli altri (schede vecchie, altri dispositivi) si scollegano
+                for r, altro, c in list(clienti):
+                    if r == "cond" and altro != pid:
+                        c.put("event: sostituito\ndata: {}\n\n")
             clienti.append(voce)
             iniziali = [("buzz", mem["buzz"])]
             if ruolo == "tv" and mem["stato"] is not None:

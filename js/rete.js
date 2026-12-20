@@ -32,6 +32,12 @@
     R.es = es;
     es.onopen = function () { R.conn = true; if (R.on.conn) R.on.conn(true); };
     es.onerror = function () { R.conn = false; if (R.on.conn) R.on.conn(false); };
+    /* un altro schermo del gioco si è collegato dopo di noi: questa pagina smette di comandare */
+    es.addEventListener("sostituito", function () {
+      try { es.close(); } catch (x) {}
+      R.online = false; R.conn = false;
+      if (R.on.sostituito) R.on.sostituito();
+    });
     ["stato", "pub", "buzz", "cmd"].forEach(function (t) {
       es.addEventListener(t, function (e) {
         var d; try { d = JSON.parse(e.data); } catch (x) { return; }

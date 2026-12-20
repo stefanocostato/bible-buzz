@@ -174,6 +174,20 @@ main{padding:1.4rem clamp(.8rem,3vw,2.5rem) 3rem;max-width:1200px;margin:0 auto}
 .sg-top{display:flex;justify-content:space-between;gap:1rem;color:var(--mut);border-bottom:1px solid #33427a;padding-bottom:.5rem}
 .sg-pt{margin:.5rem 0;font-weight:700}
 .sg-d{font-size:1.35em;line-height:1.3;margin:1.2rem 0 .6rem}
+.tel-pt{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.6rem 0}
+.tel-sq{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;padding:.5rem;border-radius:12px;background:var(--pan2);border:2px solid transparent}
+.tel-sq b{flex:1 1 100%} .tel-sq span{font-size:1.6em;font-weight:900;flex:1}
+.tel-sq.turno{border-color:var(--oro)}
+.tel-turno{font-size:1.4em;font-weight:900;text-align:center;padding:.5rem;border-radius:12px;margin:.4rem 0;background:var(--pan2)}
+.tel-attesa{background:#4a3a0a;color:var(--oro);padding:.6rem;border-radius:12px;text-align:center;margin:.4rem 0}
+.tel-timer{font-size:1.5em;text-align:center;margin:.4rem 0}
+.tel-buzz{text-align:center;margin:.5rem 0;font-weight:700}
+.tel-btn{display:grid;gap:.55rem;margin:1rem 0}
+.tel-btn.due{grid-template-columns:1fr 1fr;margin:.5rem 0}
+.tel-btn .ctrl,.tel-btn .riga{display:contents}
+.tel-btn button{width:100%;font-size:1.15em;padding:.85em .8em}
+.tel-btn button.inviato{outline:3px solid var(--oro)}
+.tel-pie{text-align:center;margin-top:1rem}
 .sg-r{font-size:2.3em;font-weight:900;color:var(--oro);line-height:1.15;animation:entra .3s}
 .errore{max-width:700px;margin:10vh auto;padding:1.5rem;background:#5a1420;border-radius:16px;line-height:1.5}
 @keyframes entra{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
@@ -282,6 +296,7 @@ function nuovoStato() {
     log: [], risposte: false, palco: false, audio: true, schermo: "home", spiega: null, inCorso: null, timer: { fine: 0, suonato: true },
     scaletta: scalettaBase(), passo: -1, usate: {}, profilo: "misto", ang: 0,
     buzz: { id: 0, aperto: false, escluse: [], primo: null }, seg: null, sceglie: null,
+    attesa: false, /* true = la prossima domanda è pronta ma i partecipanti non la vedono finché il presentatore non preme "Mostra" */
     chi: null, ruota: null, scala: null, contrario: null, lampo: null, filo: null, tutto: null };
 }
 function carica() {
@@ -337,8 +352,13 @@ function mostra() { return !TV && S.risposte && !S.palco; }
 function sol(html) { return mostra() ? '<div class="sol"><span>Risposta (solo per te)</span>' + html + "</div>" : ""; }
 function rif(r) { if (!r) return ""; var u = SB.linkWol(r); return u ? '<a class="rif" href="' + u + '" target="_blank" rel="noopener">📖 ' + esc(r) + "</a>" : '<span class="rif">📖 ' + esc(r) + "</span>"; }
 function resto(fine) { return Math.max(0, Math.ceil((fine - ora()) / 1000)); }
-function btn(az, x, testo, cls, dis) { return TV ? "" : '<button class="' + (cls || "") + '" data-a="' + az + '"' + (x != null ? ' data-x="' + esc(x) + '"' : "") + (dis ? " disabled" : "") + ">" + testo + "</button>"; }
-function ctrl(html) { return TV ? "" : '<div class="ctrl">' + html + "</div>"; }
+/* RACC: quando il telefono del presentatore disegna il telecomando, raccoglie qui i pulsanti
+   delle viste invece di mostrarli (vedi vSugg) */
+var RACC = null, telT = null;
+function btn(az, x, testo, cls, dis) { return TV && !RACC ? "" : '<button class="' + (cls || "") + '" data-a="' + az + '"' + (x != null ? ' data-x="' + esc(x) + '"' : "") + (dis ? " disabled" : "") + ">" + testo + "</button>"; }
+function ctrl(html) { if (RACC) { RACC.push(html); return ""; } return TV ? "" : '<div class="ctrl">' + html + "</div>"; }
+/* pulsanti che servono solo sul telecomando (sullo schermo del Surface sono già altrove) */
+function soloTel(html) { if (RACC && html) RACC.push(html); return ""; }
 function fermaTimer() { S.timer = { fine: 0, suonato: true }; }
 function pool(k) { return SB.perSerata(G[FONTI[k]], S.serata, true); } /* domande della serata + riserve in coda */
 /* LIVELLI: ogni domanda ha livello facile / media / difficile (se manca vale "media").
@@ -461,7 +481,7 @@ function prossimo() {
 function nomeVoce(v) { var k = v.scelta || v.k; return CAT[k].ico + " " + CAT[k].n; }
 function completaPasso() { if (S.passo >= 0 && S.scaletta[S.passo]) S.scaletta[S.passo].fatto = true; }
 function avviaPasso(i) {
-  chiudiBuzz(); S.seg = null; fermaTimer(); S.inCorso = null;
+  chiudiBuzz(); S.seg = null; fermaTimer(); S.inCorso = null; S.attesa = false;
   S.passo = i;
   var v = S.scaletta[i];
   if (v.k === "finale") { S.sceglie = svantaggio(); S.schermo = "sceltaFinale"; }
@@ -527,7 +547,9 @@ function copiaLink(x, el) {
 }
 function vHome() {
   if (TV) {
-    var ip = INFO && INFO.ip && INFO.ip[0];
+    var ip = INFO && INFO.ip && INFO.ip[0], jj = prossimo();
+    soloTel(S.inCorso ? btn("riprendi", null, "▶ Riprendi: " + titoloDi(S.inCorso), "pri big") :
+      (jj >= 0 ? btn("avvia", jj, "▶ " + nomeVoce(S.scaletta[jj]), "pri big") : btn("aVincitore", null, "🏆 Classifica finale", "pri big")));
     return '<main class="tvhome"><div class="big-logo">BIBLE<br>BUZZ</div><p class="lead">Serata ' + esc(S.serata) + "</p>" + percorso() +
       (ip ? '<p class="lead">📱 Capisquadra, aprite sul telefono:</p><div class="url" style="font-size:2em">' + ip + ":" + INFO.porta + "/b</div>" : "") + "</main>";
   }
@@ -565,7 +587,7 @@ function vSpiega() {
   return '<main class="spiega" style="margin:0 auto"><div class="sp-sopra">' + sopra + '</div><div class="sp-ico">' + c.ico + '</div><h1 class="sp-tit">' + c.n + "</h1>" +
     '<ol class="sp-righe">' + c.righe.map(function (r) { return "<li>" + r + "</li>"; }).join("") + "</ol>" +
     '<div class="sp-es"><span>Esempio</span>' + c.es + '</div><span class="pill oro sp-punti">' + c.punti + "</span>" +
-    (TV ? "" : '<div class="ctrl" style="justify-content:center">' + btn("via", null, "▶ Via!", "pri big") + btn("menu", null, "← Scaletta") + "</div>") + "</main>";
+    (TV ? soloTel(btn("via", null, "▶ Via! (inizia la manche)", "pri big")) : '<div class="ctrl" style="justify-content:center">' + btn("via", null, "▶ Via!", "pri big") + btn("menu", null, "← Scaletta") + "</div>") + "</main>";
 }
 
 /* ---------- SCELTA DELLA FINALE ---------- */
@@ -577,6 +599,7 @@ function vSceltaFinale() {
     var c = CAT[k], dentro = '<span class="fi">' + c.ico + "</span><b>" + c.n + "</b><small>" + c.breve + "</small>";
     return TV ? '<div class="fincard">' + dentro + "</div>" : '<button class="fincard" data-a="sceltaFin" data-x="' + k + '">' + dentro + "</button>";
   }).join("");
+  soloTel(FINALI.map(function (k) { return btn("sceltaFin", k, CAT[k].ico + " " + CAT[k].n); }).join(""));
   return '<main class="centro"><div class="sp-ico">🏆</div><h1 class="domanda">' + tit + '</h1><p class="lead">' + sotto + '</p><div class="finali">' + carte + "</div>" +
     ctrl((q ? "" : btn("sorteFin", null, "🎲 Tira a sorte")) + btn("menu", null, "← Scaletta")) + "</main>";
 }
@@ -584,13 +607,14 @@ function scegliFinale(k) { if (S.scaletta[S.passo]) S.scaletta[S.passo].scelta =
 
 /* ---------- INIZIO DELLE MANCHE ---------- */
 var INIZIA = {
-  chi: function () { S.chi = { lst: prendi("chi", N_CHI), i: 0, ind: 0, esito: null, punti: 0, err: [] }; if (S.chi.lst.length) apriBuzz([]); },
+  chi: function () { S.chi = { lst: prendi("chi", N_CHI), i: 0, ind: 0, esito: null, punti: 0, err: [] }; S.attesa = S.chi.lst.length > 0; },
   ruota: function () { S.ruota = { lst: prendi("ruota", N_RUOTA), i: 0, turno: chiComincia(), fase: "gira", settore: null, giro: null, esito: null }; },
   scala: function () {
     var ix = prendi("scala", 2), P = pool("scala"), s = { ok: ix.length === 2 };
     if (s.ok && P[ix[0]].squadra === "B") ix.reverse();
     S.scala = { ok: s.ok, set: { A: ix[0], B: ix[1] }, g: { A: 0, B: 0 }, st: { A: "gioca", B: "gioca" }, banca: { A: 0, B: 0 },
       sq: chiComincia(), fase: "domanda", scelta: null, esatta: false, aiuto: { A: false, B: false }, nasc: null };
+    S.attesa = s.ok;
   },
   contrario: function () {
     var ix = prendi("contrario", 2), P = pool("contrario"), ok = ix.length === 2;
@@ -601,7 +625,7 @@ var INIZIA = {
   },
   lampo: function () { S.lampo = { fin: false, val: 20, dur: 60, fase: "pronti", q: null, fine: 0, ult: null, cont: { A: 0, B: 0 }, err: [], morte: false }; },
   lampoF: function () { S.lampo = { fin: true, val: 30, dur: 90, fase: "pronti", q: null, fine: 0, ult: null, cont: { A: 0, B: 0 }, err: [], morte: false }; },
-  filo: function () { var ix = prendi("filo", 1); S.filo = { fi: ix.length ? ix[0] : null, c: 0, riv: false, fase: "coppie", ass: {}, err: [], vinta: null }; if (ix.length) apriSegFilo(); },
+  filo: function () { var ix = prendi("filo", 1); S.filo = { fi: ix.length ? ix[0] : null, c: 0, riv: false, fase: "coppie", ass: {}, err: [], vinta: null }; S.attesa = ix.length > 0; },
   tutto: function () {
     var ix = prendi("tutto", 1);
     S.tutto = { qi: ix.length ? ix[0] : null, fase: "punta", punt: { A: 0, B: 0 }, giu: { A: null, B: null } };
@@ -615,6 +639,8 @@ function vChi() {
   var s = S.chi, P = pool("chi");
   if (!s || s.i >= s.lst.length) return fineManche(s && s.lst.length ? "Personaggi finiti!" : "Non ci sono altri personaggi per questa serata.", rimaste("chi") ? btn("chiAltri", null, "+2 personaggi") : "");
   var c = P[s.lst[s.i]], fatto = !!s.esito, val = VAL_CHI[s.ind];
+  if (S.attesa) return vAttesa('<span class="pill">Personaggio ' + (s.i + 1) + " di " + s.lst.length + "</span>" + livPill(c.livello), "Chi sono?",
+    "Personaggio " + (s.i + 1) + ": capisquadra, pronti a prenotarvi!", sol(esc(c.nome)));
   var ind = c.indizi.slice(0, s.ind + 1).map(function (x, j) {
     return '<li class="' + (j === s.ind && !fatto ? "nuovo" : "") + '"><span class="n">' + (j + 1) + '</span><span class="t">' + esc(x.t) + "</span>" + (fatto || mostra() ? rif(x.rif) : "") + "</li>";
   }).join("");
@@ -637,8 +663,8 @@ AZ.chiKo = function () {
   else { s.err.push(q); if (s.err.length < 2) apriBuzz([q]); else { s.esito = "nessuno"; chiudiBuzz(); } }
 };
 AZ.chiInd = function () { var s = S.chi; fermaTimer(); if (s.ind < 4) { s.ind++; s.err = []; apriBuzz([]); suono("tic"); } else { s.esito = "nessuno"; chiudiBuzz(); } };
-AZ.chiNext = function () { var s = S.chi; s.i++; s.ind = 0; s.esito = null; s.punti = 0; s.err = []; fermaTimer(); if (s.i < s.lst.length) apriBuzz([]); else chiudiBuzz(); };
-AZ.chiAltri = function () { var s = S.chi; s.lst = s.lst.concat(prendi("chi", 2)); s.ind = 0; s.esito = null; s.err = []; if (s.i < s.lst.length) apriBuzz([]); };
+AZ.chiNext = function () { var s = S.chi; s.i++; s.ind = 0; s.esito = null; s.punti = 0; s.err = []; fermaTimer(); chiudiBuzz(); S.attesa = s.i < s.lst.length; };
+AZ.chiAltri = function () { var s = S.chi; s.lst = s.lst.concat(prendi("chi", 2)); s.ind = 0; s.esito = null; s.err = []; chiudiBuzz(); S.attesa = s.i < s.lst.length; };
 
 /* ---------- 2. RUOTA ---------- */
 function descSett(t) {
@@ -658,7 +684,11 @@ function vRuota() {
     cc = btn("gira", null, "🎡 Gira la ruota", "pri");
   } else if (s.fase === "giro") info = '<h2 class="invito">La ruota gira…</h2>';
   else if (s.fase === "passa") { info = '<h2 class="invito">PASSA! Il turno va a ' + nomeC(altra(s.turno)) + "</h2>"; cc = btn("passaOk", null, "OK, gira l’altra squadra", "pri"); }
-  else {
+  else if (S.attesa && s.fase === "domanda") {
+    info = '<div class="mhead"><span class="pill">Domanda ' + (s.i + 1) + " di " + s.lst.length + "</span>" + livPill(q.livello) + '<span class="pill oro">' + descSett(t) + "</span></div>" +
+      '<h1 class="domanda">⏸ Pronti?</h1><p class="lead">Risponde ' + nomeC(s.turno) + "</p>" + sol(esc(q.domanda) + "<br><b>" + esc(q.risposta) + "</b>");
+    cc = btn("mostra", null, "▶ Mostra la domanda", "pri big");
+  } else {
     info = '<div class="mhead"><span class="pill">Domanda ' + (s.i + 1) + " di " + s.lst.length + '</span><span class="pill">' + esc(q.tipo) + "</span>" + livPill(q.livello) + '<span class="pill oro">' + descSett(t) + "</span></div>" +
       '<h1 class="domanda">' + esc(q.domanda) + "</h1>";
     if (s.fase === "domanda") { info += '<p class="lead">Risponde ' + nomeC(s.turno) + "</p>"; cc = btn("ruotaOk", null, "✔ Esatta", "ok") + btn("ruotaKo", null, "✗ Sbagliata", "ko") + btn("timer", 20, "⏱ 20 s"); }
@@ -711,6 +741,7 @@ function chiudiGiro() {
   var s = S.ruota, g = s.giro;
   S.ang = g.a % (2 * Math.PI); s.settore = g.k; s.giro = null;
   s.fase = SETTORI[g.k].tipo === "passa" ? "passa" : "domanda"; suono("tic");
+  if (s.fase === "domanda") S.attesa = true;
 }
 AZ.passaOk = function () { var s = S.ruota; s.turno = altra(s.turno); s.fase = "gira"; s.settore = null; };
 AZ.ruotaOk = function () {
@@ -745,6 +776,11 @@ function vScala() {
   if (s.fase === "fine") return fineManche("Scala finita! " + nomeC("A") + " incassa " + s.banca.A + " · " + nomeC("B") + " incassa " + s.banca.B);
   var q = s.sq, g = s.g[q], d = P[s.set[q]].domande[g];
   var riv = s.fase === "rivelata", ord = SB.mescolaFisso([0, 1, 2], d.d);
+  if (S.attesa && s.fase === "domanda") return '<main class="scala"><div><div class="mhead"><span class="pill sq' + q + '">' + nome(q) + '</span><span class="pill oro">Gradino ' + (g + 1) + " · " + VAL_SCALA[g] + " punti</span></div>" +
+    '<h1 class="domanda">⏸ Tocca a ' + nomeC(q) + ": pronti?</h1>" + sol(esc(d.d) + "<br><b>" + esc(d.opzioni[d.giusta]) + "</b>") + ctrl(btn("mostra", null, "▶ Mostra la domanda", "pri big")) +
+    '</div><div class="due-scale">' + colonna("A") + colonna("B") + "</div></main>";
+  /* sul telecomando: un pulsante per ogni risposta, da premere quando la squadra sceglie */
+  if (!riv) soloTel(ord.map(function (o, n) { return s.nasc === o ? "" : btn("scalaRisp", o, "ABC"[n] + ") " + esc(d.opzioni[o]) + (o === d.giusta ? " ✔" : "")); }).join(""));
   var opz = ord.map(function (o, n) {
     var c = "opz";
     if (s.nasc === o) c += " nascosta";
@@ -775,7 +811,7 @@ function scalaPassa() {
   var s = S.scala, o = altra(s.sq);
   if (s.st[o] === "gioca") s.sq = o;
   else if (s.st[s.sq] !== "gioca") { s.fase = "fine"; return; }
-  s.fase = "domanda"; s.scelta = null; s.esatta = false; s.nasc = null; fermaTimer();
+  s.fase = "domanda"; s.scelta = null; s.esatta = false; s.nasc = null; fermaTimer(); S.attesa = true;
 }
 AZ.scalaRisp = function (x) {
   var s = S.scala, q = s.sq, d = pool("scala")[s.set[q]].domande[s.g[q]];
@@ -883,6 +919,8 @@ function vFilo() {
   var s = S.filo, f = s && s.fi != null ? pool("filo")[s.fi] : null;
   if (!f) return fineManche("Non ci sono altre finali “Filo d’Oro” per questa serata.");
   var giuste = f.coppie.map(function (c) { return c.giusta; });
+  if (S.attesa) return vAttesa('<span class="pill oro">' + (s.fase === "coppie" ? "Coppia " + (s.c + 1) + " di 5" : "Parola misteriosa") + "</span>",
+    s.fase === "coppie" ? "Prossima coppia di parole" : "Ora la parola misteriosa!", "", '<div class="chips">' + giuste.slice(0, s.fase === "coppie" ? s.c : 5).map(function (w) { return '<span class="chip">' + esc(w) + "</span>"; }).join("") + "</div>");
   if (s.fase === "coppie") {
     var c = f.coppie[s.c], ord = SB.mescolaFisso([c.giusta, c.altra], f.parola + s.c);
     var raccolti = giuste.slice(0, s.c).map(function (w) { return '<span class="chip">' + esc(w) + "</span>"; }).join("");
@@ -915,8 +953,9 @@ AZ.filoRiv = function () {
 AZ.filoPt = function (q) { var s = S.filo, k = s.c + q; if (!s.ass[k]) { s.ass[k] = 1; dai(q, 20, "Filo d’Oro"); suono("ok"); } };
 AZ.filoNext = function () {
   var s = S.filo; fermaTimer();
-  if (s.c < 4) { s.c++; s.riv = false; apriSegFilo(); }
-  else { s.fase = "parola"; S.seg = null; s.err = []; apriBuzz([]); }
+  if (s.c < 4) { s.c++; s.riv = false; S.seg = null; }
+  else { s.fase = "parola"; S.seg = null; s.err = []; }
+  S.attesa = true;
 };
 AZ.filoOk = function () { var s = S.filo, q = S.buzz.primo; if (!q) return; dai(q, 100, "Filo d’Oro"); s.vinta = q; s.fase = "rivelata"; chiudiBuzz(); fermaTimer(); suono("fine"); };
 AZ.filoKo = function () { var s = S.filo, q = S.buzz.primo; if (!q) return; suono("ko"); s.err.push(q); if (s.err.length < 2) apriBuzz([q]); else { s.fase = "rivelata"; chiudiBuzz(); } };
@@ -944,7 +983,7 @@ function vTutto() {
       return '<div class="riga" style="justify-content:center">' + nomeC(q) + " &nbsp;" + btn("tuttoGiu", q + ":1", "✔ Giusta", s.giu[q] === true ? "ok" : "") + btn("tuttoGiu", q + ":0", "✗ Sbagliata", s.giu[q] === false ? "ko" : "") + "</div>";
     }).join("");
     return '<main class="centro"><span class="pill oro">Tutto o Niente</span><h1 class="domanda">' + esc(t.d) + '</h1><p class="lead">Scrivete la risposta su un foglio: avete 30 secondi.</p>' +
-      sol(esc(t.r) + " &nbsp; " + rif(t.rif)) + (TV ? "" : btn("timer", 30, "⏱ 30 secondi") + giu) +
+      sol(esc(t.r) + " &nbsp; " + rif(t.rif)) + (TV ? soloTel(btn("timer", 30, "⏱ 30 secondi") + giu) : btn("timer", 30, "⏱ 30 secondi") + giu) +
       ctrl(btn("tuttoRiv", null, "Rivela la risposta", "pri big", s.giu.A == null || s.giu.B == null)) + "</main>";
   }
   var esiti = ["A", "B"].map(function (q) {
@@ -967,7 +1006,7 @@ function suggerisci() {
     case "chi": s = S.chi; if (!s || s.i >= s.lst.length) return null; d = pool("chi")[s.lst[s.i]];
       return { d: "Chi sono? · indizio " + (s.ind + 1) + " di 5", r: esc(d.nome), rif: d.indizi[s.ind].rif };
     case "ruota": s = S.ruota; if (!s || s.i >= s.lst.length) return null; d = pool("ruota")[s.lst[s.i]];
-      return { d: esc(d.domanda), r: esc(d.risposta), rif: d.rif, note: s.fase === "gira" || s.fase === "giro" ? "È la prossima domanda: prima si gira la ruota." : "" };
+      return { d: esc(d.domanda), r: esc(d.risposta), rif: d.rif, note: s.fase === "gira" || s.fase === "giro" ? "È la prossima domanda: prima si gira la ruota." : (s.settore != null ? "Ruota: " + descSett(SETTORI[s.settore]) : "") };
     case "scala": s = S.scala; if (!s || !s.ok || s.fase === "fine") return null; d = pool("scala")[s.set[s.sq]].domande[s.g[s.sq]];
       return { d: esc(d.d), r: esc(d.opzioni[d.giusta]), rif: d.rif, note: "Risponde " + nome(s.sq) };
     case "contrario": s = S.contrario; if (!s || !s.ok || s.fase !== "gioco") return null; d = domContr(s, s.ord[s.k], s.i); if (!d) return null;
@@ -983,12 +1022,33 @@ function suggerisci() {
   }
   return null;
 }
+/* pulsanti della vista attuale, raccolti con RACC; restano solo quelli ammessi dal telecomando */
+function pulsantiTel() {
+  RACC = [];
+  try { (VISTE[S.schermo] || vHome)(); } catch (e) {}
+  var div = document.createElement("div"); div.innerHTML = RACC.join(""); RACC = null;
+  div.querySelectorAll("[data-a]").forEach(function (b) { if (TELECOMANDO.indexOf(b.getAttribute("data-a")) < 0) b.remove(); });
+  div.querySelectorAll("button").forEach(function (b) { b.removeAttribute("style"); });
+  return div.innerHTML;
+}
 function vSugg() {
-  var x = suggerisci();
-  return '<div class="sg"><div class="sg-top"><b>🤫 Suggeritore</b><span>' + esc(titolo()) + '</span></div><div class="sg-pt">' + nomeC("A") + " " + S.punti.A + " · " + nomeC("B") + " " + S.punti.B + "</div>" +
-    (!RETE.online ? '<p class="lead">Questa pagina funziona solo con il gioco avviato da AVVIA BIBLE BUZZ.</p>' :
-      x ? (x.d ? '<div class="sg-d">' + x.d + "</div>" : "") + '<div class="sg-r">' + x.r + "</div>" + (x.rif ? "<p>" + rif(x.rif) + "</p>" : "") + (x.note ? '<p class="lead">' + x.note + "</p>" : "")
-        : '<p class="lead">Nessuna domanda in corso.</p>') + "</div>";
+  if (!RETE.online) return '<div class="sg"><div class="sg-top"><b>🎮 Telecomando</b></div><p class="lead">Questa pagina funziona solo con il gioco avviato da AVVIA BIBLE BUZZ.</p></div>';
+  var x = suggerisci(), t = turnoOra(), b = S.buzz;
+  var pt = ["A", "B"].map(function (q) {
+    return '<div class="tel-sq sq' + q + (t === q ? " turno" : "") + '"><b>' + nome(q) + "</b><span>" + S.punti[q] + "</span>" +
+      '<button class="mini" data-a="pt" data-x="' + q + ':-10">−10</button><button class="mini" data-a="pt" data-x="' + q + ':10">+10</button></div>';
+  }).join("");
+  var turno = b.primo ? '<div class="tel-turno sq' + b.primo + '">🔔 Risponde ' + nome(b.primo) + "</div>" :
+    (t ? '<div class="tel-turno sq' + t + '">Tocca a ' + nome(t) + "</div>" : "");
+  var buzz = b.aperto && !b.primo ? '<div class="tel-buzz">🔔 Prenotazione aperta' + (b.escluse.length === 1 ? " (solo " + nome(altra(b.escluse[0])) + ")" : "") + '<div class="tel-btn due">' +
+    ["A", "B"].map(function (q) { return b.escluse.indexOf(q) >= 0 ? "" : '<button class="b' + q + '" data-a="pren" data-x="' + q + '">Ha premuto ' + nome(q) + "</button>"; }).join("") + "</div></div>" : "";
+  var att = S.attesa ? '<div class="tel-attesa">⏸ I partecipanti <b>non vedono</b> ancora la domanda</div>' : "";
+  var tim = S.timer.fine && S.timer.fine > ora() ? '<div class="tel-timer">⏱ <b data-cd="' + S.timer.fine + '">' + resto(S.timer.fine) + '</b> <button class="mini" data-a="tstop">Stop</button></div>' : "";
+  var dom = x ? (x.d ? '<div class="sg-d">' + x.d + "</div>" : "") + '<div class="sg-r">' + x.r + "</div>" + (x.rif ? "<p>" + rif(x.rif) + "</p>" : "") + (x.note ? '<p class="lead">' + x.note + "</p>" : "") : "";
+  return '<div class="sg"><div class="sg-top"><b>🎮 Telecomando</b><span>' + esc(titolo() || "Menu") + "</span></div>" +
+    '<div class="tel-pt">' + pt + "</div>" + turno + att + tim + buzz + dom +
+    '<div class="tel-btn">' + pulsantiTel() + "</div>" +
+    '<div class="tel-pie"><button class="mini" data-a="annulla">↶ Annulla ultimo punteggio</button></div></div>';
 }
 
 /* ---------- VINCITORE ---------- */
@@ -1004,8 +1064,19 @@ AZ.menu = function () { if (["home", "spiega", "sceltaFinale", "vincitore"].inde
 AZ.riprendi = function () { if (S.inCorso) { S.schermo = S.inCorso; S.inCorso = null; } };
 AZ.avvia = function (x) { avviaPasso(+x); };
 AZ.via = function () {
-  var k = S.spiega; INIZIA[k](); S.schermo = SCHERMO_DI[k] || k; suono("tic");
+  var k = S.spiega; S.attesa = false; INIZIA[k](); S.schermo = SCHERMO_DI[k] || k; suono("tic");
 };
+/* "Mostra la domanda": toglie l'attesa e solo ora apre i pulsanti delle squadre (o le scelte sul telefono) */
+var DOPO_START = { chi: function () { apriBuzz([]); }, filo: function () { if (S.filo.fase === "coppie") apriSegFilo(); else apriBuzz([]); } };
+AZ.mostra = function () {
+  if (!S.attesa) return;
+  S.attesa = false; var f = DOPO_START[S.schermo]; if (f) f(); suono("tic");
+};
+/* schermata d'attesa: i partecipanti vedono solo "pronti?"; la risposta (sol) solo il conduttore, se le risposte sono visibili */
+function vAttesa(pills, tit, sotto, extra) {
+  return '<main class="centro"><div class="mhead" style="justify-content:center">' + pills + '</div><div class="sp-ico">⏸</div><h1 class="domanda">' + tit + "</h1>" +
+    (sotto ? '<p class="invito">' + sotto + "</p>" : "") + (extra || "") + ctrl(btn("mostra", null, "▶ Mostra la domanda", "pri big")) + "</main>";
+}
 AZ.prossima = function () { completaPasso(); var j = prossimo(); chiudiBuzz(); S.seg = null; if (j < 0) { S.schermo = "vincitore"; S.passo = -1; } else avviaPasso(j); };
 AZ.aVincitore = function () { completaPasso(); chiudiBuzz(); S.seg = null; fermaTimer(); S.inCorso = null; S.schermo = "vincitore"; suono("fine"); };
 AZ.sorpresa = function () {
@@ -1016,7 +1087,7 @@ AZ.sorpresa = function () {
   if (S.passo >= dove) S.passo++;
   avviaPasso(dove);
 };
-AZ.spareggio = function () { INIZIA.lampo(); S.lampo.morte = true; S.lampo.fin = true; S.lampo.val = 10; S.schermo = "lampo"; S.inCorso = null; };
+AZ.spareggio = function () { S.attesa = false; INIZIA.lampo(); S.lampo.morte = true; S.lampo.fin = true; S.lampo.val = 10; S.schermo = "lampo"; S.inCorso = null; };
 AZ.sceltaFin = function (k) { scegliFinale(k); };
 AZ.sorteFin = function () { scegliFinale(FINALI[Math.floor(Math.random() * FINALI.length)]); };
 AZ.su = function (x) { var i = +x, L = S.scaletta; if (i > 0) { var t = L[i - 1]; L[i - 1] = L[i]; L[i] = t; if (S.passo === i) S.passo--; else if (S.passo === i - 1) S.passo++; } };
@@ -1039,7 +1110,7 @@ AZ.tstop = function () { fermaTimer(); };
 AZ.azzera = function () { if (confirm("Azzerare i punteggi delle due squadre?")) { S.punti = { A: 0, B: 0 }; S.log = []; } };
 function azzeraSerata() {
   var n = nuovoStato();
-  ["usate", "chi", "ruota", "scala", "contrario", "lampo", "filo", "tutto", "seg", "sceglie", "inCorso"].forEach(function (k) { S[k] = n[k]; });
+  ["usate", "attesa", "chi", "ruota", "scala", "contrario", "lampo", "filo", "tutto", "seg", "sceglie", "inCorso"].forEach(function (k) { S[k] = n[k]; });
   S.scaletta.forEach(function (v) { v.fatto = false; delete v.scelta; });
   S.passo = -1; S.schermo = "home"; S.punti = { A: 0, B: 0 }; S.log = []; chiudiBuzz(); fermaTimer();
 }
@@ -1058,12 +1129,33 @@ var CMD = {
     else { var v = Math.round(+c.valore); if (isNaN(v)) return; g.ris[c.sq] = Math.max(0, Math.min(g.max[c.sq], v)); }
     suono("tic"); return true;
   },
-  finale: function (c) { if (S.schermo === "sceltaFinale" && (!S.sceglie || S.sceglie === c.sq) && FINALI.indexOf(c.valore) >= 0) { scegliFinale(c.valore); return true; } }
+  finale: function (c) { if (S.schermo === "sceltaFinale" && (!S.sceglie || S.sceglie === c.sq) && FINALI.indexOf(c.valore) >= 0) { scegliFinale(c.valore); return true; } },
+  /* telecomando del presentatore: esegue un pulsante, ma solo se è di conduzione (lista bianca)
+     e solo se il telefono vedeva lo stato attuale (v = S._t): così un doppio tocco non conta due volte */
+  az: function (c) {
+    if (TELECOMANDO.indexOf(c.a) < 0 || !AZ[c.a]) return;
+    if (c.v !== S._t) return;
+    AZ[c.a](c.x == null ? null : String(c.x)); return true;
+  }
 };
+var TELECOMANDO = ["mostra", "chiOk", "chiKo", "chiInd", "chiNext", "chiAltri", "gira", "passaOk", "ruotaOk", "ruotaKo", "rubaOk", "rubaKo", "ruotaNext", "ruotaAltri",
+  "scalaRisp", "aiuto", "sali", "fermati", "scalaAvanti", "conStart", "conOk", "conKo", "conPass", "conDopo", "lampoVia", "lampoOk", "lampoKo", "lampoSalta",
+  "filoRiv", "filoPt", "filoNext", "filoOk", "filoKo", "filoRivela", "tuttoDom", "tuttoGiu", "tuttoRiv",
+  "via", "avvia", "riprendi", "prossima", "aVincitore", "sorpresa", "spareggio", "sceltaFin", "sorteFin", "pren", "pt", "annulla", "timer", "tstop"];
 
 document.addEventListener("click", function (e) {
   var b = e.target.closest("[data-a]");
-  if (!b || TV || b.disabled) return;
+  if (!b || b.disabled) return;
+  if (SUGG) { /* telecomando: il comando va al Surface, che lo esegue e rimanda lo stato */
+    if (!RETE.online) return;
+    var a = b.getAttribute("data-a"), x = b.getAttribute("data-x");
+    document.querySelectorAll(".tel-btn button").forEach(function (p) { p.disabled = true; });
+    b.classList.add("inviato");
+    RETE.post("/api/cmd", { tipo: "az", a: a, x: x, v: S._t });
+    clearTimeout(telT); telT = setTimeout(render, 2500); /* se lo stato non cambia, riattiva i pulsanti */
+    return;
+  }
+  if (TV) return;
   var f = AZ[b.getAttribute("data-a")];
   if (f) { f(b.getAttribute("data-x"), b); save(); }
 });
@@ -1084,7 +1176,7 @@ document.addEventListener("change", function (e) {
 /* ---------- disegno e orologio ---------- */
 var VISTE = { home: vHome, spiega: vSpiega, sceltaFinale: vSceltaFinale, chi: vChi, ruota: vRuota, scala: vScala, contrario: vContrario, lampo: vLampo, filo: vFilo, tutto: vTutto, vincitore: vVinc };
 function render() {
-  document.body.classList.toggle("tv", (TV && !SUGG) || !!S.palco);
+  document.body.classList.toggle("tv", !SUGG && (TV || !!S.palco));
   if (SUGG) { document.getElementById("app").innerHTML = vSugg(); return; }
   var v = VISTE[S.schermo] || vHome;
   var a = document.activeElement, foc = a && a.getAttribute && a.getAttribute("data-c");

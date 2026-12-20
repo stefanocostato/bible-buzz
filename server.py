@@ -232,15 +232,15 @@ def main():
     print(riga)
     print("  BIBLE BUZZ è acceso. NON chiudere questa finestra.")
     print(riga)
-    print("  Su questo PC")
-    print("    Conduttore:  http://localhost:%d/" % PORTA)
-    print("    TV:          http://localhost:%d/tv" % PORTA)
+    print("  Su questo PC (schermo del gioco)")
+    print("    Gioco:  http://localhost:%d/" % PORTA)
+    print("    TV:     http://localhost:%d/tv" % PORTA)
     if ips:
-        print("\n  Da tablet e telefoni (stessa rete Wi-Fi)")
+        print("\n  Sui telefoni (stessa rete Wi-Fi)")
         for ip in ips:
-            print("    Conduttore:  http://%s:%d/" % (ip, PORTA))
-            print("    Capisquadra: http://%s:%d/b" % (ip, PORTA))
-            print("    Risposte sul telefono del conduttore: http://%s:%d/r" % (ip, PORTA))
+            print("    Telefono del PRESENTATORE: http://%s:%d/r" % (ip, PORTA))
+            print("    Telefoni dei CAPISQUADRA:  http://%s:%d/b" % (ip, PORTA))
+            print("    TV o altro schermo:        http://%s:%d/tv" % (ip, PORTA))
     else:
         print("\n  Attenzione: non trovo la rete Wi-Fi. I telefoni non potranno collegarsi.")
     print("\n  Se Windows chiede il permesso del firewall, consenti l'accesso")

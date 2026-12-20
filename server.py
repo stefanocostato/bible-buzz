@@ -207,8 +207,8 @@ class Gestore(SimpleHTTPRequestHandler):
                 invia("buzz", copia)
             return self.json({"vinto": vinto, "buzz": copia})
 
-        if percorso == "/api/cmd":  # GIRA, risposta segreta, puntata, scelta finale
-            if d.get("sq") in ("A", "B"):
+        if percorso == "/api/cmd":  # GIRA, risposta segreta, puntata, scelta finale, telecomando del presentatore
+            if d.get("sq") in ("A", "B") or (d.get("tipo") == "az" and isinstance(d.get("a"), str)):
                 d["t"] = ora_ms()
                 invia("cmd", d)
                 return self.json({"ok": True})

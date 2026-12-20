@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "bible-buzz",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["server.py", "8765"],
+      "port": 8765
+    },
+    {
+      "name": "bible-buzz-prova",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["server.py", "8767"],
+      "port": 8767
+    }
+  ]
+}

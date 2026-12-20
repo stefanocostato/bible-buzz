@@ -1,0 +1,13 @@
+# File che NON vanno su GitHub
+
+# Impostazioni personali di Claude Code su questo PC
+.claude/settings.local.json
+
+# File temporanei di Python
+__pycache__/
+*.pyc
+
+# File di sistema di Windows
+Thumbs.db
+desktop.ini
+~$*

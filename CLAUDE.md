@@ -1,0 +1,50 @@
+# Bible Buzz: istruzioni per Claude
+
+Gioco a squadre per serate tra giovani (14–30 anni, 2 squadre da 4–10 persone, 60–75 min) su personaggi e versetti biblici. L'utente scrive in italiano: rispondi in italiano, in modo semplice (non è un programmatore).
+
+## Tenere aggiornato questo file (compito di Claude)
+- Quando si prende una decisione importante (nuova manche, cambio di regole, scelta tecnica, nuovo strumento, nuovo passo completato), **aggiorna tu questo file** senza aspettare che l'utente lo chieda. Alla fine dillo in una riga: "Ho aggiornato CLAUDE.md".
+- Tieni sempre aggiornata la sezione "Dove siamo", con data, cosa è fatto, cosa è provato e cosa no, e qual è il prossimo passo.
+- Quando la chat diventa lunga, oppure quando si chiude un blocco di lavoro, **ricorda all'utente** di aprire una chat nuova sulla cartella `GIOCHI BIBLICI`, dopo aver aggiornato questo file. Suggerisci anche la frase da incollare per ripartire.
+
+## Consigliare il modello (compito di Claude)
+- All'inizio di ogni attività (o quando l'attività cambia tipo) **consiglia all'utente quale modello usare** con `/model`, in una riga, spiegando perché. Se il modello in uso va già bene, non dire nulla. L'utente cambia modello da solo: Claude non può farlo.
+- **Sonnet 5.5** (`claude-sonnet-5-5`): lavori semplici e ripetitivi: preparare cartelle e GitHub, guide passo passo, modifiche piccole a testi, regole o stili, aggiornare CLAUDE.md, scrivere nuove domande da verificare con subagent.
+- **Opus 5.5** (`claude-opus-5-5`): lavori delicati: programmare cose nuove o complesse (versione online con Firebase, arbitro del primo che preme, rete e tempo reale), cercare la causa di un errore difficile, progettare nuove manche, rivedere il codice prima di una serata vera.
+- In dubbio, consiglia Opus per il codice del gioco e Sonnet per tutto il resto.
+
+## Regole sui contenuti (vincolanti)
+- **Uniche fonti: jw.org e wol.jw.org**, Bibbia *Traduzione del Nuovo Mondo* revisione 2017 (italiano). Nomi propri con la grafia TNM.
+- Ogni domanda nuova va **verificata aprendo il capitolo su wol.jw.org** (URL: `https://wol.jw.org/it/wol/b/r6/lp-i/nwtsty/{libro}/{capitolo}`). Di solito lo si fa con subagent in background mentre si programma.
+- Le card stampate non servono più: tutto avviene a schermo. `card-stampabili.html` resta solo come riserva; non investirci tempo.
+
+## Come si gioca (architettura)
+- `server.py` (solo stdlib Python): server per la rete Wi-Fi locale. Fa da arbitro di chi preme per primo e inoltra gli eventi con SSE (`/api/eventi?ruolo=cond|tv|cap`). Endpoint POST: `/api/stato`, `/api/buzz`, `/api/premi`, `/api/cmd`. Scorciatoie: `/b` per il pulsante, `/tv`, `/r` per il suggeritore.
+- `index.html`: app del conduttore. Con `?tv=1` diventa la vista TV, senza risposte; con `?sugg=1` diventa il suggeritore, cioè le risposte sul telefono del conduttore.
+  - Lo stato `S` è salvato in localStorage (`bibleBuzz.v2`). Il disegno è una `render()` pura; le azioni sono in `AZ` (`data-a`/`data-x`); i comandi dai telefoni sono in `CMD`.
+  - Orologio condiviso: `RETE.ora()`, allineato al server.
+- `buzzer.html`: pulsante dei capisquadra. Mostra anche GIRA, la scelta segreta, la puntata e la scelta della finale.
+- `js/rete.js`: il trasporto, che oggi è il server locale. Senza server il gioco funziona lo stesso, con la prenotazione manuale.
+- `js/comune.js`: link a wol.jw.org, `perSerata`, `mescolaFisso`.
+- `dati/domande.js`: archivio domande `window.GIOCO`, con le sezioni chiSono, ruota, scala, contrario, lampo, tuttoONiente, finale (Filo d'Oro). `serata`: 1, 2 oppure "R" (riserva).
+- `python/`: Python 3.15.3 embeddable ufficiale, per il Surface senza installazioni. `AVVIA BIBLE BUZZ.bat` lo usa se presente.
+- Manche: Chi sono? (a pulsante), Ruota (GIRA dal telefono), Scala (a turni alterni), Al Contrario (45 s), Lampo (intermezzo, +20). Finali: Filo d'Oro, Tutto o Niente, Lampo Finale; la sceglie la squadra in svantaggio. Scaletta modificabile con 🎲 sorteggio; schermata di spiegazione prima di ogni manche; 🎭 modalità palco quando lo schermo del conduttore è quello che vedono tutti.
+
+## Test
+- `.claude/launch.json` → `python server.py 8765`, poi http://localhost:8765.
+- I telefoni si simulano dalla console con `fetch('/api/premi',{method:'POST',body:JSON.stringify({sq:'A',id:<S.buzz.id>})})` e `/api/cmd`.
+- Dopo i test cancella `localStorage['bibleBuzz.v2']`.
+
+## GitHub (sincronizzazione tra PC in VPN e Surface)
+- La cartella è un repository git (ramo `main`), gestito dall'utente con **GitHub Desktop**. Su git di questo PC non c'è nome/email: i salvataggi (commit) li fa GitHub Desktop, non Claude, salvo richiesta esplicita.
+- Regola d'uso da ricordare all'utente: **prima di lavorare "Pull/Fetch origin", dopo aver lavorato "Commit" + "Push origin"**, su qualunque dei due computer.
+- `.gitignore` esclude `.claude/settings.local.json`, `__pycache__`, file di sistema. La cartella `python/` (~26 MB) è inclusa apposta, così il Surface funziona subito dopo il clone.
+
+## Dove siamo (20/12/2026)
+- Il passo 1 è fatto e provato nel browser. Non è ancora provato con telefoni veri, né sul Surface con l'hotspot.
+- Cartella preparata per GitHub (`git init`, `.gitignore`, `.gitattributes`, `README.md`). **Da fare dall'utente:** primo commit e "Publish repository" da GitHub Desktop (nome consigliato `bible-buzz`, pubblico perché GitHub Pages gratuito lo richiede), poi clone sul Surface.
+- **Versione PDF (riserva senza tablet), decisa il 20/12/2026:** `pdf/stampa.html?g=<sezione>&s=<serata>[&n=1]` legge `dati/domande.js` e mostra le domande con risposte per il conduttore; Edge headless la trasforma in PDF. Cartella di uscita `PDF GIOCO/` con una cartella per gioco e un PDF per serata (Serata 1, Serata 2, Riserva). L'utente ha approvato la prova: **generati 21 PDF** in `PDF GIOCO/` (regolamento + 1 Chi sono, 2 Ruota, 3 Scala, 4 Al contrario, 5 Lampo, 6 Finali). Per rigenerarli dopo aver cambiato `dati/domande.js`: doppio clic su `GENERA PDF.bat` (usa `GENERA PDF.ps1`, Edge headless, salta le serate senza domande: Al Contrario non ha la Riserva). Non ancora stampati né provati in una serata vera. I PDF non vanno letti con Read (permesso negato in auto mode). `.claude/launch.json` ha anche `bible-buzz-prova` (porta 8767) perché la 8765 può essere occupata da un'altra chat.
+- **Da progettare dopo la prova:** livelli di difficoltà per tutti i giochi (oggi li hanno solo Ruota e Scala): non tutte le domande devono essere semplici. Decidere come inserirli in Chi sono, Al Contrario, Lampo, Tutto o Niente.
+- **Prossimo:** la versione online, da usare quando c'è internet. Pagine su GitHub Pages; tempo reale con Firebase Realtime Database via REST + EventSource, senza SDK. L'arbitro del primo che preme usa ETag/if-match; ogni serata ha un codice stanza. Si aggiunge in `js/rete.js` come secondo trasporto; il server locale resta come riserva senza internet. L'utente deve creare gli account GitHub e Firebase.
+- **Passo 2, dopo la prova con i ragazzi:** nuove manche "Metti in ordine", "Mimo biblico", "Dove siamo?", "Vero o Falso lampo".
+- L'utente lavora su un PC remoto via VPN e userà il gioco sul Surface: il progetto deve poter essere modificato anche dal Surface (vedi la proposta di repository GitHub).

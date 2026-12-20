@@ -1,0 +1,16 @@
+{
+  "rules": {
+    "stanze": {
+      "$stanza": {
+        "giu": { ".read": true, ".write": true },
+        "su": { ".read": true, ".write": true },
+        "presenze": { ".read": true, ".write": true },
+        "ora": { ".read": true, ".write": true },
+        "$altro": {
+          ".read": "$altro.beginsWith('priv_')",
+          ".write": "$altro.beginsWith('priv_')"
+        }
+      }
+    }
+  }
+}

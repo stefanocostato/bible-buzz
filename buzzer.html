@@ -35,6 +35,12 @@ h1{margin:0;font-size:1.6rem}
 .opz{display:grid;gap:1rem;width:100%;max-width:460px}
 .opz button{font-size:1.7rem;padding:1em;background:var(--pan);border:3px solid var(--c)}
 .opz button.sel{background:var(--c);color:#fff}
+.opz.lett{gap:.7rem}
+.opz.lett button{font-size:1.45rem;padding:.75em .8em;display:flex;align-items:center;gap:.6em;text-align:left}
+.opz button:disabled{opacity:.45}
+.opz button.sel:disabled{opacity:1}
+.let{flex:none;width:1.8em;height:1.8em;border-radius:50%;background:var(--oro);color:#222;display:grid;place-items:center;font-size:.8em}
+.cd{font-size:1.6rem;font-weight:900;color:var(--oro)}
 .num{display:flex;align-items:center;gap:.6rem;justify-content:center}
 .num button{font-size:1.6rem;width:3em}
 .num input{font:inherit;font-size:2.2rem;font-weight:900;width:5em;text-align:center;border-radius:14px;border:2px solid var(--c);background:#0c1640;color:#fff;padding:.3em}
@@ -66,6 +72,9 @@ function nome(q) { return pub && pub.nomi[q] ? esc(pub.nomi[q]) : NOMI_DEF[q]; }
 function squadre() { return pub && pub.sq ? pub.sq : ["A", "B"]; }
 function puntiTesta() { return pub ? squadre().map(function (q) { return String(pub.nomi[q]).split(" ").pop() + " " + pub.punti[q]; }).join(" · ") : ""; }
 function salvaScelte() { try { localStorage.setItem("bibleBuzz.scelte", JSON.stringify(mieScelte)); } catch (e) {} }
+function resta(fine) { return Math.max(0, Math.ceil((fine - RETE.ora()) / 1000)); }
+/* conto alla rovescia (Indovina il versetto) */
+setInterval(function () { var e = document.querySelector("[data-cd]"); if (e) { var r = String(resta(+e.getAttribute("data-cd"))); if (e.textContent !== r) e.textContent = r; } }, 250);
 function vibra(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
 
 function render() {
@@ -93,10 +102,14 @@ function render() {
   // risposta segreta: scelta tra due parole
   var g = pub && pub.seg;
   if (g && g.tipo === "scelta") {
-    var mia = mieScelte[g.id];
-    M.innerHTML = tit + "<h1>Quale parola è collegata?</h1><div class='opz'>" + g.opzioni.map(function (o) {
-      return "<button data-scelta='" + esc(o) + "' class='" + (mia === o ? "sel" : "") + "'>" + esc(o) + "</button>";
-    }).join("") + "</div><div class='msg'>" + (g.fatto[sq] ? "✔ Scelta inviata<small>Potete cambiarla finché il conduttore non rivela.</small>" : "") + "</div>";
+    var mia = mieScelte[g.id], chiusa = g.blocca && (g.fatto[sq] || mia != null);
+    var lett = g.opzioni.length > 2;
+    M.innerHTML = tit + "<h1>" + esc(g.titolo || "Quale parola è collegata?") + "</h1>" +
+      (g.fine ? "<div class='cd'>⏱ <b data-cd='" + g.fine + "'>" + resta(g.fine) + "</b></div>" : "") +
+      "<div class='opz" + (lett ? " lett" : "") + "'>" + g.opzioni.map(function (o, n) {
+      return "<button data-scelta='" + esc(o) + "' class='" + (mia === o ? "sel" : "") + "'" + (chiusa ? " disabled" : "") + ">" + (lett ? "<span class='let'>" + "ABCD"[n] + "</span>" : "") + esc(o) + "</button>";
+    }).join("") + "</div><div class='msg'>" + (chiusa ? "✔ Risposta inviata" + (mia ? ": " + esc(mia) : "") + "<small>Aspettate la risposta giusta sullo schermo.</small>" :
+      (g.fatto[sq] ? "✔ Scelta inviata<small>Potete cambiarla finché il conduttore non rivela.</small>" : (g.blocca ? "<small>Attenti: la prima scelta è quella che conta!</small>" : ""))) + "</div>";
     return;
   }
   // puntata segreta
@@ -145,7 +158,9 @@ document.addEventListener("click", function (e) {
   if (t.getAttribute("data-gira")) { vibra(80); t.disabled = true; RETE.post("/api/cmd", { sq: sq, tipo: "gira" }); return; }
   if (t.getAttribute("data-fin")) { if (confirm("Confermi questa finale?")) RETE.post("/api/cmd", { sq: sq, tipo: "finale", valore: t.getAttribute("data-fin") }); return; }
   var g = pub && pub.seg;
-  if (t.hasAttribute("data-scelta") && g) { var v = t.getAttribute("data-scelta"); mieScelte[g.id] = v; salvaScelte(); vibra(40); RETE.post("/api/cmd", { sq: sq, tipo: "seg", id: g.id, valore: v }); render(); return; }
+  if (t.hasAttribute("data-scelta") && g) {
+    if (g.blocca && (mieScelte[g.id] != null || g.fatto[sq])) return;
+    var v = t.getAttribute("data-scelta"); mieScelte[g.id] = v; salvaScelte(); vibra(40); RETE.post("/api/cmd", { sq: sq, tipo: "seg", id: g.id, valore: v }); render(); return; }
   if (t.getAttribute("data-piu") && g) {
     var inp = document.getElementById("pv"), n = Math.max(0, Math.min(g.max[sq], (+inp.value || 0) + (+t.getAttribute("data-piu"))));
     inp.value = n; mieScelte[g.id] = n; salvaScelte(); return;

@@ -160,6 +160,13 @@ main{padding:1.4rem clamp(.8rem,3vw,2.5rem) 3rem;max-width:1200px;margin:0 auto}
 .opz.giusta{background:var(--ok);color:#06210f;border-color:#bff5d4}
 .opz.sbagliata{background:var(--ko);border-color:#ffc3c9}
 .opz.hint{border-color:var(--oro);border-style:dashed}
+.opz.spenta{opacity:.35}
+/* indovina il versetto */
+.vtesto{margin:.4em 0 1em;padding:.7em 1em;border-left:6px solid var(--oro);background:rgba(245,200,76,.08);border-radius:10px;font-size:clamp(1.4rem,3.2vw,2.6rem);line-height:1.3;font-style:italic}
+.vopz{grid-template-columns:1fr 1fr;margin-bottom:1rem}
+@media(max-width:700px){.vopz{grid-template-columns:1fr}}
+.vopz .opz{border-radius:14px;font-weight:700;flex-wrap:wrap}
+.vchi{display:flex;gap:.3em;flex-wrap:wrap;margin-left:auto;font-size:.6em}
 /* contrario / lampo / finali */
 .cont{text-align:center}
 .count{font-size:clamp(3rem,9vw,7rem);font-weight:900;font-variant-numeric:tabular-nums;color:var(--oro);line-height:1}
@@ -254,7 +261,9 @@ var SETTORI = [
   { t: "60", v: 60, c: "#ff7ac6" }, { t: "RUBA", tipo: "ruba", v: 30, c: "#ff7a3a" }
 ];
 var PROFILI = { facile: "🟢 Facile: prima le domande semplici", misto: "🟡 Misto: un po’ di tutto", difficile: "🔴 Difficile: prima le domande difficili" };
-var FONTI = { chi:"chiSono", ruota: "ruota", scala: "scala", contrario: "contrario", lampo: "lampo", filo: "finale", tutto: "tuttoONiente" };
+var FONTI = { chi:"chiSono", ruota: "ruota", scala: "scala", contrario: "contrario", lampo: "lampo", filo: "finale", tutto: "tuttoONiente", versetto: "versetti" };
+/* Indovina il versetto: domande per manche, secondi per rispondere, punti e bonus al più veloce */
+var N_VERS = 6, SEC_VERS = 20, VAL_VERS = 20, BONUS_VERS = 10;
 
 /* ---------- catalogo delle manche, con la loro spiegazione ---------- */
 var CAT = {
@@ -282,6 +291,12 @@ var CAT = {
       "Si può dire «passo» per andare avanti."],
     es: "«Chi costruì l’arca? Noè o Mosè?» → bisogna dire «Mosè!» → +10.",
     punti: "+10 per ogni risposta sbagliata… giusta" },
+  versetto: { n: "Indovina il versetto", ico: "📖", tipo: "manche",
+    righe: ["Sullo schermo compare il testo di un versetto e 4 riferimenti: solo uno è quello giusto.",
+      function () { return RETE.online ? "Tutte le squadre rispondono insieme e in segreto: il caposquadra sceglie sul telefono entro " + SEC_VERS + " secondi. Attenti: la scelta non si può cambiare!" : "Tutte le squadre rispondono insieme: scrivete la lettera su un foglio entro " + SEC_VERS + " secondi."; },
+      "Risposta giusta: +" + VAL_VERS + ". La squadra più veloce tra quelle che indovinano prende anche +" + BONUS_VERS + "!"],
+    es: "«Dio è amore» → A) Giovanni 3:16 · B) 1 Giovanni 4:8 · C) Romani 5:8 · D) Giovanni 15:13 → è la B!",
+    punti: "+" + VAL_VERS + " per la risposta giusta · +" + BONUS_VERS + " alla più veloce" },
   lampo: { n: "Lampo", ico: "⚡", tipo: "lampo",
     righe: ["Intermezzo a sorpresa: 60 secondi di domande secche.",
       "Chi sa la risposta preme il pulsante: risponde solo la squadra più veloce.",
@@ -308,7 +323,7 @@ var CAT = {
     punti: "+30 per ogni risposta esatta" },
   finale: { n: "Finale a scelta", ico: "🏆", tipo: "scelta" }
 };
-var MANCHE = ["chi", "ruota", "scala", "contrario"];
+var MANCHE = ["chi", "ruota", "scala", "contrario", "versetto"];
 var FINALI = ["filo", "tutto", "lampoF"];
 function scalettaBase() { return ["chi", "ruota", "lampo", "scala", "contrario", "lampo", "finale"].map(function (k) { return { k: k, fatto: false }; }); }
 
@@ -330,7 +345,7 @@ function nuovoStato() {
     buzz: { id: 0, aperto: false, escluse: [], primo: null }, seg: null, sceglie: null,
     singolo: false, scalettaSalvata: null, /* modalità "solo un gioco": la scaletta della serata resta da parte */
     attesa: false, /* true = la prossima domanda è pronta ma i partecipanti non la vedono finché il presentatore non preme "Mostra" */
-    chi: null, ruota: null, scala: null, contrario: null, lampo: null, filo: null, tutto: null };
+    chi: null, ruota: null, scala: null, contrario: null, versetto: null, lampo: null, filo: null, tutto: null };
 }
 function carica() {
   var d = nuovoStato();
@@ -373,7 +388,8 @@ function pub() {
   return {
     sq: SQ(), nomi: S.nomi, punti: S.punti, titolo: titolo(),
     gira: S.schermo === "ruota" && S.ruota && S.ruota.fase === "gira" ? S.ruota.turno : null,
-    seg: g && !g.chiuso ? { id: g.id, tipo: g.tipo, opzioni: g.opzioni || null, max: g.max || null, fatto: perSq(function (q) { return g.ris[q] != null; }) } : null,
+    seg: g && !g.chiuso ? { id: g.id, tipo: g.tipo, opzioni: g.opzioni || null, max: g.max || null, fatto: perSq(function (q) { return g.ris[q] != null; }),
+      titolo: g.titolo || null, blocca: !!g.blocca, fine: g.fine || 0 } : null,
     /* "AB" = scelgono tutte; "sorte" = con 3-4 squadre la finale si sorteggia */
     finale: S.schermo === "sceltaFinale" ? (S.nsq > 2 ? "sorte" : (S.sceglie || "AB")) : null,
     finali: FINALI.map(function (k) { return { k: k, n: CAT[k].n, ico: CAT[k].ico, breve: CAT[k].breve }; })
@@ -415,7 +431,7 @@ function pool(k) { return aCaso() ? (G[FONTI[k]] || []) : SB.perSerata(G[FONTI[k
 function chiaveDom(x) {
   if (!x) return "";
   var d = x.domande && x.domande[0];
-  return String(x.nome || x.domanda || x.d || x.parola || (d ? (x.squadra || "") + "|" + d.d : "") || JSON.stringify(x).slice(0, 80));
+  return String(x.nome || x.domanda || x.d || x.parola || x.testo || (d ? (x.squadra || "") + "|" + d.d : "") || JSON.stringify(x).slice(0, 80));
 }
 function storico() { try { return JSON.parse(localStorage.getItem(CHIAVE_ST)) || {}; } catch (e) { return {}; } }
 function giaGiocata(k, x, st) { var l = st[k]; return !!(l && l.indexOf(chiaveDom(x)) >= 0); }
@@ -641,7 +657,7 @@ function vHome() {
   var ser = '<option value="T"' + (aCaso() ? " selected" : "") + ">🎲 A caso da tutto l’archivio</option>" +
     SB.serate(G).map(function (s) { return '<option value="' + s + '"' + (String(s) === String(S.serata) ? " selected" : "") + ">Serata " + s + " (domande fisse)</option>"; }).join("");
   /* archivio: quante voci per gioco e quante mai uscite nelle serate passate */
-  var NOMI_ARC = { chi: "Chi sono", ruota: "Ruota", scala: "Scale", contrario: "Al Contrario", lampo: "Lampo", tutto: "Tutto o Niente", filo: "Filo d’Oro" };
+  var NOMI_ARC = { chi: "Chi sono", ruota: "Ruota", scala: "Scale", contrario: "Al Contrario", versetto: "Indovina il versetto", lampo: "Lampo", tutto: "Tutto o Niente", filo: "Filo d’Oro" };
   var arch = Object.keys(NOMI_ARC).map(function (k) {
     var tot = (G[FONTI[k]] || []).length, nuove = maiGiocate(k);
     return "<li>" + NOMI_ARC[k] + ": <b>" + nuove + "</b> nuove su " + tot + "</li>";
@@ -725,6 +741,7 @@ var INIZIA = {
     S.contrario = { ok: ok, sec: secContr(), set: set, ord: ord,
       od: ok ? perSq(function (q) { return ordinaPerLivello(P[set[q]].domande, []); }) : null, k: 0, fase: "pronti", i: 0, fine: 0, ok_: 0, ultimo: "", tot: perSq(0) };
   },
+  versetto: function () { S.versetto = { lst: prendi("versetto", N_VERS), i: 0, fase: "domanda", fine: 0, scelte: null, t: null, giusti: [], veloce: null, ass: {} }; S.attesa = S.versetto.lst.length > 0; },
   lampo: function () { S.lampo = { fin: false, val: 20, dur: 60, fase: "pronti", q: null, fine: 0, ult: null, cont: perSq(0), err: [], morte: false, pari: null }; },
   lampoF: function () { S.lampo = { fin: true, val: 30, dur: 90, fase: "pronti", q: null, fine: 0, ult: null, cont: perSq(0), err: [], morte: false, pari: null }; },
   filo: function () { var ix = prendi("filo", 1); S.filo = { fi: ix.length ? ix[0] : null, c: 0, riv: false, fase: "coppie", ass: {}, err: [], vinta: null }; S.attesa = ix.length > 0; },
@@ -1002,6 +1019,60 @@ AZ.conKo = function () { if (S.contrario.fase !== "gioco") return; suono("ko"); 
 AZ.conPass = function () { if (S.contrario.fase !== "gioco") return; conAvanti("pass"); };
 AZ.conDopo = function () { var s = S.contrario; if (s.fase !== "fine") return; if (s.k < s.ord.length - 1) { s.k++; s.fase = "pronti"; } else s.fase = "finito"; };
 
+/* ---------- 5. INDOVINA IL VERSETTO (risposte segrete sul telefono) ----------
+   Tutte le squadre rispondono insieme: S.seg con blocca = la prima scelta è definitiva,
+   e t[q] = quando è arrivata (per il bonus alla più veloce tra quelle che indovinano). */
+function opzVers(v) { return SB.mescolaFisso([v.rif].concat(v.altre), v.rif + v.testo.length); }
+function apriSegVers() {
+  var s = S.versetto, v = pool("versetto")[s.lst[s.i]];
+  s.fine = ora() + SEC_VERS * 1000;
+  S.seg = { id: nuovoId(), tipo: "scelta", blocca: true, titolo: "📖 Quale versetto è?", fine: s.fine, opzioni: opzVers(v), ris: perSq(null), t: perSq(null) };
+}
+function versRivela() {
+  var s = S.versetto; if (!s || s.fase !== "domanda") return;
+  var v = pool("versetto")[s.lst[s.i]], g = S.seg && S.seg.tipo === "scelta" ? S.seg : null;
+  s.fase = "rivelata"; s.fine = 0; fermaTimer();
+  s.scelte = g ? g.ris : {}; s.t = g ? g.t : {};
+  s.giusti = SQ().filter(function (q) { return s.scelte[q] === v.rif; });
+  s.veloce = null;
+  s.giusti.forEach(function (q) { if (!s.veloce || s.t[q] < s.t[s.veloce]) s.veloce = q; });
+  s.giusti.forEach(function (q) { s.ass[q] = 1; dai(q, VAL_VERS + (q === s.veloce ? BONUS_VERS : 0), "Indovina il versetto"); });
+  S.seg = null; suono(s.giusti.length ? "ok" : "ko");
+}
+function vVersetto() {
+  var s = S.versetto, P = pool("versetto");
+  if (!s || s.i >= s.lst.length) return fineManche(s && s.lst.length ? "Versetti finiti!" : "Non ci sono altri versetti.", rimaste("versetto") ? btn("versAltri", null, "+2 versetti") : "");
+  var v = P[s.lst[s.i]], riv = s.fase === "rivelata";
+  var pills = '<span class="pill">Versetto ' + (s.i + 1) + " di " + s.lst.length + "</span>" + livPill(v.livello);
+  if (S.attesa) return vAttesa(pills, "📖 Indovina il versetto", "Versetto " + (s.i + 1) + ": capisquadra, pronti a rispondere!", sol("<b>" + esc(v.rif) + "</b><br>" + esc(v.testo)));
+  var opz = (riv || !S.seg ? opzVers(v) : S.seg.opzioni).map(function (o, n) {
+    var c = "opz";
+    if (riv && o === v.rif) c += " giusta";
+    if (!riv && mostra() && o === v.rif) c += " hint";
+    var chi = riv ? SQ().filter(function (q) { return s.scelte[q] === o; }).map(function (q) { return '<span class="pill sq' + q + '">' + nome(q) + (q === s.veloce ? " ⚡" : "") + "</span>"; }).join(" ") : "";
+    if (riv && o !== v.rif && !chi) c += " spenta";
+    return '<div class="' + c + '"><span class="let">' + "ABCD"[n] + "</span><span>" + esc(o) + "</span>" + (chi ? '<span class="vchi">' + chi + "</span>" : "") + "</div>";
+  }).join("");
+  var testa = '<div class="mhead">' + pills + (riv ? "" : '<span class="pill oro">⏱ <b data-cd="' + s.fine + '">' + resto(s.fine) + "</b></span>") + "</div>";
+  var cc, sotto;
+  if (!riv) {
+    sotto = RETE.online ? statoSeg() : '<p class="lead">Scrivete la lettera su un foglio!</p>';
+    cc = btn("versRiv", null, "Rivela la risposta", "pri");
+  } else {
+    var es = s.giusti.length ? s.giusti.map(function (q) { return nomeC(q) + " +" + (VAL_VERS + (q === s.veloce ? BONUS_VERS : 0)) + (q === s.veloce ? " ⚡ la più veloce" : ""); }).join(" · ") : (RETE.online ? "Nessuno ha indovinato" : "");
+    sotto = (es ? '<div class="esito">' + es + "</div>" : "") + "<p>" + rif(v.rif) + "</p>";
+    /* senza telefoni (o se un telefono non ha risposto) il conduttore assegna i punti a mano */
+    cc = SQ().filter(function (q) { return !s.ass[q]; }).map(function (q) { return btn("versPt", q, "+" + VAL_VERS + " a " + nome(q) + " (foglio)", "b" + q); }).join("") +
+      btn("versNext", null, s.i + 1 < s.lst.length ? "Prossimo versetto →" : "Fine manche →", "pri");
+  }
+  return '<main class="vers">' + testa + '<blockquote class="vtesto">' + esc(v.testo) + "</blockquote>" +
+    '<div class="opz-lista vopz">' + opz + "</div>" + sotto + (riv ? "" : sol("<b>" + esc(v.rif) + "</b>")) + ctrl(cc) + "</main>";
+}
+AZ.versRiv = function () { versRivela(); };
+AZ.versPt = function (q) { var s = S.versetto; if (!s || s.fase !== "rivelata" || s.ass[q] || SQ().indexOf(q) < 0) return; s.ass[q] = 1; dai(q, VAL_VERS, "Indovina il versetto"); suono("ok"); };
+AZ.versNext = function () { var s = S.versetto; if (!s || s.fase !== "rivelata") return; s.i++; s.fase = "domanda"; s.scelte = null; s.t = null; s.giusti = []; s.veloce = null; s.ass = {}; S.seg = null; S.attesa = s.i < s.lst.length; };
+AZ.versAltri = function () { var s = S.versetto; s.lst = s.lst.concat(prendi("versetto", 2)); s.fase = "domanda"; s.ass = {}; S.attesa = s.i < s.lst.length; };
+
 /* ---------- LAMPO (intermezzo, Lampo Finale e spareggio) ---------- */
 function vLampo() {
   var s = S.lampo, P = pool("lampo");
@@ -1152,6 +1223,8 @@ function suggerisci() {
       return { d: esc(d.d), r: esc(d.opzioni[d.giusta]), rif: d.rif, note: "Risponde " + nome(s.sq) };
     case "contrario": s = S.contrario; if (!s || !s.ok || s.fase !== "gioco") return null; d = domContr(s, s.ord[s.k], s.i); if (!d) return null;
       return { d: esc(d.d), r: "Da dire: " + esc(d.sbagliata), note: "Quella vera è: " + esc(d.giusta), rif: d.rif };
+    case "versetto": s = S.versetto; if (!s || s.i >= s.lst.length) return null; d = pool("versetto")[s.lst[s.i]];
+      return { d: esc(d.testo), r: esc(d.rif), rif: d.rif, note: S.seg && S.seg.tipo === "scelta" ? "Risposte: " + SQ().map(function (q) { return nome(q) + " " + (S.seg.ris[q] == null ? "…" : esc(S.seg.ris[q])); }).join(" · ") : "" };
     case "lampo": s = S.lampo; if (!s || s.fase !== "gioco" || s.q == null) return null; d = pool("lampo")[s.q];
       return { d: esc(d.d), r: esc(d.r), rif: d.rif };
     case "filo": s = S.filo; d = s && s.fi != null ? pool("filo")[s.fi] : null; if (!d) return null;
@@ -1186,6 +1259,8 @@ function vSugg() {
     SQ().map(function (q) { return b.escluse.indexOf(q) >= 0 ? "" : '<button class="b' + q + '" data-a="pren" data-x="' + q + '">Ha premuto ' + nome(q) + "</button>"; }).join("") + "</div></div>" : "";
   var att = S.attesa ? '<div class="tel-attesa">⏸ I partecipanti <b>non vedono</b> ancora la domanda</div>' : "";
   var tim = S.timer.fine && S.timer.fine > ora() ? '<div class="tel-timer">⏱ <b data-cd="' + S.timer.fine + '">' + resto(S.timer.fine) + '</b> <button class="mini" data-a="tstop">Stop</button></div>' : "";
+  var vs = S.versetto;
+  if (S.schermo === "versetto" && vs && vs.fase === "domanda" && vs.fine > ora()) tim = '<div class="tel-timer">⏱ <b data-cd="' + vs.fine + '">' + resto(vs.fine) + "</b></div>";
   var dom = x ? (x.d ? '<div class="sg-d">' + x.d + "</div>" : "") + '<div class="sg-r">' + x.r + "</div>" + (x.rif ? "<p>" + rif(x.rif) + "</p>" : "") + (x.note ? '<p class="lead">' + x.note + "</p>" : "") : "";
   return '<div class="sg"><div class="sg-top"><b>🎮 Telecomando</b><span>' + esc(titolo() || "Menu") + "</span></div>" +
     '<div class="tel-pt">' + pt + "</div>" + turno + att + tim + buzz + dom +
@@ -1216,7 +1291,7 @@ AZ.via = function () {
   var k = S.spiega; S.attesa = false; INIZIA[k](); S.schermo = SCHERMO_DI[k] || k; suono("tic");
 };
 /* "Mostra la domanda": toglie l'attesa e solo ora apre i pulsanti delle squadre (o le scelte sul telefono) */
-var DOPO_START = { chi: function () { apriBuzz([]); }, filo: function () { if (S.filo.fase === "coppie") apriSegFilo(); else apriBuzz([]); } };
+var DOPO_START = { chi: function () { apriBuzz([]); }, versetto: apriSegVers,filo: function () { if (S.filo.fase === "coppie") apriSegFilo(); else apriBuzz([]); } };
 AZ.mostra = function () {
   if (!S.attesa) return;
   S.attesa = false; var f = DOPO_START[S.schermo]; if (f) f(); suono("tic");
@@ -1276,7 +1351,7 @@ AZ.tstop = function () { fermaTimer(); };
 AZ.azzera = function () { if (confirm("Azzerare i punteggi delle squadre?")) zeraPunti(); };
 function azzeraSerata() {
   var n = nuovoStato();
-  ["usate", "attesa", "chi", "ruota", "scala", "contrario", "lampo", "filo", "tutto", "seg", "sceglie", "inCorso"].forEach(function (k) { S[k] = n[k]; });
+  ["usate", "attesa", "chi", "ruota", "scala", "contrario", "versetto", "lampo", "filo", "tutto", "seg", "sceglie", "inCorso"].forEach(function (k) { S[k] = n[k]; });
   S.scaletta.forEach(function (v) { v.fatto = false; delete v.scelta; });
   S.passo = -1; S.schermo = "home"; zeraPunti(); chiudiBuzz(); fermaTimer();
 }
@@ -1292,9 +1367,17 @@ var CMD = {
   gira: function (c) { if (S.schermo === "ruota" && S.ruota && S.ruota.fase === "gira" && S.ruota.turno === c.sq) { AZ.gira(); return true; } },
   seg: function (c) {
     var g = S.seg; if (!g || g.chiuso || g.id !== c.id) return;
-    if (g.tipo === "scelta") { if (g.opzioni.indexOf(c.valore) < 0) return; g.ris[c.sq] = c.valore; }
+    if (SQ().indexOf(c.sq) < 0) return;
+    if (g.tipo === "scelta") {
+      if (g.opzioni.indexOf(c.valore) < 0) return;
+      if (g.blocca && g.ris[c.sq] != null) return; /* Indovina il versetto: la prima scelta è definitiva */
+      g.ris[c.sq] = c.valore; if (g.t) g.t[c.sq] = ora();
+    }
     else { var v = Math.round(+c.valore); if (isNaN(v)) return; g.ris[c.sq] = Math.max(0, Math.min(g.max[c.sq], v)); }
-    suono("tic"); return true;
+    suono("tic");
+    /* hanno risposto tutte: si rivela subito */
+    if (S.schermo === "versetto" && SQ().every(function (q) { return g.ris[q] != null; })) versRivela();
+    return true;
   },
   finale: function (c) { if (S.schermo === "sceltaFinale" && S.nsq === 2 && (!S.sceglie || S.sceglie === c.sq) && FINALI.indexOf(c.valore) >= 0) { scegliFinale(c.valore); return true; } },
   /* telecomando del presentatore: esegue un pulsante, ma solo se è di conduzione (lista bianca)
@@ -1307,7 +1390,7 @@ var CMD = {
 };
 var TELECOMANDO = ["mostra", "chiOk", "chiKo", "chiInd", "chiNext", "chiAltri", "gira", "passaOk", "ruotaOk", "ruotaKo", "rubaOk", "rubaKo", "rubaNo", "rubaChi", "ruotaNext", "ruotaAltri",
   "scalaRisp", "aiuto", "sali", "fermati", "scalaAvanti", "conStart", "conOk", "conKo", "conPass", "conDopo", "lampoVia", "lampoOk", "lampoKo", "lampoSalta",
-  "filoRiv", "filoPt", "filoNext", "filoOk", "filoKo", "filoRivela", "tuttoDom", "tuttoGiu", "tuttoRiv",
+  "versRiv", "versPt", "versNext", "versAltri", "filoRiv", "filoPt", "filoNext", "filoOk", "filoKo", "filoRivela", "tuttoDom", "tuttoGiu", "tuttoRiv",
   "via", "avvia", "riprendi", "prossima", "aVincitore", "sorpresa", "spareggio", "sceltaFin", "sorteFin", "pren", "pt", "annulla", "timer", "tstop"];
 
 document.addEventListener("click", function (e) {
@@ -1338,7 +1421,7 @@ document.addEventListener("change", function (e) {
       /* cambiare il numero di squadre a serata iniziata: si riparte da 0 punti e la manche in corso si chiude */
       if (ciSonoPunti() && !confirm("Passare a " + n + " squadre? I punteggi ripartono da 0.")) { render(); return; }
       S.nsq = n; zeraPunti(); S.inCorso = null; S.seg = null; chiudiBuzz();
-      ["chi", "ruota", "scala", "contrario", "lampo", "filo", "tutto"].forEach(function (k) { S[k] = null; });
+      ["chi", "ruota", "scala", "contrario", "versetto", "lampo", "filo", "tutto"].forEach(function (k) { S[k] = null; });
     }
   }
   if (c.indexOf("punta:") === 0 && S.seg && S.seg.tipo === "puntata") {
@@ -1361,7 +1444,7 @@ function avvisoAltroDispositivo() {
 }
 var AVVIA_COND = null;
 window.NASCONDI_AVVISO_OFF = function () { NASCONDI_AVVISO = true; render(); if (AVVIA_COND) AVVIA_COND(); };
-var VISTE = { home: vHome, spiega: vSpiega, sceltaFinale: vSceltaFinale, chi: vChi, ruota: vRuota, scala: vScala, contrario: vContrario, lampo: vLampo, filo: vFilo, tutto: vTutto, vincitore: vVinc };
+var VISTE = { home: vHome, spiega: vSpiega, sceltaFinale: vSceltaFinale, chi: vChi, ruota: vRuota, scala: vScala, contrario: vContrario, versetto: vVersetto,lampo: vLampo, filo: vFilo, tutto: vTutto, vincitore: vVinc };
 function render() {
   document.body.classList.toggle("tv", !SUGG && (TV || !!S.palco));
   if (SUGG) { document.getElementById("app").innerHTML = vSugg(); return; }
@@ -1387,6 +1470,8 @@ setInterval(function () {
   var l = S.lampo;
   if (S.schermo === "lampo" && l && l.fase === "gioco" && !l.morte && now >= l.fine && !S.buzz.primo) { l.fase = "fine"; chiudiBuzz(); suono("fine"); cambia = true; }
   if (S.ruota && S.ruota.giro && now >= S.ruota.giro.inizio + S.ruota.giro.dur) { chiudiGiro(); cambia = true; }
+  var vs = S.versetto;
+  if (S.schermo === "versetto" && vs && vs.fase === "domanda" && !S.attesa && vs.fine && now >= vs.fine) { versRivela(); cambia = true; }
   if (cambia) save();
 }, 200);
 

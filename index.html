@@ -1227,14 +1227,24 @@ function aggiornaInfo() {
 }
 RETE.on.conn = function () { if (!TV) { var el = document.querySelector(".rete"); if (el) { el.className = "rete" + (RETE.conn ? " on" : ""); el.textContent = RETE.conn ? "📶 Wi-Fi" : "📶 …"; } } };
 if (TV) {
-  RETE.on.stato = function (st) { if (st && (!S._t || st._t >= S._t - 5000)) { S = st; render(); } };
+  var primoStato = true; /* il primo stato dal Surface vale sempre (quello salvato nel telefono può essere vecchio) */
+  RETE.on.stato = function (st) { if (st && (primoStato || !S._t || st._t >= S._t - 5000)) { primoStato = false; S = st; render(); } };
   RETE.avvia("tv", "", function (ok) { if (ok) { aggiornaInfo(); setInterval(aggiornaInfo, 5000); } });
 } else {
   RETE.on.buzz = function (b) { if (b && b.id === S.buzz.id && b.primo && S.buzz.aperto && prenotato(b.primo)) save(); };
   RETE.on.cmd = function (c) { var f = CMD[c.tipo]; if (f && f(c)) save(); };
+  /* il gioco è stato aperto in un'altra scheda o su un altro dispositivo: questa pagina si ferma */
+  RETE.on.sostituito = function () {
+    var d = document.createElement("div");
+    d.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(20,20,30,.95);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2em;font-size:1.3em";
+    d.innerHTML = "<p style='font-size:2em;margin:0'>⏸</p><p><b>Questa scheda non è più collegata.</b></p>" +
+      "<p>Il gioco è stato aperto in un'altra scheda o finestra (o su un altro dispositivo): i telefoni ora comandano quella.</p>" +
+      "<p>Chiudi questa scheda, oppure:</p><button style='font-size:1em;padding:.6em 1.2em' onclick='location.reload()'>Usa questa scheda come schermo del gioco</button>";
+    document.body.appendChild(d);
+  };
   AVVIA_COND = function () {
     if (AVVIA_COND.fatto) return; AVVIA_COND.fatto = true;
-    RETE.avvia("cond", "", function (ok) {
+    RETE.avvia("cond", "&id=" + Math.random().toString(36).slice(2), function (ok) {
       if (ok) { inviaBuzz(); save(); aggiornaInfo(); setInterval(aggiornaInfo, 4000); }
     });
   };

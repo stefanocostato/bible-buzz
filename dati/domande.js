@@ -203,6 +203,62 @@ window.GIOCO = {
       { t: "Ero una profetessa e feci chiamare Bàrac.", rif: "Giudici 4:4, 6" },
       { t: "Dissi a Bàrac che Geova avrebbe consegnato Sìsera nelle mani di una donna.", rif: "Giudici 4:9" },
       { t: "Cantai con Bàrac un canto di vittoria.", rif: "Giudici 5:1" }
+    ]},
+    { serata: "R", livello: "difficile", nome: "Naàman", indizi: [
+      { t: "Mi arrabbiai quando mi fu detto di lavarmi nel fiume, perché pensavo che i fiumi del mio paese fossero migliori.", rif: "2 Re 5:11, 12" },
+      { t: "Una ragazzina israelita, catturata in guerra, servì mia moglie e parlò di un profeta a Samarìa.", rif: "2 Re 5:2, 3" },
+      { t: "Portai al re d’Israele una lettera del mio re, insieme a dei doni.", rif: "2 Re 5:5, 6" },
+      { t: "Dopo essermi immerso sette volte nel Giordano la mia carne tornò come quella di un ragazzino.", rif: "2 Re 5:14" },
+      { t: "Ero il comandante dell’esercito di Siria e avevo la lebbra.", rif: "2 Re 5:1" }
+    ]},
+    { serata: "R", livello: "difficile", nome: "Èud", indizi: [
+      { t: "Appartenevo alla tribù di Beniamino e portai un tributo a un re di Mòab.", rif: "Giudici 3:15" },
+      { t: "Mi feci una spada a due tagli e la legai sulla coscia destra, sotto i vestiti.", rif: "Giudici 3:16" },
+      { t: "Dissi al re di avere un messaggio segreto da parte di Dio, e lui fece uscire tutti.", rif: "Giudici 3:19, 20" },
+      { t: "Il re Èglon, molto grasso, morì nella sua stanza al piano di sopra.", rif: "Giudici 3:17, 21, 22" },
+      { t: "Ero mancino, e Geova mi suscitò come salvatore per Israele.", rif: "Giudici 3:15" }
+    ]},
+    { serata: "R", livello: "difficile", nome: "Iàel", indizi: [
+      { t: "Mio marito si chiamava Hèber, ed era chenita.", rif: "Giudici 4:17" },
+      { t: "C’era pace tra la famiglia di mio marito e Iàbin, re di Cànaan.", rif: "Giudici 4:17" },
+      { t: "Accolsi nella mia tenda un capo militare in fuga e gli diedi da bere.", rif: "Giudici 4:17-19" },
+      { t: "Dèbora aveva detto a Bàrac che la gloria della vittoria sarebbe andata a una donna.", rif: "Giudici 4:9" },
+      { t: "Presi un piolo della tenda e lo conficcai nella tempia di Sìsera mentre dormiva.", rif: "Giudici 4:21" }
+    ]},
+    { serata: "R", livello: "difficile", nome: "Ioiachìn", indizi: [
+      { t: "Mia madre si chiamava Neùsta.", rif: "2 Re 24:8" },
+      { t: "Diventai re di Giuda a 18 anni e regnai solo tre mesi a Gerusalemme.", rif: "2 Re 24:8" },
+      { t: "Mi arresi a Nabucodònosor e fui portato in esilio a Babilonia insieme a mia madre e ai miei funzionari.", rif: "2 Re 24:12, 15" },
+      { t: "Al mio posto fu fatto re mio zio Mattanìa, che prese il nome di Sedechìa.", rif: "2 Re 24:17" },
+      { t: "Dopo 37 anni di esilio il re Evìl-Meròdac mi fece uscire di prigione e mangiai alla sua tavola.", rif: "2 Re 25:27-29" }
+    ]},
+    { serata: "R", livello: "media", nome: "Ezechìa", indizi: [
+      { t: "Mia madre si chiamava Abi, figlia di Zaccarìa.", rif: "2 Re 18:2" },
+      { t: "Per pagare il tributo al re d’Assiria tolsi l’argento del tempio e del palazzo, e perfino l’oro dalle porte del tempio.", rif: "2 Re 18:14-16" },
+      { t: "Distrussi il serpente di rame fatto da Mosè, perché il popolo gli bruciava sacrifici.", rif: "2 Re 18:4" },
+      { t: "Pregai e piansi, e Geova mi concesse altri 15 anni di vita.", rif: "2 Re 20:5, 6" },
+      { t: "Come segno della guarigione, l’ombra tornò indietro di dieci gradini sulla scala di Àcaz, mio padre.", rif: "2 Re 20:8-11" }
+    ]},
+    { serata: "R", livello: "media", nome: "Lidia", indizi: [
+      { t: "Venivo da una città chiamata Tiàtira.", rif: "Atti 16:14" },
+      { t: "Vivevo a Filippi, in Macedonia, e ascoltavo la predicazione presso un fiume.", rif: "Atti 16:12, 13" },
+      { t: "Vendevo stoffe color porpora.", rif: "Atti 16:14" },
+      { t: "Geova mi aprì il cuore perché capissi ciò che diceva Paolo.", rif: "Atti 16:14" },
+      { t: "Mi battezzai con la mia famiglia e insistetti perché Paolo e i suoi compagni restassero a casa mia.", rif: "Atti 16:15" }
+    ]},
+    { serata: "R", livello: "media", nome: "Stefano", indizi: [
+      { t: "Fui scelto con altri sei uomini per distribuire il cibo alle vedove.", rif: "Atti 6:3, 5" },
+      { t: "Ero pieno di fede e di spirito santo e compivo prodigi e segni tra il popolo.", rif: "Atti 6:5, 8" },
+      { t: "Davanti al Sinedrio il mio volto sembrava quello di un angelo.", rif: "Atti 6:15" },
+      { t: "Prima di morire vidi i cieli aperti e Gesù in piedi alla destra di Dio.", rif: "Atti 7:55, 56" },
+      { t: "Fui lapidato fuori dalla città, mentre un giovane di nome Sàulo custodiva i mantelli dei testimoni.", rif: "Atti 7:58-60" }
+    ]},
+    { serata: "R", livello: "facile", nome: "Marta", indizi: [
+      { t: "Abitavo a Betània con mia sorella Maria e nostro fratello.", rif: "Giovanni 11:1" },
+      { t: "Dissi a Gesù che, se fosse stato lì, mio fratello non sarebbe morto.", rif: "Giovanni 11:21" },
+      { t: "Ero ansiosa e agitata per molte faccende, mentre mia sorella ascoltava Gesù.", rif: "Luca 10:39-41" },
+      { t: "Mi lamentai con Gesù perché mia sorella mi lasciava a servire da sola.", rif: "Luca 10:40" },
+      { t: "Mio fratello Lazzaro fu risuscitato da Gesù.", rif: "Giovanni 11:43, 44" }
     ]}
   ],
 
@@ -823,6 +879,27 @@ window.GIOCO = {
       { giusta: "Denaro", altra: "Pesce", spiegazione: "Nella parabola il padrone pattuì con gli operai un denaro al giorno per lavorare nella sua vigna.", rif: "Matteo 20:1, 2" },
       { giusta: "Tralci", altra: "Spine", spiegazione: "Gesù disse: “Io sono la vite e voi siete i tralci”.", rif: "Giovanni 15:5" },
       { giusta: "Uva", altra: "Olive", spiegazione: "La vigna del canto di Isaia produsse solo uva immangiabile.", rif: "Isaia 5:1, 2" }
+    ]},
+    { serata: "R", parola: "PORTA", coppie: [
+      { giusta: "Stipiti", altra: "Colonne", spiegazione: "Il sangue dell’agnello pasquale andava spruzzato sui due stipiti e sull’architrave della porta delle case.", rif: "Esodo 12:7" },
+      { giusta: "Pecore", altra: "Capre", spiegazione: "Gesù disse: “Io sono la porta delle pecore”.", rif: "Giovanni 10:7" },
+      { giusta: "Bussare", altra: "Gridare", spiegazione: "“Ecco, sto alla porta e busso. Se uno sente la mia voce e apre la porta, entrerò in casa sua.”", rif: "Rivelazione 3:20" },
+      { giusta: "Roda", altra: "Dorca", spiegazione: "Quando Pietro bussò alla porta d’ingresso, una serva di nome Roda si avvicinò per sentire chi era.", rif: "Atti 12:13" },
+      { giusta: "Stretta", altra: "Dorata", spiegazione: "“Entrate per la porta stretta”: stretta è la porta che conduce alla vita.", rif: "Matteo 7:13, 14" }
+    ]},
+    { serata: "R", parola: "CORONA", coppie: [
+      { giusta: "Spine", altra: "Rose", spiegazione: "I soldati intrecciarono una corona di spine e la posero sulla testa di Gesù.", rif: "Matteo 27:29" },
+      { giusta: "Giustizia", altra: "Vittoria", spiegazione: "Paolo scrisse: “Mi è riservata la corona della giustizia”.", rif: "2 Timoteo 4:8" },
+      { giusta: "Smirne", altra: "Efeso", spiegazione: "Alla congregazione di Smirne: “Sii fedele fino alla morte e ti darò la corona della vita”.", rif: "Rivelazione 2:10" },
+      { giusta: "Rabba", altra: "Tiro", spiegazione: "A Rabba, città degli ammoniti, Davide prese la corona dalla testa di Malcàm: pesava un talento d’oro.", rif: "2 Samuele 12:29, 30" },
+      { giusta: "Gara", altra: "Banchetto", spiegazione: "Chi partecipa a una gara si padroneggia in ogni cosa per ottenere una corona che si deteriora, “ma noi per una che non si deteriora”.", rif: "1 Corinti 9:25" }
+    ]},
+    { serata: "R", parola: "SERPENTE", coppie: [
+      { giusta: "Cauto", altra: "Goffo", spiegazione: "Il serpente era il più cauto di tutti gli animali selvatici che Geova Dio aveva fatto.", rif: "Genesi 3:1" },
+      { giusta: "Rame", altra: "Argento", spiegazione: "Mosè fece un serpente di rame e lo mise su un’asta: chi lo guardava rimaneva in vita.", rif: "Numeri 21:9" },
+      { giusta: "Bastone", altra: "Mantello", spiegazione: "Il bastone di Aronne diventò un serpente e inghiottì i bastoni dei maghi d’Egitto.", rif: "Esodo 7:10-12" },
+      { giusta: "Malta", altra: "Cipro", spiegazione: "A Malta una vipera uscì dal fuoco e si attaccò alla mano di Paolo, che la scosse via senza subire danno.", rif: "Atti 28:1-5" },
+      { giusta: "Deserto", altra: "Oceano", spiegazione: "“Come Mosè innalzò il serpente nel deserto, così il Figlio dell’uomo dev’essere innalzato.”", rif: "Giovanni 3:14" }
     ]}
   ]
 };

@@ -56,4 +56,4 @@ Gioco a squadre per serate tra giovani (14–30 anni, 2 squadre da 4–10 person
   5. **Nuova manche "Due parole"**: due compagni dicono una parola a testa per far indovinare una frase al terzo. **La frase segreta arriva sul telefono del caposquadra, che la mostra ai due giocatori** (nessun nuovo ruolo sui telefoni). Punti decrescenti col numero di parole usate. [Opus]
   6. Altre manche, dopo la prova con i ragazzi: "Metti in ordine", "Mimo biblico", "Dove siamo?", "Vero o Falso lampo".
   7. **Versione online** (GitHub Pages + Firebase), per quando c'è internet.
-- L'utente lavora su un PC remoto via VPN e userà il gioco sul Surface: il progetto deve poter essere modificato anche dal Surface (vedi la proposta di repository GitHub).
+- **Dal 20/12/2026 l'utente lavora e usa il gioco solo sul Surface** (non più sul PC remoto via VPN). Quindi il Pull non serve, a meno che torni a usare un altro computer; il Push su GitHub resta utile come copia di sicurezza.

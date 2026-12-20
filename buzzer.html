@@ -58,6 +58,7 @@ footer button{background:none;color:var(--mut);font-weight:400;font-size:.9rem;t
 <header><span><span class="dot" id="dot"></span><span id="sq">Bible Buzz</span></span><span class="p" id="pt"></span></header>
 <main id="m"><h1>Collegamento…</h1></main>
 <footer><button id="cambia" style="display:none">Cambia squadra</button></footer>
+<script src="js/firebase-config.js"></script>
 <script src="js/rete.js"></script>
 <script>
 (function () {
@@ -83,7 +84,8 @@ function render() {
   document.getElementById("cambia").style.display = sq ? "" : "none";
   document.getElementById("sq").textContent = sq ? (pub ? pub.nomi[sq] : "") : "Bible Buzz";
   document.getElementById("pt").textContent = puntiTesta();
-  if (!RETE.online) { M.innerHTML = "<h1>Non collegato</h1><p class='tit'>Apri questa pagina dall’indirizzo che compare sul PC del conduttore, con il telefono sulla stessa rete Wi-Fi.</p>"; return; }
+  if (!RETE.online) { M.innerHTML = "<h1>Non collegato</h1><p class='tit'>Inquadra il codice QR che compare sullo schermo del gioco (con il Wi-Fi: telefono sulla stessa rete del PC).</p>"; return; }
+  if (RETE.modo === "online") document.getElementById("sq").textContent += " · stanza " + RETE.stanza;
   if (!sq || squadre().indexOf(sq) < 0) {
     M.innerHTML = "<h1>Di quale squadra sei il caposquadra?</h1><div class='scegli'>" + squadre().map(function (q) {
       return "<button class='b" + q + "' data-sq='" + q + "'>" + nome(q) + "</button>";

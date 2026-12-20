@@ -12,6 +12,19 @@
       "runtimeExecutable": "python/python.exe",
       "runtimeArgs": ["server.py", "8767"],
       "port": 8767
+    },
+    {
+      "name": "bible-buzz-prova2",
+      "runtimeExecutable": "python/python.exe",
+      "runtimeArgs": ["server.py", "8770"],
+      "port": 8770,
+      "autoPort": false
+    },
+    {
+      "name": "bible-buzz-online",
+      "runtimeExecutable": "python/python.exe",
+      "runtimeArgs": ["prove/finto_firebase.py", "8768"],
+      "port": 8768
     }
   ]
 }

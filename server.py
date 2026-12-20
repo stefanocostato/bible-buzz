@@ -23,6 +23,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 CARTELLA = os.path.dirname(os.path.abspath(__file__))
 PORTA = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
 
+SQUADRE = ("A", "B", "C", "D")  # fino a 4 squadre
 blocco = threading.Lock()
 clienti = []  # (ruolo, squadra, coda)
 mem = {
@@ -120,7 +121,7 @@ class Gestore(SimpleHTTPRequestHandler):
             return self.json({"t": ora_ms()})
         if percorso == "/api/info":
             with blocco:
-                cap = {"A": 0, "B": 0}
+                cap = {q: 0 for q in SQUADRE}
                 for r, sq, _c in clienti:
                     if r == "cap" and sq in cap:
                         cap[sq] += 1
@@ -216,7 +217,7 @@ class Gestore(SimpleHTTPRequestHandler):
             vinto = False
             with blocco:
                 b = mem["buzz"]
-                if b["aperto"] and sq in ("A", "B") and sq not in b["escluse"] and d.get("id") == b["id"]:
+                if b["aperto"] and sq in SQUADRE and sq not in b["escluse"] and d.get("id") == b["id"]:
                     b["aperto"] = False
                     b["primo"] = sq
                     b["t"] = ora_ms()
@@ -227,7 +228,7 @@ class Gestore(SimpleHTTPRequestHandler):
             return self.json({"vinto": vinto, "buzz": copia})
 
         if percorso == "/api/cmd":  # GIRA, risposta segreta, puntata, scelta finale, telecomando del presentatore
-            if d.get("sq") in ("A", "B") or (d.get("tipo") == "az" and isinstance(d.get("a"), str)):
+            if d.get("sq") in SQUADRE or (d.get("tipo") == "az" and isinstance(d.get("a"), str)):
                 d["t"] = ora_ms()
                 invia("cmd", d)
                 return self.json({"ok": True})

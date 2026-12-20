@@ -6,12 +6,14 @@
 <meta name="theme-color" content="#0a1230">
 <title>Bible Buzz · Pulsante</title>
 <style>
-:root{--bg:#0a1230;--pan:#131f4a;--oro:#f5c84c;--A:#2f9bff;--B:#ff7a3a;--ok:#2ecc71;--ko:#ff4d5e;--txt:#f5f1e6;--mut:#a9b3d6;--c:var(--oro)}
+:root{--bg:#0a1230;--pan:#131f4a;--oro:#f5c84c;--A:#2f9bff;--B:#ff7a3a;--C:#a066ff;--D:#22b45a;--ok:#2ecc71;--ko:#ff4d5e;--txt:#f5f1e6;--mut:#a9b3d6;--c:var(--oro)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden}
 body{background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 body.A{--c:var(--A);background:radial-gradient(circle at 50% 30%,#123d70,var(--bg) 70%)}
 body.B{--c:var(--B);background:radial-gradient(circle at 50% 30%,#6a2c10,var(--bg) 70%)}
+body.C{--c:var(--C);background:radial-gradient(circle at 50% 30%,#40206e,var(--bg) 70%)}
+body.D{--c:var(--D);background:radial-gradient(circle at 50% 30%,#0f4a2a,var(--bg) 70%)}
 button{font:inherit;border:0;border-radius:16px;padding:.8em 1em;font-weight:800;color:#fff;background:var(--pan);cursor:pointer}
 header{display:flex;justify-content:space-between;align-items:center;padding:.6rem .9rem;font-size:.95rem;background:rgba(0,0,0,.35)}
 header .p{font-weight:800}
@@ -22,7 +24,7 @@ h1{margin:0;font-size:1.6rem}
 .tit{color:var(--mut);font-size:1rem;min-height:1.2em}
 .scegli{display:grid;gap:1rem;width:100%;max-width:420px}
 .scegli button{font-size:1.5rem;padding:1.2em}
-.bA{background:var(--A)} .bB{background:var(--B)}
+.bA{background:var(--A)} .bB{background:var(--B)} .bC{background:var(--C)} .bD{background:var(--D)}
 .tasto{width:min(78vw,62vh);height:min(78vw,62vh);border-radius:50%;font-size:clamp(2rem,10vw,3.6rem);font-weight:900;letter-spacing:.05em;background:radial-gradient(circle at 35% 30%,#fff6,transparent 40%),var(--c);box-shadow:0 14px 0 rgba(0,0,0,.45),0 0 60px var(--c);transition:transform .05s}
 .tasto:active,.tasto.giu{transform:translateY(10px);box-shadow:0 4px 0 rgba(0,0,0,.45),0 0 30px var(--c)}
 .tasto:disabled{filter:grayscale(.85) brightness(.55);box-shadow:0 8px 0 rgba(0,0,0,.4)}
@@ -55,10 +57,14 @@ footer button{background:none;color:var(--mut);font-weight:400;font-size:.9rem;t
 var pub = null, buzz = { aperto: false, escluse: [], primo: null, id: 0 }, sq = null, premuto = 0;
 var mieScelte = {};
 try { sq = localStorage.getItem("bibleBuzz.squadra"); mieScelte = JSON.parse(localStorage.getItem("bibleBuzz.scelte") || "{}"); } catch (e) {}
-if (sq !== "A" && sq !== "B") sq = null;
+if (["A", "B", "C", "D"].indexOf(sq) < 0) sq = null;
 var M = document.getElementById("m");
+var NOMI_DEF = { A: "Squadra Blu", B: "Squadra Arancio", C: "Squadra Viola", D: "Squadra Verde" };
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-function nome(q) { return pub ? esc(pub.nomi[q]) : (q === "A" ? "Squadra Blu" : "Squadra Arancio"); }
+function nome(q) { return pub && pub.nomi[q] ? esc(pub.nomi[q]) : NOMI_DEF[q]; }
+/* squadre in gioco (da 2 a 4), come le manda lo schermo del gioco */
+function squadre() { return pub && pub.sq ? pub.sq : ["A", "B"]; }
+function puntiTesta() { return pub ? squadre().map(function (q) { return String(pub.nomi[q]).split(" ").pop() + " " + pub.punti[q]; }).join(" · ") : ""; }
 function salvaScelte() { try { localStorage.setItem("bibleBuzz.scelte", JSON.stringify(mieScelte)); } catch (e) {} }
 function vibra(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
 
@@ -66,10 +72,12 @@ function render() {
   document.body.className = sq || "";
   document.getElementById("cambia").style.display = sq ? "" : "none";
   document.getElementById("sq").textContent = sq ? (pub ? pub.nomi[sq] : "") : "Bible Buzz";
-  document.getElementById("pt").textContent = pub ? pub.nomi.A.split(" ").pop() + " " + pub.punti.A + " · " + pub.nomi.B.split(" ").pop() + " " + pub.punti.B : "";
+  document.getElementById("pt").textContent = puntiTesta();
   if (!RETE.online) { M.innerHTML = "<h1>Non collegato</h1><p class='tit'>Apri questa pagina dall’indirizzo che compare sul PC del conduttore, con il telefono sulla stessa rete Wi-Fi.</p>"; return; }
-  if (!sq) {
-    M.innerHTML = "<h1>Di quale squadra sei il caposquadra?</h1><div class='scegli'><button class='bA' data-sq='A'>" + nome("A") + "</button><button class='bB' data-sq='B'>" + nome("B") + "</button></div>";
+  if (!sq || squadre().indexOf(sq) < 0) {
+    M.innerHTML = "<h1>Di quale squadra sei il caposquadra?</h1><div class='scegli'>" + squadre().map(function (q) {
+      return "<button class='b" + q + "' data-sq='" + q + "'>" + nome(q) + "</button>";
+    }).join("") + "</div>";
     return;
   }
   var tit = "<div class='tit'>" + (pub && pub.titolo ? esc(pub.titolo) : "") + "</div>";
@@ -80,6 +88,7 @@ function render() {
     }).join("") + "</div>";
     return;
   }
+  if (pub && pub.finale === "sorte") { M.innerHTML = tit + "<h1>🎲 Si tira a sorte la finale…</h1>"; return; }
   if (pub && pub.finale) { M.innerHTML = tit + "<h1>L’altra squadra sta scegliendo la finale…</h1>"; return; }
   // risposta segreta: scelta tra due parole
   var g = pub && pub.seg;
@@ -113,7 +122,7 @@ function render() {
   if (buzz.primo === sq) { testo = "PRIMI!"; msg = "🔔 Tocca a voi: rispondete!"; }
   else if (buzz.primo) msg = "Più veloce: " + nome(buzz.primo);
   else if (attivo) msg = "Premi quando sai la risposta!";
-  else if (buzz.aperto && escluso) msg = "Ora può rispondere solo l’altra squadra";
+  else if (buzz.aperto && escluso) msg = squadre().length > 2 ? "Ora possono rispondere solo le altre squadre" : "Ora può rispondere solo l’altra squadra";
   else msg = "Aspettate la prossima domanda…";
   M.innerHTML = tit + "<button class='tasto" + (buzz.primo === sq ? " vinto" : "") + "' data-buzz='1'" + (attivo ? "" : " disabled") + ">" + testo + "</button><div class='msg'>" + msg + "</div>";
 }
@@ -150,7 +159,7 @@ document.addEventListener("click", function (e) {
 document.addEventListener("input", function (e) { if (e.target.id === "pv" && pub && pub.seg) { mieScelte[pub.seg.id] = +e.target.value || 0; salvaScelte(); } });
 
 function puoiRidisegnare() { var a = document.activeElement; return !(a && a.id === "pv"); }
-RETE.on.pub = function (p) { pub = p; if (puoiRidisegnare()) render(); else { document.getElementById("pt").textContent = p.nomi.A.split(" ").pop() + " " + p.punti.A + " · " + p.nomi.B.split(" ").pop() + " " + p.punti.B; } };
+RETE.on.pub = function (p) { pub = p; if (puoiRidisegnare()) render(); else { document.getElementById("pt").textContent = puntiTesta(); } };
 RETE.on.buzz = function (b) { var prima = buzz.primo; buzz = b; if (b.primo === sq && prima !== sq) vibra([80, 60, 160]); if (puoiRidisegnare()) render(); };
 RETE.on.conn = function (on) { document.getElementById("dot").className = "dot" + (on ? " on" : ""); };
 RETE.avvia("cap", sq ? "&sq=" + sq : "", function () { render(); });

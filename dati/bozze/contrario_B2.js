@@ -1,0 +1,30 @@
+/* BOZZA B2: 25 domande Al Contrario dai libri profetici e dal Cantico dei Cantici.
+   Verificate su wol.jw.org (TNM it.). Lista piatta. */
+[
+  { d: "Quanti giorni e notti Giona rimase nel ventre del pesce?", giusta: "3", sbagliata: "7", rif: "Giona 1:17", livello: "facile" },
+  { d: "Verso quale luogo Giona cercò di fuggire?", giusta: "Tàrsis", sbagliata: "Babilonia", rif: "Giona 1:3", livello: "media" },
+  { d: "Contro quale città profetizzò Naum?", giusta: "Nìnive", sbagliata: "Babilonia", rif: "Naum 1:1", livello: "facile" },
+  { d: "Per quanti giorni Daniele chiese di fare la prova mangiando cibi vegetali?", giusta: "10", sbagliata: "40", rif: "Daniele 1:12-14", livello: "media" },
+  { d: "Quale nome babilonese fu dato a Daniele?", giusta: "Baltassàr", sbagliata: "Mèsac", rif: "Daniele 1:7", livello: "difficile" },
+  { d: "Di che metallo era la testa della statua del sogno di Nabucodonosor?", giusta: "Oro", sbagliata: "Argento", rif: "Daniele 2:32", livello: "media" },
+  { d: "Che cosa mangiò Nabucodonosor quando perse la ragione?", giusta: "Erba", sbagliata: "Datteri", rif: "Daniele 4:33", livello: "media" },
+  { d: "Chi interpretò la scritta apparsa sul muro durante il banchetto?", giusta: "Daniele", sbagliata: "Geremia", rif: "Daniele 5:17", livello: "facile" },
+  { d: "Quante volte al giorno pregava Daniele?", giusta: "Tre", sbagliata: "Sette", rif: "Daniele 6:10", livello: "media" },
+  { d: "In che cosa trasformeranno le spade, secondo Isaia?", giusta: "Vomeri", sbagliata: "Scudi", rif: "Isaia 2:4", livello: "media" },
+  { d: "Quante ali aveva ciascun serafino visto da Isaia?", giusta: "Sei", sbagliata: "Quattro", rif: "Isaia 6:2", livello: "media" },
+  { d: "Con quale animale starà il lupo, secondo la profezia di Isaia sul paradiso?", giusta: "L’agnello", sbagliata: "Il serpente", rif: "Isaia 11:6", livello: "facile" },
+  { d: "Quanti anni Geova aggiunse alla vita di Ezechìa?", giusta: "15", sbagliata: "20", rif: "Isaia 38:5", livello: "difficile" },
+  { d: "Chi vide Geremia lavorare al tornio?", giusta: "Un vasaio", sbagliata: "Un fabbro", rif: "Geremia 18:3", livello: "facile" },
+  { d: "Chi scrisse nel rotolo le parole dettate da Geremia?", giusta: "Bàruc", sbagliata: "Neemia", rif: "Geremia 36:4", livello: "media" },
+  { d: "Chi tirò fuori Geremia dalla cisterna fangosa?", giusta: "Èbed-Mèlec", sbagliata: "Bàruc", rif: "Geremia 38:7-13", livello: "difficile" },
+  { d: "Presso quale fiume si trovava Ezechiele tra gli esiliati?", giusta: "Il Chebàr", sbagliata: "Il Giordano", rif: "Ezechiele 1:1", livello: "difficile" },
+  { d: "Che sapore ebbe in bocca il rotolo mangiato da Ezechiele?", giusta: "Dolce come il miele", sbagliata: "Amaro come l’assenzio", rif: "Ezechiele 3:3", livello: "media" },
+  { d: "Che cosa vide Ezechiele nella pianura della visione che tornò in vita?", giusta: "Ossa secche", sbagliata: "Alberi secchi", rif: "Ezechiele 37:1-10", livello: "facile" },
+  { d: "Da quale città proveniva Amos?", giusta: "Tecòa", sbagliata: "Betlemme", rif: "Amos 1:1", livello: "difficile" },
+  { d: "Contro quale nazione è la visione di Abdia?", giusta: "Èdom", sbagliata: "Moab", rif: "Abdia 1", livello: "media" },
+  { d: "Quale città è indicata da Michea come luogo da cui uscirà il futuro governante?", giusta: "Betlemme", sbagliata: "Nazaret", rif: "Michea 5:2", livello: "media" },
+  { d: "Che cosa disse Geova tramite Aggeo di ricostruire?", giusta: "Il tempio", sbagliata: "Le mura di Gerusalemme", rif: "Aggeo 1:8", livello: "facile" },
+  { d: "Su quale animale arriva il re annunciato da Zaccaria?", giusta: "Un asino", sbagliata: "Un cavallo", rif: "Zaccaria 9:9", livello: "facile" },
+  { d: "Quando si rinnovano le misericordie di Geova, secondo Lamentazioni?", giusta: "Ogni mattina", sbagliata: "Ogni sera", rif: "Lamentazioni 3:22, 23", livello: "media" },
+  { d: "Di chi è il Cantico dei Cantici?", giusta: "Di Salomone", sbagliata: "Di Davide", rif: "Cantico dei Cantici 1:1", livello: "facile" }
+]

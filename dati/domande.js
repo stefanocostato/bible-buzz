@@ -259,6 +259,20 @@ window.GIOCO = {
       { t: "Ero ansiosa e agitata per molte faccende, mentre mia sorella ascoltava Gesù.", rif: "Luca 10:39-41" },
       { t: "Mi lamentai con Gesù perché mia sorella mi lasciava a servire da sola.", rif: "Luca 10:40" },
       { t: "Mio fratello Lazzaro fu risuscitato da Gesù.", rif: "Giovanni 11:43, 44" }
+    ]},
+{ serata: "R", livello: "difficile", nome: "Charles Taze Russell", indizi: [
+      { t: "Morii il 31 ottobre 1916, a 64 anni, su un treno che viaggiava attraverso il Texas.", rif: "wol.jw.org: Noteworthy Events in the Modern-day History of Jehovah’s Witnesses" },
+      { t: "Nell’aprile 1909 la sede della Società fu trasferita a Brooklyn, New York, quando ero io a guidarla.", rif: "wol.jw.org: Noteworthy Events in the Modern-day History of Jehovah’s Witnesses" },
+      { t: "Nel 1884 la Società che avevo fondato fu registrata legalmente in Pennsylvania.", rif: "wol.jw.org: Noteworthy Events in the Modern-day History of Jehovah’s Witnesses" },
+      { t: "Nel luglio 1879 uscì il primo numero della rivista Zion’s Watch Tower, oggi La Torre di Guardia, da me pubblicata.", rif: "wol.jw.org: Noteworthy Events in the Modern-day History of Jehovah’s Witnesses" },
+      { t: "Nel 1870 con un gruppo di Pittsburgh e Allegheny, in Pennsylvania, iniziai uno studio sistematico della Bibbia.", rif: "wol.jw.org: Noteworthy Events in the Modern-day History of Jehovah’s Witnesses" }
+    ]},
+    { serata: "R", livello: "difficile", nome: "Joseph F. Rutherford", indizi: [
+      { t: "Morii l’8 gennaio 1942 a San Diego, in California; cinque giorni dopo N. H. Knorr mi succedette come presidente.", rif: "wol.jw.org: Noteworthy Events in the Modern-day History of Jehovah’s Witnesses" },
+      { t: "Il 26 febbraio 1922 usai per la prima volta la radio, trasmettendo in California un discorso biblico.", rif: "wol.jw.org: Noteworthy Events in the Modern-day History of Jehovah’s Witnesses" },
+      { t: "Il 26 luglio 1931, a un’assemblea a Columbus, Ohio, fu adottata la risoluzione con il nome Testimoni di Geova.", rif: "wol.jw.org: Noteworthy Events in the Modern-day History of Jehovah’s Witnesses" },
+      { t: "Il 4 maggio 1919, a Los Angeles, tenni il discorso pubblico “La speranza per l’umanità afflitta” in un auditorium così affollato che fu ripetuto.", rif: "wol.jw.org: Noteworthy Events in the Modern-day History of Jehovah’s Witnesses" },
+      { t: "Il 6 gennaio 1917 divenni presidente della Società Watch Tower, dopo la morte di Charles Taze Russell.", rif: "wol.jw.org: Noteworthy Events in the Modern-day History of Jehovah’s Witnesses" }
     ]}
   ],
 

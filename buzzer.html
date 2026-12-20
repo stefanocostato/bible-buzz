@@ -103,6 +103,10 @@ function render() {
     M.innerHTML = tit + "<button class='tasto gira' data-gira='1'>🎡<br>GIRA!</button><div class='msg'>Tocca a voi: girate la ruota!</div>";
     return;
   }
+  if (pub && pub.gira) {
+    M.innerHTML = tit + "<h1>🎡 Ora gira la ruota:<br>" + nome(pub.gira) + "</h1><div class='msg'>Al vostro turno qui comparirà il pulsante GIRA.</div>";
+    return;
+  }
   // pulsante di prenotazione
   var escluso = buzz.escluse.indexOf(sq) >= 0, attivo = buzz.aperto && !escluso;
   var testo = "BUZZ", msg = "";

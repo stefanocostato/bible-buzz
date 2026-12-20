@@ -9,7 +9,7 @@
     },
     {
       "name": "bible-buzz-prova",
-      "runtimeExecutable": "python",
+      "runtimeExecutable": "python/python.exe",
       "runtimeArgs": ["server.py", "8767"],
       "port": 8767
     }

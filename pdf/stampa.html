@@ -51,6 +51,7 @@
 
   function esc(x) { return String(x == null ? "" : x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function rif(x) { return x ? ' <span class="rif">(' + esc(x) + ")</span>" : ""; }
+  function lv(x) { return x && x.livello ? ' <span class="liv">· ' + esc(x.livello) + "</span>" : ""; }
 
   var T = {
     chiSono:      { t: "Chi sono?", r: "Si legge un indizio alla volta, dal più difficile al più facile. Risponde chi si prenota per primo: 50 – 40 – 30 – 20 – 10 punti." },
@@ -75,7 +76,7 @@
     if (g === "chiSono") {
       var pt = [50, 40, 30, 20, 10];
       lista.forEach(function (p, i) {
-        h += '<div class="box"><h3>' + (i + 1) + ". " + esc(p.nome) + "</h3><ol>";
+        h += '<div class="box"><h3>' + (i + 1) + ". " + esc(p.nome) + lv(p) + "</h3><ol>";
         p.indizi.forEach(function (z, k) { h += "<li><b>" + pt[k] + "</b> · " + esc(z.t) + rif(z.rif) + "</li>"; });
         h += "</ol></div>";
       });
@@ -102,14 +103,14 @@
       lista.forEach(function (sq) {
         h += "<h2>Squadra " + esc(sq.squadra) + "</h2>";
         sq.domande.forEach(function (d, i) {
-          h += '<div class="box"><b>' + (i + 1) + ".</b> " + esc(d.d) +
+          h += '<div class="box"><b>' + (i + 1) + ".</b> " + esc(d.d) + lv(d) +
                '<div class="r">Giusta: ' + esc(d.giusta) + " &nbsp;·&nbsp; Da dire (sbagliata): <span class=\"risp\">" + esc(d.sbagliata) + "</span>" + rif(d.rif) + "</div></div>";
         });
       });
     } else if (g === "lampo" || g === "tuttoONiente") {
       lista.forEach(function (x, i) {
-        h += '<div class="box"><b>' + (i + 1) + ".</b> " + esc(x.d) +
-             '<div class="r">Risposta: <span class="risp">' + esc(x.r) + "</span>" + rif(x.rif) + "</div></div>";
+        h += '<div class="box"><b>' + (i + 1) + ".</b> " + esc(x.d) + lv(x) +
+             '<div class="r">Risposta:<span class="risp">' + esc(x.r) + "</span>" + rif(x.rif) + "</div></div>";
       });
     } else if (g === "finale") {
       lista.forEach(function (p) {

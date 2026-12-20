@@ -68,6 +68,21 @@ window.GIOCO = {
       { t: "Fui gettato nella fossa dei leoni, ma un angelo chiuse loro la bocca.", rif: "Daniele 6:16, 22" }
     ]},
 
+    { serata: 1, livello: "difficile", nome: "Neemia", indizi: [
+      { t: "Le mura furono completate in 52 giorni.", rif: "Neemia 6:15" },
+      { t: "Sanballàt e Tobìa si opposero al mio lavoro e ci derisero.", rif: "Neemia 4:1-3" },
+      { t: "Ero coppiere del re Artasèrse.", rif: "Neemia 1:11; 2:1" },
+      { t: "Quando il re mi chiese cosa volevo, subito pregai l’Iddio dei cieli.", rif: "Neemia 2:4" },
+      { t: "Guidai la ricostruzione delle mura di Gerusalemme.", rif: "Neemia 2:17" }
+    ]},
+    { serata: 1, livello: "media", nome: "Càleb", indizi: [
+      { t: "Promisi mia figlia Acsa in moglie a chi avesse conquistato Chiriàt-Sèfer.", rif: "Giosuè 15:16" },
+      { t: "Ero figlio di Iefùnne, della tribù di Giuda.", rif: "Numeri 13:6" },
+      { t: "A 85 anni chiesi a Giosuè la regione montuosa, e lui mi diede Èbron.", rif: "Giosuè 14:10-13" },
+      { t: "Fui uno dei 12 uomini mandati a esplorare Cànaan.", rif: "Numeri 13:2, 6" },
+      { t: "Io e Giosuè fummo gli unici esploratori a incoraggiare il popolo a entrare nel paese.", rif: "Numeri 14:6-9" }
+    ]},
+
     { serata: 2, livello: "facile", nome: "Mosè", indizi: [
       { t: "Fuggii nel paese di Madian e lì feci il pastore.", rif: "Esodo 2:15; 3:1" },
       { t: "Mio fratello Aronne parlava al popolo al posto mio.", rif: "Esodo 4:14-16" },
@@ -111,6 +126,14 @@ window.GIOCO = {
       { t: "Costruii un’arca per salvare la mia famiglia e gli animali dal Diluvio.", rif: "Genesi 6:14; 7:7" }
     ]},
 
+    { serata: 2, livello: "media", nome: "Bàrnaba", indizi: [
+      { t: "Ero un levita di Cipro e il mio nome era Giuseppe.", rif: "Atti 4:36" },
+      { t: "Vendetti un pezzo di terra e portai il denaro agli apostoli.", rif: "Atti 4:37" },
+      { t: "Portai Sàulo dagli apostoli quando tutti avevano paura di lui.", rif: "Atti 9:26, 27" },
+      { t: "Lo spirito santo mandò me e Sàulo (Paolo) nel primo viaggio missionario.", rif: "Atti 13:2-4" },
+      { t: "Gli apostoli mi diedero un soprannome che significa “figlio di conforto”.", rif: "Atti 4:36" }
+    ]},
+
     { serata: "R", livello: "media", nome: "Abraamo", indizi: [
       { t: "Partii dalla città di Ur dei caldei.", rif: "Genesi 11:31" },
       { t: "Mio nipote si chiamava Lot.", rif: "Genesi 12:5" },
@@ -144,6 +167,9 @@ window.GIOCO = {
     { serata: 1, tipo: "Completa il versetto", livello: "media", domanda: "“Confida in Geova con tutto il tuo ____.”", risposta: "cuore", rif: "Proverbi 3:5" },
     { serata: 1, tipo: "Completa il versetto", livello: "media", domanda: "“Avvicinatevi a Dio, ed egli si ____ a voi.”", risposta: "avvicinerà", rif: "Giacomo 4:8" },
     { serata: 1, tipo: "Chi l’ha scritto?", livello: "difficile", domanda: "Quale profeta scrisse che il Messia sarebbe venuto da Betlemme?", risposta: "Michea", rif: "Michea 5:2" },
+    { serata: 1, tipo: "Chi l’ha detto?", livello: "difficile", domanda: "“Ubbidire a Geova è meglio del sacrificio.”", risposta: "Samuele", rif: "1 Samuele 15:22" },
+    { serata: 1, tipo: "Completa il versetto", livello: "difficile", domanda: "“Il nome di Geova è una forte ____.”", risposta: "torre", rif: "Proverbi 18:10" },
+    { serata: 1, tipo: "Chi l’ha scritto?", livello: "difficile", domanda: "Quale profeta scrisse che Geova non prova piacere nella morte del malvagio?", risposta: "Ezechiele", rif: "Ezechiele 33:11" },
 
     { serata: 2, tipo: "Completa il versetto", livello: "facile", domanda: "“Conoscerete la ____, e la ____ vi renderà liberi.”", risposta: "verità, verità", rif: "Giovanni 8:32" },
     { serata: 2, tipo: "Chi l’ha detto?", livello: "facile", domanda: "“Dove andrai tu andrò anch’io.”", risposta: "Rut", rif: "Rut 1:16" },
@@ -157,6 +183,9 @@ window.GIOCO = {
     { serata: 2, tipo: "Dove si trova?", livello: "difficile", domanda: "Quale lettera di Paolo dice: “Tutta la Scrittura è ispirata da Dio”?", risposta: "2 Timoteo", rif: "2 Timoteo 3:16" },
     { serata: 2, tipo: "Chi l’ha detto?", livello: "difficile", domanda: "Quale re disse a Daniele: “Il vostro Dio è veramente un Dio di dèi”?", risposta: "Nabucodonosor", rif: "Daniele 2:47" },
     { serata: 2, tipo: "Completa il versetto", livello: "difficile", domanda: "“La fede è la ____ che quello che si spera si realizzerà.”", risposta: "certezza", rif: "Ebrei 11:1" },
+    { serata: 2, tipo: "Chi l’ha scritto?", livello: "difficile", domanda: "Quale profeta scrisse: “Cercate Geova, voi tutti umili della terra”?", risposta: "Sofonia", rif: "Sofonia 2:3" },
+    { serata: 2, tipo: "Chi l’ha detto?", livello: "difficile", domanda: "“In poco tempo mi persuaderesti a diventare cristiano.”", risposta: "Il re Agrìppa", rif: "Atti 26:28" },
+    { serata: 2, tipo: "Dove si trova?", livello: "difficile", domanda: "In quale lettera Paolo scrisse: “Le cattive compagnie corrompono le buone abitudini”?", risposta: "1 Corinti", rif: "1 Corinti 15:33" },
 
     { serata: "R", tipo: "Chi l’ha detto?", livello: "media", domanda: "“Parla, il tuo servitore ascolta.”", risposta: "Samuele", rif: "1 Samuele 3:10" },
     { serata: "R", tipo: "Completa il versetto", livello: "media", domanda: "“La tua parola è una ____ per il mio piede.”", risposta: "lampada", rif: "Salmo 119:105" },
@@ -232,7 +261,10 @@ window.GIOCO = {
       { d: "Qual è l’ultimo libro della Bibbia?", giusta: "Rivelazione", sbagliata: "Giuda", rif: "Rivelazione 1:1", livello: "facile" },
       { d: "Come si chiamava la madre di Samuele?", giusta: "Anna", sbagliata: "Peninna", rif: "1 Samuele 1:20", livello: "media" },
       { d: "Quale uccello tornò da Noè con una foglia d’olivo?", giusta: "La colomba", sbagliata: "Il corvo", rif: "Genesi 8:11", livello: "facile" },
-      { d: "Chi scrisse la lettera ai Romani?", giusta: "Paolo", sbagliata: "Pietro", rif: "Romani 1:1", livello: "media" }
+      { d: "Chi scrisse la lettera ai Romani?", giusta: "Paolo", sbagliata: "Pietro", rif: "Romani 1:1", livello: "media" },
+      { d: "Chi fu il primo sommo sacerdote d’Israele?", giusta: "Aronne", sbagliata: "Eleàzaro", rif: "Esodo 28:1", livello: "difficile" },
+      { d: "Quale re d’Israele fu ucciso da una freccia di Ieu?", giusta: "Ieoràm", sbagliata: "Acab", rif: "2 Re 9:24", livello: "difficile" },
+      { d: "Di quale tribù era l’apostolo Paolo?", giusta: "Beniamino", sbagliata: "Giuda", rif: "Romani 11:1", livello: "media" }
     ]},
     { serata: 1, squadra: "B", domande: [
       { d: "Chi fu il primo figlio di Adamo ed Eva?", giusta: "Caino", sbagliata: "Set", rif: "Genesi 4:1", livello: "facile" },
@@ -249,7 +281,10 @@ window.GIOCO = {
       { d: "Su quale monte Mosè ricevette la Legge?", giusta: "Sinai", sbagliata: "Carmelo", rif: "Esodo 19:20", livello: "media" },
       { d: "Quante piaghe colpirono l’Egitto?", giusta: "10", sbagliata: "7", rif: "Esodo 7:20–12:29", livello: "facile" },
       { d: "Chi era il padre di Salomone?", giusta: "Davide", sbagliata: "Saul", rif: "2 Samuele 12:24", livello: "facile" },
-      { d: "Come si chiamava la prima donna?", giusta: "Eva", sbagliata: "Sara", rif: "Genesi 3:20", livello: "facile" }
+      { d: "Come si chiamava la prima donna?", giusta: "Eva", sbagliata: "Sara", rif: "Genesi 3:20", livello: "facile" },
+      { d: "Quale giudice d’Israele era mancino?", giusta: "Èud", sbagliata: "Gedeone", rif: "Giudici 3:15", livello: "difficile" },
+      { d: "Chi era la madre di Salomone?", giusta: "Betsabèa", sbagliata: "Abigàil", rif: "2 Samuele 12:24", livello: "media" },
+      { d: "In quale città Paolo fu preso a sassate e lasciato come morto?", giusta: "Listra", sbagliata: "Corinto", rif: "Atti 14:8, 19", livello: "difficile" }
     ]},
     { serata: 2, squadra: "A", domande: [
       { d: "Da che cosa Dio formò la donna?", giusta: "Da una costola dell’uomo", sbagliata: "Dalla polvere del suolo", rif: "Genesi 2:22", livello: "facile" },
@@ -266,7 +301,10 @@ window.GIOCO = {
       { d: "Quale figlio di Davide si ribellò contro di lui?", giusta: "Absalom", sbagliata: "Salomone", rif: "2 Samuele 15:10", livello: "media" },
       { d: "Qual è il nome di Dio?", giusta: "Geova", sbagliata: "Baal", rif: "Salmo 83:18", livello: "facile" },
       { d: "In quale città predicò Giona?", giusta: "Ninive", sbagliata: "Tiro", rif: "Giona 3:3, 4", livello: "facile" },
-      { d: "Chi era il padre di Isacco?", giusta: "Abraamo", sbagliata: "Giacobbe", rif: "Genesi 21:3", livello: "facile" }
+      { d: "Chi era il padre di Isacco?", giusta: "Abraamo", sbagliata: "Giacobbe", rif: "Genesi 21:3", livello: "facile" },
+      { d: "Quale profeta vide Geova seduto su un trono alto ed elevato?", giusta: "Isaia", sbagliata: "Geremia", rif: "Isaia 6:1", livello: "media" },
+      { d: "Come si chiamava il padre di Abramo?", giusta: "Tera", sbagliata: "Nàhor", rif: "Genesi 11:26", livello: "difficile" },
+      { d: "Su quale isola naufragò Paolo?", giusta: "Malta", sbagliata: "Creta", rif: "Atti 28:1", livello: "media" }
     ]},
     { serata: 2, squadra: "B", domande: [
       { d: "Quale nuovo nome Dio diede a Giacobbe?", giusta: "Israele", sbagliata: "Giuda", rif: "Genesi 32:28", livello: "media" },
@@ -283,7 +321,10 @@ window.GIOCO = {
       { d: "Chi spiegò i sogni del faraone?", giusta: "Giuseppe", sbagliata: "Mosè", rif: "Genesi 41:25", livello: "facile" },
       { d: "Su quale strada Saulo vide una luce dal cielo?", giusta: "Per Damasco", sbagliata: "Per Gerico", rif: "Atti 9:3", livello: "facile" },
       { d: "Chi era la nuora fedele di Naomi?", giusta: "Rut", sbagliata: "Ester", rif: "Rut 1:16", livello: "facile" },
-      { d: "Quale profeta sfidò i profeti di Baal sul monte Carmelo?", giusta: "Elia", sbagliata: "Geremia", rif: "1 Re 18:19-21", livello: "media" }
+      { d: "Quale profeta sfidò i profeti di Baal sul monte Carmelo?", giusta: "Elia", sbagliata: "Geremia", rif: "1 Re 18:19-21", livello: "media" },
+      { d: "Quale re di Persia fece di Ester la sua regina?", giusta: "Assuèro", sbagliata: "Ciro", rif: "Ester 2:16, 17", livello: "media" },
+      { d: "Quale apostolo era chiamato “il Gemello”?", giusta: "Tommaso", sbagliata: "Bartolomeo", rif: "Giovanni 11:16", livello: "media" },
+      { d: "Chi uccise Sìsera con un piolo da tenda?", giusta: "Iàel", sbagliata: "Debora", rif: "Giudici 4:21", livello: "difficile" }
     ]}
   ],
 
@@ -318,6 +359,10 @@ window.GIOCO = {
     { serata: 1, livello: "facile", d: "Quale re regnava in Giudea quando nacque Gesù?", r: "Erode", rif: "Matteo 2:1" },
     { serata: 1, livello: "facile", d: "Quale profeta unse Davide come re?", r: "Samuele", rif: "1 Samuele 16:13" },
     { serata: 1, livello: "difficile", d: "In quale città Gesù risuscitò il figlio di una vedova durante un funerale?", r: "Nain", rif: "Luca 7:11, 12" },
+    { serata: 1, livello: "difficile", d: "Quanti anni visse Adamo in tutto?", r: "930", rif: "Genesi 5:5" },
+    { serata: 1, livello: "difficile", d: "Quale giudice d’Israele aveva 30 figli che cavalcavano 30 asini?", r: "Iaìr", rif: "Giudici 10:3, 4" },
+    { serata: 1, livello: "difficile", d: "Come si chiamava la moglie del profeta Osea?", r: "Gòmer", rif: "Osea 1:3" },
+    { serata: 1, livello: "difficile", d: "Quale re di Giuda fu colpito dalla lebbra per aver voluto bruciare incenso nel tempio?", r: "Uzzìa", rif: "2 Cronache 26:19" },
 
     { serata: 2, livello: "facile", d: "Che cosa fece Dio il settimo giorno?", r: "Iniziò a riposarsi", rif: "Genesi 2:2" },
     { serata: 2, livello: "difficile", d: "Chi era il nonno di Davide?", r: "Obed", rif: "Rut 4:17" },
@@ -344,6 +389,9 @@ window.GIOCO = {
     { serata: 2, livello: "difficile", d: "Chi fu il primo re delle dieci tribù d’Israele?", r: "Geroboamo", rif: "1 Re 12:20" },
     { serata: 2, livello: "difficile", d: "Quale apostolo fu ucciso con la spada per ordine del re Erode?", r: "Giacomo, fratello di Giovanni", rif: "Atti 12:1, 2" },
     { serata: 2, livello: "difficile", d: "Come si chiamava la madre di Timoteo?", r: "Eunice", rif: "2 Timoteo 1:5" },
+    { serata: 2, livello: "difficile", d: "Come si chiamava l’uomo di Damasco che Abramo pensava sarebbe stato il suo erede?", r: "Elièzer", rif: "Genesi 15:2" },
+    { serata: 2, livello: "difficile", d: "Quale profetessa consultarono gli inviati del re Giosia dopo che fu trovato il libro della Legge?", r: "Ulda", rif: "2 Re 22:14" },
+    { serata: 2, livello: "difficile", d: "Quale re di Babilonia liberò dalla prigione Ioiachìn, re di Giuda?", r: "Evìl-Meròdac", rif: "2 Re 25:27" },
 
     { serata: "R", livello: "media", d: "Quale profeta fu calato in una cisterna piena di fango?", r: "Geremia", rif: "Geremia 38:6" },
     { serata: "R", livello: "media", d: "Come si chiamava la moglie del re Acab?", r: "Izebel", rif: "1 Re 16:31" },

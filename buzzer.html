@@ -19,7 +19,8 @@ header{display:flex;justify-content:space-between;align-items:center;padding:.6r
 header .p{font-weight:800}
 .dot{width:.7em;height:.7em;border-radius:50%;background:var(--ko);display:inline-block;margin-right:.3em}
 .dot.on{background:var(--ok)}
-main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;padding:1rem;text-align:center}
+main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:1.2rem;padding:1rem;text-align:center}
+main>*{flex-shrink:0}
 h1{margin:0;font-size:1.6rem}
 .tit{color:var(--mut);font-size:1rem;min-height:1.2em}
 .scegli{display:grid;gap:1rem;width:100%;max-width:420px}
@@ -36,7 +37,7 @@ h1{margin:0;font-size:1.6rem}
 .opz button{font-size:1.7rem;padding:1em;background:var(--pan);border:3px solid var(--c)}
 .opz button.sel{background:var(--c);color:#fff}
 .opz.lett{gap:.7rem}
-.opz.lett button{font-size:1.45rem;padding:.75em .8em;display:flex;align-items:center;gap:.6em;text-align:left}
+.opz.lett button{font-size:1.25rem;padding:.6em .8em;display:flex;align-items:center;gap:.6em;text-align:left}
 .opz button:disabled{opacity:.45}
 .opz button.sel:disabled{opacity:1}
 .let{flex:none;width:1.8em;height:1.8em;border-radius:50%;background:var(--oro);color:#222;display:grid;place-items:center;font-size:.8em}
@@ -128,13 +129,13 @@ function render() {
     var n = g.opzioni.length;
     M.innerHTML = tit + "<h1>" + esc(g.titolo || "Mettete in ordine") + "</h1>" +
       (g.fine ? "<div class='cd'>⏱ <b data-cd='" + g.fine + "'>" + resta(g.fine) + "</b></div>" : "") +
+      (inv ? "<div class='msg'>✔ Ordine inviato: " + esc(seq.join(" ")) + "<small>Aspettate la risposta giusta sullo schermo.</small></div>" :
+        "<div class='num'>" + (seq.length ? "<button data-ordz='1'>↺ Ricomincia</button>" : "") + (seq.length === n ? "<button class='conf' data-ordok='1'>Invia</button>" : "") + "</div>" +
+        "<div class='msg'><small>" + (seq.length < n ? "Toccate l’avvenimento n° " + (seq.length + 1) : "Controllate e inviate: non si può cambiare!") + "</small></div>") +
       "<div class='opz lett'>" + g.opzioni.map(function (o, i) {
         var L = "ABCD"[i], p = seq.indexOf(L);
         return "<button data-ord='" + L + "' class='" + (p >= 0 ? "sel" : "") + "'" + (inv || p >= 0 ? " disabled" : "") + "><span class='let'>" + (p >= 0 ? p + 1 : L) + "</span>" + esc(o) + "</button>";
-      }).join("") + "</div>" +
-      (inv ? "<div class='msg'>✔ Ordine inviato: " + esc(seq.join(" ")) + "<small>Aspettate la risposta giusta sullo schermo.</small></div>" :
-        "<div class='msg'><small>" + (seq.length < n ? "Toccate l’avvenimento n° " + (seq.length + 1) : "Controllate e inviate: non si può cambiare!") + "</small></div>" +
-        "<div class='num'>" + (seq.length ? "<button data-ordz='1'>↺ Ricomincia</button>" : "") + (seq.length === n ? "<button class='conf' data-ordok='1'>Invia</button>" : "") + "</div>");
+      }).join("") + "</div>";
     return;
   }
   // puntata segreta

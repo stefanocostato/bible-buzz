@@ -73,9 +73,13 @@ foreach ($g in $giochi) {
   New-Item -ItemType Directory -Force $dir | Out-Null
   foreach ($s in $serate) {
     $url = "$stampa" + "?g=" + $g[1] + "&s=" + $s[0]
-    if (Pagina-Vuota $url) { continue }
     $nome = $g[2] + $s[1] + ".pdf"
-    if (Fai-Pdf $url (Join-Path $dir $nome)) { Write-Host ($g[0] + "\" + $nome); $fatti++ }
+    $file = Join-Path $dir $nome
+    if (Fai-Pdf $url $file) {
+      # Serata senza domande: la pagina "Nessuna domanda" fa un PDF piccolissimo (~11 KB). Lo cancello.
+      if ((Get-Item $file).Length -lt 20000) { Remove-Item $file -Force; continue }
+      Write-Host ($g[0] + "\" + $nome); $fatti++
+    }
     else { Write-Host ("ERRORE: " + $g[0] + "\" + $nome) -ForegroundColor Red; $errori++ }
   }
 }

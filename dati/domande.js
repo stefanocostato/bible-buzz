@@ -1320,5 +1320,489 @@ window.GIOCO = {
   { serata: "R", livello: "difficile", f: "Nìmrod il cacciatore", rif: "Genesi 10:9" },
   { serata: "R", livello: "difficile", f: "Bastone di Aronne", rif: "Numeri 17:8" },
   { serata: "R", livello: "difficile", f: "Anno del Giubileo", rif: "Levitico 25:10" }
+  ],
+  veroFalso: [
+  // ---- FACILI (20: 10 vere, 10 false) ----
+  { serata: "R", livello: "facile", a: "Giona restò nel pesce tre giorni e tre notti.", v: true, perche: "Giona 1:17: «Giona rimase nel ventre del pesce per tre giorni e tre notti».", rif: "Giona 1:17" },
+  { serata: "R", livello: "facile", a: "Davide uccise Golia con una spada.", v: false, perche: "Con una fionda e una pietra. 1 Samuele 17:50: «Davide sconfisse il filisteo con una fionda e una pietra. Benché nella sua mano non ci fosse una spada».", rif: "1 Samuele 17:49, 50" },
+  { serata: "R", livello: "facile", a: "Nell’arca di Noè furono salvate otto persone.", v: true, perche: "1 Pietro 3:20: «alcune persone, cioè otto anime, furono portate in salvo attraverso l’acqua».", rif: "1 Pietro 3:20" },
+  { serata: "R", livello: "facile", a: "Durante il Diluvio piovve per 40 giorni e 40 notti.", v: true, perche: "Genesi 7:12: «sulla terra piovve a dirotto per 40 giorni e 40 notti».", rif: "Genesi 7:12" },
+  { serata: "R", livello: "facile", a: "Mosè ricevette le tavole della Legge sul monte Carmelo.", v: false, perche: "Sul monte Sinai. Esodo 31:18: «non appena ebbe finito di parlare con Mosè sul monte Sinai, Dio gli diede le due tavole».", rif: "Esodo 31:18" },
+  { serata: "R", livello: "facile", a: "Gesù nacque a Nazaret.", v: false, perche: "Nacque a Betlemme. Matteo 2:1: «Dopo la nascita di Gesù a Betlemme di Giudea».", rif: "Matteo 2:1" },
+  { serata: "R", livello: "facile", a: "Gesù trasformò l’acqua in vino a una festa di nozze a Cana.", v: true, perche: "Giovanni 2:1, 9, 11: fu «il primo dei suoi segni», compiuto «a Cana di Galilea».", rif: "Giovanni 2:1-11" },
+  { serata: "R", livello: "facile", a: "Daniele fu gettato nella fossa dei leoni.", v: true, perche: "Daniele 6:16: «presero Daniele e lo gettarono nella fossa dei leoni».", rif: "Daniele 6:16" },
+  { serata: "R", livello: "facile", a: "Sansone perse la forza quando gli rasero le trecce.", v: true, perche: "Giudici 16:19: «gli fece radere le sette trecce della testa […] la sua forza lo stava abbandonando».", rif: "Giudici 16:17, 19" },
+  { serata: "R", livello: "facile", a: "Gli israeliti marciarono intorno a Gerico per 3 giorni prima che le mura cadessero.", v: false, perche: "Per 7 giorni: sei giorni una volta, il settimo giorno sette volte (Giosuè 6:3, 4, 15).", rif: "Giosuè 6:3, 4, 15, 20" },
+  { serata: "R", livello: "facile", a: "Giuda tradì Gesù per 30 monete d’argento.", v: true, perche: "Matteo 26:15: «Stabilirono di dargli 30 monete d’argento».", rif: "Matteo 26:15" },
+  { serata: "R", livello: "facile", a: "Pietro rinnegò Gesù due volte.", v: false, perche: "Tre volte. Matteo 26:75: «Prima che il gallo canti, tu mi rinnegherai tre volte».", rif: "Matteo 26:34, 75" },
+  { serata: "R", livello: "facile", a: "Adamo ed Eva mangiarono il frutto dell’albero della vita.", v: false, perche: "Mangiarono il frutto proibito, quello «dell’albero della conoscenza del bene e del male» (Genesi 2:17; 3:6).", rif: "Genesi 2:17; 3:6" },
+  { serata: "R", livello: "facile", a: "Gesù sfamò circa 5.000 uomini con cinque pani e due pesci.", v: true, perche: "Matteo 14:17, 21: «cinque pani e due pesci» […] «circa 5.000 uomini, senza contare le donne e i bambini».", rif: "Matteo 14:17, 21" },
+  { serata: "R", livello: "facile", a: "L’apostolo Paolo era chiamato anche Sàulo.", v: true, perche: "Atti 13:9: «Sàulo, chiamato anche Paolo».", rif: "Atti 13:9" },
+  { serata: "R", livello: "facile", a: "Mosè da neonato fu messo in un cesto lungo il fiume Giordano.", v: false, perche: "Lungo il Nilo. Esodo 2:3: «lo pose tra le canne lungo la riva del Nilo».", rif: "Esodo 2:3" },
+  { serata: "R", livello: "facile", a: "Quando Gesù arrivò, Lazzaro era nella tomba da quattro giorni.", v: true, perche: "Giovanni 11:17: «Lazzaro era nella tomba già da quattro giorni».", rif: "Giovanni 11:17" },
+  { serata: "R", livello: "facile", a: "Giuseppe fu venduto dai fratelli per 30 pezzi d’argento.", v: false, perche: "Per 20. Genesi 37:28: «lo vendettero agli ismaeliti per 20 pezzi d’argento».", rif: "Genesi 37:28" },
+  { serata: "R", livello: "facile", a: "Gesù fu battezzato da Giovanni nel fiume Nilo.", v: false, perche: "Nel Giordano. Matteo 3:13: «Gesù arrivò dalla Galilea al Giordano per essere battezzato da Giovanni».", rif: "Matteo 3:13" },
+  { serata: "R", livello: "facile", a: "Gesù scelse 10 apostoli.", v: false, perche: "Ne scelse 12. Luca 6:13: «fra loro ne scelse 12, ai quali diede il nome di apostoli».", rif: "Luca 6:13" },
+
+  // ---- MEDIE (25: 13 vere, 12 false) ----
+  { serata: "R", livello: "media", a: "Abraamo aveva 100 anni quando nacque Isacco.", v: true, perche: "Genesi 21:5: «Alla nascita di suo figlio Isacco, Abraamo aveva 100 anni».", rif: "Genesi 21:5" },
+  { serata: "R", livello: "media", a: "Matusalemme visse 969 anni.", v: true, perche: "Genesi 5:27: «L’intera vita di Matusalemme fu dunque di 969 anni».", rif: "Genesi 5:27" },
+  { serata: "R", livello: "media", a: "Mosè aveva 80 anni quando parlò al faraone.", v: true, perche: "Esodo 7:7: «Quando parlarono al faraone, Mosè aveva 80 anni e Aronne 83».", rif: "Esodo 7:7" },
+  { serata: "R", livello: "media", a: "Gesù digiunò nel deserto per 30 giorni.", v: false, perche: "Per 40. Matteo 4:2: «Dopo aver digiunato per 40 giorni e 40 notti, ebbe fame».", rif: "Matteo 4:2" },
+  { serata: "R", livello: "media", a: "Rut era una donna moabita.", v: true, perche: "Rut 1:4: «sposarono donne moabite: una si chiamava Orpa, l’altra Rut».", rif: "Rut 1:4" },
+  { serata: "R", livello: "media", a: "Elìa salì al cielo in un turbine.", v: true, perche: "2 Re 2:11: «un carro di fuoco con cavalli di fuoco li separò […] ed Elìa ascese al cielo nel turbine».", rif: "2 Re 2:11" },
+  { serata: "R", livello: "media", a: "Paolo e Sila furono messi in prigione a Filippi.", v: true, perche: "Atti 16:12, 23: a Filippi, «dopo aver inflitto loro molti colpi, li gettarono in prigione».", rif: "Atti 16:12, 23" },
+  { serata: "R", livello: "media", a: "Naàman guarì dalla lebbra immergendosi sette volte nel Giordano.", v: true, perche: "2 Re 5:14: «Naàman scese e si immerse sette volte nel Giordano […] la sua carne tornò sana».", rif: "2 Re 5:14" },
+  { serata: "R", livello: "media", a: "Gedeone sconfisse i madianiti con 300 uomini.", v: true, perche: "Giudici 7:7: «Vi salverò tramite i 300 uomini […] e consegnerò Màdian nelle tue mani».", rif: "Giudici 7:7" },
+  { serata: "R", livello: "media", a: "Golia veniva da Gat, una città dei filistei.", v: true, perche: "1 Samuele 17:4: «il suo nome era Golia, era di Gat».", rif: "1 Samuele 17:4" },
+  { serata: "R", livello: "media", a: "Fu Samuele a ungere Davide come re.", v: true, perche: "1 Samuele 16:13: «Samuele prese dunque il corno dell’olio e unse Davide di fronte ai suoi fratelli».", rif: "1 Samuele 16:13" },
+  { serata: "R", livello: "media", a: "Ester era cugina di Mardochèo.", v: true, perche: "Ester 2:7: Ester era «figlia del fratello di suo padre», cioè figlia dello zio di Mardochèo.", rif: "Ester 2:7" },
+  { serata: "R", livello: "media", a: "Giovanni Battista mangiava locuste e miele selvatico.", v: true, perche: "Matteo 3:4: «mangiava locuste e miele selvatico».", rif: "Matteo 3:4" },
+  { serata: "R", livello: "media", a: "Nàtan rimproverò Davide raccontandogli la storia di due uomini, uno ricco e uno povero.", v: true, perche: "2 Samuele 12:1, 7: «c’erano due uomini, uno ricco e l’altro povero» […] «Quell’uomo sei tu!»", rif: "2 Samuele 12:1-7" },
+  { serata: "R", livello: "media", a: "Zacchèo era un pescatore.", v: false, perche: "Luca 19:2: Zacchèo «era un capo degli esattori di tasse ed era ricco».", rif: "Luca 19:2" },
+  { serata: "R", livello: "media", a: "Abraamo partì per Cànaan insieme al nipote Làbano.", v: false, perche: "Il nipote era Lot. Genesi 12:5: «Abramo prese sua moglie Sarài e Lot, figlio di suo fratello».", rif: "Genesi 12:5" },
+  { serata: "R", livello: "media", a: "Giacobbe ebbe 10 figli maschi.", v: false, perche: "Ne ebbe 12. Genesi 35:22: «Giacobbe ebbe 12 figli».", rif: "Genesi 35:22-26" },
+  { serata: "R", livello: "media", a: "La moglie di Lot diventò una statua di pietra.", v: false, perche: "Genesi 19:26: «guardò indietro e diventò una colonna di sale».", rif: "Genesi 19:26" },
+  { serata: "R", livello: "media", a: "Fu Nabucodònosor a far gettare Daniele nella fossa dei leoni.", v: false, perche: "Fu il re Dario: «il re Dario firmò il decreto» e poi «per ordine del re» Daniele fu gettato nella fossa (Daniele 6:9, 16).", rif: "Daniele 6:9, 16" },
+  { serata: "R", livello: "media", a: "Lidia, commerciante di porpora, veniva dalla città di Corinto.", v: false, perche: "Veniva da Tiàtira. Atti 16:14: «Lidia, commerciante di porpora della città di Tiàtira».", rif: "Atti 16:14" },
+  { serata: "R", livello: "media", a: "Stefano fu ucciso con la spada.", v: false, perche: "Fu lapidato. Atti 7:59: «Mentre veniva lapidato, Stefano supplicò».", rif: "Atti 7:58, 59" },
+  { serata: "R", livello: "media", a: "Paolo fece naufragio sull’isola di Cipro.", v: false, perche: "Sull’isola di Malta. Atti 28:1: «l’isola si chiamava Malta».", rif: "Atti 28:1" },
+  { serata: "R", livello: "media", a: "La figlia di Iàiro, risuscitata da Gesù, aveva 18 anni.", v: false, perche: "Aveva 12 anni. Marco 5:42: «la ragazzina si alzò e si mise a camminare. (Aveva 12 anni.)»", rif: "Marco 5:22, 42" },
+  { serata: "R", livello: "media", a: "Sàul, il primo re d’Israele, era della tribù di Giuda.", v: false, perche: "Era della tribù di Beniamino: suo padre Chis era «un uomo di Beniamino» (1 Samuele 9:1, 2).", rif: "1 Samuele 9:1, 2" },
+  { serata: "R", livello: "media", a: "Elìa sfidò i profeti di Bàal sul monte Sinai.", v: false, perche: "Sul monte Carmelo. 1 Re 18:20: Àcab «radunò i profeti sul monte Carmelo».", rif: "1 Re 18:19, 20" },
+  { serata: "R", livello: "media", a: "L’apostolo Paolo era nato a Gerusalemme.", v: false, perche: "Era nato a Tarso. Atti 22:3: «Io sono un giudeo, nato a Tarso di Cilìcia».", rif: "Atti 22:3" },
+
+  // ---- DIFFICILI (15: 7 vere, 8 false) ----
+  { serata: "R", livello: "difficile", a: "Il giudice Èud era mancino.", v: true, perche: "Giudici 3:15: «Èud, figlio di Ghera, un beniaminita che era mancino».", rif: "Giudici 3:15" },
+  { serata: "R", livello: "difficile", a: "Ràab nascose le spie fra gli steli di lino sul tetto.", v: true, perche: "Giosuè 2:6: «li aveva nascosti fra gli steli di lino distesi sul tetto».", rif: "Giosuè 2:6" },
+  { serata: "R", livello: "difficile", a: "La madre di Timoteo si chiamava Eunìce.", v: true, perche: "2 Timoteo 1:5: «tua nonna Lòide e tua madre Eunìce».", rif: "2 Timoteo 1:5" },
+  { serata: "R", livello: "difficile", a: "Èutico si addormentò mentre Paolo parlava e cadde dal terzo piano.", v: true, perche: "Atti 20:9: «vinto dal sonno, cadde dal terzo piano e fu raccolto morto».", rif: "Atti 20:9" },
+  { serata: "R", livello: "difficile", a: "Geova aggiunse 15 anni alla vita del re Ezechìa.", v: true, perche: "2 Re 20:6: «Aggiungerò 15 anni alla tua vita».", rif: "2 Re 20:6" },
+  { serata: "R", livello: "difficile", a: "Ezechiele vide in visione una pianura piena di ossa molto secche.", v: true, perche: "Ezechiele 37:1, 2: «la pianura, che era piena di ossa» […] «erano molto secche».", rif: "Ezechiele 37:1, 2" },
+  { serata: "R", livello: "difficile", a: "Bàrnaba era un levita originario di Cipro.", v: true, perche: "Atti 4:36: «Bàrnaba […] un levita originario di Cipro».", rif: "Atti 4:36" },
+  { serata: "R", livello: "difficile", a: "Golia era alto 4 cubiti e una spanna.", v: false, perche: "1 Samuele 17:4: era «alto 6 cubiti e una spanna».", rif: "1 Samuele 17:4" },
+  { serata: "R", livello: "difficile", a: "Abraamo pagò la caverna di Macpèla 40 sicli d’argento.", v: false, perche: "Ne pagò 400. Genesi 23:16: «gli pesò […] 400 sicli d’argento».", rif: "Genesi 23:9, 16" },
+  { serata: "R", livello: "difficile", a: "Il re Àcab aveva sposato Atalìa, figlia del re dei sidoni.", v: false, perche: "Sposò Ìzebel. 1 Re 16:31: «prese in moglie Ìzebel, figlia di Etbàal, re dei sidoni».", rif: "1 Re 16:31" },
+  { serata: "R", livello: "difficile", a: "La profetessa Anna, che vide Gesù bambino al tempio, era della tribù di Giuda.", v: false, perche: "Luca 2:36: «una profetessa di nome Anna, figlia di Fanuèl, della tribù di Àser».", rif: "Luca 2:36" },
+  { serata: "R", livello: "difficile", a: "Alla Pentecoste, dopo il discorso di Pietro, si aggiunsero circa 5.000 persone.", v: false, perche: "Circa 3.000. Atti 2:41: «quel giorno si aggiunsero loro circa 3.000 persone».", rif: "Atti 2:41" },
+  { serata: "R", livello: "difficile", a: "Mosè mandò 10 uomini a esplorare la Terra Promessa.", v: false, perche: "Ne mandò 12. Deuteronomio 1:23: «scelsi 12 dei vostri uomini, uno per tribù».", rif: "Deuteronomio 1:23" },
+  { serata: "R", livello: "difficile", a: "Paolo e Bàrnaba furono scambiati per dèi nella città di Efeso.", v: false, perche: "Successe a Listra (Atti 14:8, 12): «chiamavano Bàrnaba Zèus, ma Paolo Hèrmes».", rif: "Atti 14:8-12" },
+  { serata: "R", livello: "difficile", a: "Giosuè ordinò al sole di fermarsi su Gerico.", v: false, perche: "Su Gàbaon. Giosuè 10:12: «Sole, resta fermo su Gàbaon, e, luna, sulla Valle di Àialon».", rif: "Giosuè 10:12" }
+  ],
+  ordine: [
+  { serata: "R", livello: "facile", tema: "Dalla creazione a Mosè", e: [
+      { t: "Adamo ed Eva mangiano il frutto proibito", rif: "Genesi 3:6" },
+      { t: "Il Diluvio", rif: "Genesi 7:11, 12" },
+      { t: "Abraamo lascia Ur dei caldei", rif: "Genesi 11:31" },
+      { t: "Mosè riceve i Dieci Comandamenti", rif: "Esodo 20:1-17" } ] },
+  { serata: "R", livello: "facile", tema: "Dall’Egitto al tempio", e: [
+      { t: "Israele esce dall’Egitto", rif: "Esodo 12:41" },
+      { t: "Cadono le mura di Gèrico", rif: "Giosuè 6:20" },
+      { t: "Saul diventa il primo re d’Israele", rif: "1 Samuele 10:24" },
+      { t: "Salomone costruisce il tempio", rif: "1 Re 6:14" } ] },
+  { serata: "R", livello: "facile", tema: "Dal gigante all’esilio", e: [
+      { t: "Davide uccide Golia", rif: "1 Samuele 17:50" },
+      { t: "Salomone costruisce il tempio", rif: "1 Re 6:14" },
+      { t: "Nabucodònosor distrugge Gerusalemme", rif: "2 Re 25:8, 9" },
+      { t: "Gli ebrei tornano a Gerusalemme", rif: "Esdra 1:3" } ] },
+  { serata: "R", livello: "facile", tema: "Gesù sulla terra", e: [
+      { t: "Gesù nasce a Betlemme", rif: "Luca 2:4-7" },
+      { t: "Gesù viene battezzato", rif: "Matteo 3:16" },
+      { t: "Gesù risuscita Lazzaro", rif: "Giovanni 11:43, 44" },
+      { t: "Gesù muore sul palo", rif: "Giovanni 19:30" } ] },
+  { serata: "R", livello: "facile", tema: "Dopo la risurrezione", e: [
+      { t: "Gesù ascende al cielo", rif: "Atti 1:9" },
+      { t: "Lo spirito santo scende a Pentecoste", rif: "Atti 2:1-4" },
+      { t: "Saulo diventa cieco sulla via di Damasco", rif: "Atti 9:3-8" },
+      { t: "Paolo arriva prigioniero a Roma", rif: "Atti 28:16" } ] },
+  { serata: "R", livello: "facile", tema: "Dall’Èden a Betlemme", e: [
+      { t: "Adamo nel giardino di Èden", rif: "Genesi 2:15" },
+      { t: "Noè costruisce l’arca", rif: "Genesi 6:14, 22" },
+      { t: "Davide diventa re", rif: "2 Samuele 5:3" },
+      { t: "Gesù nasce a Betlemme", rif: "Luca 2:4-7" } ] },
+  { serata: "R", livello: "facile", tema: "Prima dell’Esodo", e: [
+      { t: "La torre di Babele", rif: "Genesi 11:4-9" },
+      { t: "Abraamo sta per offrire Isacco", rif: "Genesi 22:9, 10" },
+      { t: "Giacobbe e la sua famiglia vanno in Egitto", rif: "Genesi 46:5-7" },
+      { t: "Mosè guida Israele fuori dall’Egitto", rif: "Esodo 12:41" } ] },
+  { serata: "R", livello: "facile", tema: "Profeti famosi", e: [
+      { t: "Mosè davanti al roveto ardente", rif: "Esodo 3:2" },
+      { t: "Geova chiama il piccolo Samuele", rif: "1 Samuele 3:10" },
+      { t: "Elìa sale al cielo in un turbine", rif: "2 Re 2:11" },
+      { t: "Daniele nella fossa dei leoni", rif: "Daniele 6:16" } ] },
+  { serata: "R", livello: "facile", tema: "Le prime pagine", e: [
+      { t: "Dio crea la luce", rif: "Genesi 1:3" },
+      { t: "Caino uccide Abele", rif: "Genesi 4:8" },
+      { t: "Noè costruisce l’arca", rif: "Genesi 6:14, 22" },
+      { t: "La torre di Babele", rif: "Genesi 11:4-9" } ] },
+  { serata: "R", livello: "facile", tema: "Donne della Bibbia", e: [
+      { t: "Sara dà alla luce Isacco", rif: "Genesi 21:2, 3" },
+      { t: "Rut sposa Bòaz", rif: "Rut 4:13" },
+      { t: "Ester diventa regina", rif: "Ester 2:17" },
+      { t: "Maria dà alla luce Gesù", rif: "Luca 2:7" } ] },
+  { serata: "R", livello: "facile", tema: "In viaggio verso la Terra Promessa", e: [
+      { t: "Israele attraversa il Mar Rosso", rif: "Esodo 14:21, 22" },
+      { t: "La manna cade dal cielo", rif: "Esodo 16:14, 15" },
+      { t: "I Dieci Comandamenti sul monte Sinai", rif: "Esodo 20:1-17" },
+      { t: "Israele attraversa il Giordano", rif: "Giosuè 3:17" } ] },
+  { serata: "R", livello: "facile", tema: "Momenti della vita di Gesù", e: [
+      { t: "Gesù a 12 anni nel tempio", rif: "Luca 2:42, 46" },
+      { t: "Gesù cambia l’acqua in vino a Cana", rif: "Giovanni 2:9-11" },
+      { t: "Gesù istituisce la Cena del Signore", rif: "Luca 22:19, 20" },
+      { t: "Gesù risuscitato appare ai discepoli", rif: "Luca 24:36" } ] },
+  { serata: "R", livello: "media", tema: "La vita di Giuseppe", e: [
+      { t: "Giuseppe sogna i covoni", rif: "Genesi 37:7" },
+      { t: "Giuseppe venduto ai mercanti", rif: "Genesi 37:28" },
+      { t: "Giuseppe spiega i sogni del faraone", rif: "Genesi 41:25" },
+      { t: "Giuseppe si fa riconoscere dai fratelli", rif: "Genesi 45:3" } ] },
+  { serata: "R", livello: "media", tema: "La vita di Davide", e: [
+      { t: "Samuele unge Davide", rif: "1 Samuele 16:13" },
+      { t: "Davide uccide Golia", rif: "1 Samuele 17:50" },
+      { t: "Davide risparmia Saul nella grotta", rif: "1 Samuele 24:3, 4" },
+      { t: "Davide diventa re a Èbron", rif: "2 Samuele 2:4" } ] },
+  { serata: "R", livello: "media", tema: "La vita di Elìa", e: [
+      { t: "Elìa annuncia la siccità ad Àcab", rif: "1 Re 17:1" },
+      { t: "I corvi portano da mangiare a Elìa", rif: "1 Re 17:6" },
+      { t: "Il fuoco scende sul monte Carmelo", rif: "1 Re 18:38" },
+      { t: "Elìa sale al cielo in un turbine", rif: "2 Re 2:11" } ] },
+  { serata: "R", livello: "media", tema: "Il ministero di Gesù", e: [
+      { t: "Gesù è tentato nel deserto", rif: "Matteo 4:1" },
+      { t: "Il Discorso della Montagna", rif: "Matteo 5:1, 2" },
+      { t: "Gesù entra a Gerusalemme su un asinello", rif: "Matteo 21:7-9" },
+      { t: "Gesù prega nel giardino di Getsèmani", rif: "Matteo 26:36" } ] },
+  { serata: "R", livello: "media", tema: "La vita di Paolo", e: [
+      { t: "Saulo approva l’uccisione di Stefano", rif: "Atti 7:58; 8:1" },
+      { t: "Saulo diventa cieco sulla via di Damasco", rif: "Atti 9:3-8" },
+      { t: "Paolo e Sila in prigione a Filippi", rif: "Atti 16:23-25" },
+      { t: "Paolo fa naufragio a Malta", rif: "Atti 27:41; 28:1" } ] },
+  { serata: "R", livello: "media", tema: "La vita di Mosè", e: [
+      { t: "Mosè fugge a Màdian", rif: "Esodo 2:15" },
+      { t: "Mosè davanti al roveto ardente", rif: "Esodo 3:2" },
+      { t: "Mosè spezza le tavole per il vitello d’oro", rif: "Esodo 32:19" },
+      { t: "Mosè colpisce la roccia a Meriba", rif: "Numeri 20:11, 13" } ] },
+  { serata: "R", livello: "media", tema: "La vita di Abraamo", e: [
+      { t: "Abraamo parte da Caran", rif: "Genesi 12:4" },
+      { t: "Abraamo e Lot si separano", rif: "Genesi 13:11" },
+      { t: "Nasce Isacco", rif: "Genesi 21:2, 3" },
+      { t: "Abraamo sta per offrire Isacco", rif: "Genesi 22:9, 10" } ] },
+  { serata: "R", livello: "media", tema: "La vita di Giacobbe", e: [
+      { t: "Esaù vende la primogenitura a Giacobbe", rif: "Genesi 25:33" },
+      { t: "Giacobbe sogna la scala fino al cielo", rif: "Genesi 28:12" },
+      { t: "Giacobbe sposa Lea e Rachele", rif: "Genesi 29:23, 28" },
+      { t: "Giacobbe lotta con un angelo", rif: "Genesi 32:24-28" } ] },
+  { serata: "R", livello: "media", tema: "La vita di Daniele", e: [
+      { t: "Daniele rifiuta il cibo del re", rif: "Daniele 1:8" },
+      { t: "Daniele spiega il sogno della statua", rif: "Daniele 2:31" },
+      { t: "La scritta sul muro al banchetto di Baldassarre", rif: "Daniele 5:5" },
+      { t: "Daniele nella fossa dei leoni", rif: "Daniele 6:16" } ] },
+  { serata: "R", livello: "media", tema: "La vita di Pietro", e: [
+      { t: "Pietro cammina sull’acqua", rif: "Matteo 14:29" },
+      { t: "Pietro rinnega Gesù tre volte", rif: "Matteo 26:74, 75" },
+      { t: "Pietro parla alla folla a Pentecoste", rif: "Atti 2:14" },
+      { t: "Pietro entra in casa di Cornelio", rif: "Atti 10:24, 25" } ] },
+  { serata: "R", livello: "media", tema: "La vita di Salomone", e: [
+      { t: "Salomone chiede a Geova la sapienza", rif: "1 Re 3:9" },
+      { t: "Le due donne e il bambino", rif: "1 Re 3:16-27" },
+      { t: "Salomone inaugura il tempio", rif: "1 Re 8:22, 63" },
+      { t: "La regina di Saba visita Salomone", rif: "1 Re 10:1" } ] },
+  { serata: "R", livello: "media", tema: "La conquista con Giosuè", e: [
+      { t: "Ràab nasconde le spie a Gèrico", rif: "Giosuè 2:1-4" },
+      { t: "Israele attraversa il Giordano", rif: "Giosuè 3:17" },
+      { t: "Cadono le mura di Gèrico", rif: "Giosuè 6:20" },
+      { t: "Il sole si ferma su Gàbaon", rif: "Giosuè 10:12, 13" } ] },
+  { serata: "R", livello: "media", tema: "La storia di Ester", e: [
+      { t: "La regina Vasti rifiuta di presentarsi al re", rif: "Ester 1:12" },
+      { t: "Ester diventa regina", rif: "Ester 2:17" },
+      { t: "Àman decide di sterminare gli ebrei", rif: "Ester 3:13" },
+      { t: "Àman viene appeso al palo", rif: "Ester 7:10" } ] },
+  { serata: "R", livello: "media", tema: "I segni di Gesù in Giovanni", e: [
+      { t: "L’acqua diventa vino a Cana", rif: "Giovanni 2:9-11" },
+      { t: "Gesù sfama 5.000 uomini", rif: "Giovanni 6:10, 11" },
+      { t: "Gesù risuscita Lazzaro", rif: "Giovanni 11:43, 44" },
+      { t: "Gesù risuscitato appare a Tommaso", rif: "Giovanni 20:26-28" } ] },
+  { serata: "R", livello: "media", tema: "I primi cristiani", e: [
+      { t: "Mattia preso al posto di Giuda", rif: "Atti 1:26" },
+      { t: "Pietro e Giovanni guariscono lo zoppo al tempio", rif: "Atti 3:6-8" },
+      { t: "Stefano viene lapidato", rif: "Atti 7:59" },
+      { t: "Filippo battezza l’eunuco etiope", rif: "Atti 8:38" } ] },
+  { serata: "R", livello: "media", tema: "La vita di Elisèo", e: [
+      { t: "Elisèo raccoglie il mantello di Elìa", rif: "2 Re 2:13" },
+      { t: "Elisèo risuscita il figlio della sunamita", rif: "2 Re 4:35" },
+      { t: "Naàman guarisce nel Giordano", rif: "2 Re 5:14" },
+      { t: "Un morto torna in vita toccando le ossa di Elisèo", rif: "2 Re 13:21" } ] },
+  { serata: "R", livello: "difficile", tema: "Al tempo dei Giudici", e: [
+      { t: "Debora e Bàrac sconfiggono Sìsera", rif: "Giudici 4:14-16" },
+      { t: "Gedeone vince con 300 uomini", rif: "Giudici 7:7" },
+      { t: "Sansone abbatte la casa di Dàgon", rif: "Giudici 16:30" },
+      { t: "Samuele unge Saul re", rif: "1 Samuele 10:1" } ] },
+  { serata: "R", livello: "difficile", tema: "Re di Giuda", e: [
+      { t: "Il re Uzzìa viene colpito dalla lebbra", rif: "2 Cronache 26:19" },
+      { t: "Ezechìa guarisce: l’ombra torna indietro", rif: "2 Re 20:11" },
+      { t: "Giosìa ritrova il libro della Legge", rif: "2 Re 22:8" },
+      { t: "Sedechìa, ultimo re di Giuda, viene accecato", rif: "2 Re 25:7" } ] },
+  { serata: "R", livello: "difficile", tema: "Il regno d’Israele (le dieci tribù)", e: [
+      { t: "Geroboàmo fa due vitelli d’oro", rif: "1 Re 12:28" },
+      { t: "Àcab sposa Ìzebel", rif: "1 Re 16:31" },
+      { t: "Ieu fa gettare Ìzebel dalla finestra", rif: "2 Re 9:33" },
+      { t: "Gli assiri conquistano Samarìa", rif: "2 Re 17:6" } ] },
+  { serata: "R", livello: "difficile", tema: "I viaggi di Paolo", e: [
+      { t: "Paolo e Bàrnaba predicano a Cipro", rif: "Atti 13:4, 5" },
+      { t: "Paolo viene lapidato a Listra", rif: "Atti 14:19" },
+      { t: "Paolo parla all’Areòpago di Atene", rif: "Atti 17:22" },
+      { t: "Tumulto degli argentieri a Efeso", rif: "Atti 19:24-29" } ] },
+  { serata: "R", livello: "difficile", tema: "Paolo prigioniero", e: [
+      { t: "Paolo arrestato nel tempio di Gerusalemme", rif: "Atti 21:30-33" },
+      { t: "Paolo si difende davanti al governatore Felice", rif: "Atti 24:10" },
+      { t: "Paolo si difende davanti al re Agrìppa", rif: "Atti 26:1, 2" },
+      { t: "Paolo fa naufragio a Malta", rif: "Atti 27:41; 28:1" } ] },
+  { serata: "R", livello: "difficile", tema: "Il ritorno dall’esilio", e: [
+      { t: "Ciro ordina di ricostruire il tempio", rif: "Esdra 1:1-3" },
+      { t: "Si posano le fondamenta del tempio", rif: "Esdra 3:10, 11" },
+      { t: "Il tempio viene finito sotto Dario", rif: "Esdra 6:15" },
+      { t: "Neemia finisce le mura di Gerusalemme", rif: "Neemia 6:15" } ] },
+  { serata: "R", livello: "difficile", tema: "I profeti nella storia", e: [
+      { t: "Elìa sfida i profeti di Baal sul Carmelo", rif: "1 Re 18:21, 22" },
+      { t: "Isaia vede Geova sul suo trono", rif: "Isaia 6:1" },
+      { t: "Geremia viene calato nella cisterna", rif: "Geremia 38:6" },
+      { t: "Daniele nella fossa dei leoni", rif: "Daniele 6:16" } ] },
+  { serata: "R", livello: "difficile", tema: "Ai tempi di Abraamo e Isacco", e: [
+      { t: "Melchìsedec benedice Abraamo", rif: "Genesi 14:18, 19" },
+      { t: "Sodoma e Gomorra vengono distrutte", rif: "Genesi 19:24, 25" },
+      { t: "Rebecca dà da bere ai cammelli", rif: "Genesi 24:15-20" },
+      { t: "Esaù vende la primogenitura", rif: "Genesi 25:33" } ] },
+  { serata: "R", livello: "difficile", tema: "Quarant’anni nel deserto", e: [
+      { t: "La manna cade dal cielo", rif: "Esodo 16:14, 15" },
+      { t: "Il vitello d’oro", rif: "Esodo 32:4" },
+      { t: "Le 12 spie esplorano Cànaan", rif: "Numeri 13:17" },
+      { t: "Il serpente di rame", rif: "Numeri 21:9" } ] },
+  { serata: "R", livello: "difficile", tema: "L’ultima notte di Gesù", e: [
+      { t: "Gesù lava i piedi agli apostoli", rif: "Giovanni 13:5" },
+      { t: "Gesù prega nel giardino", rif: "Matteo 26:36, 39" },
+      { t: "Gesù viene arrestato", rif: "Giovanni 18:12" },
+      { t: "Gesù davanti a Pilato", rif: "Giovanni 18:28, 29" } ] },
+  { serata: "R", livello: "difficile", tema: "Da Samuele a Saul", e: [
+      { t: "Anna prega per avere un figlio", rif: "1 Samuele 1:10, 11" },
+      { t: "I filistei catturano l’Arca", rif: "1 Samuele 4:11" },
+      { t: "Samuele unge Saul re", rif: "1 Samuele 10:1" },
+      { t: "Geova rigetta Saul per Àgag", rif: "1 Samuele 15:9, 23" } ] },
+  { serata: "R", livello: "difficile", tema: "Davide re", e: [
+      { t: "Davide porta l’Arca a Gerusalemme", rif: "2 Samuele 6:15" },
+      { t: "Davide e Betsabèa", rif: "2 Samuele 11:4" },
+      { t: "Àbsalom si ribella a Davide", rif: "2 Samuele 15:10" },
+      { t: "Salomone viene unto re", rif: "1 Re 1:39" } ] }
+  ],
+  doveSiamo: [
+  // ===================== FACILI =====================
+  { serata: "R", livello: "facile", nome: "Gerusalemme", indizi: [
+      { t: "Qui le mura furono ricostruite e completate in soli 52 giorni.", rif: "Neemia 6:15" },
+      { t: "Nel giorno di Pentecoste qui si trovavano giudei devoti provenienti da ogni nazione.", rif: "Atti 2:1, 5" },
+      { t: "Quando si avvicinò a questa città, Gesù la guardò e pianse per essa.", rif: "Luca 19:41" },
+      { t: "Davide la tolse ai gebusei catturando la fortezza di Sìon.", rif: "2 Samuele 5:6, 7" },
+      { t: "Qui, sul monte Morìa, Salomone costruì la casa di Geova.", rif: "2 Cronache 3:1" } ] },
+
+  { serata: "R", livello: "facile", nome: "Betlemme", indizi: [
+      { t: "Rachele fu sepolta lungo la via che porta qui, chiamata anche Èfrat.", rif: "Genesi 35:19" },
+      { t: "Naomi e Rut arrivarono qui all’inizio della mietitura dell’orzo.", rif: "Rut 1:22" },
+      { t: "Qui Samuele unse Davide, figlio di Iesse, davanti ai suoi fratelli.", rif: "1 Samuele 16:1, 13" },
+      { t: "Un profeta disse che, pur piccola fra le migliaia di Giuda, da qui sarebbe uscito colui che doveva governare in Israele.", rif: "Michea 5:2" },
+      { t: "Giuseppe e Maria vennero qui per farsi registrare, e qui Maria pose il suo primogenito in una mangiatoia.", rif: "Luca 2:4-7" } ] },
+
+  { serata: "R", livello: "facile", nome: "Egitto", indizi: [
+      { t: "Abramo scese qui per un po’ perché nel suo paese c’era una grave carestia.", rif: "Genesi 12:10" },
+      { t: "Un angelo disse in sogno a Giuseppe di fuggire qui con il bambino e sua madre.", rif: "Matteo 2:13, 14" },
+      { t: "Un giovane ebreo venuto qui come schiavo fu messo a capo di tutto il paese.", rif: "Genesi 41:41" },
+      { t: "Qui Aronne colpì con il bastone l’acqua del fiume, che si trasformò in sangue.", rif: "Esodo 7:20" },
+      { t: "Qui il faraone ridusse in schiavitù gli israeliti, finché Geova li fece uscire dal paese.", rif: "Esodo 1:13; 12:51" } ] },
+
+  { serata: "R", livello: "facile", nome: "Babilonia", indizi: [
+      { t: "Un re tenne qui un grande banchetto per 1.000 dignitari e quella stessa notte fu ucciso.", rif: "Daniele 5:1, 30" },
+      { t: "Lungo i suoi fiumi gli esiliati sedevano e piangevano al ricordo di Sìon.", rif: "Salmo 137:1" },
+      { t: "Nella pianura di Dura, in questa provincia, fu eretta una statua d’oro alta 60 cubiti.", rif: "Daniele 3:1" },
+      { t: "Geremia disse che le nazioni avrebbero servito il re di questa città per 70 anni.", rif: "Geremia 25:11" },
+      { t: "Nabucodònosor portò qui prigionieri i giudei sopravvissuti alla distruzione di Gerusalemme.", rif: "2 Cronache 36:20" } ] },
+
+  { serata: "R", livello: "facile", nome: "Monte Sinai", indizi: [
+      { t: "Elìa camminò per 40 giorni e 40 notti per arrivare a questo monte del vero Dio, chiamato anche Hòreb.", rif: "1 Re 19:8" },
+      { t: "Qui un pastore vide un roveto che bruciava ma non si consumava.", rif: "Esodo 3:1, 2" },
+      { t: "Questo monte fumava tutto e tremava violentemente perché Geova era sceso su di esso nel fuoco.", rif: "Esodo 19:18" },
+      { t: "Mosè rimase su questo monte 40 giorni e 40 notti.", rif: "Esodo 24:18" },
+      { t: "Qui Dio diede a Mosè le due tavole di pietra scritte dal dito di Dio.", rif: "Esodo 31:18" } ] },
+
+  { serata: "R", livello: "facile", nome: "Mar Rosso", indizi: [
+      { t: "Salomone costruì una flotta di navi a Eziòn-Ghèber, lungo le sue rive.", rif: "1 Re 9:26" },
+      { t: "Un fortissimo vento occidentale vi spinse dentro tutte le locuste dell’ottava piaga.", rif: "Esodo 10:19" },
+      { t: "Per tutta la notte un forte vento orientale ne trasformò il fondo in suolo asciutto.", rif: "Esodo 14:21" },
+      { t: "Le sue acque, richiudendosi, sommersero i carri e i cavalieri del faraone.", rif: "Esodo 14:28" },
+      { t: "Gli israeliti lo attraversarono sull’asciutto, con le acque come un muro a destra e a sinistra.", rif: "Esodo 14:22; Ebrei 11:29" } ] },
+
+  { serata: "R", livello: "facile", nome: "Nazaret", indizi: [
+      { t: "Natanaèle chiese se da qui potesse venire qualcosa di buono.", rif: "Giovanni 1:46" },
+      { t: "In questa città della Galilea l’angelo Gabriele fu mandato da una vergine di nome Maria.", rif: "Luca 1:26, 27" },
+      { t: "Qui Gesù, di Sabato, si alzò nella sinagoga e lesse dal rotolo del profeta Isaia.", rif: "Luca 4:16, 17" },
+      { t: "Gli abitanti cercarono di buttare Gesù giù dal ciglio del monte su cui sorgeva la città.", rif: "Luca 4:29" },
+      { t: "È la città dove Gesù crebbe, sottomesso a Giuseppe e Maria.", rif: "Luca 2:39, 51; 4:16" } ] },
+
+  { serata: "R", livello: "facile", nome: "Gèrico", indizi: [
+      { t: "Eliseo risanò l’acqua cattiva di questa città gettando del sale nella sorgente.", rif: "2 Re 2:19-22" },
+      { t: "Vicino a questa città un cieco chiedeva l’elemosina lungo la strada quando passò Gesù.", rif: "Luca 18:35" },
+      { t: "Qui un capo degli esattori di tasse, basso di statura, salì su un sicomoro per vedere Gesù.", rif: "Luca 19:1-4" },
+      { t: "Qui Ràab nascose due spie sul tetto, sotto gli steli di lino.", rif: "Giosuè 2:1, 6" },
+      { t: "Le sue mura crollarono dopo che i soldati vi marciarono intorno sette volte il settimo giorno.", rif: "Giosuè 6:15, 20" } ] },
+
+  { serata: "R", livello: "facile", nome: "Fiume Giordano", indizi: [
+      { t: "Elìa colpì queste acque con la sua veste arrotolata e le acque si divisero in due.", rif: "2 Re 2:8" },
+      { t: "Quando i sacerdoti con l’Arca vi immersero i piedi, le acque si fermarono, anche se era in piena.", rif: "Giosuè 3:15-17" },
+      { t: "Naàman si immerse qui sette volte e la sua carne tornò sana come quella di un bambino.", rif: "2 Re 5:14" },
+      { t: "Qui Giovanni battezzava le persone che confessavano apertamente i loro peccati.", rif: "Matteo 3:5, 6" },
+      { t: "Gesù venne qui dalla Galilea per essere battezzato da Giovanni.", rif: "Matteo 3:13" } ] },
+
+  { serata: "R", livello: "facile", nome: "Mar di Galilea", indizi: [
+      { t: "Un intero branco di porci si lanciò dal precipizio in queste acque e morì.", rif: "Matteo 8:32" },
+      { t: "Qui scoppiò una grande tempesta mentre Gesù dormiva nella barca; lui rimproverò i venti e si fece una grande calma.", rif: "Matteo 8:24-26" },
+      { t: "Durante la quarta vigilia della notte Gesù venne dai discepoli camminando su queste acque.", rif: "Matteo 14:25" },
+      { t: "Dopo una notte senza prendere nulla, Simone calò le reti al comando di Gesù e le reti iniziarono a rompersi.", rif: "Luca 5:4-6" },
+      { t: "Camminando lungo la sua riva, Gesù chiamò Pietro e Andrea: «Vi farò pescatori di uomini».", rif: "Matteo 4:18, 19" } ] },
+
+  // ===================== MEDI =====================
+  { serata: "R", livello: "media", nome: "Ur", indizi: [
+      { t: "Hàran, fratello di Abramo, morì qui, nella sua città natale.", rif: "Genesi 11:28" },
+      { t: "Stefano ricordò che Dio apparve ad Abraamo in Mesopotamia, prima che si stabilisse ad Hàran.", rif: "Atti 7:2-4" },
+      { t: "Tera partì da qui con Abramo, Lot e Sarài per andare nel paese di Cànaan.", rif: "Genesi 11:31" },
+      { t: "Neemia lodò Geova che scelse Abramo e lo fece uscire da questa città.", rif: "Neemia 9:7" },
+      { t: "Geova disse ad Abramo: «Ti ho fatto uscire da questa città dei caldei».", rif: "Genesi 15:7" } ] },
+
+  { serata: "R", livello: "media", nome: "Nìnive", indizi: [
+      { t: "Fu costruita da Nimrod quando andò in Assiria.", rif: "Genesi 10:11" },
+      { t: "Un profeta la chiamò «la città sanguinaria», piena di inganni e rapine.", rif: "Naum 3:1" },
+      { t: "Il re assiro Sennàcherib tornò qui e fu ucciso dai suoi figli mentre si inchinava al suo dio.", rif: "2 Re 19:36, 37" },
+      { t: "Il suo re si coprì di sacco e si sedette nella cenere; neanche gli animali dovevano mangiare.", rif: "Giona 3:6, 7" },
+      { t: "Un profeta doveva predicare in questa grande città, ma fuggì su una nave diretta a Tàrsis.", rif: "Giona 1:2, 3" } ] },
+
+  { serata: "R", livello: "media", nome: "Monte Carmelo", indizi: [
+      { t: "Una donna sunamita corse fin qui per incontrare Eliseo, l’uomo del vero Dio.", rif: "2 Re 4:25" },
+      { t: "Dalla sua cima un servitore guardò verso il mare sette volte, finché vide una nuvola piccola come il palmo di una mano.", rif: "1 Re 18:42-44" },
+      { t: "Qui alcuni profeti gridavano e si facevano dei tagli finché scorreva il sangue.", rif: "1 Re 18:28" },
+      { t: "Elìa chiese ad Àcab di radunare qui tutto Israele e i 450 profeti di Bàal.", rif: "1 Re 18:19, 20" },
+      { t: "Qui un fuoco scese da Geova e consumò l’olocausto, la legna, le pietre e perfino l’acqua del fosso.", rif: "1 Re 18:38" } ] },
+
+  { serata: "R", livello: "media", nome: "Damasco", indizi: [
+      { t: "Elièzer, che secondo Abramo avrebbe ereditato i suoi beni, veniva da questa città.", rif: "Genesi 15:2" },
+      { t: "Naàman disse che l’Abàna e il Farpàr, i fiumi di questa città, erano migliori delle acque d’Israele.", rif: "2 Re 5:12" },
+      { t: "In questa città c’era una strada chiamata Diritta.", rif: "Atti 9:11" },
+      { t: "I discepoli calarono qui di notte un uomo in una cesta attraverso un’apertura nelle mura.", rif: "Atti 9:25" },
+      { t: "Avvicinandosi a questa città, Sàulo vide una luce dal cielo e sentì: «Sàulo, perché mi perseguiti?»", rif: "Atti 9:3, 4" } ] },
+
+  { serata: "R", livello: "media", nome: "Cana", indizi: [
+      { t: "Era la città del discepolo Natanaèle.", rif: "Giovanni 21:2" },
+      { t: "Qui un funzionario reale andò da Gesù per chiedergli di guarire suo figlio malato a Capèrnaum.", rif: "Giovanni 4:46, 47" },
+      { t: "Qui c’era una festa di nozze a cui era presente la madre di Gesù.", rif: "Giovanni 2:1" },
+      { t: "Qui c’erano sei recipienti di pietra per l’acqua usati per la purificazione.", rif: "Giovanni 2:6" },
+      { t: "Qui Gesù compì il suo primo segno: trasformò l’acqua in vino.", rif: "Giovanni 2:9, 11" } ] },
+
+  { serata: "R", livello: "media", nome: "Betània", indizi: [
+      { t: "Questo villaggio distava da Gerusalemme soltanto 3 chilometri circa.", rif: "Giovanni 11:18" },
+      { t: "Qui, nella casa di Simone il lebbroso, una donna versò olio profumato sulla testa di Gesù.", rif: "Matteo 26:6, 7" },
+      { t: "Gesù condusse qui i discepoli, li benedisse e fu portato in cielo.", rif: "Luca 24:50, 51" },
+      { t: "Era il villaggio di Maria e di sua sorella Marta.", rif: "Giovanni 11:1" },
+      { t: "Qui Gesù gridò a gran voce: «Lazzaro, vieni fuori!»", rif: "Giovanni 11:43, 44" } ] },
+
+  { serata: "R", livello: "media", nome: "Filippi", indizi: [
+      { t: "Era una colonia romana e la principale città di quella regione della Macedonia.", rif: "Atti 16:12" },
+      { t: "Qui, lungo il fiume, Lidia, commerciante di porpora, ascoltò Paolo e Geova le aprì il cuore.", rif: "Atti 16:13, 14" },
+      { t: "Qui Paolo ordinò a uno spirito di uscire da una serva che prediceva il futuro.", rif: "Atti 16:16-18" },
+      { t: "Qui Paolo e Sila cantavano in prigione a mezzanotte quando ci fu un terremoto.", rif: "Atti 16:25, 26" },
+      { t: "Paolo scrisse una lettera ai santi di questa città, insieme ai sorveglianti e ai servitori di ministero.", rif: "Filippesi 1:1" } ] },
+
+  { serata: "R", livello: "media", nome: "Atene", indizi: [
+      { t: "Paolo decise di rimanere qui da solo e di mandare Timòteo dai tessalonicesi.", rif: "1 Tessalonicesi 3:1, 2" },
+      { t: "Gli abitanti e gli stranieri di qui non facevano che raccontare o ascoltare le ultime novità.", rif: "Atti 17:21" },
+      { t: "Il suo spirito si irritò profondamente vedendo che la città era piena di idoli.", rif: "Atti 17:16" },
+      { t: "Qui Paolo trovò un altare con l’iscrizione: «A un dio sconosciuto».", rif: "Atti 17:23" },
+      { t: "Qui Paolo parlò in mezzo all’Areòpago, e Dionìsio diventò credente.", rif: "Atti 17:22, 34" } ] },
+
+  { serata: "R", livello: "media", nome: "Efeso", indizi: [
+      { t: "Alla congregazione di questa città Gesù disse: «Non hai più l’amore che avevi all’inizio».", rif: "Rivelazione 2:1, 4" },
+      { t: "Qui furono bruciati libri di arti magiche per un valore di 50.000 monete d’argento.", rif: "Atti 19:19" },
+      { t: "Qui l’argentiere Demetrio fabbricava tempietti di Artèmide in argento.", rif: "Atti 19:24" },
+      { t: "Qui la folla gridò per circa due ore in onore della dea Artèmide.", rif: "Atti 19:34" },
+      { t: "Paolo scrisse ai cristiani di questa città di indossare la completa armatura di Dio.", rif: "Efesini 1:1; 6:11" } ] },
+
+  { serata: "R", livello: "media", nome: "Sodoma", indizi: [
+      { t: "Il re di questa città, messo in fuga, cadde in uno dei pozzi di bitume della Valle di Siddìm.", rif: "Genesi 14:10" },
+      { t: "Lot piantò le tende vicino a questa città, i cui abitanti erano grandi peccatori contro Geova.", rif: "Genesi 13:12, 13" },
+      { t: "Abraamo chiese a Geova di risparmiarla se vi si fossero trovati anche solo 10 giusti.", rif: "Genesi 18:32" },
+      { t: "Fuggendo da qui, la moglie di Lot guardò indietro e diventò una colonna di sale.", rif: "Genesi 19:26" },
+      { t: "Geova fece piovere zolfo e fuoco dal cielo su questa città e su Gomorra.", rif: "Genesi 19:24" } ] },
+
+  { serata: "R", livello: "media", nome: "Getsèmani", indizi: [
+      { t: "Si trovava oltre la Valle del Chìdron, e Giuda conosceva il posto perché Gesù ci andava spesso.", rif: "Giovanni 18:1, 2" },
+      { t: "Qui un giovane, quando cercarono di afferrarlo, lasciò la sua veste di lino e fuggì nudo.", rif: "Marco 14:51, 52" },
+      { t: "Qui un angelo dal cielo rafforzò Gesù, e il suo sudore divenne come gocce di sangue.", rif: "Luca 22:43, 44" },
+      { t: "Qui Gesù trovò i discepoli addormentati: «Non siete riusciti a vigilare con me nemmeno per un’ora?»", rif: "Matteo 26:40" },
+      { t: "In questo giardino Gesù pregò prima di essere arrestato, e Giuda lo tradì con un bacio.", rif: "Matteo 26:36, 49" } ] },
+
+  { serata: "R", livello: "media", nome: "Corinto", indizi: [
+      { t: "Quando Gallióne era proconsole dell’Acàia, i giudei di qui portarono Paolo davanti al tribunale.", rif: "Atti 18:12" },
+      { t: "Qui Crispo, capo della sinagoga, credette nel Signore con tutta la sua casa.", rif: "Atti 18:8" },
+      { t: "Qui Paolo lavorò con Aquila e Priscilla, che come lui erano fabbricanti di tende.", rif: "Atti 18:1-3" },
+      { t: "Paolo vi rimase un anno e sei mesi, insegnando la parola di Dio.", rif: "Atti 18:11" },
+      { t: "Paolo scrisse alla congregazione di questa città: «L’amore è paziente e premuroso».", rif: "1 Corinti 1:2; 13:4" } ] },
+
+  // ===================== DIFFICILI =====================
+  { serata: "R", livello: "difficile", nome: "Zìclag", indizi: [
+      { t: "Era una delle città date in eredità alla tribù di Simeone.", rif: "Giosuè 19:1, 5" },
+      { t: "Qui, dopo la morte di Sàul, arrivò dall’accampamento un giovane con le vesti strappate e la testa cosparsa di polvere.", rif: "2 Samuele 1:1, 2" },
+      { t: "Qui gli uomini di Davide parlavano di lapidarlo, ma Davide trovò forza in Geova suo Dio.", rif: "1 Samuele 30:6" },
+      { t: "Gli amalechiti fecero un’incursione contro questa città e la bruciarono.", rif: "1 Samuele 30:1" },
+      { t: "Il re filisteo Àchis diede questa città a Davide quando fuggiva da Sàul.", rif: "1 Samuele 27:5, 6" } ] },
+
+  { serata: "R", livello: "difficile", nome: "En-Dor", indizi: [
+      { t: "Questa città, nel territorio di Ìssacar e Àser, fu assegnata a Manasse.", rif: "Giosuè 17:11" },
+      { t: "Un salmo dice che i nemici d’Israele furono annientati qui e divennero concime per la terra.", rif: "Salmo 83:9, 10" },
+      { t: "Un re si camuffò, indossò altri abiti e venne qui di notte con due dei suoi uomini.", rif: "1 Samuele 28:8" },
+      { t: "Qui una donna disse di vedere un vecchio che indossava un manto senza maniche salire dalla terra.", rif: "1 Samuele 28:13, 14" },
+      { t: "Sàul venne qui a consultare una medium e le chiese di evocare Samuele.", rif: "1 Samuele 28:7, 11" } ] },
+
+  { serata: "R", livello: "difficile", nome: "Èbron", indizi: [
+      { t: "Era chiamata anche Chiriàt-Arba.", rif: "Genesi 23:2" },
+      { t: "Àbsalom si fece proclamare re in questa città.", rif: "2 Samuele 15:10" },
+      { t: "Giosuè la diede in eredità a Càleb, perché aveva seguito Geova con tutto il cuore.", rif: "Giosuè 14:13, 14" },
+      { t: "Qui Davide regnò sulla casa di Giuda per sette anni e sei mesi.", rif: "2 Samuele 2:11" },
+      { t: "Qui Abraamo seppellì sua moglie Sara nella caverna di Macpèla, di fronte a Mamre.", rif: "Genesi 23:19" } ] },
+
+  { serata: "R", livello: "difficile", nome: "Silo", indizi: [
+      { t: "Qui gli uomini di Beniamino presero in moglie le ragazze che uscivano a danzare in cerchio.", rif: "Giudici 21:19, 21" },
+      { t: "Dopo la conquista del paese, gli israeliti montarono qui la tenda dell’incontro.", rif: "Giosuè 18:1" },
+      { t: "Ofni e Fìneas, figli di Eli, servivano qui come sacerdoti.", rif: "1 Samuele 1:3" },
+      { t: "Qui Anna pregava muovendo appena le labbra, ed Eli pensò che avesse bevuto.", rif: "1 Samuele 1:9, 13" },
+      { t: "Qui il ragazzo Samuele dormiva nel tempio di Geova, dove si trovava l’Arca, e Geova gli si rivelò.", rif: "1 Samuele 3:3, 21" } ] },
+
+  { serata: "R", livello: "difficile", nome: "Antiòchia (di Siria)", indizi: [
+      { t: "Nicolào, uno dei sette uomini scelti per distribuire il cibo, era un proselito di questa città.", rif: "Atti 6:5" },
+      { t: "Qui Paolo affrontò di persona Cefa, perché era chiaramente nel torto.", rif: "Galati 2:11" },
+      { t: "I discepoli di qui si rallegrarono quando lessero la lettera mandata da Gerusalemme.", rif: "Atti 15:30, 31" },
+      { t: "Dalla congregazione di questa città lo spirito santo mandò Bàrnaba e Sàulo per un’opera speciale.", rif: "Atti 13:1-3" },
+      { t: "Qui per la prima volta i discepoli furono per volontà divina chiamati cristiani.", rif: "Atti 11:26" } ] },
+
+  { serata: "R", livello: "difficile", nome: "Pàtmos", indizi: [
+      { t: "Qui un uomo vide sette candelabri d’oro e in mezzo a loro qualcuno simile a un figlio d’uomo.", rif: "Rivelazione 1:12, 13" },
+      { t: "Qui fu ordinato di scrivere in un rotolo e mandarlo a sette congregazioni.", rif: "Rivelazione 1:11" },
+      { t: "Qui qualcuno sentì dietro di sé una voce potente come il suono di una tromba.", rif: "Rivelazione 1:10" },
+      { t: "È un’isola: un discepolo si trovava qui per aver parlato di Dio e reso testimonianza riguardo a Gesù.", rif: "Rivelazione 1:9" },
+      { t: "L’apostolo Giovanni era su quest’isola quando ricevette la Rivelazione.", rif: "Rivelazione 1:1, 9" } ] },
+
+  { serata: "R", livello: "difficile", nome: "Milèto", indizi: [
+      { t: "Paolo lasciò qui Tròfimo, che si era ammalato.", rif: "2 Timoteo 4:20" },
+      { t: "Paolo vi arrivò il giorno dopo aver fatto scalo a Samo.", rif: "Atti 20:15" },
+      { t: "Paolo passò oltre Efeso per arrivare a Gerusalemme in tempo per Pentecoste, e si fermò qui.", rif: "Atti 20:16, 17" },
+      { t: "Qui gli anziani piansero e baciarono Paolo, addolorati perché non avrebbero più rivisto la sua faccia.", rif: "Atti 20:36-38" },
+      { t: "Da qui Paolo mandò a chiamare gli anziani della congregazione di Efeso.", rif: "Atti 20:17" } ] },
+
+  { serata: "R", livello: "difficile", nome: "Sarèpta", indizi: [
+      { t: "Il profeta Abdia disse che il paese dei cananei fino a questa città sarebbe appartenuto agli esiliati d’Israele.", rif: "Abdia 20" },
+      { t: "Gesù ricordò che Elìa non fu mandato da nessuna vedova d’Israele, ma solo da una vedova di qui, nel paese di Sidóne.", rif: "Luca 4:25, 26" },
+      { t: "Qui una vedova aveva solo un pugno di farina e un po’ d’olio.", rif: "1 Re 17:12" },
+      { t: "Qui la giara della farina non si esaurì e quella dell’olio non si svuotò.", rif: "1 Re 17:16" },
+      { t: "Geova mandò Elìa in questa città, dove una vedova gli diede da mangiare e Geova ridiede la vita a suo figlio.", rif: "1 Re 17:9, 22" } ] }
   ]
 };

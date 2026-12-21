@@ -50,6 +50,12 @@ h1{margin:0;font-size:1.6rem}
 .fin{display:grid;gap:.8rem;width:100%;max-width:460px}
 .fin button{text-align:left;background:var(--pan);border:2px solid var(--oro);font-size:1.2rem}
 .fin small{display:block;font-weight:400;color:var(--mut);font-size:.9rem}
+.dom{width:100%;max-width:520px;background:rgba(0,0,0,.3);border:2px solid var(--c);border-radius:16px;padding:.6em .8em;text-align:left}
+.dom .dq{font-size:1.2rem;font-weight:800;line-height:1.3}
+.dom ol,.dom ul{margin:.4em 0 0;padding-left:1.4em;font-size:1.05rem;line-height:1.35}
+.dom ul{list-style:none;padding-left:0;display:flex;flex-wrap:wrap;gap:.4em}
+.dom ul li{background:var(--pan);border-radius:10px;padding:.2em .6em}
+.tasto.pic{width:min(56vw,34vh);height:min(56vw,34vh);font-size:clamp(1.6rem,8vw,2.6rem)}
 footer{padding:.5rem;text-align:center}
 footer button{background:none;color:var(--mut);font-weight:400;font-size:.9rem;text-decoration:underline;box-shadow:none}
 @keyframes pulsa{50%{transform:scale(1.04)}}
@@ -163,7 +169,14 @@ function render() {
   else if (attivo) msg = "Premi quando sai la risposta!";
   else if (buzz.aperto && escluso) msg = squadre().length > 2 ? "Ora possono rispondere solo le altre squadre" : "Ora può rispondere solo l’altra squadra";
   else msg = "Aspettate la prossima domanda…";
-  M.innerHTML = tit + "<button class='tasto" + (buzz.primo === sq ? " vinto" : "") + "' data-buzz='1'" + (attivo ? "" : " disabled") + ">" + testo + "</button><div class='msg'>" + msg + "</div>";
+  var dh = domHtml();
+  M.innerHTML = tit + dh + "<button class='tasto" + (dh ? " pic" : "") + (buzz.primo === sq ? " vinto" : "") + "' data-buzz='1'" + (attivo ? "" : " disabled") + ">" + testo + "</button><div class='msg'>" + msg + "</div>";
+}
+/* la domanda che è sullo schermo, per chi è lontano (pub.dom: mai la risposta) */
+function domHtml() {
+  var d = pub && pub.dom; if (!d || !d.d) return "";
+  var l = d.l && d.l.length ? (d.num ? "<ol>" : "<ul>") + d.l.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + (d.num ? "</ol>" : "</ul>") : "";
+  return "<div class='dom'>" + (d.sopra ? "<div class='tit'>" + esc(d.sopra) + "</div>" : "") + (d.d === pub.titolo ? "" : "<div class='dq'>" + esc(d.d) + "</div>") + l + "</div>";
 }
 
 /* tocchi: pointerdown per essere il più veloci possibile */

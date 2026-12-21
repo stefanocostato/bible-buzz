@@ -464,6 +464,7 @@ function pub() {
     seg: g && !g.chiuso ? { id: g.id, tipo: g.tipo, opzioni: g.opzioni || null, max: g.max || null, fatto: perSq(function (q) { return g.ris[q] != null; }),
       titolo: g.titolo || null, blocca: !!g.blocca, fine: g.fine || 0 } : null,
     segreto: segreto(),
+    dom: domTel(), /* la domanda anche sul telefono dei capisquadra (mai la risposta) */
     /* "AB" = scelgono tutte; "sorte" = con 3-4 squadre la finale si sorteggia */
     finale: S.schermo === "sceltaFinale" ? (S.nsq > 2 ? "sorte" : (S.sceglie || "AB")) : null,
     finali: FINALI.map(function (k) { return { k: k, n: CAT[k].n, ico: CAT[k].ico, breve: CAT[k].breve }; }),
@@ -480,6 +481,31 @@ function segreto() {
   var m = S.mimo;
   if (S.schermo === "mimo" && m && m.q != null && (m.fase === "prepara" || (m.fase === "mima" && m.p === 1)))
     return { sq: m.ord[m.k], tit: "🤫 Episodio da mimare (solo per il primo della fila)", testo: pool("mimo")[m.q].scena, nota: "Niente parole, niente suoni!" };
+  return null;
+}
+/* DOMANDA SUL TELEFONO dei capisquadra, per chi è lontano dallo schermo (manche a pulsante e a turno).
+   Solo ciò che i partecipanti vedono già sullo schermo, mai la risposta; niente durante l'attesa ("Mostra la domanda").
+   { d: testo, l: righe sotto (indizi, opzioni, parole), num: righe numerate, sopra: etichetta piccola (tipo di domanda della Ruota) } */
+function domTel() {
+  if (S.attesa) return null;
+  var s, d;
+  switch (S.schermo) {
+    case "chi": case "dove": s = S[S.schermo]; if (!s || s.i >= s.lst.length || s.esito) return null;
+      return { d: INDIZI[S.schermo].dom, l: pool(S.schermo)[s.lst[s.i]].indizi.slice(0, s.ind + 1).map(function (x) { return x.t; }), num: true };
+    case "ruota": s = S.ruota; if (!s || s.i >= s.lst.length || ["domanda", "ruba", "rubaChi"].indexOf(s.fase) < 0) return null;
+      d = pool("ruota")[s.lst[s.i]]; return { d: d.domanda, sopra: d.tipo };
+    case "scala": s = S.scala; if (!s || !s.ok || s.fase !== "domanda") return null;
+      d = pool("scala")[s.set[s.sq]].domande[s.g[s.sq]];
+      return { d: d.d, l: SB.mescolaFisso([0, 1, 2], d.d).map(function (o, n) { return s.nasc === o ? "" : "ABC"[n] + ") " + d.opzioni[o]; }).filter(Boolean) };
+    case "contrario": s = S.contrario; if (!s || !s.ok || s.fase !== "gioco") return null; d = domContr(s, s.ord[s.k], s.i); if (!d) return null;
+      return { d: d.d, l: SB.mescolaFisso([d.giusta, d.sbagliata], d.d) };
+    case "lampo": s = S.lampo; if (!s || s.fase !== "gioco" || s.q == null) return null;
+      return { d: pool("lampo")[s.q].d };
+    case "filo": s = S.filo; if (!s || s.fi == null || s.fase !== "parola") return null;
+      return { d: "Qual è la parola che le collega tutte?", l: pool("filo")[s.fi].coppie.map(function (c) { return c.giusta; }) };
+    case "tutto": s = S.tutto; if (!s || s.qi == null || s.fase !== "domanda") return null;
+      return { d: pool("tutto")[s.qi].d };
+  }
   return null;
 }
 /* ---------- utilità ---------- */

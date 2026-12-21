@@ -66,7 +66,14 @@ def indirizzi_lan():
             ips.add(info[4][0])
     except OSError:
         pass
-    return sorted(ip for ip in ips if not ip.startswith("127."))
+    def priorita(ip):
+        # prima le reti di casa (192.168), poi 10.x, poi 172.x (spesso VPN); in fondo le 169.254 (senza rete)
+        if ip.startswith("192.168."): return 0
+        if ip.startswith("10."): return 1
+        if ip.startswith("172."): return 2
+        if ip.startswith("169.254."): return 4
+        return 3
+    return sorted((ip for ip in ips if not ip.startswith("127.")), key=lambda ip: (priorita(ip), ip))
 
 
 class Gestore(SimpleHTTPRequestHandler):

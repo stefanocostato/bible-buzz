@@ -114,6 +114,11 @@ class Gestore(SimpleHTTPRequestHandler):
             self.send_header("Location", "/buzzer.html")
             self.end_headers()
             return
+        if percorso in ("/p", "/p/"):  # Quiz per tutti: il telefono di ogni giocatore
+            self.send_response(302)
+            self.send_header("Location", "/giocatore.html")
+            self.end_headers()
+            return
         if percorso in ("/r", "/r/"):
             self.send_response(302)
             self.send_header("Location", "/index.html?sugg=1")
@@ -235,7 +240,8 @@ class Gestore(SimpleHTTPRequestHandler):
             return self.json({"vinto": vinto, "buzz": copia})
 
         if percorso == "/api/cmd":  # GIRA, risposta segreta, puntata, scelta finale, telecomando del presentatore
-            if d.get("sq") in SQUADRE or (d.get("tipo") == "az" and isinstance(d.get("a"), str)):
+            if (d.get("sq") in SQUADRE or (d.get("tipo") == "az" and isinstance(d.get("a"), str))
+                    or (d.get("tipo") in ("qtEntra", "qtRisp") and isinstance(d.get("pid"), str))):
                 d["t"] = ora_ms()
                 invia("cmd", d)
                 return self.json({"ok": True})
@@ -279,6 +285,7 @@ def main():
             print("    Telefono del PRESENTATORE: http://%s:%d/r" % (ip, PORTA))
             print("    Telefoni dei CAPISQUADRA:  http://%s:%d/b" % (ip, PORTA))
             print("    TV o altro schermo:        http://%s:%d/tv" % (ip, PORTA))
+            print("    Quiz per tutti (giocatori): http://%s:%d/p" % (ip, PORTA))
     else:
         print("\n  Attenzione: non trovo la rete Wi-Fi. I telefoni non potranno collegarsi.")
     print("\n  Se Windows chiede il permesso del firewall, consenti l'accesso")

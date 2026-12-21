@@ -122,6 +122,21 @@ function render() {
       (g.fatto[sq] ? "✔ Scelta inviata<small>Potete cambiarla finché il conduttore non rivela.</small>" : (g.blocca ? "<small>Attenti: la prima scelta è quella che conta!</small>" : ""))) + "</div>";
     return;
   }
+  // Metti in ordine: si toccano gli avvenimenti dal primo all'ultimo, poi si invia
+  if (g && g.tipo === "ordine") {
+    var inv = g.fatto[sq] || (mieScelte[g.id] && mieScelte[g.id].inviato), seq = (mieScelte[g.id] && mieScelte[g.id].seq) || [];
+    var n = g.opzioni.length;
+    M.innerHTML = tit + "<h1>" + esc(g.titolo || "Mettete in ordine") + "</h1>" +
+      (g.fine ? "<div class='cd'>⏱ <b data-cd='" + g.fine + "'>" + resta(g.fine) + "</b></div>" : "") +
+      "<div class='opz lett'>" + g.opzioni.map(function (o, i) {
+        var L = "ABCD"[i], p = seq.indexOf(L);
+        return "<button data-ord='" + L + "' class='" + (p >= 0 ? "sel" : "") + "'" + (inv || p >= 0 ? " disabled" : "") + "><span class='let'>" + (p >= 0 ? p + 1 : L) + "</span>" + esc(o) + "</button>";
+      }).join("") + "</div>" +
+      (inv ? "<div class='msg'>✔ Ordine inviato: " + esc(seq.join(" ")) + "<small>Aspettate la risposta giusta sullo schermo.</small></div>" :
+        "<div class='msg'><small>" + (seq.length < n ? "Toccate l’avvenimento n° " + (seq.length + 1) : "Controllate e inviate: non si può cambiare!") + "</small></div>" +
+        "<div class='num'>" + (seq.length ? "<button data-ordz='1'>↺ Ricomincia</button>" : "") + (seq.length === n ? "<button class='conf' data-ordok='1'>Invia</button>" : "") + "</div>");
+    return;
+  }
   // puntata segreta
   if (g && g.tipo === "puntata") {
     var max = g.max[sq], v = mieScelte[g.id] != null ? mieScelte[g.id] : 0;
@@ -171,6 +186,14 @@ document.addEventListener("click", function (e) {
   if (t.hasAttribute("data-scelta") && g) {
     if (g.blocca && (mieScelte[g.id] != null || g.fatto[sq])) return;
     var v = t.getAttribute("data-scelta"); mieScelte[g.id] = v; salvaScelte(); vibra(40); RETE.post("/api/cmd", { sq: sq, tipo: "seg", id: g.id, valore: v }); render(); return; }
+  if (g && g.tipo === "ordine" && !g.fatto[sq]) {
+    var st = mieScelte[g.id] || (mieScelte[g.id] = { seq: [] });
+    if (st.inviato) return;
+    if (t.getAttribute("data-ord")) { var L = t.getAttribute("data-ord"); if (st.seq.indexOf(L) < 0 && st.seq.length < g.opzioni.length) st.seq.push(L); vibra(30); }
+    else if (t.getAttribute("data-ordz")) st.seq = [];
+    else if (t.getAttribute("data-ordok") && st.seq.length === g.opzioni.length) { st.inviato = true; vibra(60); RETE.post("/api/cmd", { sq: sq, tipo: "seg", id: g.id, valore: st.seq.join(" ") }); }
+    salvaScelte(); render(); return;
+  }
   if (t.getAttribute("data-piu") && g) {
     var inp = document.getElementById("pv"), n = Math.max(0, Math.min(g.max[sq], (+inp.value || 0) + (+t.getAttribute("data-piu"))));
     inp.value = n; mieScelte[g.id] = n; salvaScelte(); return;

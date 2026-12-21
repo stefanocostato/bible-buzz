@@ -40,6 +40,7 @@
 </head>
 <body>
 <div id="out"></div>
+<script src="../js/comune.js"></script>
 <script src="../dati/domande.js"></script>
 <script>
 (function () {
@@ -60,8 +61,23 @@
     contrario:    { t: "Al Contrario", r: "La squadra deve dire la risposta SBAGLIATA. Il conduttore legge la domanda e controlla che la risposta sia davvero sbagliata." },
     lampo:        { t: "Lampo", r: "Domande secche a prenotazione: risponde chi si prenota per primo." },
     tuttoONiente: { t: "Finale: Tutto o Niente", r: "Ogni squadra punta in segreto una parte dei suoi punti. Le altre domande servono per lo spareggio." },
-    finale:       { t: "Finale: Il Filo d’Oro", r: "5 coppie di parole: in ogni coppia una sola è collegata alla parola misteriosa. Alla fine si indovina la parola." }
+    finale:       { t: "Finale: Il Filo d’Oro", r: "5 coppie di parole: in ogni coppia una sola è collegata alla parola misteriosa. Alla fine si indovina la parola." },
+    versetti:     { t: "Indovina il versetto", r: "Si legge il testo e le 4 opzioni (A-D). Tutte le squadre scrivono la lettera su un foglio entro 20 secondi: +20 se giusta, +10 alla più veloce." },
+    chiLhaDetto:  { t: "Chi l’ha detto?", r: "Si legge la frase e i 4 personaggi (A-D). Tutte le squadre scrivono la lettera su un foglio entro 20 secondi: +20 se giusta, +10 alla più veloce." },
+    dueParole:    { t: "Due parole", r: "A turno, 60 secondi: due suggeritori leggono la frase e dicono una parola a testa; uno indovina. 1-2 parole +30, 3-4 +20, 5-6 +10." },
+    mimi:         { t: "Mimo a catena", r: "A turno: il primo della fila legge l’episodio e lo mima al secondo, e così via (40 secondi a mimo). L’ultimo indovina: giusta +50, quasi +25." },
+    veroFalso:    { t: "Vero o Falso lampo", r: "Si legge l’affermazione: tutte le squadre alzano un foglio con V o F entro 10 secondi. +10 se giusta, +5 alla più veloce." },
+    ordine:       { t: "Metti in ordine", r: "Si leggono i 4 avvenimenti con le lettere A-D, nell’ordine scritto qui. Le squadre scrivono le lettere dal primo all’ultimo entro 40 secondi: +30 solo se l’ordine è perfetto, +10 alla più veloce." },
+    doveSiamo:    { t: "Dove siamo?", r: "Si legge un indizio alla volta sul luogo, dal più difficile al più facile. Risponde chi si prenota per primo: 50 – 40 – 30 – 20 – 10 punti." }
   };
+  var LT = "ABCD";
+  /* stesso mescolamento del gioco (Metti in ordine): mai già in ordine */
+  function opzOrdine(v) {
+    var t = v.e.map(function (x) { return x.t; }), o = SB.mescolaFisso(t, v.tema + t.join(""));
+    if (o.join("|") === t.join("|")) o.push(o.shift());
+    return o;
+  }
+  function quattro(giusta, altre, seme) { return SB.mescolaFisso([giusta].concat(altre), seme); }
 
   function sezione(g) {
     var lista = (G[g] || []).filter(function (x) { return String(x.serata) === String(s); });
@@ -73,7 +89,7 @@
     if (!lista.length) return "";
     var info = T[g] || { t: g, r: "" }, h = "";
 
-    if (g === "chiSono") {
+    if (g === "chiSono" || g === "doveSiamo") {
       var pt = [50, 40, 30, 20, 10];
       lista.forEach(function (p, i) {
         h += '<div class="box"><h3>' + (i + 1) + ". " + esc(p.nome) + lv(p) + "</h3><ol>";
@@ -120,6 +136,32 @@
                '<br><span class="rif">' + esc(c.spiegazione) + " (" + esc(c.rif) + ")</span></td></tr>";
         });
         h += "</table></div>";
+      });
+    } else if (g === "versetti" || g === "chiLhaDetto") {
+      lista.forEach(function (x, i) {
+        var giusta = g === "versetti" ? x.rif : x.chi, altre = g === "versetti" ? x.altre : x.altri, testo = g === "versetti" ? x.testo : x.frase;
+        var op = quattro(giusta, altre, giusta + testo.length);
+        h += '<div class="box"><b>' + (i + 1) + ".</b> «" + esc(testo) + "»" + lv(x) + "<ul>" +
+          op.map(function (o, k) { return "<li" + (o === giusta ? ' class="giusta"' : "") + "><b>" + LT[k] + ")</b> " + esc(o) + "</li>"; }).join("") +
+          "</ul>" + (g === "chiLhaDetto" ? '<div class="rif">' + esc(x.rif) + "</div>" : "") + "</div>";
+      });
+    } else if (g === "dueParole") {
+      lista.forEach(function (x, i) { h += '<div class="box"><b>' + (i + 1) + '.</b> <span class="risp">' + esc(x.f) + "</span>" + lv(x) + rif(x.rif) + "</div>"; });
+    } else if (g === "mimi") {
+      lista.forEach(function (x, i) {
+        h += '<div class="box"><b>' + (i + 1) + ".</b> " + esc(x.scena) + lv(x) + '<div class="r">Risposta: <span class="risp">' + esc(x.r) + "</span>" + rif(x.rif) + "</div></div>";
+      });
+    } else if (g === "veroFalso") {
+      lista.forEach(function (x, i) {
+        h += '<div class="box"><b>' + (i + 1) + ".</b> " + esc(x.a) + lv(x) + '<div class="r"><span class="risp">' + (x.v ? "VERO" : "FALSO") + "</span> · " + esc(x.perche) + rif(x.rif) + "</div></div>";
+      });
+    } else if (g === "ordine") {
+      lista.forEach(function (x, i) {
+        var o = opzOrdine(x);
+        h += '<div class="box"><h3>' + (i + 1) + ". " + esc(x.tema) + lv(x) + "</h3><ul>" +
+          o.map(function (t, k) { return "<li><b>" + LT[k] + ")</b> " + esc(t) + "</li>"; }).join("") +
+          '</ul><div class="r">Ordine giusto: <span class="risp">' + x.e.map(function (e) { return LT[o.indexOf(e.t)]; }).join(" ") + "</span><br>" +
+          x.e.map(function (e, k) { return (k + 1) + ". " + esc(e.t) + rif(e.rif); }).join("<br>") + "</div></div>";
       });
     }
 

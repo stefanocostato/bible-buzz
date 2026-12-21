@@ -49,7 +49,14 @@ $giochi = @(
   @("4 Al contrario", "contrario",    ""),
   @("5 Lampo",        "lampo",        ""),
   @("6 Finali",       "finale",       "Filo d'Oro - "),
-  @("6 Finali",       "tuttoONiente", "Tutto o Niente - ")
+  @("6 Finali",       "tuttoONiente", "Tutto o Niente - "),
+  @("7 Indovina il versetto", "versetti", ""),
+  @("8 Chi l'ha detto", "chiLhaDetto", ""),
+  @("9 Due parole",   "dueParole",    ""),
+  @("10 Mimo a catena", "mimi",       ""),
+  @("11 Vero o Falso", "veroFalso",   ""),
+  @("12 Metti in ordine", "ordine",   ""),
+  @("13 Dove siamo",  "doveSiamo",    "")
 )
 $serate = @(@("1","Serata 1"), @("2","Serata 2"), @("R","Riserva"))
 

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0a1230">
+<title>Bible Buzz · Quiz per tutti</title>
+<style>
+:root{--bg:#0a1230;--pan:#131f4a;--oro:#f5c84c;--ok:#2ecc71;--ko:#ff4d5e;--txt:#f5f1e6;--mut:#a9b3d6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:radial-gradient(circle at 50% 25%,#1b2a66,var(--bg) 70%);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+button{font:inherit;border:0;border-radius:16px;padding:.8em 1em;font-weight:800;color:#fff;background:var(--pan);cursor:pointer}
+header{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.6rem .9rem;font-size:.95rem;background:rgba(0,0,0,.35)}
+header .p{font-weight:900;color:var(--oro)}
+.dot{width:.7em;height:.7em;border-radius:50%;background:var(--ko);display:inline-block;margin-right:.3em}
+.dot.on{background:var(--ok)}
+main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:1.1rem;padding:1rem;text-align:center}
+main>*{flex-shrink:0}
+h1{margin:0;font-size:1.6rem}
+.tit{color:var(--mut);font-size:1rem}
+.big{font-size:3.4rem;line-height:1}
+.msg{font-size:1.4rem;font-weight:800}
+.msg small{display:block;font-size:.95rem;color:var(--mut);font-weight:400;margin-top:.3em}
+.testo{font-size:1.15rem;line-height:1.35;background:rgba(255,255,255,.06);border-radius:14px;padding:.6em .8em;max-width:520px}
+.cd{font-size:1.8rem;font-weight:900;color:var(--oro)}
+.opz{display:grid;gap:.7rem;width:100%;max-width:480px}
+.opz button{font-size:1.25rem;padding:.75em .8em;display:flex;align-items:center;gap:.6em;text-align:left;border:3px solid transparent}
+.opz.vf button{font-size:1.9rem;justify-content:center;padding:1em}
+.o0{background:#2f6fd6}.o1{background:#e0612a}.o2{background:#8a4fe0}.o3{background:#1f9c50}
+.vf .o0{background:#1f9c50}.vf .o1{background:#d6334a}
+.opz button.sel{border-color:#fff;box-shadow:0 0 0 3px var(--oro)}
+.opz button:disabled{opacity:.4}
+.opz button.sel:disabled{opacity:1}
+.let{flex:none;width:1.8em;height:1.8em;border-radius:50%;background:rgba(0,0,0,.3);display:grid;place-items:center;font-size:.85em}
+.riga{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap}
+.conf{background:var(--ok);color:#06210f;font-size:1.3rem;padding:.8em 1.8em}
+.esito{font-size:2.2rem;font-weight:900}
+.esito.ok{color:var(--ok)}.esito.ko{color:var(--ko)}
+.pos{font-size:1.3rem;background:var(--pan);border-radius:16px;padding:.6em 1em}
+.pos b{color:var(--oro);font-size:1.5em}
+form{display:flex;flex-direction:column;gap:.8rem;align-items:center;width:100%;max-width:360px}
+input{font:800 1.6rem system-ui,sans-serif;width:100%;text-align:center;border-radius:14px;border:2px solid var(--oro);background:#131f4a;color:#fff;padding:.4em}
+.entra{background:var(--oro);color:#222;font-size:1.3rem;padding:.7em 2.2em}
+.avv{color:var(--ko);font-weight:700}
+footer{padding:.5rem;text-align:center}
+footer button{background:none;color:var(--mut);font-weight:400;font-size:.9rem;text-decoration:underline}
+</style>
+</head>
+<body>
+<header><span><span class="dot" id="dot"></span><span id="nm">Quiz per tutti</span></span><span class="p" id="pt"></span></header>
+<main id="m"><h1>Collegamento…</h1></main>
+<footer><button id="cambia" style="display:none">Cambia nome</button></footer>
+<script src="js/firebase-config.js"></script>
+<script src="js/rete.js"></script>
+<script>
+(function () {
+/* QUIZ PER TUTTI: ogni giocatore risponde dal suo telefono e ha il suo punteggio.
+   Il telefono si presenta allo schermo del gioco con un codice casuale (pid) e un nome;
+   lo schermo del gioco tiene l'elenco dei giocatori e i punti, e li manda a tutti in pub.qt. */
+var CH_IO = "bibleBuzz.giocatore", CH_R = "bibleBuzz.qtRisp";
+var io = leggi(CH_IO) || {}, mie = leggi(CH_R) || {};
+var pub = null, avviso = "", ultEntra = 0, ultInvio = {};
+var M = document.getElementById("m");
+function leggi(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
+function metti(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+function vibra(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
+function resta(fine) { return Math.max(0, Math.ceil((fine - RETE.ora()) / 1000)); }
+function nuovoPid() { return "p" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); }
+function qt() { return pub && pub.qt; }
+function mioG() { var q = qt(); return q && q.g && io.pid ? q.g[io.pid] : null; }
+function posizione() {
+  var q = qt(), me = mioG(); if (!me) return null;
+  var tutti = Object.keys(q.g), sopra = tutti.filter(function (p) { return q.g[p][0] > me[0]; }).length;
+  return { pos: sopra + 1, tot: tutti.length, punti: me[0] };
+}
+function entra(forza) {
+  var q = qt(); if (!q || !io.pid || !io.nome || !RETE.online) return;
+  if (!forza && Date.now() - ultEntra < 3000) return;
+  ultEntra = Date.now();
+  RETE.post("/api/cmd", { tipo: "qtEntra", pid: io.pid, nome: io.nome });
+}
+function invia(id, valore) {
+  ultInvio[id] = Date.now();
+  RETE.post("/api/cmd", { tipo: "qtRisp", pid: io.pid, id: id, valore: valore });
+}
+/* conto alla rovescia */
+setInterval(function () {
+  var e = document.querySelector("[data-cd]"); if (!e) return;
+  var r = resta(+e.getAttribute("data-cd"));
+  if (e.textContent !== String(r)) { e.textContent = r; if (r === 0) render(); }
+}, 250);
+
+function pulisciRisposte() {
+  /* teniamo solo le risposte recenti */
+  var k = Object.keys(mie); if (k.length > 60) { k.sort(); k.slice(0, k.length - 40).forEach(function (x) { delete mie[x]; }); metti(CH_R, mie); }
+}
+
+function render() {
+  var me = mioG(), p = posizione();
+  document.getElementById("nm").textContent = io.nome ? io.nome + (RETE.modo === "online" ? " · stanza " + RETE.stanza : "") : "Quiz per tutti";
+  document.getElementById("pt").textContent = me ? me[0] + " punti" : "";
+  document.getElementById("cambia").style.display = io.nome ? "" : "none";
+  if (!RETE.online) { M.innerHTML = "<h1>Non collegato</h1><p class='tit'>Inquadra il codice QR che compare sullo schermo del gioco (con il Wi-Fi: telefono sulla stessa rete del PC).</p>"; return; }
+  if (!io.nome) {
+    M.innerHTML = "<div class='big'>📱</div><h1>Quiz per tutti</h1>" + (avviso ? "<p class='avv'>" + esc(avviso) + "</p>" : "") +
+      "<form id='fn'><input id='inome' maxlength='16' placeholder='Il tuo nome' autocomplete='off' value='" + esc(io.vecchio || "") + "'><button class='entra'>Entra</button></form>";
+    return;
+  }
+  var q = qt();
+  if (!q) { M.innerHTML = "<div class='big'>⏳</div><h1>Ciao " + esc(io.nome) + "!</h1><div class='msg'>Il Quiz per tutti non è ancora iniziato.<small>Tieni aperta questa pagina: si attiva da sola.</small></div>"; return; }
+  if (!me) { entra(); M.innerHTML = "<div class='big'>⏳</div><h1>Sto entrando…</h1><p class='tit'>Un attimo, " + esc(io.nome) + ".</p>"; return; }
+  var tot = Object.keys(q.g).length;
+  if (q.fase === "lobby") {
+    M.innerHTML = "<div class='big'>✅</div><h1>Sei dentro, " + esc(io.nome) + "!</h1><div class='msg'>Giocatori: " + tot + "<small>Guarda lo schermo: il quiz inizia tra poco.</small></div>";
+    return;
+  }
+  if (q.fase === "spiega") {
+    M.innerHTML = "<div class='tit'>Prossima manche</div><div class='big'>" + esc(q.ico) + "</div><h1>" + esc(q.nm) + "</h1><div class='msg'>Preparati!<small>Rispondi su questo telefono: la prima scelta è quella che conta.</small></div>" + posHtml(p);
+    return;
+  }
+  if (q.fase === "domanda") return domanda(q, me);
+  if (q.fase === "rivelata") {
+    var mia = rispMia(q), giusta = q.giusta, ok = mia != null && mia === giusta;
+    var es = mia == null ? "<div class='esito ko'>⏱ Non hai risposto</div>" : (ok ? "<div class='esito ok'>✔ Giusto! +" + me[1] + "</div>" : "<div class='esito ko'>✗ Sbagliato</div>");
+    M.innerHTML = "<div class='tit'>" + esc(q.ico + " " + q.nm) + " · " + (q.i + 1) + " di " + q.n + "</div>" + es +
+      (ok ? "" : "<div class='msg'><small>La risposta giusta era</small>" + esc(giusta) + "</div>") + posHtml(p);
+    return;
+  }
+  if (q.fase === "fineManche" || q.fase === "fine") {
+    var fine = q.fase === "fine", med = p && p.pos <= 3 ? ["🥇", "🥈", "🥉"][p.pos - 1] : "🏁";
+    M.innerHTML = "<div class='big'>" + (fine ? med : "🏁") + "</div><h1>" + (fine ? "Classifica finale" : esc(q.nm) + ": finita!") + "</h1>" + posHtml(p) +
+      "<div class='msg'><small>" + (fine ? "Grazie per aver giocato!" : "Guarda la classifica sullo schermo.") + "</small></div>";
+    return;
+  }
+  M.innerHTML = "<h1>Guarda lo schermo!</h1>";
+}
+function posHtml(p) { return p ? "<div class='pos'>Sei <b>" + p.pos + "°</b> su " + p.tot + " · " + p.punti + " punti</div>" : ""; }
+/* la risposta di questo telefono alla domanda attuale (testo dell'opzione, o lettere per Metti in ordine) */
+function rispMia(q) {
+  var r = mie[q.id]; if (r == null) return null;
+  if (q.tipo === "ordine") return r.inviato ? r.seq.join(" ") : null;
+  return r;
+}
+function domanda(q, me) {
+  var fatto = me[2] === 1, mia = rispMia(q), scad = resta(q.fine) === 0;
+  /* risposta partita ma non ancora arrivata allo schermo: la rimandiamo */
+  if (mia != null && !fatto && !scad && Date.now() - (ultInvio[q.id] || 0) > 2500) invia(q.id, mia);
+  var testa = "<div class='tit'>" + esc(q.ico + " " + q.nm) + " · " + (q.i + 1) + " di " + q.n + "</div>" +
+    "<div class='cd'>⏱ <b data-cd='" + q.fine + "'>" + resta(q.fine) + "</b></div>" +
+    (q.testo ? "<div class='testo'>" + esc(q.testo) + "</div>" : "");
+  if (fatto || mia != null) {
+    M.innerHTML = testa + "<div class='big'>✔</div><div class='msg'>Risposta inviata" + (mia ? ": " + esc(mia) : "") + "<small>" + (fatto ? "Aspetta la risposta giusta sullo schermo." : "Invio in corso…") + "</small></div>";
+    return;
+  }
+  if (scad) { M.innerHTML = testa + "<div class='big'>⏱</div><div class='msg'>Tempo scaduto!</div>"; return; }
+  if (q.tipo === "ordine") {
+    var st = mie[q.id] && typeof mie[q.id] === "object" ? mie[q.id] : { seq: [] }, seq = st.seq, n = q.opzioni.length;
+    M.innerHTML = testa +
+      "<div class='riga'>" + (seq.length ? "<button data-ordz='1'>↺ Ricomincia</button>" : "") + (seq.length === n ? "<button class='conf' data-ordok='1'>Invia</button>" : "") + "</div>" +
+      "<div class='msg'><small>" + (seq.length < n ? "Tocca l’avvenimento n° " + (seq.length + 1) : "Controlla e invia: non si può cambiare!") + "</small></div>" +
+      "<div class='opz'>" + q.opzioni.map(function (o, i) {
+        var L = "ABCD"[i], pz = seq.indexOf(L);
+        return "<button data-ord='" + L + "' class='o" + i + (pz >= 0 ? " sel" : "") + "'" + (pz >= 0 ? " disabled" : "") + "><span class='let'>" + (pz >= 0 ? pz + 1 : L) + "</span>" + esc(o) + "</button>";
+      }).join("") + "</div>";
+    return;
+  }
+  var vf = q.opzioni.length === 2;
+  M.innerHTML = testa + "<div class='opz" + (vf ? " vf" : "") + "'>" + q.opzioni.map(function (o, i) {
+    return "<button data-scelta='" + i + "' class='o" + i + "'>" + (vf ? "" : "<span class='let'>" + "ABCD"[i] + "</span>") + esc(o) + "</button>";
+  }).join("") + "</div><div class='msg'><small>Attento: la prima scelta è quella che conta!</small></div>";
+}
+
+document.addEventListener("submit", function (e) {
+  if (e.target.id !== "fn") return;
+  e.preventDefault();
+  var n = document.getElementById("inome").value.replace(/\s+/g, " ").trim().slice(0, 16);
+  if (!n) { document.getElementById("inome").focus(); return; }
+  if (!io.pid) io.pid = nuovoPid();
+  io.nome = n; delete io.vecchio; avviso = ""; metti(CH_IO, io);
+  entra(true); render();
+});
+document.addEventListener("click", function (e) {
+  var t = e.target.closest("button"); if (!t) return;
+  if (t.id === "cambia") {
+    var n = prompt("Nuovo nome:", io.nome || ""); if (n == null) return;
+    n = n.replace(/\s+/g, " ").trim().slice(0, 16); if (!n) return;
+    io.nome = n; metti(CH_IO, io); entra(true); render(); return;
+  }
+  var q = qt(); if (!q || q.fase !== "domanda" || resta(q.fine) === 0) return;
+  var me = mioG(); if (!me || me[2] === 1) return;
+  if (t.hasAttribute("data-scelta")) {
+    if (mie[q.id] != null) return;
+    var v = q.opzioni[+t.getAttribute("data-scelta")]; if (v == null) return;
+    mie[q.id] = v; metti(CH_R, mie); pulisciRisposte(); vibra(50); invia(q.id, v); render(); return;
+  }
+  if (q.tipo === "ordine") {
+    var st = mie[q.id] && typeof mie[q.id] === "object" ? mie[q.id] : (mie[q.id] = { seq: [] });
+    if (st.inviato) return;
+    if (t.getAttribute("data-ord")) { var L = t.getAttribute("data-ord"); if (st.seq.indexOf(L) < 0 && st.seq.length < q.opzioni.length) st.seq.push(L); vibra(30); }
+    else if (t.getAttribute("data-ordz")) st.seq = [];
+    else if (t.getAttribute("data-ordok") && st.seq.length === q.opzioni.length) { st.inviato = true; vibra(60); invia(q.id, st.seq.join(" ")); }
+    metti(CH_R, mie); render();
+  }
+});
+
+function staScrivendo() { var a = document.activeElement; return a && a.id === "inome"; }
+RETE.on.pub = function (p) {
+  var prima = qt();
+  pub = p;
+  var q = qt();
+  /* il presentatore ci ha tolto dalla lista: si sceglie un altro nome (con un nuovo codice) */
+  if (q && io.pid && q.fuori && q.fuori.indexOf(io.pid) >= 0) { io = { vecchio: io.nome }; metti(CH_IO, io); avviso = "Il presentatore ti ha tolto dalla lista: scegli un altro nome."; }
+  else if (q && io.nome && !mioG()) entra();
+  if (q && (!prima || prima.id !== q.id) && q.fase === "domanda") vibra(40);
+  if (!staScrivendo()) render(); else document.getElementById("pt").textContent = mioG() ? mioG()[0] + " punti" : "";
+};
+RETE.on.conn = function (on) { document.getElementById("dot").className = "dot" + (on ? " on" : ""); };
+RETE.avvia("cap", "", function () { render(); });
+render();
+})();
+</script>
+</body>
+</html>

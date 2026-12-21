@@ -225,6 +225,15 @@ main{padding:1.4rem clamp(.8rem,3vw,2.5rem) 3rem;max-width:1200px;margin:0 auto}
 .errore{max-width:700px;margin:10vh auto;padding:1.5rem;background:#5a1420;border-radius:16px;line-height:1.5}
 @keyframes entra{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
 @keyframes pulsa{50%{transform:scale(1.08)}}
+/* Quiz per tutti */
+.qt-cont{flex:1;display:flex;justify-content:center;align-items:center;gap:.4em;font-size:1.4em;color:var(--oro)}
+.qt-nomi{max-width:1000px}
+.qt-nomi .chip{font-size:clamp(.9rem,1.6vw,1.3rem);display:inline-flex;align-items:center;gap:.3em}
+.qt-nomi .chip button.mini{background:rgba(0,0,0,.25);color:#222;font-size:.7em;padding:.1em .4em}
+.qt-sel{justify-content:center}
+.qt-sel button.on{background:var(--oro);color:#222}
+.classifica.qt-cl{font-size:clamp(1rem,1.8vw,1.4rem);max-width:480px;gap:.3rem}
+.classifica.qtc li:nth-child(odd){background:rgba(255,255,255,.06)}
 </style>
 </head>
 <body>
@@ -377,6 +386,15 @@ var MANCHE = ["chi", "ruota", "scala", "contrario", "versetto", "chidetto", "due
 /* tutte le chiavi di stato delle manche (per azzerare) */
 var STATI = ["chi", "ruota", "scala", "contrario", "versetto", "chidetto", "dueparole", "mimo", "verofalso", "ordine", "dove", "lampo", "filo", "tutto"];
 var FINALI = ["filo", "tutto", "lampoF"];
+/* QUIZ PER TUTTI: manche a risposta multipla giocabili con un telefono per ogni giocatore.
+   Punti: quelli della manche (qp "val") + un bonus ai 3 più veloci tra chi indovina (100%, 60%, 30% del bonus della manche) */
+var QT_MANCHE = ["versetto", "chidetto", "verofalso", "ordine"], QT_BONUS = [1, .6, .3];
+var QT_REGOLE = {
+  versetto: "Leggete il versetto sullo schermo e scegliete il riferimento giusto tra 4.",
+  chidetto: "Leggete la frase sullo schermo e scegliete chi l’ha detta tra 4 personaggi.",
+  verofalso: "L’affermazione è vera o falsa? Bisogna essere velocissimi!",
+  ordine: "Toccate i 4 avvenimenti dal primo all’ultimo, poi premete Invia. Vale solo l’ordine perfetto."
+};
 function scalettaBase() { return ["chi", "ruota", "lampo", "scala", "contrario", "lampo", "finale"].map(function (k) { return { k: k, fatto: false }; }); }
 
 /* SQUADRE: da 2 a 4 (S.nsq). Le lettere sono sempre A, B, C, D; SQ() dà quelle in gioco. */
@@ -397,7 +415,8 @@ function nuovoStato() {
     buzz: { id: 0, aperto: false, escluse: [], primo: null }, seg: null, sceglie: null,
     singolo: false, scalettaSalvata: null, /* modalità "solo un gioco": la scaletta della serata resta da parte */
     attesa: false, /* true = la prossima domanda è pronta ma i partecipanti non la vedono finché il presentatore non preme "Mostra" */
-    chi: null, ruota: null, scala: null, contrario: null, versetto: null, chidetto: null, dueparole: null, mimo: null, verofalso: null, ordine: null, dove: null, lampo: null, filo: null, tutto: null };
+    chi: null, ruota: null, scala: null, contrario: null, versetto: null, chidetto: null, dueparole: null, mimo: null, verofalso: null, ordine: null, dove: null, lampo: null, filo: null, tutto: null,
+    qtSel: QT_MANCHE.slice(), qt: null /* Quiz per tutti: manche scelte e stato (giocatori, punti, domanda) */ };
 }
 function carica() {
   var d = nuovoStato();
@@ -411,6 +430,8 @@ function carica() {
   if ([2, 3, 4].indexOf(d.nsq) < 0) d.nsq = 2;
   LETTERE.forEach(function (q) { if (!d.nomi[q]) d.nomi[q] = NOMI_DEF[q]; if (typeof d.punti[q] !== "number") d.punti[q] = 0; });
   if (String(d.serata) !== "T" && SB.serate(G).indexOf(String(d.serata)) < 0) d.serata = "T";
+  if (!Array.isArray(d.qtSel)) d.qtSel = QT_MANCHE.slice();
+  d.qtSel = QT_MANCHE.filter(function (k) { return d.qtSel.indexOf(k) >= 0; });
   return d;
 }
 var S = carica();
@@ -445,7 +466,8 @@ function pub() {
     segreto: segreto(),
     /* "AB" = scelgono tutte; "sorte" = con 3-4 squadre la finale si sorteggia */
     finale: S.schermo === "sceltaFinale" ? (S.nsq > 2 ? "sorte" : (S.sceglie || "AB")) : null,
-    finali: FINALI.map(function (k) { return { k: k, n: CAT[k].n, ico: CAT[k].ico, breve: CAT[k].breve }; })
+    finali: FINALI.map(function (k) { return { k: k, n: CAT[k].n, ico: CAT[k].ico, breve: CAT[k].breve }; }),
+    qt: pubQt() /* Quiz per tutti (giocatore.html) */
   };
 }
 
@@ -553,7 +575,7 @@ function titolo() {
   if (S.schermo === "spiega") return CAT[S.spiega] ? CAT[S.spiega].n : "";
   if (S.schermo === "lampo") return S.lampo && S.lampo.morte ? "Spareggio" : (S.lampo && S.lampo.fin ? "Lampo Finale" : "Lampo");
   if (CAT[S.schermo]) return CAT[S.schermo].n;
-  return { home: "", sceltaFinale: "Scelta della finale", vincitore: "Classifica finale" }[S.schermo] || "";
+  return { home: "", sceltaFinale: "Scelta della finale", vincitore: "Classifica finale", qt: "Quiz per tutti" }[S.schermo] || "";
 }
 
 /* ---------- prenotazione (pulsanti dei telefoni) ---------- */
@@ -625,13 +647,14 @@ function topbar() {
   var t = titolo();
   return '<header class="top"><div class="brand">' + (TV ? "" : '<button class="ico" data-a="menu" title="Menu e scaletta">☰</button>') +
     '<div><div class="logo">BIBLE BUZZ</div><div class="sub">' + [aCaso() ? "" : nomeSerata(), t].filter(Boolean).join(" · ") + "</div></div></div>" +
-    '<div class="score n' + S.nsq + '">' + (S.nsq > 2 ? SQ().map(squadra).join("") : squadra("A") + '<div class="vs">VS</div>' + squadra("B")) + "</div>" +
+    (S.schermo === "qt" ? '<div class="qt-cont">📱 <b>' + qtNumero() + "</b> " + (qtNumero() === 1 ? "giocatore" : "giocatori") + "</div>" :
+      '<div class="score n' + S.nsq + '">' + (S.nsq > 2 ? SQ().map(squadra).join("") : squadra("A") + '<div class="vs">VS</div>' + squadra("B")) + "</div>") +
     (TV ? "" : '<div class="strum">' +
       '<span class="rete' + (RETE.conn ? " on" : "") + '" title="Collegamento con i telefoni">' + etichettaRete() + "</span>" +
       '<button class="ico' + (S.palco ? " on" : "") + '" data-a="palco" title="Modalità palco: questo schermo lo vedono tutti (risposte sempre nascoste)">🎭</button>' +
       (S.palco ? "" : '<button class="ico' + (S.risposte ? " on" : "") + '" data-a="risp" title="Mostra o nascondi le risposte (solo su questo schermo)">' + (S.risposte ? "👁" : "🙈") + "</button>") +
       (siPuoSaltare() ? '<button class="ico" data-a="salta" title="Salta questa manche e passa alla prossima (i punti restano)">⏭</button>' : "") +
-      '<button class="ico" data-a="annulla" title="Annulla l’ultimo punteggio">↶</button>' +
+      (S.schermo === "qt" ? "" : '<button class="ico" data-a="annulla" title="Annulla l’ultimo punteggio">↶</button>') +
       '<button class="ico" data-a="audio" title="Suoni">' + (S.audio ? "🔊" : "🔇") + "</button>" +
       '<button class="ico" data-a="tv" title="Apri la finestra per la TV">📺</button></div>') + "</header>";
 }
@@ -717,7 +740,8 @@ function infoRete() {
       '<p class="nota">📶 <b>Wi-Fi attivo.</b> I telefoni devono essere sulla stessa rete Wi-Fi del PC.</p>') +
     '<p class="nota">Inquadrate il codice QR con la fotocamera del telefono:</p>' + qr +
     '<p class="nota">Telefoni collegati: ' + SQ().map(function (q) { return nomeC(q) + " " + (INFO.cap[q] ? "✔ " + INFO.cap[q] : "—"); }).join(" &nbsp; ") +
-    "<br>Capisquadra: " + linkTel("b") + "<br>Telecomando: " + linkTel("r") + "<br>TV: " + linkTel("tv") + " (oppure premi 📺)</p>" +
+    "<br>Capisquadra: " + linkTel("b") + "<br>Telecomando: " + linkTel("r") + "<br>TV: " + linkTel("tv") + " (oppure premi 📺)" +
+    "<br>Quiz per tutti (ogni giocatore): " + linkTel("p") + "</p>" +
     '<div class="riga">' + btn("copia", "b", "📋 Copia link capisquadra") + btn("copia", "r", "📋 Copia link telecomando") + btn("copia", "tv", "📋 Copia link TV") + "</div>" +
     (on ? '<p class="nota">Il codice della stanza resta lo stesso finché non ne crei uno nuovo (per esempio a una serata con altre persone).</p><div class="riga">' + btn("nuovaStanza", null, "🔄 Nuova stanza") + "</div>" : "") +
     '<p class="nota">Senza TV? Premi <b>🎭</b>: questo schermo diventa quello che vedono tutti, le risposte spariscono e le leggi sul telefono con il telecomando.</p>';
@@ -780,7 +804,11 @@ function vHome() {
     (S.singolo ? '<p class="nota"><b>Stai giocando un solo gioco.</b> La scaletta della serata è messa da parte: la riprendi con il pulsante qui sotto.</p>' +
       '<div class="riga">' + btn("tornaSerata", null, "↩ Torna alla scaletta della serata") + "</div>" :
       '<p class="nota">Poco tempo? Scegli un gioco: si parte da 0 punti e alla fine c’è la classifica. La scaletta della serata non si perde.</p>') +
-    '<div class="agg">' + soli + "</div></section>";
+    '<div class="agg">' + soli + "</div></section>" +
+    '<section class="pan"><h2>📱 Quiz per tutti</h2><p class="nota">Ognuno gioca con <b>il suo telefono</b>, senza squadre: classifica individuale. ' +
+    "I giocatori inquadrano un solo codice QR e scrivono il nome. Scegli le manche:</p>" + qtManche() +
+    '<div class="riga">' + btn("qtApri", null, S.qt && ["lobby", "fine"].indexOf(S.qt.fase) < 0 ? "🔄 Ricomincia il Quiz per tutti" : "▶ Apri il Quiz per tutti", "pri", !S.qtSel.length) +
+    (S.inCorso === "qt" ? btn("riprendi", null, "▶ Riprendi il Quiz per tutti") : "") + "</div></section>";
   return '<main class="home"><div><section class="pan setup"><h2>Preparazione</h2>' +
     '<label>Domande<select data-c="serata">' + ser + "</select></label>" +
     '<label>Livello delle domande<select data-c="profilo">' + Object.keys(PROFILI).map(function (p) { return '<option value="' + p + '"' + (p === S.profilo ? " selected" : "") + ">" + PROFILI[p] + "</option>"; }).join("") + "</select></label>" +
@@ -1230,6 +1258,172 @@ AZ.versPt = function (q) { var s = quizOra(); if (!s || s.fase !== "rivelata" ||
 AZ.versNext = function () { var s = quizOra(); if (!s || s.fase !== "rivelata") return; s.i++; s.fase = "domanda"; s.scelte = null; s.t = null; s.giusti = []; s.veloce = null; s.ass = {}; S.seg = null; S.attesa = s.i < s.lst.length; };
 AZ.versAltri = function () { var s = quizOra(); if (!s) return; s.lst = s.lst.concat(prendi(S.schermo, 2)); s.fase = "domanda"; s.ass = {}; S.attesa = s.i < s.lst.length; };
 
+/* ---------- QUIZ PER TUTTI (un telefono per ogni giocatore, classifica individuale) ----------
+   S.qt = { sel: manche scelte, mi: manche attuale, k: sua chiave, fase, lst/i: domande, id, opz, fine,
+            g: { pid: { n: nome, p: punti, d: punti dell'ultima domanda } }, ris/t: risposte e ora d'arrivo, fuori: pid tolti, ult: esito }
+   Fasi: lobby → spiega → domanda ⇄ rivelata → fineManche → (spiega della prossima) … → fine.
+   I telefoni (giocatore.html) mandano qtEntra {pid, nome} e qtRisp {pid, id, valore}; vedono pub.qt (pubQt). */
+function qtNumero() { return S.qt ? Object.keys(S.qt.g).length : 0; }
+function qtAtt() { var s = S.qt; return s && s.k && s.i < s.lst.length ? pool(s.k)[s.lst[s.i]] : null; }
+function qtBonus(k) { var b = qp(k, "bonus"); return QT_BONUS.map(function (x) { return Math.round(b * x); }); }
+function qtClassifica() {
+  var g = S.qt ? S.qt.g : {};
+  return Object.keys(g).map(function (p) { return { pid: p, n: g[p].n, p: g[p].p }; })
+    .sort(function (a, b) { return b.p - a.p || a.n.localeCompare(b.n); });
+}
+function qtRisposte() { var s = S.qt; return s ? Object.keys(s.ris).filter(function (p) { return s.g[p]; }).length : 0; }
+function pubQt() {
+  var s = S.qt; if (!s || S.schermo !== "qt") return null;
+  var o = { fase: s.fase, k: s.k, nm: s.k ? CAT[s.k].n : "", ico: s.k ? CAT[s.k].ico : "", i: s.i, n: s.lst.length, g: {}, fuori: s.fuori.slice(-30) };
+  Object.keys(s.g).forEach(function (p) { var x = s.g[p]; o.g[p] = [x.p, x.d, s.ris[p] != null ? 1 : 0]; });
+  var v = qtAtt();
+  if (v && (s.fase === "domanda" || s.fase === "rivelata")) {
+    o.id = s.id; o.tipo = QUIZ[s.k].seg || "scelta"; o.opzioni = s.opz; o.fine = s.fine; o.testo = QUIZ[s.k].testo(v);
+    if (s.fase === "rivelata") o.giusta = QUIZ[s.k].giusta(v); /* mai prima della rivelazione */
+  }
+  return o;
+}
+function qtNuovo(vecchio) {
+  var g = {};
+  if (vecchio) Object.keys(vecchio.g).forEach(function (p) { g[p] = { n: vecchio.g[p].n, p: 0, d: 0 }; }); /* i telefoni restano collegati */
+  return { sel: [], mi: -1, k: null, fase: "lobby", lst: [], i: 0, id: 0, opz: null, fine: 0, g: g, ris: {}, t: {}, fuori: vecchio ? vecchio.fuori.slice(-30) : [], ult: null };
+}
+AZ.qtSel = function (k) {
+  if (QT_MANCHE.indexOf(k) < 0) return;
+  var on = S.qtSel.indexOf(k) >= 0;
+  S.qtSel = QT_MANCHE.filter(function (x) { return x === k ? !on : S.qtSel.indexOf(x) >= 0; });
+};
+AZ.qtApri = function () {
+  var s = S.qt;
+  if (s && ["lobby", "fine"].indexOf(s.fase) < 0 && !confirm("Ricominciare da capo il Quiz per tutti? I punti dei giocatori ripartono da 0.")) return;
+  chiudiBuzz(); S.seg = null; fermaTimer(); S.attesa = false; S.inCorso = null;
+  S.qt = qtNuovo(s); S.schermo = "qt";
+};
+AZ.qtInizia = function () {
+  var s = S.qt; if (!s || s.fase !== "lobby" || !S.qtSel.length) return;
+  s.sel = S.qtSel.slice(); s.mi = 0; qtSpiega();
+};
+function qtSpiega() {
+  var s = S.qt; s.k = s.sel[s.mi]; s.fase = "spiega"; s.lst = prendi(s.k, qp(s.k, "n")); s.i = 0; s.ris = {}; s.t = {}; s.ult = null;
+  segnaManche(s.k);
+}
+function qtApriDomanda() {
+  var s = S.qt, v = qtAtt(); if (!v) { s.fase = "fineManche"; return; }
+  s.id = nuovoId(); s.opz = opzQuiz(s.k, v); s.fine = ora() + qp(s.k, "sec") * 1000; s.ris = {}; s.t = {}; s.ult = null; s.fase = "domanda";
+  suono("tic");
+}
+AZ.qtVia = function () { var s = S.qt; if (s && s.fase === "spiega") qtApriDomanda(); };
+function qtRivela() {
+  var s = S.qt; if (!s || s.fase !== "domanda") return;
+  var v = qtAtt(), giusta = QUIZ[s.k].giusta(v), val = qp(s.k, "val"), bon = qtBonus(s.k);
+  var giusti = Object.keys(s.ris).filter(function (p) { return s.g[p] && s.ris[p] === giusta; }).sort(function (a, b) { return s.t[a] - s.t[b]; });
+  Object.keys(s.g).forEach(function (p) { s.g[p].d = 0; });
+  giusti.forEach(function (p, n) { var d = val + (n < bon.length ? bon[n] : 0); s.g[p].p += d; s.g[p].d = d; });
+  s.ult = { giusti: giusti.length, risposte: qtRisposte(), veloci: giusti.slice(0, 3) };
+  s.fase = "rivelata"; s.fine = 0; fermaTimer();
+  suono(giusti.length ? "ok" : "ko");
+}
+AZ.qtRiv = function () { qtRivela(); };
+AZ.qtNext = function () {
+  var s = S.qt; if (!s || s.fase !== "rivelata") return;
+  s.i++; if (s.i < s.lst.length) qtApriDomanda(); else { s.fase = "fineManche"; suono("fine"); }
+};
+/* chiude la manche prima della fine (la domanda in corso non vale) */
+AZ.qtFineManche = function () { var s = S.qt; if (!s || ["spiega", "domanda", "rivelata"].indexOf(s.fase) < 0) return; s.fase = "fineManche"; s.ris = {}; s.fine = 0; };
+AZ.qtProssima = function () {
+  var s = S.qt; if (!s || s.fase !== "fineManche") return;
+  s.mi++; if (s.mi < s.sel.length) qtSpiega(); else { s.fase = "fine"; s.k = null; suono("fine"); }
+};
+AZ.qtFine = function () { var s = S.qt; if (!s || s.fase !== "fineManche") return; s.fase = "fine"; s.k = null; suono("fine"); };
+AZ.qtTogli = function (pid) {
+  var s = S.qt; if (!s || !s.g[pid]) return;
+  if (!confirm("Togliere «" + s.g[pid].n + "» dal quiz? Dovrà rientrare con un altro nome.")) return;
+  delete s.g[pid]; delete s.ris[pid]; s.fuori.push(pid); if (s.fuori.length > 60) s.fuori.shift();
+};
+/* nome e punteggio, in una lista ordinata (top = quanti mostrare) */
+function qtLista(top, grande) {
+  var cl = qtClassifica(), MED = ["🥇", "🥈", "🥉"], pos = 0;
+  var righe = cl.slice(0, top).map(function (x, i) {
+    if (i === 0 || x.p !== cl[i - 1].p) pos = i;
+    return '<li><span class="pos">' + (MED[pos] || (pos + 1) + "°") + '</span><span class="nm">' + esc(x.n) + "</span><span>" + x.p + "</span></li>";
+  }).join("");
+  if (!cl.length) return '<p class="lead">Nessun giocatore.</p>';
+  return '<ol class="classifica qtc' + (grande ? "" : " qt-cl") + '">' + righe + "</ol>" + (cl.length > top ? '<p class="lead">… e altri ' + (cl.length - top) + " giocatori</p>" : "");
+}
+function qtManche() {
+  return '<div class="agg qt-sel">' + QT_MANCHE.map(function (k) {
+    var on = S.qtSel.indexOf(k) >= 0, t = (on ? "✔ " : "") + CAT[k].ico + " " + CAT[k].n;
+    return TV ? (on ? '<span class="pill oro">' + t + "</span>" : "") : '<button class="' + (on ? "on" : "") + '" data-a="qtSel" data-x="' + k + '">' + t + "</button>";
+  }).join("") + "</div>";
+}
+function vQt() {
+  var s = S.qt; if (!s) { S.schermo = "home"; return vHome(); }
+  var n = qtNumero();
+  if (s.fase === "lobby") {
+    var u = RETE.online && INFO ? linkDi("p") : "";
+    var nomi = Object.keys(s.g).sort(function (a, b) { return s.g[a].n.localeCompare(s.g[b].n); }).map(function (p) {
+      return '<span class="chip">' + esc(s.g[p].n) + (TV ? "" : ' <button class="mini" data-a="qtTogli" data-x="' + esc(p) + '" title="Togli dal quiz">✕</button>') + "</span>";
+    }).join("");
+    var entra = !RETE.online ? '<p class="lead"><b>📵 Servono i telefoni.</b> Avvia il gioco con AVVIA BIBLE BUZZ.bat (Wi-Fi) oppure apri la versione online.</p>' :
+      (u ? '<p class="invito">Inquadrate il codice QR e scrivete il vostro nome</p><div class="qr qr-tv">' + qrDi(u) + '</div><div class="url">' + esc(u.replace(/^https?:\/\//, "")) + "</div>" +
+        (RETE.modo === "online" ? '<p class="lead">Codice della stanza: <b class="codice">' + RETE.stanza + "</b></p>" : "") : '<p class="lead">Collegamento…</p>');
+    return '<main class="centro qt"><h1 class="domanda">📱 Quiz per tutti</h1>' + entra +
+      '<p class="invito"><b>' + n + "</b> " + (n === 1 ? "giocatore" : "giocatori") + "</p>" + '<div class="chips qt-nomi">' + nomi + "</div>" +
+      '<p class="lead">Manche del quiz:</p>' + qtManche() +
+      ctrl(btn("qtInizia", null, "▶ Inizia il quiz", "pri big", !n || !S.qtSel.length) + btn("menu", null, "← Menu")) + "</main>";
+  }
+  if (s.fase === "spiega") {
+    var c = CAT[s.k], bon = qtBonus(s.k);
+    if (!s.lst.length) return '<main class="centro"><h1 class="domanda">' + c.ico + " " + c.n + '</h1><p class="lead">Non ci sono altre domande di questa manche.</p>' + ctrl(btn("qtFineManche", null, "Avanti →", "pri")) + "</main>";
+    return '<main class="spiega" style="margin:0 auto"><div class="sp-sopra">Quiz per tutti · manche ' + (s.mi + 1) + " di " + s.sel.length + '</div><div class="sp-ico">' + c.ico + '</div><h1 class="sp-tit">' + c.n + "</h1>" +
+      '<ol class="sp-righe"><li>' + QT_REGOLE[s.k] + "</li><li>Ognuno risponde sul suo telefono entro " + qp(s.k, "sec") + " secondi. La prima scelta è quella che conta!</li>" +
+      "<li>Risposta giusta +" + qp(s.k, "val") + ". I 3 più veloci tra chi indovina prendono anche +" + bon.join(", +") + ".</li></ol>" +
+      '<span class="pill oro sp-punti">' + s.lst.length + " domande</span>" +
+      ctrl(btn("qtVia", null, "▶ Via!", "pri big") + btn("qtFineManche", null, "⏭ Salta questa manche")) + "</main>";
+  }
+  if (s.fase === "domanda" || s.fase === "rivelata") {
+    var k = s.k, Q = QUIZ[k], v = qtAtt(), giusta = Q.giusta(v), riv = s.fase === "rivelata", ord = Q.seg === "ordine";
+    var conta = {}; Object.keys(s.ris).forEach(function (p) { if (s.g[p]) conta[s.ris[p]] = (conta[s.ris[p]] || 0) + 1; });
+    var testa = '<div class="mhead"><span class="pill">' + CAT[k].ico + " " + CAT[k].n + '</span><span class="pill">Domanda ' + (s.i + 1) + " di " + s.lst.length + "</span>" + livPill(v.livello) +
+      (riv ? "" : '<span class="pill oro">⏱ <b data-cd="' + s.fine + '">' + resto(s.fine) + "</b></span>") + "</div>";
+    var dom = ord ? '<h1 class="domanda">' + esc(Q.testo(v)) + '</h1><p class="lead">' + (riv ? "Ecco l’ordine giusto:" : "Dal primo all’ultimo avvenimento") + "</p>" :
+      '<blockquote class="vtesto">' + esc(Q.testo(v)) + "</blockquote>";
+    var opz;
+    if (ord && riv) {
+      opz = v.e.map(function (x, j) { return '<div class="opz giusta"><span class="let">' + (j + 1) + "</span><span><b>" + "ABCD"[s.opz.indexOf(x.t)] + "</b> · " + esc(x.t) + "</span>" + rif(x.rif) + "</div>"; }).join("");
+    } else {
+      opz = s.opz.map(function (o, j) {
+        var cl = "opz";
+        if (!ord && riv) cl += o === giusta ? " giusta" : " spenta";
+        if (!ord && !riv && mostra() && o === giusta) cl += " hint";
+        return '<div class="' + cl + '"><span class="let">' + "ABCD"[j] + "</span><span>" + esc(o) + "</span>" + (riv && !ord ? '<span class="vchi"><span class="pill">👤 ' + (conta[o] || 0) + "</span></span>" : "") + "</div>";
+      }).join("");
+    }
+    var sotto, cc;
+    if (!riv) {
+      sotto = '<p class="invito"><b>' + qtRisposte() + "</b> su <b>" + n + "</b> hanno risposto</p>";
+      cc = btn("qtRiv", null, "Rivela la risposta", "pri") + btn("qtFineManche", null, "⏭ Chiudi la manche");
+    } else {
+      var u2 = s.ult || { giusti: 0, risposte: 0, veloci: [] };
+      var vel = u2.veloci.map(function (p) { return s.g[p] ? "<b>" + esc(s.g[p].n) + "</b> +" + s.g[p].d : ""; }).filter(Boolean).join(" · ");
+      sotto = '<div class="esito">' + (u2.giusti ? u2.giusti + " su " + n + " hanno indovinato" + (vel ? '<br><span class="lead">⚡ Più veloci: ' + vel + "</span>" : "") : "Nessuno ha indovinato") + "</div>" +
+        (Q.perche && Q.perche(v) ? '<p class="lead">' + esc(Q.perche(v)) + "</p>" : "") + (Q.rif(v) ? "<p>" + rif(Q.rif(v)) + "</p>" : "") + qtLista(5);
+      cc = btn("qtNext", null, s.i + 1 < s.lst.length ? "Prossima domanda →" : "Fine manche →", "pri");
+    }
+    return '<main class="vers">' + testa + dom + '<div class="opz-lista vopz">' + opz + "</div>" + sotto + (riv ? "" : sol("<b>" + esc(giusta) + "</b>")) + ctrl(cc) + "</main>";
+  }
+  if (s.fase === "fineManche") {
+    var ultima = s.mi + 1 >= s.sel.length;
+    return '<main class="centro"><h1 class="domanda">' + (s.k ? CAT[s.k].ico + " " + CAT[s.k].n + ": finita!" : "Manche finita!") + "</h1>" + qtLista(10, true) +
+      ctrl(ultima ? btn("qtProssima", null, "🏆 Classifica finale", "pri big") : btn("qtProssima", null, "▶ Prossima manche: " + CAT[s.sel[s.mi + 1]].ico + " " + CAT[s.sel[s.mi + 1]].n, "pri big") + btn("qtFine", null, "🏆 Finisci qui")) + "</main>";
+  }
+  /* fine */
+  var cl = qtClassifica(), primi = cl.filter(function (x) { return cl.length && x.p === cl[0].p; });
+  var tit = !cl.length ? "Fine!" : (primi.length === 1 ? "Vince " + esc(primi[0].n) + "!" : "Parità in testa: " + elenco(primi.map(function (x) { return esc(x.n); })) + "!");
+  return '<main class="centro"><div class="trofeo">🏆</div><h1 class="domanda">' + tit + "</h1>" + qtLista(10, true) + '<p class="lead">Grazie a tutti per aver giocato!</p>' +
+    ctrl(btn("qtApri", null, "🔄 Nuovo Quiz per tutti") + btn("menu", null, "Torna al menu")) + "</main>";
+}
+
 /* ordine dei turni per Due parole e Mimo: comincia chi è indietro; con 2 squadre si fanno 2 giri */
 function giroTurni() {
   var L = SQ(), p = chiComincia(), ord = [p];
@@ -1460,6 +1654,10 @@ function suggerisci() {
     case "filo": s = S.filo; d = s && s.fi != null ? pool("filo")[s.fi] : null; if (!d) return null;
       if (s.fase === "coppie") { var c = d.coppie[s.c]; return { d: "Coppia " + (s.c + 1) + " di 5", r: "Giusta: " + esc(c.giusta), rif: c.rif, note: "Parola misteriosa: <b>" + esc(d.parola) + "</b>" }; }
       return { d: "Parola misteriosa", r: esc(d.parola) };
+    case "qt": s = S.qt; if (!s) return null;
+      if (s.fase === "domanda" || s.fase === "rivelata") { d = qtAtt(); if (!d) return null; var Qq = QUIZ[s.k];
+        return { d: esc(Qq.testo(d)), r: Qq.sugg ? Qq.sugg(d) : esc(Qq.giusta(d)), rif: Qq.rif(d), note: s.fase === "domanda" ? "Hanno risposto " + qtRisposte() + " su " + qtNumero() : "" }; }
+      return { d: s.k ? CAT[s.k].ico + " " + CAT[s.k].n : "📱 Quiz per tutti", r: qtNumero() + " giocatori" };
     case "tutto": s = S.tutto; d = s && s.qi != null ? pool("tutto")[s.qi] : null; if (!d) return null;
       var pu = S.seg && S.seg.tipo === "puntata" ? S.seg.ris : s.punt;
       return { d: esc(d.d), r: esc(d.r), rif: d.rif, note: "Puntate: " + SQ().map(function (q) { return nome(q) + " " + (pu[q] == null ? "…" : pu[q]); }).join(" · ") };
@@ -1489,13 +1687,14 @@ function vSugg() {
     SQ().map(function (q) { return b.escluse.indexOf(q) >= 0 ? "" : '<button class="b' + q + '" data-a="pren" data-x="' + q + '">Ha premuto ' + nome(q) + "</button>"; }).join("") + "</div></div>" : "";
   var att = S.attesa ? '<div class="tel-attesa">⏸ I partecipanti <b>non vedono</b> ancora la domanda</div>' : "";
   var tim = S.timer.fine && S.timer.fine > ora() ? '<div class="tel-timer">⏱ <b data-cd="' + S.timer.fine + '">' + resto(S.timer.fine) + '</b> <button class="mini" data-a="tstop">Stop</button></div>' : "";
-  var vs = quizOra();
-  if (vs && vs.fase === "domanda" && vs.fine > ora()) tim = '<div class="tel-timer">⏱ <b data-cd="' + vs.fine + '">' + resto(vs.fine) + "</b></div>";
+  var vs = quizOra() || (S.schermo === "qt" ? S.qt : null);
+  if (S.schermo === "qt") pt = '<div class="tel-sq"><b>📱 Quiz per tutti</b><span>' + qtNumero() + (qtNumero() === 1 ? " giocatore" : " giocatori") + "</span></div>";
+  if (vs && vs.fase === "domanda" && vs.fine > ora()) tim ='<div class="tel-timer">⏱ <b data-cd="' + vs.fine + '">' + resto(vs.fine) + "</b></div>";
   var dom = x ? (x.d ? '<div class="sg-d">' + x.d + "</div>" : "") + '<div class="sg-r">' + x.r + "</div>" + (x.rif ? "<p>" + rif(x.rif) + "</p>" : "") + (x.note ? '<p class="lead">' + x.note + "</p>" : "") : "";
   return '<div class="sg"><div class="sg-top"><b>🎮 Telecomando</b><span>' + esc(titolo() || "Menu") + "</span></div>" +
     '<div class="tel-pt">' + pt + "</div>" + turno + att + tim + buzz + dom +
     '<div class="tel-btn">' + pulsantiTel() + "</div>" +
-    '<div class="tel-pie"><button class="mini" data-a="annulla">↶ Annulla ultimo punteggio</button>' +
+    '<div class="tel-pie">' + (S.schermo === "qt" ? "" : '<button class="mini" data-a="annulla">↶ Annulla ultimo punteggio</button>') +
     (siPuoSaltare() ? ' &nbsp; <button class="mini" data-a="salta">⏭ Salta questa manche</button>' : "") + "</div></div>";
 }
 
@@ -1534,7 +1733,7 @@ function vAttesa(pills, tit, sotto, extra) {
 }
 AZ.prossima = function () { completaPasso(); var j = prossimo(); chiudiBuzz(); S.seg = null; if (j < 0) { S.schermo = "vincitore"; S.passo = -1; } else avviaPasso(j); };
 /* ⏭ Salta: chiude la manche in corso (i punti già presi restano) e passa alla prossima della scaletta */
-function siPuoSaltare() { return S.passo >= 0 && ["home", "vincitore"].indexOf(S.schermo) < 0; }
+function siPuoSaltare() { return S.passo >= 0 && ["home", "vincitore", "qt"].indexOf(S.schermo) < 0; }
 AZ.salta = function () {
   if (!siPuoSaltare()) return;
   chiudiBuzz(); S.seg = null; fermaTimer(); S.attesa = false; S.inCorso = null;
@@ -1625,6 +1824,27 @@ var CMD = {
     if (isQuiz(S.schermo) && SQ().every(function (q) { return g.ris[q] != null; })) quizRivela();
     return true;
   },
+  /* Quiz per tutti: un giocatore entra (o cambia nome) */
+  qtEntra: function (c) {
+    var s = S.qt, pid = String(c.pid || ""); if (!s || !/^[a-z0-9]{4,40}$/i.test(pid) || s.fuori.indexOf(pid) >= 0) return;
+    var nm = String(c.nome || "").replace(/\s+/g, " ").trim().slice(0, 16); if (!nm) return;
+    if (s.g[pid]) { if (s.g[pid].n === nm) return; s.g[pid].n = nm; return true; }
+    s.g[pid] = { n: nm, p: 0, d: 0 }; if (s.fase === "lobby") suono("tic");
+    return true;
+  },
+  /* Quiz per tutti: la risposta di un giocatore (la prima è definitiva) */
+  qtRisp: function (c) {
+    var s = S.qt; if (!s || S.schermo !== "qt" || s.fase !== "domanda" || c.id !== s.id || !s.g[c.pid] || s.ris[c.pid] != null) return;
+    var t = typeof c.t === "number" ? c.t : ora(); if (t > s.fine + 1500) return; /* arrivata dopo lo scadere */
+    var v = String(c.valore == null ? "" : c.valore);
+    if ((QUIZ[s.k].seg || "scelta") === "ordine") {
+      var L = "ABCD".slice(0, s.opz.length), lt = v.split(" ");
+      if (lt.length !== L.length || lt.slice().sort().join("") !== L) return;
+    } else if (s.opz.indexOf(v) < 0) return;
+    s.ris[c.pid] = v; s.t[c.pid] = t;
+    if (qtRisposte() >= qtNumero()) qtRivela(); /* hanno risposto tutti */
+    return true;
+  },
   finale: function (c) { if (S.schermo === "sceltaFinale" && S.nsq === 2 && (!S.sceglie || S.sceglie === c.sq) && FINALI.indexOf(c.valore) >= 0) { scegliFinale(c.valore); return true; } },
   /* telecomando del presentatore: esegue un pulsante, ma solo se è di conduzione (lista bianca)
      e solo se il telefono vedeva lo stato attuale (v = S._t): così un doppio tocco non conta due volte */
@@ -1637,7 +1857,8 @@ var CMD = {
 var TELECOMANDO = ["mostra", "chiOk", "chiKo", "chiInd", "chiNext", "chiAltri", "gira", "passaOk", "ruotaOk", "ruotaKo", "rubaOk", "rubaKo", "rubaNo", "rubaChi", "ruotaNext", "ruotaAltri",
   "scalaRisp", "aiuto", "sali", "fermati", "scalaAvanti", "conStart", "conOk", "conKo", "conPass", "conDopo", "lampoVia", "lampoOk", "lampoKo", "lampoSalta",
   "versRiv", "versPt", "versNext", "versAltri","dpVia", "dpOk", "dpPassa", "dpDopo", "mimoVia", "mimoPassa", "mimoRisp", "mimoEs", "mimoDopo", "salta","filoRiv", "filoPt", "filoNext", "filoOk", "filoKo", "filoRivela", "tuttoDom", "tuttoGiu", "tuttoRiv",
-  "via", "avvia", "riprendi", "prossima", "aVincitore", "sorpresa", "spareggio", "sceltaFin", "sorteFin", "pren", "pt", "annulla", "timer", "tstop"];
+  "via", "avvia", "riprendi", "prossima", "aVincitore", "sorpresa", "spareggio", "sceltaFin", "sorteFin", "pren", "pt", "annulla", "timer", "tstop",
+  "qtInizia", "qtVia", "qtRiv", "qtNext", "qtFineManche", "qtProssima", "qtFine"];
 
 document.addEventListener("click", function (e) {
   var b = e.target.closest("[data-a]");
@@ -1693,7 +1914,7 @@ function avvisoAltroDispositivo() {
 var AVVIA_COND = null;
 window.NASCONDI_AVVISO_OFF = function () { NASCONDI_AVVISO = true; render(); if (AVVIA_COND) AVVIA_COND(); };
 var VISTE = { home: vHome, spiega: vSpiega, sceltaFinale: vSceltaFinale, chi: vChi, ruota: vRuota, scala: vScala, contrario: vContrario, versetto: vQuiz, chidetto: vQuiz, dueparole: vDueParole, mimo: vMimo,
-  verofalso: vQuiz, ordine: vQuiz, dove: vChi, lampo: vLampo, filo: vFilo, tutto: vTutto, vincitore: vVinc };
+  verofalso: vQuiz, ordine: vQuiz, dove: vChi, lampo: vLampo, filo: vFilo, tutto: vTutto, vincitore: vVinc, qt: vQt };
 function render() {
   document.body.classList.toggle("tv", !SUGG && (TV || !!S.palco));
   if (SUGG) { document.getElementById("app").innerHTML = vSugg(); return; }
@@ -1721,6 +1942,8 @@ setInterval(function () {
   if (S.ruota && S.ruota.giro && now >= S.ruota.giro.inizio + S.ruota.giro.dur) { chiudiGiro(); cambia = true; }
   var vs = quizOra();
   if (vs && vs.fase === "domanda" && !S.attesa && vs.fine && now >= vs.fine) { quizRivela(); cambia = true; }
+  var qq = S.qt; /* Quiz per tutti: allo scadere si rivela (con un attimo di margine per le risposte in viaggio) */
+  if (S.schermo === "qt" && qq && qq.fase === "domanda" && qq.fine && now >= qq.fine + 800) { qtRivela(); cambia = true; }
   var dp = S.dueparole;
   if (S.schermo === "dueparole" && dp && dp.fase === "gioco" && now >= dp.fine) { dpFine(); cambia = true; }
   if (cambia) save();

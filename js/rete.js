@@ -214,7 +214,8 @@
     }
   }
   function comando(d) {
-    if (SQUADRE.indexOf(d.sq) >= 0 || (d.tipo === "az" && typeof d.a === "string")) { if (R.on.cmd) R.on.cmd(d); }
+    if (SQUADRE.indexOf(d.sq) >= 0 || (d.tipo === "az" && typeof d.a === "string") ||
+        ((d.tipo === "qtEntra" || d.tipo === "qtRisp") && typeof d.pid === "string")) { if (R.on.cmd) R.on.cmd(d); }
   }
 
   function apriOnline() {
@@ -374,12 +375,12 @@
     return getJSON("/api/info").catch(function () { return null; });
   };
 
-  /* link completo per i telefoni: b = capisquadra, r = telecomando del presentatore, tv = TV.
-     info = risposta di R.info() (nel modo locale serve l'indirizzo del PC) */
+  /* link completo per i telefoni: b = capisquadra, r = telecomando del presentatore, tv = TV,
+     p = giocatori del Quiz per tutti. info = risposta di R.info() (nel modo locale serve l'indirizzo del PC) */
   R.link = function (x, info) {
     if (R.modo === "online") {
       var base = location.origin + location.pathname.replace(/[^\/]*$/, "");
-      return base + x + "/?s=" + R.stanza + (x === "b" ? "" : "&k=" + R.chiave);
+      return base + x + "/?s=" + R.stanza + (x === "b" || x === "p" ? "" : "&k=" + R.chiave);
     }
     var ip = info && info.ip && info.ip[0];
     return ip ? "http://" + ip + ":" + info.porta + "/" + x : "";

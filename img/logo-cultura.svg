@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 222" width="570" height="222" role="img" aria-label="Lo So Io!">
+<defs>
+<linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b36a8"/><stop offset="1" stop-color="#080f3a"/></linearGradient>
+<linearGradient id="o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6cf"/><stop offset=".55" stop-color="#ffc93d"/><stop offset="1" stop-color="#ff9d00"/></linearGradient>
+<filter id="g" x="-30%" y="-40%" width="160%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<style>.f{font-family:Bahnschrift,'Segoe UI Black','Arial Black',Roboto,sans-serif;font-weight:800;text-anchor:middle}</style>
+<rect x="18" y="18" width="534" height="186" rx="93" fill="none" stroke="#1f8dff" stroke-width="12" filter="url(#g)"/>
+<rect x="18" y="18" width="534" height="186" rx="93" fill="url(#f)" stroke="#8fd6ff" stroke-width="5"/>
+<rect x="31" y="31" width="508" height="160" rx="80" fill="none" stroke="#ffc93d" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 17"/>
+<g class="f" font-size="104">
+<text x="203" y="148" textLength="250" lengthAdjust="spacingAndGlyphs" fill="#2f9bff" filter="url(#g)">LO SO</text>
+<text x="203" y="148" textLength="250" lengthAdjust="spacingAndGlyphs" fill="#fff">LO SO</text>
+<text x="419" y="154" font-size="122" textLength="146" lengthAdjust="spacingAndGlyphs" fill="#ff9d00" filter="url(#g)">IO!</text>
+<text x="419" y="154" font-size="122" textLength="146" lengthAdjust="spacingAndGlyphs" fill="url(#o)">IO!</text>
+</g>
+</svg>

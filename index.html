@@ -235,8 +235,17 @@ main{padding:1.4rem clamp(.8rem,3vw,2.5rem) 3rem;max-width:1200px;margin:0 auto}
 .qt-sel button.on{background:var(--oro);color:#222}
 .classifica.qt-cl{font-size:clamp(1rem,1.8vw,1.4rem);max-width:480px;gap:.3rem}
 .classifica.qtc li:nth-child(odd){background:rgba(255,255,255,.06)}
+/* scelta dell'edizione */
+.scelta-ed{position:fixed;inset:0;z-index:50;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:1.5rem;padding:1.5rem;background:#141414;color:#fff;text-align:center}
+.scelta-ed h1{margin:0;font-size:clamp(1.8rem,4.5vw,3.4rem)}
+.scelta-ed>div{display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem}
+.scelta-ed button{width:min(84vw,430px);padding:1.6rem 1.2rem;border:5px solid #fff;border-radius:26px;font-weight:800;box-shadow:none;color:#fff;font-size:1.25rem}
+.scelta-ed button:hover,.scelta-ed button:focus-visible{border-color:#ffd21f}
+.scelta-ed img{display:block;width:100%;height:auto;margin-bottom:.8rem}
+.scelta-ed .ed-bibbia{background:#7b4ddb}.scelta-ed .ed-cultura{background:#0a1442}
 </style>
-<link rel="stylesheet" href="css/fumetto.css?v=20261222a">
+<link rel="stylesheet" id="st-bibbia" href="css/fumetto.css?v=20261222e">
+<link rel="stylesheet" id="st-cultura" href="css/studio.css?v=20261222e" media="not all">
 </head>
 <body>
 <div id="app"></div>
@@ -251,12 +260,14 @@ window.onerror = function (msg, src, riga) {
   }
 };
 </script>
-<script src="dati/domande.js?v=20261221b"></script>
-<script src="js/comune.js?v=20261221b"></script>
-<script src="js/firebase-config.js?v=20261221b"></script>
-<script src="js/rete.js?v=20261221b"></script>
+<script src="dati/domande.js?v=20261222e"></script>
+<script src="dati/domande-cultura.js?v=20261222e"></script>
+<script src="js/edizioni.js?v=20261222e"></script>
+<script src="js/comune.js?v=20261222e"></script>
+<script src="js/firebase-config.js?v=20261222e"></script>
+<script src="js/rete.js?v=20261222e"></script>
 <script src="js/musica.js?v=20261222c"></script>
-<script src="js/qr.js?v=20261221b"></script>
+<script src="js/qr.js?v=20261222e"></script>
 <script>
 (function () {
 if (window.ERRORE_DATI || !window.GIOCO) {
@@ -267,7 +278,16 @@ var G = window.GIOCO, esc = SB.esc, ora = RETE.ora;
 var TV = /[?&]tv=1/.test(location.search);
 var SUGG = /[?&]sugg=1/.test(location.search); /* suggeritore: le risposte sul telefono del conduttore */
 if (SUGG) TV = true;
-var CHIAVE = "bibleBuzz.v2";
+/* EDIZIONE (js/edizioni.js): lo schermo del gioco la ricorda e, quando cambia, ricarica la pagina;
+   TV e telecomando prendono quella dello stato ricevuto (ricevi) */
+var ED = (function () {
+  var m = /[?&]ed=(bibbia|cultura)/.exec(location.search), e = m && m[1];
+  try { if (!e) e = localStorage.getItem("bibleBuzz.edizione"); else if (!TV) localStorage.setItem("bibleBuzz.edizione", e); } catch (x) {}
+  return e === "cultura" && window.GIOCO_CULTURA ? "cultura" : "bibbia";
+})();
+if (ED === "cultura") G = window.GIOCO_CULTURA;
+var PRE = EDIZIONI.di(ED).pre; /* prefisso dei salvataggi: ogni edizione ha i suoi */
+var CHIAVE = PRE + "v2";
 var VAL_CHI = [50, 40, 30, 20, 10];
 var VAL_SCALA = [10, 20, 40, 80, 150, 250];
 var SICURO = 2; /* il 3° gradino (40 punti) è sicuro */
@@ -289,7 +309,7 @@ var N_VERS = 6, SEC_VERS = 20, VAL_VERS = 20, BONUS_VERS = 10;
 /* Due parole: secondi per turno e punti per 1-2, 3-4, 5-6 parole. Mimo a catena: secondi per ogni mimo e punti */
 var SEC_DP = 60, DP_PUNTI = [30, 20, 10], SEC_MIMO = 40, VAL_MIMO = 50, MEZZO_MIMO = 25;
 /* scaletta casuale: quante manche in una serata standard (più 2 lampi e la finale) */
-var N_MANCHE_SERATA = 5, CHIAVE_MAN = "bibleBuzz.manche";
+var N_MANCHE_SERATA = 5, CHIAVE_MAN = PRE + "manche";
 
 /* ---------- catalogo delle manche, con la loro spiegazione ---------- */
 var CAT = {
@@ -412,7 +432,7 @@ function nGrad() { return S.nsq >= 4 ? 5 : 6; }
 function secContr() { return S.nsq >= 4 ? 30 : SEC_CONTR; }
 function fx(v) { return typeof v === "function" ? v() : v; }
 function nuovoStato() {
-  return { serata: "T", nsq: 2, nomi: { A: NOMI_DEF.A, B: NOMI_DEF.B, C: NOMI_DEF.C, D: NOMI_DEF.D }, punti: zeri(),
+  return { ed: ED, serata: "T", nsq: 2, nomi: { A: NOMI_DEF.A, B: NOMI_DEF.B, C: NOMI_DEF.C, D: NOMI_DEF.D }, punti: zeri(),
     log: [], risposte: false, palco: false, audio: true, schermo: "home", spiega: null, inCorso: null, timer: { fine: 0, suonato: true },
     scaletta: sorteggia(), passo: -1, usate: {}, profilo: "misto", ang: 0,
     buzz: { id: 0, aperto: false, escluse: [], primo: null }, seg: null, sceglie: null,
@@ -428,6 +448,7 @@ function carica() {
     /* salvataggi vecchi: "ptr" contava le domande usate in ordine */
     if (x && x.ptr && !x.usate) for (var p in x.ptr) { d.usate[p] = []; for (var i = 0; i < x.ptr[p]; i++) d.usate[p].push(i); }
   } catch (e) {}
+  d.ed = ED;
   if (!PROFILI[d.profilo]) d.profilo = "misto";
   /* salvataggi di prima delle 4 squadre: mancano C e D */
   if ([2, 3, 4].indexOf(d.nsq) < 0) d.nsq = 2;
@@ -455,14 +476,52 @@ function save() {
   render();
 }
 if (TV) {
-  if (bc) bc.onmessage = function (e) { try { S = JSON.parse(e.data); render(); } catch (er) {} };
-  window.addEventListener("storage", function (e) { if (e.key === CHIAVE && e.newValue) { try { S = JSON.parse(e.newValue); render(); } catch (er) {} } });
+  if (bc) bc.onmessage = function (e) { try { ricevi(JSON.parse(e.data)); } catch (er) {} };
+  window.addEventListener("storage", function (e) { if (/^(bibleBuzz|loSoIo)\.v2$/.test(e.key) && e.newValue) { try { ricevi(JSON.parse(e.newValue)); } catch (er) {} } });
 }
+/* TV e telecomando: nuovo stato dallo schermo del gioco (che può aver cambiato edizione) */
+function ricevi(st) { S = st; applicaEd(S.ed === "cultura" ? "cultura" : "bibbia"); render(); }
+/* domande e testi dell'edizione. Gli originali restano in BASE, così si può andare avanti e indietro */
+var BASE = null;
+function applicaEd(ed) {
+  if (BASE && ed === ED) return;
+  ED = ed; G = ed === "cultura" && window.GIOCO_CULTURA ? window.GIOCO_CULTURA : window.GIOCO;
+  function unisci(a, b) { var o = {}, k; for (k in a) o[k] = a[k]; for (k in b || {}) o[k] = b[k]; return o; }
+  if (!BASE) BASE = { cat: unisci(CAT), quiz: unisci(QUIZ), qt: unisci(QT_REGOLE) };
+  var E = EDIZIONI.di(ed), k;
+  for (k in BASE.cat) {
+    var d = E.cat && E.cat[k], o = unisci(BASE.cat[k], d);
+    if (d && d.righe) o.righe = BASE.cat[k].righe.map(function (r, i) { return d.righe[i] || r; });
+    CAT[k] = o;
+  }
+  for (k in BASE.quiz) QUIZ[k] = unisci(BASE.quiz[k], E.quiz && E.quiz[k]);
+  for (k in BASE.qt) QT_REGOLE[k] = (E.qt && E.qt[k]) || BASE.qt[k];
+}
+function logoEd(cls) { var e = EDIZIONI.di(ED); return '<img class="' + cls + '" src="' + e.logo + '" alt="' + esc(e.nome) + '">'; }
+/* scelta dell'edizione: compare quando si apre il gioco in una scheda nuova e con "Cambia edizione" */
+function scegliEdizione() {
+  if (document.getElementById("sceltaEd")) return;
+  var d = document.createElement("div"); d.id = "sceltaEd"; d.className = "scelta-ed";
+  d.innerHTML = "<h1>A cosa giochiamo?</h1><div>" + ["bibbia", "cultura"].map(function (k) {
+    var e = EDIZIONI[k], manca = k === "cultura" && !window.GIOCO_CULTURA;
+    return '<button class="ed-' + k + '" data-ed="' + k + '"' + (manca ? " disabled" : "") + '><img src="' + e.logo + '" alt="' + esc(e.nome) + '"><span>' +
+      (manca ? "Errore nel file dati/domande-cultura.js" : e.sotto) + "</span></button>";
+  }).join("") + "</div>";
+  d.onclick = function (ev) {
+    var b = ev.target.closest("[data-ed]"); if (!b || b.disabled) return;
+    var k = b.getAttribute("data-ed");
+    try { sessionStorage.setItem("bibleBuzz.scelta", "1"); localStorage.setItem("bibleBuzz.edizione", k); } catch (x) {}
+    if (k === ED) { d.remove(); return; }
+    location.href = location.pathname; /* si ricarica con l'altra edizione: la partita di questa resta salvata */
+  };
+  document.body.appendChild(d);
+}
+
 /* ciò che vedono i telefoni (mai le risposte) */
 function pub() {
   var g = S.seg;
   return {
-    sq: SQ(), nomi: S.nomi, punti: S.punti, titolo: titolo(),
+    ed: ED, sq: SQ(), nomi: S.nomi, punti: S.punti, titolo: titolo(),
     gira: S.schermo === "ruota" && S.ruota && S.ruota.fase === "gira" ? S.ruota.turno : null,
     seg: g && !g.chiuso ? { id: g.id, tipo: g.tipo, opzioni: g.opzioni || null, max: g.max || null, fatto: perSq(function (q) { return g.ris[q] != null; }),
       titolo: g.titolo || null, blocca: !!g.blocca, fine: g.fine || 0 } : null,
@@ -539,7 +598,7 @@ function fermaTimer() { S.timer = { fine: 0, suonato: true }; }
    S.serata = "1", "2"...: set fisso di quella serata + riserve in coda (come prima, utile con i PDF).
    STORICO: in localStorage (bibleBuzz.storico) restano le domande uscite nelle serate passate;
    con la pesca a caso si usano solo quando non c'è più niente di nuovo del livello giusto. */
-var CASO = "T", CHIAVE_ST = "bibleBuzz.storico";
+var CASO = "T", CHIAVE_ST = PRE + "storico";
 function aCaso() { return String(S.serata) === CASO; }
 function nomeSerata() { return aCaso() ? "Domande a caso" : "Serata " + esc(S.serata); }
 function pool(k) { return aCaso() ? (G[FONTI[k]] || []) : SB.perSerata(G[FONTI[k]], S.serata, true); }
@@ -685,7 +744,7 @@ function squadra(q) {
 function topbar() {
   var t = titolo();
   return '<header class="top"><div class="brand">' + (TV ? "" : '<button class="ico" data-a="menu" title="Menu e scaletta">☰</button>') +
-    '<div><img class="logo" src="img/logo.svg" alt="Bible Buzz"><div class="sub">' + [aCaso() ? "" : nomeSerata(), t].filter(Boolean).join(" · ") + "</div></div></div>" +
+    '<div>' + logoEd("logo") + '<div class="sub">' + [aCaso() ? "" : nomeSerata(), t].filter(Boolean).join(" · ") + "</div></div></div>" +
     (S.schermo === "qt" ? '<div class="qt-cont">📱 <b>' + qtNumero() + "</b> " + (qtNumero() === 1 ? "giocatore" : "giocatori") + "</div>" :
       '<div class="score n' + S.nsq + '">' + (S.nsq > 2 ? SQ().map(squadra).join("") : squadra("A") + '<div class="vs">VS</div>' + squadra("B")) + "</div>") +
     (TV ? "" : '<div class="strum">' +
@@ -815,7 +874,7 @@ function vHome() {
     var ub = RETE.online && INFO ? linkDi("b") : "", jj = prossimo();
     soloTel(S.inCorso ? btn("riprendi", null, "▶ Riprendi: " + titoloDi(S.inCorso), "pri big") :
       (jj >= 0 ? btn("avvia", jj, "▶ " + nomeVoce(S.scaletta[jj]), "pri big") : btn("aVincitore", null, "🏆 Classifica finale", "pri big")));
-    return '<main class="tvhome"><img class="big-logo" src="img/logo.svg" alt="Bible Buzz"><p class="lead">' + (aCaso() ? "" : nomeSerata()) + "</p>" + percorso() +
+    return '<main class="tvhome">' + logoEd("big-logo") + '<p class="lead">' + (aCaso() ? "" : nomeSerata()) + "</p>" + percorso() +
       (ub ? '<p class="lead">📱 Capisquadra, inquadrate il codice QR' + (RETE.modo === "online" ? " (codice stanza <b>" + RETE.stanza + "</b>)" : "") + ":</p>" +
         '<div class="qr qr-tv">' + qrDi(ub) + '</div><div class="url" style="font-size:1.3em">' + esc(ub.replace(/^https?:\/\//, "")) + "</div>" : "") + "</main>";
   }
@@ -824,6 +883,7 @@ function vHome() {
   /* archivio: quante voci per gioco e quante mai uscite nelle serate passate */
   var NOMI_ARC = { chi: "Chi sono", ruota: "Ruota", scala: "Scale", contrario: "Al Contrario", versetto: "Indovina il versetto", chidetto: "Chi l’ha detto?", dueparole: "Due parole", mimo: "Mimo a catena",
     verofalso: "Vero o Falso", ordine: "Metti in ordine", dove: "Dove siamo?", lampo: "Lampo", tutto: "Tutto o Niente", filo: "Filo d’Oro" };
+  var ea = EDIZIONI.di(ED).arc; for (var ka in ea || {}) NOMI_ARC[ka] = ea[ka];
   var arch = Object.keys(NOMI_ARC).map(function (k) {
     var tot = (G[FONTI[k]] || []).length, nuove = maiGiocate(k);
     return "<li>" + NOMI_ARC[k] + ": <b>" + nuove + "</b> nuove su " + tot + "</li>";
@@ -850,12 +910,13 @@ function vHome() {
     '<div class="riga">' + btn("qtApri", null, S.qt && ["lobby", "fine"].indexOf(S.qt.fase) < 0 ? "🔄 Ricomincia il Quiz per tutti" : "▶ Apri il Quiz per tutti", "pri", !S.qtSel.length) +
     (S.inCorso === "qt" ? btn("riprendi", null, "▶ Riprendi il Quiz per tutti") : "") + "</div></section>";
   return '<main class="home"><div><section class="pan setup"><h2>Preparazione</h2>' +
+    '<div class="riga">' + btn("edizione", null, "🔀 Cambia edizione (ora: " + esc(EDIZIONI.di(ED).nome) + ")") + "</div>" +
     '<label>Domande<select data-c="serata">' + ser + "</select></label>" +
     '<label>Livello delle domande<select data-c="profilo">' + Object.keys(PROFILI).map(function (p) { return '<option value="' + p + '"' + (p === S.profilo ? " selected" : "") + ">" + PROFILI[p] + "</option>"; }).join("") + "</select></label>" +
     '<label>Numero di squadre<select data-c="nsq">' + [2, 3, 4].map(function (n) { return '<option value="' + n + '"' + (n === S.nsq ? " selected" : "") + ">" + n + " squadre</option>"; }).join("") + "</select></label>" +
     SQ().map(function (q) { return '<label>Nome squadra ' + COLORE[q] + '<input data-c="nome:' + q + '" value="' + nome(q) + '"></label>'; }).join("") +
     '<div class="riga">' + btn("azzera", null, "Azzera punteggi") + btn("ricomincia", null, "🆕 Nuova partita") + "</div>" + archivio +
-    '<div class="riga links"><a href="regolamento.html" target="_blank">📜 Regolamento</a><a href="card-stampabili.html" target="_blank">🖨 Card stampabili</a></div></section>' +
+    (ED === "cultura" ? "" : '<div class="riga links"><a href="regolamento.html" target="_blank">📜 Regolamento</a><a href="card-stampabili.html" target="_blank">🖨 Card stampabili</a></div>') + "</section>" +
     '<section class="pan"><h3>Telefoni e TV</h3><div id="info">' + infoRete() + "</div></section>" +
     '<section class="pan"><p class="nota"><b>🙈 / 👁</b> nasconde o mostra le risposte su questo schermo. <b>↶</b> annulla l’ultimo punteggio. Il gioco si salva da solo.</p></section></div>' +
     '<div>' + solo + '<section class="pan"><h2>' + (S.singolo ? "Gioco scelto" : "Scaletta della serata") + '</h2><p class="nota">Tocca una voce per giocarla subito. Prima di ogni manche compare la spiegazione. ' + (S.nsq > 2 ? "La finale si tira a sorte." : "La finale la sceglie la squadra in svantaggio.") + '</p>' +
@@ -957,6 +1018,7 @@ function vChi() {
 }
 var AZ = {};
 AZ.copia = copiaLink;
+AZ.edizione = scegliEdizione;
 AZ.nuovaStanza = function () { if (confirm("Creare una nuova stanza? I telefoni collegati dovranno inquadrare il nuovo codice QR.")) RETE.nuovaStanza(); };
 AZ.chiOk = function () { var s = S[indK()], q = S.buzz.primo, v = VAL_CHI[s.ind]; if (!q) return; dai(q, v, INDIZI[indK()].dom); s.esito = q; s.punti = v; chiudiBuzz(); fermaTimer(); suono("ok"); };
 AZ.chiKo = function () {
@@ -1207,7 +1269,8 @@ AZ.conDopo = function () { var s = S.contrario; if (s.fase !== "fine") return; i
    e t[q] = quando è arrivata (per il bonus alla più veloce tra quelle che indovinano).
    Le due manche sono uguali: cambiano solo i dati (QUIZ). Lo stato è S.versetto o S.chidetto. */
 var QUIZ = {
-  versetto: { giusta: function (v) { return v.rif; }, altre: function (v) { return v.altre; }, testo: function (v) { return v.testo; },
+  /* in Lo So Io! è "A, B, C o D?": la risposta giusta è v.r e v.rif è la fonte */
+  versetto: { giusta: function (v) { return v.r || v.rif; }, altre: function (v) { return v.altre; }, testo: function (v) { return v.testo; },
     rif: function (v) { return v.rif; }, dom: "📖 Quale versetto è?", tit: "📖 Indovina il versetto", voce: "Versetto", plur: "versetti", pross: "Prossimo versetto →" },
   chidetto: { giusta: function (v) { return v.chi; }, altre: function (v) { return v.altri; }, testo: function (v) { return v.frase; },
     rif: function (v) { return v.rif; }, dom: "🗣 Chi l’ha detto?", tit: "🗣 Chi l’ha detto?", voce: "Frase", plur: "frasi", pross: "Prossima frase →" },
@@ -1962,6 +2025,7 @@ window.NASCONDI_AVVISO_OFF = function () { NASCONDI_AVVISO = true; render(); if 
 var VISTE = { home: vHome, spiega: vSpiega, sceltaFinale: vSceltaFinale, chi: vChi, ruota: vRuota, scala: vScala, contrario: vContrario, versetto: vQuiz, chidetto: vQuiz, dueparole: vDueParole, mimo: vMimo,
   verofalso: vQuiz, ordine: vQuiz, dove: vChi, lampo: vLampo, filo: vFilo, tutto: vTutto, vincitore: vVinc, qt: vQt };
 function render() {
+  EDIZIONI.vesti(ED);
   musica();
   document.body.classList.toggle("tv", !SUGG && (TV || !!S.palco));
   if (SUGG) { document.getElementById("app").innerHTML = vSugg(); return; }
@@ -2008,7 +2072,7 @@ function aggiornaInfo() {
 RETE.on.conn = function () { if (!TV) { var el = document.querySelector(".rete"); if (el) { el.className = "rete" + (RETE.conn ? " on" : ""); el.textContent = etichettaRete(); } } };
 if (TV) {
   var primoStato = true; /* il primo stato dal Surface vale sempre (quello salvato nel telefono può essere vecchio) */
-  RETE.on.stato = function (st) { if (st && (primoStato || !S._t || st._t >= S._t - 5000)) { primoStato = false; S = st; render(); } };
+  RETE.on.stato = function (st) { if (st && (primoStato || !S._t || st._t >= S._t - 5000)) { primoStato = false; ricevi(st); } };
   RETE.avvia("tv", "", function (ok) { if (ok) { aggiornaInfo(); setInterval(aggiornaInfo, 5000); } });
 } else {
   RETE.on.buzz = function (b) { if (b && b.id === S.buzz.id && b.primo && S.buzz.aperto && prenotato(b.primo)) save(); };
@@ -2029,8 +2093,13 @@ if (TV) {
     });
   };
   /* da un telefono non ci si collega come conduttore finché non si conferma (vedi avvisoAltroDispositivo) */
-  if (!avvisoAltroDispositivo()) AVVIA_COND();
+  if (!avvisoAltroDispositivo()) {
+    AVVIA_COND();
+    var gia = /[?&]ed=/.test(location.search); try { gia = gia || sessionStorage.getItem("bibleBuzz.scelta"); } catch (e) {}
+    if (!gia) scegliEdizione();
+  }
 }
+applicaEd(ED);
 render();
 })();
 </script>

@@ -102,6 +102,18 @@ function piatto(d, t, v) { fruscio(d, t, "highpass", 4500, .004, 1.8, .22 * (v |
 function crescendo(d, t, dur, v) { fruscio(d, t, "highpass", 3000, dur, .12, .2 * (v || 1), .5); }
 function timpano(d, m, t, v) { colpo(d, t, hz(m) * 1.3, hz(m), .7, .55 * (v || 1), .6); }
 
+/* gong: tante frequenze "stonate" tra loro, a coppie che vibrano, con il colpo di mazza
+   e il fruscio metallico che cresce subito dopo */
+function gong(d, t) {
+  [[1, .34, 4.5], [1.49, .2, 3.8], [2.04, .17, 3.2], [2.61, .12, 2.6], [3.17, .09, 2.1], [4.23, .06, 1.5], [5.41, .04, 1]].forEach(function (p) {
+    [-7, 8].forEach(function (s) {
+      osc("sine", 98 * p[0], s, t, t + p[2] + .2, busta(d, t, p[0] > 2 ? .09 : .012, 0, p[2], p[1] * .6, .6));
+    });
+  });
+  colpo(d, t, 130, 60, .5, .6, .4);
+  fruscio(d, t, "bandpass", 900, .25, 2.2, .12, .8);
+}
+
 /* ---------- effetti ---------- */
 var EFFETTI = {
   buzz: function (d, t) { campana(d, 76, t, 1.1, .3); campana(d, 83, t + .11, 1.3, .3); cassa(d, t, .9); ottoni(d, [64, 71], t, .12, .07); },
@@ -115,7 +127,7 @@ var EFFETTI = {
   },
   tic: function (d, t) { piano(d, [88], t, .12, .18); },
   conto: function (d, t) { colpo(d, t, 130, 50, .2, .7); colpo(d, t + .22, 110, 45, .2, .45); campana(d, 86, t, .25, .1); },
-  fine: function (d, t) { campana(d, 48, t, 2.8, .4); campana(d, 55, t, 2.4, .2); timpano(d, 36, t, 1.2); piatto(d, t, .8); }
+  fine: function (d, t) { gong(d, t); }
 };
 
 function suono(tipo) {

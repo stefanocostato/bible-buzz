@@ -1,0 +1,60 @@
+/* STILE A FUMETTO: si carica dopo gli stili delle pagine e li ritocca.
+   Per tornare alla grafica di prima basta togliere il <link> dalle pagine. */
+:root{--bg:#1c1145;--pan:#33207a;--pan2:#4a2ca6;--oro:#ffd21f;--mut:#d9d0ff;--txt:#fffaf0;--ink:#141414;
+  --titoli:"Arial Black","Segoe UI Black",Impact,system-ui,sans-serif}
+
+/* sfondo con i puntini da fumetto */
+body{background:radial-gradient(rgba(255,255,255,.09) 2px,transparent 2.6px) 0 0/22px 22px fixed,
+  radial-gradient(1200px 800px at 50% -10%,#7b4ddb 0%,var(--bg) 70%) fixed var(--bg)}
+body.A{background:radial-gradient(rgba(255,255,255,.09) 2px,transparent 2.6px) 0 0/22px 22px,radial-gradient(circle at 50% 30%,#1f6fd0,var(--bg) 75%)}
+body.B{background:radial-gradient(rgba(255,255,255,.09) 2px,transparent 2.6px) 0 0/22px 22px,radial-gradient(circle at 50% 30%,#c4501c,var(--bg) 75%)}
+body.C{background:radial-gradient(rgba(255,255,255,.09) 2px,transparent 2.6px) 0 0/22px 22px,radial-gradient(circle at 50% 30%,#7b3fd6,var(--bg) 75%)}
+body.D{background:radial-gradient(rgba(255,255,255,.09) 2px,transparent 2.6px) 0 0/22px 22px,radial-gradient(circle at 50% 30%,#168044,var(--bg) 75%)}
+
+/* bottoni: bordo nero e ombra netta */
+button{border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font-weight:800}
+button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+button.mini,.sqbtn button{border-width:2px;box-shadow:2px 2px 0 var(--ink)}
+button.big,button.pri,.conf,.entra,.gira{font-family:var(--titoli)}
+footer button,.scal .nm{border:0;box-shadow:none}
+.links a{border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);background:var(--pan2);font-weight:800}
+
+/* titoli: lettere con il contorno nero */
+h1,h2,h3,.sqpunti,.domanda,.sp-tit,.lampo-tit,.mistero,.count,.chi-nome,.risposta,.sg-r,.esito,.cd{
+  font-family:var(--titoli);-webkit-text-stroke:.16em var(--ink);paint-order:stroke fill}
+.domanda,.sg-d{line-height:1.25}
+.sp-tit,.lampo-tit,.mistero,.count,.chi-nome,.risposta,.sg-r{color:var(--oro);text-shadow:.06em .08em 0 var(--ink)}
+
+/* riquadri */
+.pan,.indizi li,.sp-righe li,.fincard,.gradini li,.scal li,.pill,.chip,.tel-sq,.tel-turno,.tel-attesa,.pos,.testo,.segreto,.dom,.classifica li{
+  border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.pill,.chip,.gradini li,.dom ul li{box-shadow:2px 2px 0 var(--ink)}
+.indizi li.nuovo,.scal li.cur,.gradini li.sicuro,.tel-sq.turno,.fincard.sel{border-color:var(--oro)}
+.top{background:#140c33;border-bottom:4px solid var(--ink);box-shadow:0 4px 0 var(--oro)}
+header{background:#140c33;border-bottom:3px solid var(--ink)}
+.sq{border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.tocca,.carta .tag{border:2px solid var(--ink)}
+.sol,.vtesto{border-radius:14px}
+
+/* risposte e carte */
+button.opz,.carta{border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.opz button{border-color:var(--ink)}
+.opz-lista>.opz,.vopz>.opz{border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.opz-lista>.opz.giusta,.vopz>.opz.giusta{border-color:#bff5d4}
+.opz-lista>.opz.sbagliata,.vopz>.opz.sbagliata{border-color:#ffc3c9}
+.opz-lista>.opz.hint,.vopz>.opz.hint{border-color:var(--oro)}
+.vtesto{border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);background:var(--pan)}
+.opz .let,.let,.scal .n,.indizi .n,.sp-righe li:before{border:2px solid var(--ink)}
+
+/* campi da scrivere */
+input,select,.setup input,.setup select,.inp,.num input{border:3px solid var(--ink);background:#160d3d;color:#fff}
+
+/* messaggi */
+.buzz.aperto{border:3px dashed var(--oro)}
+.buzz.on{border:4px solid var(--ink)}
+
+/* il pulsantone del telefono */
+.tasto{border:6px solid var(--ink);box-shadow:0 14px 0 var(--ink);font-family:var(--titoli);-webkit-text-stroke:.14em var(--ink);paint-order:stroke fill;background:radial-gradient(circle at 35% 30%,#fff8,transparent 32%),var(--c)}
+.tasto:active,.tasto.giu{box-shadow:0 4px 0 var(--ink)}
+.tasto:disabled{box-shadow:0 8px 0 var(--ink)}
+.tasto.vinto,.tasto.vinto:disabled{background:var(--ok);color:#fff}

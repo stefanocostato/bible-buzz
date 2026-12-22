@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#0a1230">
 <title>Bible Buzz · Pulsante</title>
+<link rel="icon" type="image/svg+xml" href="img/icona.svg">
 <style>
 :root{--bg:#0a1230;--pan:#131f4a;--oro:#f5c84c;--A:#2f9bff;--B:#ff7a3a;--C:#a066ff;--D:#22b45a;--ok:#2ecc71;--ko:#ff4d5e;--txt:#f5f1e6;--mut:#a9b3d6;--c:var(--oro)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -94,7 +95,7 @@ function render() {
   if (!RETE.online) { M.innerHTML = "<h1>Non collegato</h1><p class='tit'>Inquadra il codice QR che compare sullo schermo del gioco (con il Wi-Fi: telefono sulla stessa rete del PC).</p>"; return; }
   if (RETE.modo === "online") document.getElementById("sq").textContent += " · stanza " + RETE.stanza;
   if (!sq || squadre().indexOf(sq) < 0) {
-    M.innerHTML = "<h1>Di quale squadra sei il caposquadra?</h1><div class='scegli'>" + squadre().map(function (q) {
+    M.innerHTML = "<img src='img/logo.svg' alt='Bible Buzz' style='width:min(70vw,320px)'><h1>Di quale squadra sei il caposquadra?</h1><div class='scegli'>" + squadre().map(function (q) {
       return "<button class='b" + q + "' data-sq='" + q + "'>" + nome(q) + "</button>";
     }).join("") + "</div>";
     return;

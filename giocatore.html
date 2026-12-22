@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#0a1230">
 <title>Bible Buzz · Quiz per tutti</title>
+<link rel="icon" type="image/svg+xml" href="img/icona.svg">
 <style>
 :root{--bg:#0a1230;--pan:#131f4a;--oro:#f5c84c;--ok:#2ecc71;--ko:#ff4d5e;--txt:#f5f1e6;--mut:#a9b3d6}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -104,7 +105,7 @@ function render() {
   document.getElementById("cambia").style.display = io.nome ? "" : "none";
   if (!RETE.online) { M.innerHTML = "<h1>Non collegato</h1><p class='tit'>Inquadra il codice QR che compare sullo schermo del gioco (con il Wi-Fi: telefono sulla stessa rete del PC).</p>"; return; }
   if (!io.nome) {
-    M.innerHTML = "<div class='big'>📱</div><h1>Quiz per tutti</h1>" + (avviso ? "<p class='avv'>" + esc(avviso) + "</p>" : "") +
+    M.innerHTML = "<img src='img/logo.svg' alt='Bible Buzz' style='width:min(70vw,320px)'><h1>Quiz per tutti</h1>" + (avviso ? "<p class='avv'>" + esc(avviso) + "</p>" : "") +
       "<form id='fn'><input id='inome' maxlength='16' placeholder='Il tuo nome' autocomplete='off' value='" + esc(io.vecchio || "") + "'><button class='entra'>Entra</button></form>";
     return;
   }

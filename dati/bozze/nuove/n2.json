@@ -1,0 +1,548 @@
+{
+ "ruota": [
+  {
+   "livello": "facile",
+   "tipo": "Geografia",
+   "domanda": "Come si chiama lo stretto che separa la Sicilia dalla Calabria?",
+   "risposta": "Lo Stretto di Messina",
+   "rif": "Wikipedia: Stretto di Messina"
+  },
+  {
+   "livello": "facile",
+   "tipo": "Storia",
+   "domanda": "Come si chiamavano i re dell’antico Egitto?",
+   "risposta": "Faraoni",
+   "rif": "Treccani: faraone"
+  },
+  {
+   "livello": "facile",
+   "tipo": "Scienze e natura",
+   "domanda": "Come si chiama la larva della rana, che nuota con la coda?",
+   "risposta": "Il girino",
+   "rif": "Treccani: girino"
+  },
+  {
+   "livello": "facile",
+   "tipo": "Italiano",
+   "domanda": "Qual è il plurale di “uovo”?",
+   "risposta": "Le uova",
+   "rif": "Treccani: uovo"
+  },
+  {
+   "livello": "facile",
+   "tipo": "Arte",
+   "domanda": "Come si chiama la tavoletta su cui il pittore mescola i colori?",
+   "risposta": "La tavolozza",
+   "rif": "Treccani: tavolozza"
+  },
+  {
+   "livello": "facile",
+   "tipo": "Film e cartoni",
+   "domanda": "Come si chiama il pupazzo di neve del film “Frozen”?",
+   "risposta": "Olaf",
+   "rif": "Disney Wiki: Olaf"
+  },
+  {
+   "livello": "facile",
+   "tipo": "Musica",
+   "domanda": "Di quante righe è fatto il pentagramma musicale?",
+   "risposta": "5",
+   "rif": "Zanichelli e MuseScore: il pentagramma"
+  },
+  {
+   "livello": "facile",
+   "tipo": "TV e serie",
+   "domanda": "Quale maialina dei cartoni adora saltare nelle pozzanghere di fango?",
+   "risposta": "Peppa Pig",
+   "rif": "LEGO e Wikipedia: Peppa Pig"
+  },
+  {
+   "livello": "facile",
+   "tipo": "Fumetti",
+   "domanda": "Come si chiama il cane di Topolino?",
+   "risposta": "Pluto",
+   "rif": "AGI e Wikipedia: Pluto"
+  },
+  {
+   "livello": "facile",
+   "tipo": "Altri sport",
+   "domanda": "In quale stile del nuoto si nuota a pancia in su?",
+   "risposta": "Il dorso",
+   "rif": "Garmin: stili di nuoto"
+  },
+  {
+   "livello": "facile",
+   "tipo": "Cibo e cucina",
+   "domanda": "Quale formaggio si mette con il pomodoro nell’insalata caprese?",
+   "risposta": "La mozzarella",
+   "rif": "Zwilling: insalata caprese"
+  },
+  {
+   "livello": "facile",
+   "tipo": "Tecnologia",
+   "domanda": "Con il nome di quale animaletto chiamiamo il simbolo @ delle e-mail?",
+   "risposta": "La chiocciola",
+   "rif": "Treccani: chiocciola"
+  },
+  {
+   "livello": "facile",
+   "tipo": "Modi di dire",
+   "domanda": "Completa il modo di dire: “Prendere due piccioni con una ____”.",
+   "risposta": "fava",
+   "rif": "Treccani: fava"
+  },
+  {
+   "livello": "facile",
+   "tipo": "Salute e sicurezza",
+   "domanda": "Che cosa bisogna mettere in testa, per legge, quando si va in moto?",
+   "risposta": "Il casco",
+   "rif": "Codice della Strada, art. 171"
+  },
+  {
+   "livello": "media",
+   "tipo": "Geografia",
+   "domanda": "In quale città si trova la famosa statua della Sirenetta?",
+   "risposta": "A Copenaghen",
+   "rif": "Focus Junior: la Sirenetta"
+  },
+  {
+   "livello": "media",
+   "tipo": "Storia",
+   "domanda": "Quale navigatore portoghese guidò la spedizione che fece per prima il giro del mondo?",
+   "risposta": "Ferdinando Magellano",
+   "rif": "Il Post: Magellano"
+  },
+  {
+   "livello": "media",
+   "tipo": "Scienze e natura",
+   "domanda": "Quale pianeta ha l’asse così inclinato che sembra rotolare su un fianco?",
+   "risposta": "Urano",
+   "rif": "NASA: Uranus"
+  },
+  {
+   "livello": "media",
+   "tipo": "Italiano",
+   "domanda": "Come si chiama una parola che si legge uguale anche al contrario, come “anilina”?",
+   "risposta": "Un palindromo",
+   "rif": "Treccani: palindromo; GeoPop"
+  },
+  {
+   "livello": "media",
+   "tipo": "Arte",
+   "domanda": "Quale pittore francese dipinse la famosa serie delle “Ninfee”?",
+   "risposta": "Claude Monet",
+   "rif": "Focus: le Ninfee di Monet"
+  },
+  {
+   "livello": "media",
+   "tipo": "Film e cartoni",
+   "domanda": "Come si chiama il topo cuoco del film “Ratatouille”?",
+   "risposta": "Remy",
+   "rif": "Disney Wiki: Ratatouille"
+  },
+  {
+   "livello": "media",
+   "tipo": "Musica",
+   "domanda": "In quale città austriaca nacque Mozart?",
+   "risposta": "A Salisburgo",
+   "rif": "Salzburg.info: Mozart"
+  },
+  {
+   "livello": "media",
+   "tipo": "Musica",
+   "domanda": "Quanti tasti ha di norma un pianoforte moderno?",
+   "risposta": "88",
+   "rif": "Wikipedia: Pianoforte"
+  },
+  {
+   "livello": "media",
+   "tipo": "TV e serie",
+   "domanda": "Come si chiamava il celebre programma di scenette pubblicitarie della Rai, nato nel 1957?",
+   "risposta": "Carosello",
+   "rif": "Wikipedia: Carosello"
+  },
+  {
+   "livello": "media",
+   "tipo": "Fumetti",
+   "domanda": "Quale ladro dei fumetti, con la tuta nera, ha per compagna Eva Kant?",
+   "risposta": "Diabolik",
+   "rif": "diabolik.it; Wikipedia: Eva Kant"
+  },
+  {
+   "livello": "media",
+   "tipo": "Calcio",
+   "domanda": "Con il nome di quale quartiere di Milano è conosciuto lo stadio Giuseppe Meazza?",
+   "risposta": "San Siro",
+   "rif": "Inter.it: Stadio Giuseppe Meazza"
+  },
+  {
+   "livello": "media",
+   "tipo": "Altri sport",
+   "domanda": "Come si chiama la “pallina” con le piume usata nel badminton?",
+   "risposta": "Il volano",
+   "rif": "Decathlon e FIBa: volani"
+  },
+  {
+   "livello": "media",
+   "tipo": "Cibo e cucina",
+   "domanda": "Quale frutto secco, con zucchero e albume, è la base del marzapane?",
+   "risposta": "La mandorla",
+   "rif": "Treccani: marzapane"
+  },
+  {
+   "livello": "media",
+   "tipo": "Tecnologia",
+   "domanda": "Sulla tastiera di Windows, quali tasti si premono insieme per incollare?",
+   "risposta": "Ctrl + V",
+   "rif": "Supporto Microsoft: scorciatoie"
+  },
+  {
+   "livello": "media",
+   "tipo": "Modi di dire",
+   "domanda": "Come si dice di chi entra allo spettacolo senza pagare? “Fare il ____”.",
+   "risposta": "portoghese",
+   "rif": "Treccani: portoghese"
+  },
+  {
+   "livello": "media",
+   "tipo": "Salute e sicurezza",
+   "domanda": "In una stanza piena di fumo per un incendio, dove si respira meglio: in alto o vicino al pavimento?",
+   "risposta": "Vicino al pavimento",
+   "rif": "Vigili del Fuoco: consigli incendio"
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Geografia",
+   "domanda": "Quale fiume attraversa Baghdad, la capitale dell’Iraq?",
+   "risposta": "Il Tigri",
+   "rif": "Britannica/Wikipedia: Tigris"
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Storia",
+   "domanda": "Come si chiamava la nave che nel 1620 portò in America i Padri Pellegrini?",
+   "risposta": "Mayflower",
+   "rif": "World History Encyclopedia: Mayflower"
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Scienze e natura",
+   "domanda": "Come si chiama il passaggio diretto dallo stato solido a quello di gas?",
+   "risposta": "Sublimazione",
+   "rif": "Treccani: sublimazione"
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Italiano",
+   "domanda": "Quale figura retorica accosta due parole di senso opposto, come “ghiaccio bollente”?",
+   "risposta": "L’ossimoro",
+   "rif": "Treccani: ossimoro"
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Arte",
+   "domanda": "In quale museo di Madrid si trova il quadro “Las Meninas” di Velázquez?",
+   "risposta": "Al Prado",
+   "rif": "Larousse e Wikipedia: Las Meninas"
+  },
+  {
+   "livello": "difficile",
+   "tipo": "TV e serie",
+   "domanda": "Chi presentava il quiz “Lascia o raddoppia?”, nato nel 1955?",
+   "risposta": "Mike Bongiorno",
+   "rif": "Wikipedia: Lascia o raddoppia?"
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Fumetti",
+   "domanda": "Quale disegnatore argentino creò la bambina Mafalda?",
+   "risposta": "Quino",
+   "rif": "Il Post: è morto Quino"
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Calcio",
+   "domanda": "In quale paese si giocarono, nel 1930, i primi Mondiali di calcio?",
+   "risposta": "In Uruguay",
+   "rif": "Wikipedia: Mondiale 1930"
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Altri sport",
+   "domanda": "Quanti giocatori per squadra sono in acqua nella pallanuoto, portiere compreso?",
+   "risposta": "7",
+   "rif": "Treccani: pallanuoto"
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Tecnologia",
+   "domanda": "Quale matematica inglese dell’Ottocento è considerata la prima programmatrice della storia?",
+   "risposta": "Ada Lovelace",
+   "rif": "CNR e Human Technopole: Ada Lovelace"
+  }
+ ],
+ "tuttoONiente": [
+  {
+   "d": "Quale pittore dipinse il grande quadro “Il quarto stato”?",
+   "r": "Giuseppe Pellizza da Volpedo",
+   "rif": "Comune di Milano: Il Quarto Stato"
+  },
+  {
+   "d": "Come si chiamano i tre ossicini dell’orecchio medio? Servono tutti e tre.",
+   "r": "Martello, incudine e staffa",
+   "rif": "Manuale MSD: l’orecchio"
+  },
+  {
+   "d": "Qual è la capitale del Bhutan?",
+   "r": "Thimphu",
+   "rif": "Wikivoyage: Thimphu"
+  },
+  {
+   "d": "Come si chiama il lago più profondo del mondo, in Siberia?",
+   "r": "Il lago Bajkal (Baikal)",
+   "rif": "UNESCO: Lake Baikal"
+  },
+  {
+   "d": "Quale medico inglese mise a punto, alla fine del Settecento, il primo vaccino, contro il vaiolo?",
+   "r": "Edward Jenner",
+   "rif": "Focus Junior: i vaccini"
+  },
+  {
+   "d": "Quale chimico russo pubblicò nel 1869 la tavola periodica degli elementi?",
+   "r": "Dmitrij Mendeleev",
+   "rif": "Treccani: lezione tavola periodica"
+  },
+  {
+   "d": "Quale compositore scrisse l’opera “La gazza ladra”?",
+   "r": "Gioachino Rossini",
+   "rif": "Rossini Opera Festival"
+  },
+  {
+   "d": "Come si chiama il protagonista del romanzo “Il barone rampante” di Calvino? Basta il nome.",
+   "r": "Cosimo (Piovasco di Rondò)",
+   "rif": "Wikipedia: Il barone rampante"
+  },
+  {
+   "d": "Quale nazionale vinse nel 1960 il primo Europeo di calcio?",
+   "r": "L’Unione Sovietica (URSS)",
+   "rif": "UEFA: EURO 1960"
+  },
+  {
+   "d": "Chi mise per iscritto “Il Milione” mentre Marco Polo glielo raccontava in prigionia?",
+   "r": "Rustichello da Pisa",
+   "rif": "Treccani: Marco Polo"
+  }
+ ],
+ "finale": [
+  {
+   "parola": "ACQUA",
+   "coppie": [
+    {
+     "giusta": "Mulino",
+     "altra": "Forno",
+     "spiegazione": "“Tirare l’acqua al proprio mulino” vuol dire fare i propri interessi.",
+     "rif": "Treccani: acqua"
+    },
+    {
+     "giusta": "Buco",
+     "altra": "Nodo",
+     "spiegazione": "“Fare un buco nell’acqua” vuol dire non riuscire in un tentativo.",
+     "rif": "Treccani: acqua"
+    },
+    {
+     "giusta": "Colonia",
+     "altra": "Monaco",
+     "spiegazione": "L’acqua di Colonia è un profumo leggero.",
+     "rif": "Treccani: colonia"
+    },
+    {
+     "giusta": "Alta",
+     "altra": "Stretta",
+     "spiegazione": "A Venezia c’è il fenomeno dell’acqua alta.",
+     "rif": "Treccani: acqua"
+    },
+    {
+     "giusta": "Ossigeno",
+     "altra": "Elio",
+     "spiegazione": "La formula dell’acqua è H2O: idrogeno e ossigeno.",
+     "rif": "Treccani: acqua"
+    }
+   ]
+  },
+  {
+   "parola": "TEMPO",
+   "coppie": [
+    {
+     "giusta": "Galantuomo",
+     "altra": "Birbante",
+     "spiegazione": "Si dice che “il tempo è galantuomo”.",
+     "rif": "Treccani: galantuomo"
+    },
+    {
+     "giusta": "Clessidra",
+     "altra": "Bilancia",
+     "spiegazione": "La clessidra è un antico strumento per misurare il tempo.",
+     "rif": "Treccani: clessidra"
+    },
+    {
+     "giusta": "Metronomo",
+     "altra": "Microfono",
+     "spiegazione": "Il metronomo serve ai musicisti per tenere il tempo.",
+     "rif": "Treccani: metronomo"
+    },
+    {
+     "giusta": "Ammazzare",
+     "altra": "Svegliare",
+     "spiegazione": "“Ammazzare il tempo” vuol dire occuparlo per non annoiarsi.",
+     "rif": "Treccani: ammazzare"
+    },
+    {
+     "giusta": "Previsioni",
+     "altra": "Promesse",
+     "spiegazione": "Le previsioni del tempo dicono che clima farà.",
+     "rif": "Treccani: previsione"
+    }
+   ]
+  },
+  {
+   "parola": "MANO",
+   "coppie": [
+    {
+     "giusta": "Bucate",
+     "altra": "Salate",
+     "spiegazione": "Chi spende troppo ha le mani bucate.",
+     "rif": "Treccani: mano"
+    },
+    {
+     "giusta": "Stretta",
+     "altra": "Sosta",
+     "spiegazione": "La stretta di mano è un saluto o suggella un patto.",
+     "rif": "Treccani: mano"
+    },
+    {
+     "giusta": "Seconda",
+     "altra": "Decima",
+     "spiegazione": "Un oggetto “di seconda mano” è già stato usato.",
+     "rif": "Treccani: mano"
+    },
+    {
+     "giusta": "Carte",
+     "altra": "Birilli",
+     "spiegazione": "Nei giochi di carte la “mano” è una fase della partita.",
+     "rif": "Treccani: mano"
+    },
+    {
+     "giusta": "Palmo",
+     "altra": "Tallone",
+     "spiegazione": "Il palmo è la parte interna della mano.",
+     "rif": "Treccani: mano"
+    }
+   ]
+  },
+  {
+   "parola": "PANE",
+   "coppie": [
+    {
+     "giusta": "Michetta",
+     "altra": "Meringa",
+     "spiegazione": "La michetta è un panino rotondo.",
+     "rif": "Treccani: michetta"
+    },
+    {
+     "giusta": "Lievito",
+     "altra": "Ghiaccio",
+     "spiegazione": "Il lievito fa gonfiare l’impasto del pane.",
+     "rif": "Treccani: pane"
+    },
+    {
+     "giusta": "Denti",
+     "altra": "Unghie",
+     "spiegazione": "Chi trova un avversario difficile trova “pane per i suoi denti”.",
+     "rif": "Treccani: pane"
+    },
+    {
+     "giusta": "Buono",
+     "altra": "Furbo",
+     "spiegazione": "“Buono come il pane” si dice di una persona generosa.",
+     "rif": "Treccani: pane"
+    },
+    {
+     "giusta": "Companatico",
+     "altra": "Aromatico",
+     "spiegazione": "Il companatico è ciò che si mangia insieme al pane.",
+     "rif": "Treccani: pane"
+    }
+   ]
+  },
+  {
+   "parola": "OCCHIO",
+   "coppie": [
+    {
+     "giusta": "Ciclone",
+     "altra": "Terremoto",
+     "spiegazione": "La zona calma al centro è l’occhio del ciclone.",
+     "rif": "Treccani: occhio"
+    },
+    {
+     "giusta": "Lince",
+     "altra": "Castoro",
+     "spiegazione": "Chi ha una vista acutissima ha occhi di lince.",
+     "rif": "Treccani: occhio"
+    },
+    {
+     "giusta": "Pernice",
+     "altra": "Quaglia",
+     "spiegazione": "L’occhio di pernice è un tipo di callo del piede.",
+     "rif": "Treccani: occhio"
+    },
+    {
+     "giusta": "Bue",
+     "altra": "Asino",
+     "spiegazione": "L’uovo all’occhio di bue è cotto al tegamino.",
+     "rif": "Treccani: occhio"
+    },
+    {
+     "giusta": "Pupilla",
+     "altra": "Papilla",
+     "spiegazione": "La pupilla è il foro al centro dell’iride.",
+     "rif": "Treccani: occhio"
+    }
+   ]
+  },
+  {
+   "parola": "STELLA",
+   "coppie": [
+    {
+     "giusta": "Alpina",
+     "altra": "Cittadina",
+     "spiegazione": "La stella alpina è un fiore di montagna.",
+     "rif": "Treccani: stella"
+    },
+    {
+     "giusta": "Marina",
+     "altra": "Terrestre",
+     "spiegazione": "La stella marina è un animale del mare.",
+     "rif": "Treccani: stella"
+    },
+    {
+     "giusta": "Cadente",
+     "altra": "Bollente",
+     "spiegazione": "Le meteore sono chiamate stelle cadenti.",
+     "rif": "Treccani: stella"
+    },
+    {
+     "giusta": "Polare",
+     "altra": "Tropicale",
+     "spiegazione": "La stella polare indica il nord.",
+     "rif": "Treccani: stella"
+    },
+    {
+     "giusta": "Michelin",
+     "altra": "Pirelli",
+     "spiegazione": "La guida Michelin premia i ristoranti con le stelle.",
+     "rif": "Wikipedia: Guida Michelin"
+    }
+   ]
+  }
+ ]
+}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Bible Buzz - pagina di stampa</title>
 <!--
-  Pagina di stampa: legge dati/domande.js e prepara le domande pronte per diventare PDF
+  Pagina di stampa: legge dati/domande.js (con ed=cultura dati/domande-cultura.js) e prepara le domande pronte per diventare PDF
   (con le risposte, per il conduttore).
   Uso:  stampa.html?g=chiSono&s=1
         g = sezione (anche più d'una, separate da virgola), s = serata (1, 2, R)
@@ -42,13 +42,15 @@
 <div id="out"></div>
 <script src="../js/comune.js"></script>
 <script src="../dati/domande.js"></script>
+<script src="../dati/domande-cultura.js"></script>
 <script>
 (function () {
   var q = new URLSearchParams(location.search);
   var gs = (q.get("g") || "chiSono").split(","), s = q.get("s") || "1";
   var N = parseInt(q.get("n"), 10) || 0;
-  var G = window.GIOCO || {};
-  var nomeSerata = s === "R" ? "Domande di riserva" : "Serata " + s;
+  var CU = q.get("ed") === "cultura";
+  var G = (CU ? window.GIOCO_CULTURA : window.GIOCO) || {};
+  var nomeSerata = CU ? "Domande" : s === "R" ? "Domande di riserva" : "Serata " + s;
 
   function esc(x) { return String(x == null ? "" : x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function rif(x) { return x ? ' <span class="rif">(' + esc(x) + ")</span>" : ""; }
@@ -68,8 +70,16 @@
     mimi:         { t: "Mimo a catena", r: "A turno: il primo della fila legge l’episodio e lo mima al secondo, e così via (40 secondi a mimo). L’ultimo indovina: giusta +50, quasi +25." },
     veroFalso:    { t: "Vero o Falso lampo", r: "Si legge l’affermazione: tutte le squadre alzano un foglio con V o F entro 10 secondi. +10 se giusta, +5 alla più veloce." },
     ordine:       { t: "Metti in ordine", r: "Si leggono i 4 avvenimenti con le lettere A-D, nell’ordine scritto qui. Le squadre scrivono le lettere dal primo all’ultimo entro 40 secondi: +30 solo se l’ordine è perfetto, +10 alla più veloce." },
-    doveSiamo:    { t: "Dove siamo?", r: "Si legge un indizio alla volta sul luogo, dal più difficile al più facile. Risponde chi si prenota per primo: 50 – 40 – 30 – 20 – 10 punti." }
+    doveSiamo:    { t: "Dove siamo?", r: "Si legge un indizio alla volta sul luogo, dal più difficile al più facile. Risponde chi si prenota per primo: 50 – 40 – 30 – 20 – 10 punti." },
+    intruso:      { t: "L’intruso", r: "Si leggono i 4 nomi (A-D): 3 hanno qualcosa in comune, uno no. Tutte le squadre scrivono la lettera su un foglio entro 20 secondi: +20 se giusta, +10 alla più veloce." },
+    legame:       { t: "Il legame", r: "Si legge un indizio alla volta: che cosa li unisce? Risponde chi si prenota per primo: 50 – 40 – 30 – 20 punti." }
   };
+  if (CU) {
+    T.ruota.t = "La Ruota";
+    T.versetti = { t: "A, B, C o D?", r: "Si legge la domanda con le 4 risposte (A-D). Tutte le squadre scrivono la lettera su un foglio entro 20 secondi: +20 se giusta, +10 alla più veloce." };
+    T.chiLhaDetto.r = T.chiLhaDetto.r.replace("i 4 personaggi", "i 4 nomi");
+    T.mimi.r = T.mimi.r.replace("legge l’episodio e lo mima", "legge la scena e la mima");
+  }
   var LT = "ABCD";
   /* stesso mescolamento del gioco (Metti in ordine): mai già in ordine */
   function opzOrdine(v) {
@@ -89,12 +99,12 @@
     if (!lista.length) return "";
     var info = T[g] || { t: g, r: "" }, h = "";
 
-    if (g === "chiSono" || g === "doveSiamo") {
+    if (g === "chiSono" || g === "doveSiamo" || g === "legame") {
       var pt = [50, 40, 30, 20, 10];
       lista.forEach(function (p, i) {
         h += '<div class="box"><h3>' + (i + 1) + ". " + esc(p.nome) + lv(p) + "</h3><ol>";
-        p.indizi.forEach(function (z, k) { h += "<li><b>" + pt[k] + "</b> · " + esc(z.t) + rif(z.rif) + "</li>"; });
-        h += "</ol></div>";
+        p.indizi.forEach(function (z, k) { h += "<li><b>" + pt[k] + "</b> · " + esc(z.t) + (g === "legame" ? "" : rif(z.rif)) + "</li>"; });
+        h += "</ol>" + (p.perche ? '<div class="r">' + esc(p.perche) + rif(p.indizi[0].rif) + "</div>" : "") + "</div>";
       });
     } else if (g === "ruota") {
       ["facile", "media", "difficile"].forEach(function (lv) {
@@ -107,8 +117,8 @@
         });
       });
     } else if (g === "scala") {
-      lista.forEach(function (sq) {
-        h += "<h2>Squadra " + esc(sq.squadra) + "</h2>";
+      lista.forEach(function (sq, n) {
+        h += "<h2>" + (sq.squadra ? "Squadra " + esc(sq.squadra) : "Serie " + (n + 1)) + "</h2>";
         sq.domande.forEach(function (d, i) {
           h += '<div class="box"><b>Gradino ' + (i + 1) + ".</b> " + esc(d.d) + "<ul>";
           d.opzioni.forEach(function (o, k) { h += "<li" + (k === d.giusta ? ' class="giusta"' : "") + ">" + esc(o) + "</li>"; });
@@ -116,8 +126,8 @@
         });
       });
     } else if (g === "contrario") {
-      lista.forEach(function (sq) {
-        h += "<h2>Squadra " + esc(sq.squadra) + "</h2>";
+      lista.forEach(function (sq, n) {
+        h += "<h2>" + (sq.squadra ? "Squadra " + esc(sq.squadra) : "Serie " + (n + 1)) + "</h2>";
         sq.domande.forEach(function (d, i) {
           h += '<div class="box"><b>' + (i + 1) + ".</b> " + esc(d.d) + lv(d) +
                '<div class="r">Giusta: ' + esc(d.giusta) + " &nbsp;·&nbsp; Da dire (sbagliata): <span class=\"risp\">" + esc(d.sbagliata) + "</span>" + rif(d.rif) + "</div></div>";
@@ -137,13 +147,13 @@
         });
         h += "</table></div>";
       });
-    } else if (g === "versetti" || g === "chiLhaDetto") {
+    } else if (g === "versetti" || g === "chiLhaDetto" || g === "intruso") {
       lista.forEach(function (x, i) {
-        var giusta = g === "versetti" ? x.rif : x.chi, altre = g === "versetti" ? x.altre : x.altri, testo = g === "versetti" ? x.testo : x.frase;
+        var giusta = g === "versetti" ? x.r || x.rif : g === "intruso" ? x.intruso : x.chi, altre = x.altre || x.altri, testo = x.testo || x.frase || "Qual è l\u2019intruso?";
         var op = quattro(giusta, altre, giusta + testo.length);
-        h += '<div class="box"><b>' + (i + 1) + ".</b> «" + esc(testo) + "»" + lv(x) + "<ul>" +
+        h += '<div class="box"><b>' + (i + 1) + ".</b> " + (g === "intruso" || x.r || /^[«“]/.test(testo) ? esc(testo) : "«" + esc(testo) + "»") + lv(x) + "<ul>" +
           op.map(function (o, k) { return "<li" + (o === giusta ? ' class="giusta"' : "") + "><b>" + LT[k] + ")</b> " + esc(o) + "</li>"; }).join("") +
-          "</ul>" + (g === "chiLhaDetto" ? '<div class="rif">' + esc(x.rif) + "</div>" : "") + "</div>";
+          "</ul>" + (x.perche ? '<div class="r">' + esc(x.perche) + rif(x.rif) + "</div>" : g === "chiLhaDetto" || x.r ? '<div class="rif">' + esc(x.rif) + "</div>" : "") + "</div>";
       });
     } else if (g === "dueParole") {
       lista.forEach(function (x, i) { h += '<div class="box"><b>' + (i + 1) + '.</b> <span class="risp">' + esc(x.f) + "</span>" + lv(x) + rif(x.rif) + "</div>"; });
@@ -165,9 +175,9 @@
       });
     }
 
-    return '<section class="sez"><header><div class="logo">BIBLE BUZZ · COPIA DEL CONDUTTORE (con risposte)</div><h1>' +
+    return '<section class="sez"><header><div class="logo">' + (CU ? "LO SO IO!" : "BIBLE BUZZ") + ' · COPIA DEL CONDUTTORE (con risposte)</div><h1>' +
       esc(info.t) + " — " + esc(nomeSerata) + (N ? " (PROVA)" : "") + "</h1><p>" + esc(info.r) + "</p></header>" + h +
-      "<footer>Fonte unica: Bibbia, Traduzione del Nuovo Mondo (rev. 2017), jw.org e wol.jw.org. Non mostrare questa pagina alle squadre.</footer></section>";
+      "<footer>" + (CU ? "Le fonti sono scritte accanto alle risposte." : "Fonte unica: Bibbia, Traduzione del Nuovo Mondo (rev. 2017), jw.org e wol.jw.org.") + " Non mostrare questa pagina alle squadre.</footer></section>";
   }
 
   var tutto = gs.map(sezione).join("");

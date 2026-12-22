@@ -28,6 +28,8 @@
           es: "A) Primo uomo sulla Luna · B) Scoperta dell’America · C) Nasce Internet · D) Impero romano → D B A C" },
         dove: { righe: { 0: "Compare un indizio alla volta su un luogo del mondo: dal più difficile al più facile." },
           es: "Indizio 1: «Qui ci si sposta in vaporetto». Blu preme: «Venezia!» → +50." },
+        intruso: { es: "Violino · Tromba · Chitarra · Arpa → l’intruso è la tromba: gli altri hanno le corde!" },
+        legame: { es: "«Lievito» … «Mozzarella» … «Forno a legna» … Blu preme: «La pizza!» → +30." },
         lampo: { es: "«Quante zampe ha un ragno?» Blu preme: «Otto!» → +20." }
       },
       quiz: { versetto: { dom: "🔠 Qual è la risposta giusta?", tit: "🔠 A, B, C o D?", voce: "Domanda", plur: "domande", pross: "Prossima domanda →" } },

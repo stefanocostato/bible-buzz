@@ -1,0 +1,130 @@
+{
+ "ruota": [
+  {
+   "livello": "media",
+   "tipo": "Storia",
+   "domanda": "Quale città, vicina a Pompei, fu sepolta anch’essa dal Vesuvio nel 79 d.C.?",
+   "risposta": "Ercolano",
+   "rif": "Treccani: Ercolano"
+  },
+  {
+   "livello": "media",
+   "tipo": "Scienze e natura",
+   "domanda": "Quale organo del nostro corpo produce l’insulina?",
+   "risposta": "Il pancreas",
+   "rif": "Treccani: pancreas"
+  },
+  {
+   "livello": "media",
+   "tipo": "Geografia",
+   "domanda": "In quale paese sudamericano si trova Machu Picchu?",
+   "risposta": "In Perù",
+   "rif": "Wikivoyage: Machu Picchu"
+  },
+  {
+   "livello": "media",
+   "tipo": "Film e cartoni",
+   "domanda": "Come si chiama lo zio di Simba nel film “Il re leone”?",
+   "risposta": "Scar",
+   "rif": "Wikipedia: Scar"
+  },
+  {
+   "livello": "media",
+   "tipo": "Cibo e cucina",
+   "domanda": "Da quale legume si ricava il tofu?",
+   "risposta": "Dalla soia",
+   "rif": "My-personaltrainer: tofu"
+  },
+  {
+   "livello": "media",
+   "tipo": "Altri sport",
+   "domanda": "Nel tennis, come si chiama il punteggio di 40 a 40?",
+   "risposta": "Parità (in inglese deuce)",
+   "rif": "Wilson e Focus: punteggio nel tennis"
+  },
+  {
+   "livello": "media",
+   "tipo": "Calcio",
+   "domanda": "In quale città brasiliana si trova lo stadio Maracanã?",
+   "risposta": "A Rio de Janeiro",
+   "rif": "Wikipedia: Stadio Maracanã"
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Geografia",
+   "domanda": "Come si chiama lo stretto che separa l’Alaska dalla Russia?",
+   "risposta": "Lo stretto di Bering",
+   "rif": "Wikipedia: Stretto di Bering"
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Storia",
+   "domanda": "Quale popolo aveva come capitale Tenochtitlán, dove oggi c’è Città del Messico?",
+   "risposta": "Gli Aztechi",
+   "rif": "Treccani: Tenochtitlan"
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Scienze e natura",
+   "domanda": "Quale pianeta fu trovato nel 1846 dopo che un matematico ne aveva calcolato la posizione?",
+   "risposta": "Nettuno",
+   "rif": "NASA: Neptune facts"
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Italiano",
+   "domanda": "Chi scrisse il romanzo “Il fu Mattia Pascal”?",
+   "risposta": "Luigi Pirandello",
+   "rif": "Treccani: Luigi Pirandello"
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Arte",
+   "domanda": "Quale scultore francese creò la statua “Il pensatore”?",
+   "risposta": "Auguste Rodin",
+   "rif": "Musée Rodin: The Thinker"
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Musica",
+   "domanda": "Chi compose la colonna sonora del film “C’era una volta il West”?",
+   "risposta": "Ennio Morricone",
+   "rif": "Wikipedia: Once Upon a Time in the West"
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Fumetti",
+   "domanda": "Quale disegnatore statunitense creò i “Peanuts”, con Charlie Brown e Snoopy?",
+   "risposta": "Charles M. Schulz",
+   "rif": "Treccani: Charles Monroe Schulz"
+  },
+  {
+   "livello": "difficile",
+   "tipo": "TV e serie",
+   "domanda": "Come si chiama il paese immaginario in cui lavora il commissario Montalbano?",
+   "risposta": "Vigàta",
+   "rif": "Siviaggia: Vigata"
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Tecnologia",
+   "domanda": "Come si chiama la memoria del computer che perde tutto quando lo spegni?",
+   "risposta": "La RAM",
+   "rif": "Università di Padova: memorie"
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Modi di dire",
+   "domanda": "Completa: chiudere una questione in modo netto vuol dire “tagliare la testa al ____”.",
+   "risposta": "toro",
+   "rif": "Treccani: toro"
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Salute e sicurezza",
+   "domanda": "Come si chiama la manovra che si usa per aiutare chi sta soffocando per un boccone?",
+   "risposta": "La manovra di Heimlich",
+   "rif": "Wikipedia: manovra di Heimlich"
+  }
+ ]
+}

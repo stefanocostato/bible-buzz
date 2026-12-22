@@ -1,0 +1,708 @@
+{
+ "contrario": [
+  {
+   "domande": [
+    {
+     "livello": "facile",
+     "d": "Quale animale muggisce?",
+     "giusta": "La mucca",
+     "sbagliata": "La capra",
+     "rif": "Treccani vocabolario: muggire"
+    },
+    {
+     "livello": "media",
+     "d": "Qual è la capitale del Giappone?",
+     "giusta": "Tokyo",
+     "sbagliata": "Kyoto",
+     "rif": "Treccani: Tokyo"
+    },
+    {
+     "livello": "difficile",
+     "d": "Qual è la capitale della Norvegia?",
+     "giusta": "Oslo",
+     "sbagliata": "Bergen",
+     "rif": "Treccani: Oslo"
+    },
+    {
+     "livello": "media",
+     "d": "Chi dipinse “I girasoli”?",
+     "giusta": "Van Gogh",
+     "sbagliata": "Monet",
+     "rif": "Wikipedia: I girasoli"
+    },
+    {
+     "livello": "facile",
+     "d": "Di che colore è l’orco Shrek?",
+     "giusta": "Verde",
+     "sbagliata": "Blu",
+     "rif": "Wikipedia: Shrek (film)"
+    },
+    {
+     "livello": "difficile",
+     "d": "Il simbolo Na indica quale elemento?",
+     "giusta": "Sodio",
+     "sbagliata": "Azoto",
+     "rif": "Treccani: Na"
+    },
+    {
+     "livello": "media",
+     "d": "Chi è lo zio cattivo di Simba?",
+     "giusta": "Scar",
+     "sbagliata": "Mufasa",
+     "rif": "Wikipedia: Personaggi de Il re leone"
+    },
+    {
+     "livello": "difficile",
+     "d": "Chi scolpì “Il pensatore”?",
+     "giusta": "Rodin",
+     "sbagliata": "Canova",
+     "rif": "Wikipedia: Il pensatore"
+    },
+    {
+     "livello": "facile",
+     "d": "La maglia dell’Italia del calcio è…",
+     "giusta": "Azzurra",
+     "sbagliata": "Rossa",
+     "rif": "Wikipedia: Nazionale di calcio dell’Italia"
+    },
+    {
+     "livello": "media",
+     "d": "Quanti bit ci sono in un byte?",
+     "giusta": "Otto",
+     "sbagliata": "Dieci",
+     "rif": "Wikipedia: Byte"
+    },
+    {
+     "livello": "difficile",
+     "d": "Chi compose “Il barbiere di Siviglia”?",
+     "giusta": "Rossini",
+     "sbagliata": "Donizetti",
+     "rif": "Treccani: Rossini, Gioacchino"
+    },
+    {
+     "livello": "media",
+     "d": "Maradona era argentino o brasiliano?",
+     "giusta": "Argentino",
+     "sbagliata": "Brasiliano",
+     "rif": "Wikipedia: Diego Armando Maradona"
+    }
+   ]
+  },
+  {
+   "domande": [
+    {
+     "livello": "media",
+     "d": "Qual è la capitale degli Stati Uniti?",
+     "giusta": "Washington",
+     "sbagliata": "New York",
+     "rif": "Treccani: Washington"
+    },
+    {
+     "livello": "facile",
+     "d": "Quale animale raglia?",
+     "giusta": "L’asino",
+     "sbagliata": "Il cavallo",
+     "rif": "Treccani vocabolario: ragliare"
+    },
+    {
+     "livello": "difficile",
+     "d": "Stromboli fa parte di quali isole?",
+     "giusta": "Eolie",
+     "sbagliata": "Egadi",
+     "rif": "Treccani: Stromboli"
+    },
+    {
+     "livello": "media",
+     "d": "Che cosa filtra il sangue e produce l’urina?",
+     "giusta": "I reni",
+     "sbagliata": "I polmoni",
+     "rif": "Treccani: Rene e sistema urinario"
+    },
+    {
+     "livello": "facile",
+     "d": "Chi vive in un ananas in fondo al mare?",
+     "giusta": "SpongeBob",
+     "sbagliata": "Patrick",
+     "rif": "Wikipedia: SpongeBob SquarePants"
+    },
+    {
+     "livello": "difficile",
+     "d": "Chi fu il primo re d’Italia?",
+     "giusta": "Vittorio Emanuele II",
+     "sbagliata": "Umberto I",
+     "rif": "Treccani: Vittorio Emanuele II"
+    },
+    {
+     "livello": "media",
+     "d": "Chi compose la Nona con l’“Inno alla gioia”?",
+     "giusta": "Beethoven",
+     "sbagliata": "Mozart",
+     "rif": "Treccani: Beethoven"
+    },
+    {
+     "livello": "facile",
+     "d": "Quale cartellino espelle il calciatore?",
+     "giusta": "Rosso",
+     "sbagliata": "Giallo",
+     "rif": "Wikipedia: Cartellino rosso"
+    },
+    {
+     "livello": "difficile",
+     "d": "Qual è la capitale dell’Ungheria?",
+     "giusta": "Budapest",
+     "sbagliata": "Bucarest",
+     "rif": "Treccani: Budapest"
+    },
+    {
+     "livello": "media",
+     "d": "Chi ha le mani bucate è…",
+     "giusta": "Spendaccione",
+     "sbagliata": "Avaro",
+     "rif": "Treccani: vocabolario (mani bucate)"
+    },
+    {
+     "livello": "difficile",
+     "d": "Il superlativo di “acre” è…",
+     "giusta": "Acerrimo",
+     "sbagliata": "Acrissimo",
+     "rif": "Wikizionario: acerrimo"
+    },
+    {
+     "livello": "media",
+     "d": "Chi scrisse “Ventimila leghe sotto i mari”?",
+     "giusta": "Verne",
+     "sbagliata": "Salgari",
+     "rif": "Treccani: Verne, Jules"
+    }
+   ]
+  },
+  {
+   "domande": [
+    {
+     "livello": "facile",
+     "d": "Quante gobbe ha il dromedario?",
+     "giusta": "Una",
+     "sbagliata": "Due",
+     "rif": "Treccani vocabolario: dromedario"
+    },
+    {
+     "livello": "media",
+     "d": "Le Dolomiti fanno parte di…",
+     "giusta": "Alpi",
+     "sbagliata": "Appennini",
+     "rif": "Treccani: Dolomiti"
+    },
+    {
+     "livello": "difficile",
+     "d": "Qual è la capitale del Brasile?",
+     "giusta": "Brasilia",
+     "sbagliata": "Rio de Janeiro",
+     "rif": "Treccani: Brasile"
+    },
+    {
+     "livello": "facile",
+     "d": "Chi vola sul tappeto: Aladdin o Peter Pan?",
+     "giusta": "Aladdin",
+     "sbagliata": "Peter Pan",
+     "rif": "Wikipedia: Aladdin (film 1992)"
+    },
+    {
+     "livello": "media",
+     "d": "In che anno scoppiò la Rivoluzione francese?",
+     "giusta": "1789",
+     "sbagliata": "1848",
+     "rif": "Treccani: Rivoluzione francese"
+    },
+    {
+     "livello": "difficile",
+     "d": "Quale scala misura la magnitudo dei terremoti?",
+     "giusta": "Richter",
+     "sbagliata": "Mercalli",
+     "rif": "Wikipedia: Scala Richter"
+    },
+    {
+     "livello": "media",
+     "d": "Chi diresse il film “E.T.”?",
+     "giusta": "Spielberg",
+     "sbagliata": "Lucas",
+     "rif": "Sorrisi: E.T. l’extraterrestre"
+    },
+    {
+     "livello": "difficile",
+     "d": "Chi compose “Le nozze di Figaro”?",
+     "giusta": "Mozart",
+     "sbagliata": "Rossini",
+     "rif": "Treccani: Mozart"
+    },
+    {
+     "livello": "media",
+     "d": "Il tofu si fa con…",
+     "giusta": "Soia",
+     "sbagliata": "Riso",
+     "rif": "Wikipedia: Tofu"
+    },
+    {
+     "livello": "facile",
+     "d": "La paella è un piatto…",
+     "giusta": "Spagnolo",
+     "sbagliata": "Messicano",
+     "rif": "Wikipedia: Paella"
+    },
+    {
+     "livello": "media",
+     "d": "Valentino Rossi: moto o Formula 1?",
+     "giusta": "Moto",
+     "sbagliata": "Formula 1",
+     "rif": "Wikipedia: Valentino Rossi"
+    },
+    {
+     "livello": "difficile",
+     "d": "Chi dipinse i famosi “orologi molli”?",
+     "giusta": "Dalí",
+     "sbagliata": "Magritte",
+     "rif": "Wikipedia: La persistenza della memoria"
+    }
+   ]
+  },
+  {
+   "domande": [
+    {
+     "livello": "media",
+     "d": "Dove si trova il Kilimangiaro?",
+     "giusta": "Africa",
+     "sbagliata": "Asia",
+     "rif": "Treccani: Kilimangiaro"
+    },
+    {
+     "livello": "facile",
+     "d": "Che cosa diventa il girino?",
+     "giusta": "Rana",
+     "sbagliata": "Pesce",
+     "rif": "Treccani vocabolario: girino"
+    },
+    {
+     "livello": "difficile",
+     "d": "Chichén Itzá è una città dei…",
+     "giusta": "Maya",
+     "sbagliata": "Inca",
+     "rif": "Treccani: Chichén Itzá"
+    },
+    {
+     "livello": "media",
+     "d": "Chi dipinse “L’urlo”?",
+     "giusta": "Munch",
+     "sbagliata": "Klimt",
+     "rif": "Wikipedia: L’urlo"
+    },
+    {
+     "livello": "facile",
+     "d": "In “Tom e Jerry”, chi è il topo?",
+     "giusta": "Jerry",
+     "sbagliata": "Tom",
+     "rif": "Wikipedia: Tom and Jerry"
+    },
+    {
+     "livello": "difficile",
+     "d": "Il plurale di “tempio” è…",
+     "giusta": "Templi",
+     "sbagliata": "Tempi",
+     "rif": "Treccani: Templi o tempi?"
+    },
+    {
+     "livello": "media",
+     "d": "Come si chiama Superman da giornalista?",
+     "giusta": "Clark Kent",
+     "sbagliata": "Bruce Wayne",
+     "rif": "Wikipedia: Superman"
+    },
+    {
+     "livello": "facile",
+     "d": "Il pallone da rugby è ovale o rotondo?",
+     "giusta": "Ovale",
+     "sbagliata": "Rotondo",
+     "rif": "Wikipedia: Pallone da rugby"
+    },
+    {
+     "livello": "difficile",
+     "d": "La bresaola della Valtellina è di…",
+     "giusta": "Manzo",
+     "sbagliata": "Maiale",
+     "rif": "Wikipedia: Bresaola"
+    },
+    {
+     "livello": "media",
+     "d": "Chi fondò Microsoft con Paul Allen?",
+     "giusta": "Bill Gates",
+     "sbagliata": "Steve Jobs",
+     "rif": "Wikipedia: Microsoft"
+    },
+    {
+     "livello": "difficile",
+     "d": "Chi scrisse “I Malavoglia”?",
+     "giusta": "Verga",
+     "sbagliata": "Pirandello",
+     "rif": "Wikipedia: I Malavoglia"
+    },
+    {
+     "livello": "media",
+     "d": "“Prendere un granchio” vuol dire…",
+     "giusta": "Sbagliare",
+     "sbagliata": "Pescare",
+     "rif": "Treccani vocabolario: prendere un granchio"
+    }
+   ]
+  },
+  {
+   "domande": [
+    {
+     "livello": "facile",
+     "d": "Che cosa diventa il bruco?",
+     "giusta": "Farfalla",
+     "sbagliata": "Lumaca",
+     "rif": "Treccani vocabolario: bruco"
+    },
+    {
+     "livello": "media",
+     "d": "Quale stretto divide Sicilia e Calabria?",
+     "giusta": "Messina",
+     "sbagliata": "Otranto",
+     "rif": "Wikipedia: Stretto di Messina"
+    },
+    {
+     "livello": "difficile",
+     "d": "Qual è il capoluogo dell’Abruzzo?",
+     "giusta": "L’Aquila",
+     "sbagliata": "Pescara",
+     "rif": "Treccani: Abruzzo"
+    },
+    {
+     "livello": "media",
+     "d": "Il simbolo Au indica…",
+     "giusta": "Oro",
+     "sbagliata": "Argento",
+     "rif": "Treccani: oro"
+    },
+    {
+     "livello": "facile",
+     "d": "Come si chiama la Sirenetta Disney?",
+     "giusta": "Ariel",
+     "sbagliata": "Jasmine",
+     "rif": "Wikipedia: La sirenetta (film 1989)"
+    },
+    {
+     "livello": "difficile",
+     "d": "Chi scrisse “Il barone rampante”?",
+     "giusta": "Calvino",
+     "sbagliata": "Eco",
+     "rif": "Treccani: bibliografia su Calvino"
+    },
+    {
+     "livello": "media",
+     "d": "John Lennon suonava nei…",
+     "giusta": "Beatles",
+     "sbagliata": "Queen",
+     "rif": "Wikipedia: The Beatles"
+    },
+    {
+     "livello": "facile",
+     "d": "Quanti anelli ha il simbolo olimpico?",
+     "giusta": "Cinque",
+     "sbagliata": "Sei",
+     "rif": "Wikipedia: Simboli olimpici"
+    },
+    {
+     "livello": "difficile",
+     "d": "Il taekwondo è nato in…",
+     "giusta": "Corea",
+     "sbagliata": "Cina",
+     "rif": "Wikipedia: Taekwondo"
+    },
+    {
+     "livello": "media",
+     "d": "Odore di gas: che cosa fai?",
+     "giusta": "Apro finestre",
+     "sbagliata": "Accendo luci",
+     "rif": "Vigili del Fuoco: Casa sicura"
+    },
+    {
+     "livello": "difficile",
+     "d": "Chi compose “Il lago dei cigni”?",
+     "giusta": "Čajkovskij",
+     "sbagliata": "Stravinskij",
+     "rif": "Wikipedia: Il lago dei cigni"
+    },
+    {
+     "livello": "media",
+     "d": "Chi fu il primo imperatore romano?",
+     "giusta": "Augusto",
+     "sbagliata": "Nerone",
+     "rif": "Wikipedia: Augusto"
+    }
+   ]
+  },
+  {
+   "domande": [
+    {
+     "livello": "media",
+     "d": "Dove si trova Machu Picchu?",
+     "giusta": "Perù",
+     "sbagliata": "Messico",
+     "rif": "Treccani: Machu Picchu"
+    },
+    {
+     "livello": "facile",
+     "d": "Dove si attraversa la strada?",
+     "giusta": "Sulle strisce",
+     "sbagliata": "In curva",
+     "rif": "Wikipedia: Attraversamento pedonale"
+    },
+    {
+     "livello": "difficile",
+     "d": "Qual è il lago più profondo del mondo?",
+     "giusta": "Bajkal",
+     "sbagliata": "Caspio",
+     "rif": "Treccani: Bajkal"
+    },
+    {
+     "livello": "media",
+     "d": "Chi scrisse “Il piccolo principe”?",
+     "giusta": "Saint-Exupéry",
+     "sbagliata": "Verne",
+     "rif": "Wikipedia: Il piccolo principe"
+    },
+    {
+     "livello": "facile",
+     "d": "Di che colore sono i Puffi?",
+     "giusta": "Blu",
+     "sbagliata": "Verdi",
+     "rif": "Wikipedia: Puffi"
+    },
+    {
+     "livello": "difficile",
+     "d": "Chi arrivò in India girando attorno all’Africa?",
+     "giusta": "Vasco da Gama",
+     "sbagliata": "Magellano",
+     "rif": "Treccani: Gama, Vasco da"
+    },
+    {
+     "livello": "media",
+     "d": "Nel baseball si usano mazza o racchetta?",
+     "giusta": "Mazza",
+     "sbagliata": "Racchetta",
+     "rif": "Wikipedia: Baseball"
+    },
+    {
+     "livello": "difficile",
+     "d": "Chi progettò la cupola del Duomo di Firenze?",
+     "giusta": "Brunelleschi",
+     "sbagliata": "Bramante",
+     "rif": "Treccani: Filippo Brunelleschi"
+    },
+    {
+     "livello": "media",
+     "d": "Nel tiramisù: mascarpone o ricotta?",
+     "giusta": "Mascarpone",
+     "sbagliata": "Ricotta",
+     "rif": "Wikipedia: Tiramisù"
+    },
+    {
+     "livello": "facile",
+     "d": "Chi è lo zio ricchissimo di Paperino?",
+     "giusta": "Paperone",
+     "sbagliata": "Gastone",
+     "rif": "Sky TG24: Paperon de Paperoni"
+    },
+    {
+     "livello": "media",
+     "d": "La luce del Sole arriva in circa…",
+     "giusta": "Otto minuti",
+     "sbagliata": "Otto secondi",
+     "rif": "Wikipedia: Minuto luce"
+    },
+    {
+     "livello": "difficile",
+     "d": "Il cuscus si fa soprattutto con…",
+     "giusta": "Semola",
+     "sbagliata": "Riso",
+     "rif": "Wikipedia: Cuscus"
+    }
+   ]
+  },
+  {
+   "domande": [
+    {
+     "livello": "media",
+     "d": "Qual è il capoluogo della Puglia?",
+     "giusta": "Bari",
+     "sbagliata": "Lecce",
+     "rif": "Treccani: Puglia"
+    },
+    {
+     "livello": "facile",
+     "d": "Nel “Libro della giungla”, Baloo è un…",
+     "giusta": "Orso",
+     "sbagliata": "Pantera",
+     "rif": "Wikipedia: Il libro della giungla (film 1967)"
+    },
+    {
+     "livello": "difficile",
+     "d": "Quale fiume attraversa Verona?",
+     "giusta": "Adige",
+     "sbagliata": "Piave",
+     "rif": "Wikipedia: Adige"
+    },
+    {
+     "livello": "media",
+     "d": "Chi fu il primo presidente degli Stati Uniti?",
+     "giusta": "Washington",
+     "sbagliata": "Lincoln",
+     "rif": "Treccani: Washington, George"
+    },
+    {
+     "livello": "facile",
+     "d": "Usain Bolt è famoso perché…",
+     "giusta": "Correva",
+     "sbagliata": "Saltava",
+     "rif": "Wikipedia: Usain Bolt"
+    },
+    {
+     "livello": "difficile",
+     "d": "Quale pianeta ruota quasi sdraiato?",
+     "giusta": "Urano",
+     "sbagliata": "Nettuno",
+     "rif": "Wikipedia: Urano"
+    },
+    {
+     "livello": "media",
+     "d": "Chi è il topo cuoco di “Ratatouille”?",
+     "giusta": "Remy",
+     "sbagliata": "Emile",
+     "rif": "Wikipedia: Ratatouille (film)"
+    },
+    {
+     "livello": "difficile",
+     "d": "Chi scrisse “L’isola del tesoro”?",
+     "giusta": "Stevenson",
+     "sbagliata": "Defoe",
+     "rif": "Treccani: Treasure Island"
+    },
+    {
+     "livello": "media",
+     "d": "Con il computer, per incollare premi…",
+     "giusta": "Ctrl V",
+     "sbagliata": "Ctrl C",
+     "rif": "Microsoft: scelte rapide da tastiera"
+    },
+    {
+     "livello": "facile",
+     "d": "Il participio passato di “cuocere” è…",
+     "giusta": "Cotto",
+     "sbagliata": "Cuociuto",
+     "rif": "Treccani vocabolario: cuocere"
+    },
+    {
+     "livello": "difficile",
+     "d": "Qual è la capitale della Scozia?",
+     "giusta": "Edimburgo",
+     "sbagliata": "Glasgow",
+     "rif": "Wikipedia: Edimburgo"
+    },
+    {
+     "livello": "media",
+     "d": "“Costa un occhio” vuol dire che è…",
+     "giusta": "Carissimo",
+     "sbagliata": "Gratis",
+     "rif": "Treccani vocabolario: occhio"
+    }
+   ]
+  },
+  {
+   "domande": [
+    {
+     "livello": "facile",
+     "d": "Di che colore è Pikachu?",
+     "giusta": "Giallo",
+     "sbagliata": "Rosa",
+     "rif": "Wikipedia: Pikachu"
+    },
+    {
+     "livello": "media",
+     "d": "Qual è il capoluogo delle Marche?",
+     "giusta": "Ancona",
+     "sbagliata": "Pesaro",
+     "rif": "Treccani: Marche"
+    },
+    {
+     "livello": "difficile",
+     "d": "Qual è la capitale del Marocco?",
+     "giusta": "Rabat",
+     "sbagliata": "Marrakech",
+     "rif": "Treccani: Rabat"
+    },
+    {
+     "livello": "media",
+     "d": "Quale canale unisce Atlantico e Pacifico?",
+     "giusta": "Panama",
+     "sbagliata": "Suez",
+     "rif": "Treccani: Panama"
+    },
+    {
+     "livello": "difficile",
+     "d": "Qual è la capitale dei Paesi Bassi?",
+     "giusta": "Amsterdam",
+     "sbagliata": "L’Aia",
+     "rif": "Treccani: Amsterdam"
+    },
+    {
+     "livello": "facile",
+     "d": "In quale città c’è il Festival della canzone?",
+     "giusta": "Sanremo",
+     "sbagliata": "Viareggio",
+     "rif": "Sorrisi: Festival di Sanremo"
+    },
+    {
+     "livello": "media",
+     "d": "Il vetro si fa soprattutto con…",
+     "giusta": "Sabbia",
+     "sbagliata": "Argilla",
+     "rif": "Treccani: Vetro"
+    },
+    {
+     "livello": "difficile",
+     "d": "Chi ideò il vaccino contro la rabbia?",
+     "giusta": "Pasteur",
+     "sbagliata": "Koch",
+     "rif": "Treccani: Pasteur, Louis"
+    },
+    {
+     "livello": "facile",
+     "d": "Nel film “Up”, che cosa fa volare la casa?",
+     "giusta": "Palloncini",
+     "sbagliata": "Eliche",
+     "rif": "Apple TV: Up (Pixar)"
+    },
+    {
+     "livello": "media",
+     "d": "Heidi vive sulle montagne della…",
+     "giusta": "Svizzera",
+     "sbagliata": "Norvegia",
+     "rif": "Wikipedia: Heidi (romanzo)"
+    },
+    {
+     "livello": "media",
+     "d": "Nel basket, un tiro libero vale…",
+     "giusta": "Un punto",
+     "sbagliata": "Due punti",
+     "rif": "Wikipedia: Tiro libero"
+    },
+    {
+     "livello": "difficile",
+     "d": "Il simbolo K indica quale elemento?",
+     "giusta": "Potassio",
+     "sbagliata": "Calcio",
+     "rif": "Wikipedia: Potassio"
+    }
+   ]
+  }
+ ]
+}

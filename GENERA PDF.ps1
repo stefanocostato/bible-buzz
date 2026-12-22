@@ -1,6 +1,6 @@
-# Genera i PDF delle domande (copia del conduttore, con risposte) in "PDF GIOCO".
+﻿# Genera i PDF delle domande (copia del conduttore, con risposte): Bible Buzz in "PDF GIOCO", Lo So Io! in "PDF LO SO IO".
 # Si lancia con doppio clic su "GENERA PDF.bat". Serve Microsoft Edge o Google Chrome.
-# Rigenerare i PDF dopo aver cambiato dati/domande.js.
+# Rigenerare i PDF dopo aver cambiato dati/domande.js o dati/domande-cultura.js.
 
 $ErrorActionPreference = "Stop"
 $root = $PSScriptRoot
@@ -56,7 +56,9 @@ $giochi = @(
   @("10 Mimo a catena", "mimi",       ""),
   @("11 Vero o Falso", "veroFalso",   ""),
   @("12 Metti in ordine", "ordine",   ""),
-  @("13 Dove siamo",  "doveSiamo",    "")
+  @("13 Dove siamo",  "doveSiamo",    ""),
+  @("14 L'intruso",   "intruso",      ""),
+  @("15 Il legame",   "legame",       "")
 )
 $serate = @(@("1","Serata 1"), @("2","Serata 2"), @("R","Riserva"))
 
@@ -83,5 +85,19 @@ foreach ($g in $giochi) {
     else { Write-Host ("ERRORE: " + $g[0] + "\" + $nome) -ForegroundColor Red; $errori++ }
   }
 }
+# LO SO IO! (cultura generale): un PDF per gioco, senza serate
+$cartellaC = Join-Path $root "PDF LO SO IO"
+New-Item -ItemType Directory -Force $cartellaC | Out-Null
+$regC = ([System.Uri](Join-Path $root "regolamento-cultura.html")).AbsoluteUri
+if (Fai-Pdf $regC (Join-Path $cartellaC "00 Regolamento.pdf")) { Write-Host "Lo So Io: 00 Regolamento.pdf"; $fatti++ } else { Write-Host "ERRORE: Lo So Io, Regolamento" -ForegroundColor Red; $errori++ }
+$n = 0
+foreach ($g in $giochi) {
+  $n++
+  $nome = $g[0]
+  if ($g[1] -eq "versetti") { $nome = "7 A, B, C o D" }
+  if ($g[2]) { $nome = $nome + " - " + $g[2].Replace(" - ", "") }
+  if (Fai-Pdf ("$stampa" + "?ed=cultura&g=" + $g[1] + "&s=R") (Join-Path $cartellaC ($nome + ".pdf"))) { Write-Host "Lo So Io: $nome.pdf"; $fatti++ }
+  else { Write-Host "ERRORE: Lo So Io, $nome" -ForegroundColor Red; $errori++ }
+}
 Write-Host ""
-Write-Host "Fatto: $fatti PDF in '$cartella'. Errori: $errori." -ForegroundColor Green
+Write-Host "Fatto: $fatti PDF in '$cartella' e '$cartellaC'. Errori: $errori." -ForegroundColor Green

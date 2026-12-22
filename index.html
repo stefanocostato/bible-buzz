@@ -255,6 +255,7 @@ window.onerror = function (msg, src, riga) {
 <script src="js/comune.js?v=20261221b"></script>
 <script src="js/firebase-config.js?v=20261221b"></script>
 <script src="js/rete.js?v=20261221b"></script>
+<script src="js/musica.js?v=20261222a"></script>
 <script src="js/qr.js?v=20261221b"></script>
 <script>
 (function () {
@@ -637,22 +638,29 @@ function statoSeg() {
   }).join("") + "</div>";
 }
 
-/* ---------- suoni ---------- */
-var actx;
-function suono(tipo) {
-  if (TV || !S.audio) return;
-  try {
-    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-    var note = { ok: [[660, 0, .12], [880, .12, .25]], ko: [[160, 0, .45]], fine: [[523, 0, .2], [392, .22, .2], [262, .44, .6]], tic: [[1000, 0, .05]], buzz: [[880, 0, .09], [1320, .09, .22]] }[tipo];
-    var t0 = actx.currentTime;
-    note.forEach(function (n) {
-      var o = actx.createOscillator(), g = actx.createGain();
-      o.type = tipo === "ko" ? "sawtooth" : (tipo === "buzz" ? "square" : "triangle"); o.frequency.value = n[0];
-      g.gain.setValueAtTime(.0001, t0 + n[1]); g.gain.exponentialRampToValueAtTime(.22, t0 + n[1] + .02);
-      g.gain.exponentialRampToValueAtTime(.0001, t0 + n[1] + n[2]);
-      o.connect(g); g.connect(actx.destination); o.start(t0 + n[1]); o.stop(t0 + n[1] + n[2] + .05);
-    });
-  } catch (e) {}
+/* ---------- suoni e musiche (js/musica.js) ---------- */
+function suono(tipo) { if (!TV && S.audio) MUSICA.suono(tipo); }
+/* quale musica ci vuole adesso: suona solo sullo schermo del gioco */
+function musica() {
+  if (TV || SUGG) return;
+  var n = null, id = S.schermo;
+  if (S.audio && S.musica !== false && !S.buzz.primo) {
+    var q = quizOra(), s = S[S.schermo];
+    if (S.schermo === "vincitore") n = "vittoria";
+    else if (S.schermo === "spiega") { n = "sigla"; id = S.spiega; }
+    else if (S.schermo === "qt") {
+      if (s) {
+        if (s.fase === "lobby") n = "attesa";
+        else if (s.fase === "spiega") { n = "sigla"; id = s.k; }
+        else if (s.fase === "domanda") n = "suspense";
+        else if (s.fase === "fine") n = "vittoria";
+      }
+    }
+    else if (q) { if (q.fase === "domanda" && !S.attesa) n = "suspense"; }
+    else if (s && (((S.schermo === "contrario" || S.schermo === "lampo" || S.schermo === "dueparole") && s.fase === "gioco") ||
+      (S.schermo === "mimo" && s.fase === "mima") || (S.schermo === "tutto" && s.fase === "domanda"))) n = "suspense";
+  }
+  MUSICA.brano(n, id);
 }
 
 /* ---------- barra in alto ---------- */
@@ -686,7 +694,8 @@ function topbar() {
       (S.palco ? "" : '<button class="ico' + (S.risposte ? " on" : "") + '" data-a="risp" title="Mostra o nascondi le risposte (solo su questo schermo)">' + (S.risposte ? "👁" : "🙈") + "</button>") +
       (siPuoSaltare() ? '<button class="ico" data-a="salta" title="Salta questa manche e passa alla prossima (i punti restano)">⏭</button>' : "") +
       (S.schermo === "qt" ? "" : '<button class="ico" data-a="annulla" title="Annulla l’ultimo punteggio">↶</button>') +
-      '<button class="ico" data-a="audio" title="Suoni">' + (S.audio ? "🔊" : "🔇") + "</button>" +
+      '<button class="ico" data-a="audio" title="Suoni e musica">' + (S.audio ? "🔊" : "🔇") + "</button>" +
+      '<button class="ico' + (S.musica !== false ? " on" : "") + '" data-a="musica" title="Musica di sottofondo">🎵</button>' +
       '<button class="ico" data-a="tv" title="Apri la finestra per la TV">📺</button></div>') + "</header>";
 }
 function timerBar() {
@@ -1819,6 +1828,7 @@ AZ.annulla = function () { var l = S.log.pop(); if (l) S.punti[l.q] -= l.d; };
 AZ.risp = function () { S.risposte = !S.risposte; };
 AZ.palco = function () { S.palco = !S.palco; if (S.palco) S.risposte = false; };
 AZ.audio = function () { S.audio = !S.audio; };
+AZ.musica = function () { S.musica = S.musica === false; };
 AZ.timer = function (x) { S.timer = { fine: ora() + (+x) * 1000, suonato: false }; };
 AZ.tstop = function () { fermaTimer(); };
 AZ.azzera = function () { if (confirm("Azzerare i punteggi delle squadre?")) zeraPunti(); };
@@ -1952,6 +1962,7 @@ window.NASCONDI_AVVISO_OFF = function () { NASCONDI_AVVISO = true; render(); if 
 var VISTE = { home: vHome, spiega: vSpiega, sceltaFinale: vSceltaFinale, chi: vChi, ruota: vRuota, scala: vScala, contrario: vContrario, versetto: vQuiz, chidetto: vQuiz, dueparole: vDueParole, mimo: vMimo,
   verofalso: vQuiz, ordine: vQuiz, dove: vChi, lampo: vLampo, filo: vFilo, tutto: vTutto, vincitore: vVinc, qt: vQt };
 function render() {
+  musica();
   document.body.classList.toggle("tv", !SUGG && (TV || !!S.palco));
   if (SUGG) { document.getElementById("app").innerHTML = vSugg(); return; }
   var v = VISTE[S.schermo] || vHome;
@@ -1965,7 +1976,7 @@ setInterval(function () {
   var els = document.querySelectorAll("[data-cd]");
   for (var i = 0; i < els.length; i++) {
     var r = Math.max(0, Math.ceil((+els[i].getAttribute("data-cd") - now) / 1000));
-    if (els[i].textContent !== String(r)) els[i].textContent = r;
+    if (els[i].textContent !== String(r)) { els[i].textContent = r; if (i === 0 && r > 0 && r <= 5) suono("conto"); }
     els[i].classList.toggle("basso", r <= 10);
   }
   if (TV) return;

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bible Buzz · Prova le musiche</title>
+<link rel="icon" type="image/svg+xml" href="img/icona.svg">
+<style>
+body{margin:0;padding:1.5rem;background:#1c1145;color:#fffaf0;font-family:system-ui,sans-serif;text-align:center}
+button{font:800 1.2rem system-ui,sans-serif;margin:.4rem;padding:.8em 1.2em;border:3px solid #141414;border-radius:14px;box-shadow:4px 4px 0 #141414;background:#ffd21f;color:#141414;cursor:pointer}
+</style>
+</head>
+<body>
+<img src="img/logo.svg" alt="Bible Buzz" style="width:min(80vw,360px)">
+<h2>Musiche</h2>
+<button data-b="sigla">Sigla (inizio manche)</button>
+<button data-b="attesa">Attesa (Quiz per tutti)</button>
+<button data-b="suspense">Suspense (mentre si risponde)</button>
+<button data-b="vittoria">Vittoria</button>
+<button data-b="">⏹ Ferma</button>
+<h2>Effetti</h2>
+<button data-s="buzz">Pulsante</button>
+<button data-s="ok">Giusta</button>
+<button data-s="ko">Sbagliata</button>
+<button data-s="conto">Ultimi secondi</button>
+<button data-s="fine">Tempo scaduto</button>
+<script src="js/musica.js?v=20261222a"></script>
+<script>
+var n = 0;
+document.addEventListener("click", function (e) {
+  var b = e.target.closest("button"); if (!b) return;
+  if (b.hasAttribute("data-s")) MUSICA.suono(b.getAttribute("data-s"));
+  else MUSICA.brano(b.getAttribute("data-b") || null, ++n);
+});
+</script>
+</body>
+</html>

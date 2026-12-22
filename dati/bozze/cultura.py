@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Domande di LO SO IO! (edizione cultura generale) in forma compatta.
 Per creare dati/domande-cultura.js:   python\\python.exe -I dati\\bozze\\cultura.py
+Le domande aggiunte il 23/12/2026 stanno nei file nuove/n*.json e vengono unite da sole.
 Livelli: f = facile, m = media, d = difficile.
 Le fonti (campo "rif") stanno in cultura_fonti.json: { "sezione.numero": "fonte" } (numero da 0;
 per le domande dentro una serie: "scala.0.3", per gli indizi una sola fonte per personaggio o luogo)."""
@@ -154,7 +155,10 @@ FRASI = [
 # Due parole: livello, frase (niente fonte)
 DUE = [("f", x) for x in ["Torre di Pisa", "Cappuccetto Rosso", "Pizza margherita", "Gelato al cioccolato", "Calcio di rigore", "Ombrello aperto", "Gatto randagio", "Spazzolino da denti", "Uovo sodo", "Telefono cellulare", "Palla di neve", "Topolino e Minni", "Semaforo rosso", "Torta di mele"]] + \
  [("m", x) for x in ["Muraglia cinese", "Statua della Libertà", "Giro d’Italia", "Occhiali da sole", "Macchina fotografica", "Buco nero", "Cintura di sicurezza", "Orso polare", "Uomo Ragno", "Pesce rosso", "Bocca di leone", "Parmigiano grattugiato", "Fuochi d’artificio", "Cavallo a dondolo", "Medaglia d’oro", "Pronto soccorso"]] + \
- [("d", x) for x in ["Acqua in bocca", "Tallone d’Achille", "Cavallo di Troia", "Calcolo mentale", "Aurora boreale", "Lacrime di coccodrillo", "Effetto serra", "Pesce d’aprile", "Quarto d’ora", "Sesto senso"]]
+ [("d", x) for x in ["Acqua in bocca", "Tallone d’Achille", "Cavallo di Troia", "Calcolo mentale", "Aurora boreale", "Lacrime di coccodrillo", "Effetto serra", "Pesce d’aprile", "Quarto d’ora", "Sesto senso"]] + \
+ [("f", x) for x in ["Palla da basket", "Bicicletta senza mani", "Spaghetti al pomodoro", "Zaino di scuola", "Cane da guardia", "Orologio da polso", "Patatine fritte", "Pupazzo di neve", "Cuscino morbido", "Treno in ritardo", "Doccia fredda", "Panino al prosciutto", "Biancaneve e i sette nani", "Sciarpa di lana", "Maglietta sporca", "Compiti per casa", "Ape regina", "Costume da bagno", "Scarpe da ginnastica", "Torre Eiffel", "Portiere di calcio", "Castello di sabbia"]] + \
+ [("m", x) for x in ["Sistema solare", "Carta geografica", "Cintura nera", "Batteria scarica", "Tappeto volante", "Vigile del fuoco", "Ascensore bloccato", "Corsa a ostacoli", "Foglia d’autunno", "Gondola a Venezia", "Messaggio vocale", "Ponte levatoio", "Lente d’ingrandimento", "Occhio di falco", "Scala mobile", "Sacco a pelo", "Colpo di testa", "Giornale radio", "Nave dei pirati", "Uovo di struzzo", "Isola deserta", "Sala d’attesa", "Vasca da bagno", "Password dimenticata", "Panna montata", "Cruciverba difficile"]] + \
+ [("d", x) for x in ["Punto interrogativo", "Braccio di ferro", "Specchietto retrovisore", "Memoria corta", "Vicolo cieco", "Eclissi di Sole", "Equilibrio instabile", "Buccia di banana", "Mosca cieca", "Collo di bottiglia", "Forza di gravità", "Macchina del tempo", "Goccia che trabocca", "Catena alimentare", "Fuso orario", "Colonna sonora", "Asso nella manica", "Lingua madre", "Velocità della luce", "Scala di grigi"]]
 
 # Mimo: livello, risposta, scena (niente fonte)
 MIMI = [
@@ -170,6 +174,49 @@ MIMI = [
  ("d", "Archimede nella vasca", "Archimede entra nella vasca, vede l’acqua salire, capisce tutto e corre fuori gridando in silenzio “Eureka!”."),
  ("d", "Newton e la mela", "Newton riposa sotto un albero, una mela cade, lui la raccoglie, la guarda e ha un’idea geniale."),
  ("d", "Il cavallo di Troia", "I soldati si nascondono dentro un cavallo di legno; i nemici lo trascinano in città; di notte i soldati escono."),
+ ("f", "La partita a tennis", "Due tennisti si scambiano la palla sempre più in fretta, uno scivola, l’altro esulta e si asciuga il sudore."),
+ ("f", "Dal dentista", "Un paziente impaurito apre la bocca, il dentista prende il trapano, lui stringe i braccioli e poi sorride con i denti nuovi."),
+ ("f", "Biancaneve e la mela", "La regina offre la mela, Biancaneve la morde, si addormenta e i nani si tolgono il cappello."),
+ ("f", "Lavare il cane", "Una persona riempie la vasca, rincorre il cane, lo insapona e il cane si scrolla bagnando tutto."),
+ ("f", "La pesca", "Un pescatore lancia l’amo, aspetta annoiato, sente tirare forte e tira su… una scarpa."),
+ ("f", "Il cameriere", "Un cameriere porta tanti piatti in equilibrio, inciampa, ne salva qualcuno e chiede scusa al cliente."),
+ ("f", "In moto senza benzina", "Un motociclista mette il casco, parte, la moto si ferma e la spinge a mano fino al distributore."),
+ ("f", "I tre porcellini", "Il lupo soffia sulla casa di paglia e la butta giù, soffia su quella di legno, poi resta senza fiato davanti ai mattoni."),
+ ("f", "Montare la tenda", "Due campeggiatori piantano i picchetti, si martellano un dito, alzano la tenda e il vento la porta via."),
+ ("f", "La foto di gruppo", "Il fotografo sistema tutti, imposta l’autoscatto, corre a mettersi in posa e arriva troppo tardi."),
+ ("f", "Cenerentola perde la scarpetta", "Cenerentola balla, guarda l’orologio, scappa dalle scale, perde una scarpa e il principe la raccoglie."),
+ ("m", "Il direttore d’orchestra", "Il direttore sale sul palco, picchia la bacchetta, dirige sempre più forte, i capelli volano e poi si inchina."),
+ ("m", "Il barbiere pasticcione", "Il barbiere mette il mantello al cliente, taglia, sbaglia, cerca di rimediare e gli mostra lo specchio con imbarazzo."),
+ ("m", "Leonardo dipinge la Gioconda", "Leonardo fa sedere la modella, le chiede un mezzo sorriso, dipinge, si allontana per guardare e corregge."),
+ ("m", "King Kong sul grattacielo", "Un gorilla gigante si arrampica su un palazzo, tiene in mano una ragazza e scaccia gli aerei come mosche."),
+ ("m", "Il salvataggio del bagnino", "Il bagnino guarda con il binocolo, si tuffa, nuota, porta a riva la persona e tutti applaudono."),
+ ("m", "La bilancia della verità", "Una persona sale sulla bilancia, si spaventa, toglie le scarpe, l’orologio, la giacca e riprova."),
+ ("m", "Alla dogana dell’aeroporto", "Un viaggiatore mette tutto nel cestino, passa sotto il metal detector, suona, toglie la cintura e gli cadono i pantaloni."),
+ ("m", "Il mobile da montare", "Una persona apre la scatola, gira le istruzioni al contrario, avvita, alla fine avanza un pezzo e il mobile crolla."),
+ ("m", "Gulliver e i Lillipuziani", "Gulliver si sveglia sulla spiaggia legato da tanti omini piccolissimi, cerca di alzarsi e loro scappano."),
+ ("m", "Lo scalatore in cima", "Uno scalatore pianta la piccozza, scivola, si aggrappa alla corda, arriva in vetta e pianta una bandiera."),
+ ("m", "Il gelato che si scioglie", "Una persona compra un gelato enorme, lo lecca da tutte le parti perché cola, e alla fine le cade per terra."),
+ ("m", "Pelé e la rovesciata", "Un calciatore stoppa la palla, salta all’indietro, calcia in rovesciata e il portiere guarda il pallone in rete."),
+ ("d", "Galileo guarda il cielo", "Galileo monta il cannocchiale, guarda le stelle, prende appunti meravigliato e prova a spiegarlo a chi non gli crede."),
+ ("d", "Ulisse e le sirene", "I marinai si tappano le orecchie con la cera, legano Ulisse all’albero della nave e lui si dimena per liberarsi."),
+ ("d", "Teseo nel labirinto", "Teseo srotola un filo, gira tra i corridoi, affronta il Minotauro e segue il filo per uscire."),
+ ("d", "Charlie Chaplin in fabbrica", "Un operaio stringe bulloni sempre più in fretta sulla catena di montaggio e poi non riesce più a smettere."),
+ ("d", "Don Chisciotte e i mulini", "Don Chisciotte vede i mulini, li crede giganti, parte al galoppo con la lancia e una pala lo fa volare via."),
+ ("d", "Il primo volo dei fratelli Wright", "Due fratelli spingono un aereo di legno, uno si sdraia ai comandi, si alza da terra per pochi secondi e atterra traballando."),
+ ("d", "La scoperta della tomba di Tutankhamon", "Un archeologo scava, trova un gradino, fa un buco nella porta, guarda con una candela e resta a bocca aperta."),
+ # proverbi e modi di dire
+ ("f", "Chi dorme non piglia pesci", "Proverbio: un pescatore si addormenta con la canna in mano, il pesce abbocca e scappa; chi è sveglio ne pesca tanti."),
+ ("f", "Tra il dire e il fare c’è di mezzo il mare", "Proverbio: uno parla e parla di quello che farà, poi si trova davanti il mare da attraversare a nuoto."),
+ ("f", "Avere la testa tra le nuvole", "Modo di dire: uno cammina guardando in alto, sognante, e sbatte contro tutto quello che incontra."),
+ ("m", "Can che abbaia non morde", "Proverbio: un cane abbaia furioso, tutti scappano, uno si avvicina e il cane gli lecca la mano."),
+ ("m", "Chi troppo vuole nulla stringe", "Proverbio: uno prende sempre più cose tra le braccia, vuole anche l’ultima e gli cade tutto."),
+ ("m", "Quando il gatto non c’è i topi ballano", "Proverbio: il gatto esce, i topi fanno festa e ballano; il gatto torna e tutti si nascondono."),
+ ("m", "Prendere due piccioni con una fava", "Modo di dire: uno lancia un solo seme e riesce a prendere due uccelli insieme, tutto contento."),
+ ("m", "Piangere sul latte versato", "Modo di dire: uno rovescia il latte per terra e piange disperato, ma ormai è inutile."),
+ ("m", "Cercare un ago in un pagliaio", "Modo di dire: uno perde un ago nel fieno, cerca filo per filo e alla fine si punge."),
+ ("d", "Chi va piano va sano e va lontano", "Proverbio: uno corre, inciampa e si ferma; un altro cammina tranquillo, lo supera e arriva lontanissimo."),
+ ("d", "Tanto va la gatta al lardo che ci lascia lo zampino", "Proverbio: una gatta ruba il lardo una, due, tre volte… e all’ultima resta con la zampa incastrata."),
+ ("d", "Non mettere il carro davanti ai buoi", "Proverbio: un contadino sistema il carro davanti e i buoi dietro, li fa partire e non si muove niente."),
 ]
 
 # Vero o Falso: livello, affermazione, vero?, perché
@@ -252,6 +299,26 @@ FILO = [
 ]
 
 
+def unisci(G):
+    """Aggiunge le domande dei file nuove/n*.json (formato in nuove/ISTRUZIONI.md; la fonte è dentro ogni voce)."""
+    import glob
+    for f in sorted(glob.glob(os.path.join(QUI, "nuove", "n*.json"))):
+        for sez, lista in json.load(io.open(f, encoding="utf-8")).items():
+            G.setdefault(sez, [])
+            for x in lista:
+                o = {"serata": "R"}
+                o.update({k: v for k, v in x.items() if k != "date"})
+                if "indizi" in o:
+                    o["indizi"] = [{"t": t, "rif": x["rif"]} for t in x["indizi"]]; del o["rif"]
+                if sez == "scala":
+                    o["domande"] = [{"d": q["d"], "opzioni": [q["giusta"]] + q["altre"], "giusta": 0, "rif": q["rif"]} for q in x["domande"]]
+                if sez == "ordine":
+                    o["e"] = [{"t": t, "rif": x["rif"]} for t in x["e"]]; del o["rif"]
+                if sez == "tuttoONiente":
+                    o["livello"] = "difficile"
+                G[sez].append(o)
+
+
 def crea():
     try:
         F = json.load(io.open(os.path.join(QUI, "cultura_fonti.json"), encoding="utf-8"))
@@ -290,6 +357,7 @@ def crea():
     G["tuttoONiente"] = [{"serata": "R", "livello": "difficile", "d": d, "r": r, "rif": rif("tuttoONiente.%d" % i)} for i, (d, r) in enumerate(TUTTO)]
     G["finale"] = [{"serata": "R", "parola": p, "coppie": [{"giusta": a, "altra": b, "spiegazione": s, "rif": rif("finale.%d.%d" % (i, j))} for j, (a, b, s) in enumerate(c)]} for i, (p, c) in enumerate(FILO)]
 
+    unisci(G)
     righe = ["/* LO SO IO! — domande di cultura generale. File creato da dati/bozze/cultura.py: le modifiche si fanno lì. */", "window.GIOCO_CULTURA = {"]
     for n, (k, v) in enumerate(G.items()):
         righe.append("  %s: [" % k)

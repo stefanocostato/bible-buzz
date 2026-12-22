@@ -1,0 +1,1028 @@
+{
+ "intruso": [
+  {
+   "livello": "facile",
+   "testo": "Quale non c’entra?",
+   "intruso": "Milano",
+   "altre": [
+    "Genova",
+    "Napoli",
+    "Bari"
+   ],
+   "perche": "Genova, Napoli e Bari sono città di mare con un porto; Milano non è sul mare.",
+   "rif": "Ferryscanner e FlixBus: porti italiani"
+  },
+  {
+   "livello": "facile",
+   "testo": "Quale non c’entra?",
+   "intruso": "La Luna",
+   "altre": [
+    "Marte",
+    "Venere",
+    "Giove"
+   ],
+   "perche": "Gli altri sono pianeti; la Luna è il satellite della Terra.",
+   "rif": "INAF: Il sistema solare"
+  },
+  {
+   "livello": "facile",
+   "testo": "Quale animale non c’entra?",
+   "intruso": "Lo squalo",
+   "altre": [
+    "Il delfino",
+    "La balena",
+    "La foca"
+   ],
+   "perche": "Delfino, balena e foca sono mammiferi; lo squalo è un pesce.",
+   "rif": "Geopop e PADI: animali marini"
+  },
+  {
+   "livello": "facile",
+   "testo": "Quale strumento non c’entra?",
+   "intruso": "Il flauto",
+   "altre": [
+    "Il violino",
+    "La chitarra",
+    "L’arpa"
+   ],
+   "perche": "Violino, chitarra e arpa sono strumenti a corda; il flauto è a fiato.",
+   "rif": "Skuola.net: classificazione strumenti musicali"
+  },
+  {
+   "livello": "facile",
+   "testo": "Quale personaggio non c’entra?",
+   "intruso": "Bugs Bunny",
+   "altre": [
+    "Topolino",
+    "Paperino",
+    "Pippo"
+   ],
+   "perche": "Topolino, Paperino e Pippo sono Disney; Bugs Bunny è della Warner Bros.",
+   "rif": "Wikipedia: Bugs Bunny"
+  },
+  {
+   "livello": "facile",
+   "testo": "Quale oggetto del computer non c’entra?",
+   "intruso": "La stampante",
+   "altre": [
+    "La tastiera",
+    "Il mouse",
+    "Il microfono"
+   ],
+   "perche": "Tastiera, mouse e microfono mandano dati al computer; la stampante li riceve.",
+   "rif": "Univ. Palermo: periferiche"
+  },
+  {
+   "livello": "facile",
+   "testo": "Quale colore non c’entra?",
+   "intruso": "Blu",
+   "altre": [
+    "Rosso",
+    "Giallo",
+    "Verde"
+   ],
+   "perche": "Rosso, giallo e verde sono i colori del semaforo.",
+   "rif": "ACI: Codice della strada art. 41"
+  },
+  {
+   "livello": "facile",
+   "testo": "Quale personaggio non c’entra?",
+   "intruso": "Tamburino",
+   "altre": [
+    "Brontolo",
+    "Cucciolo",
+    "Dotto"
+   ],
+   "perche": "Brontolo, Cucciolo e Dotto sono nani di Biancaneve; Tamburino è il coniglio di Bambi.",
+   "rif": "Wikipedia: Thumper (Bambi); nani Disney"
+  },
+  {
+   "livello": "media",
+   "testo": "Chi non c’entra?",
+   "intruso": "Milhouse",
+   "altre": [
+    "Bart",
+    "Lisa",
+    "Maggie"
+   ],
+   "perche": "Bart, Lisa e Maggie sono i figli dei Simpson; Milhouse è un amico di Bart.",
+   "rif": "Wikipedia: Milhouse Van Houten"
+  },
+  {
+   "livello": "media",
+   "testo": "Quale città non c’entra?",
+   "intruso": "Barcellona",
+   "altre": [
+    "Madrid",
+    "Parigi",
+    "Berlino"
+   ],
+   "perche": "Madrid, Parigi e Berlino sono capitali di Stato; Barcellona è il capoluogo della Catalogna.",
+   "rif": "Guide di viaggio: Madrid e Barcellona"
+  },
+  {
+   "livello": "media",
+   "testo": "Quale eroe dei videogiochi non c’entra?",
+   "intruso": "Sonic",
+   "altre": [
+    "Mario",
+    "Luigi",
+    "Link"
+   ],
+   "perche": "Mario, Luigi e Link sono personaggi Nintendo; Sonic è di Sega.",
+   "rif": "Wikipedia: Sonic the Hedgehog"
+  },
+  {
+   "livello": "media",
+   "testo": "Quale fiume non c’entra?",
+   "intruso": "L’Arno",
+   "altre": [
+    "Il Ticino",
+    "L’Adda",
+    "L’Oglio"
+   ],
+   "perche": "Ticino, Adda e Oglio sono affluenti del Po; l’Arno sfocia in mare.",
+   "rif": "Wikipedia: Po; ISPRA: Arno"
+  },
+  {
+   "livello": "media",
+   "testo": "Quale gas non c’entra?",
+   "intruso": "L’azoto",
+   "altre": [
+    "L’elio",
+    "Il neon",
+    "L’argon"
+   ],
+   "perche": "Elio, neon e argon sono gas nobili; l’azoto no.",
+   "rif": "Unicam: gas nobili"
+  },
+  {
+   "livello": "media",
+   "testo": "Quale opera lirica non c’entra?",
+   "intruso": "Tosca",
+   "altre": [
+    "Aida",
+    "Rigoletto",
+    "La traviata"
+   ],
+   "perche": "Aida, Rigoletto e La traviata sono di Verdi; Tosca è di Puccini.",
+   "rif": "Wikipedia: Verdi, Tosca"
+  },
+  {
+   "livello": "media",
+   "testo": "Quale Stato non c’entra?",
+   "intruso": "La Croazia",
+   "altre": [
+    "La Svizzera",
+    "L’Austria",
+    "L’Ungheria"
+   ],
+   "perche": "Svizzera, Austria e Ungheria non hanno il mare; la Croazia sì.",
+   "rif": "Wikipedia: Landlocked country"
+  },
+  {
+   "livello": "media",
+   "testo": "Quale sport non c’entra?",
+   "intruso": "Il golf",
+   "altre": [
+    "Il tennis",
+    "Il badminton",
+    "Il ping-pong"
+   ],
+   "perche": "Tennis, badminton e ping-pong si giocano con la racchetta sopra una rete; il golf no.",
+   "rif": "My-personaltrainer: golf; Wilson: tennis"
+  },
+  {
+   "livello": "media",
+   "testo": "Chi non c’entra?",
+   "intruso": "Jurij Gagarin",
+   "altre": [
+    "Neil Armstrong",
+    "Buzz Aldrin",
+    "Michael Collins"
+   ],
+   "perche": "Armstrong, Aldrin e Collins erano l’equipaggio dell’Apollo 11; Gagarin era sovietico.",
+   "rif": "ESA: The Apollo 11 crew"
+  },
+  {
+   "livello": "media",
+   "testo": "Quale ingrediente non c’entra col pesto genovese?",
+   "intruso": "Il prezzemolo",
+   "altre": [
+    "Il basilico",
+    "I pinoli",
+    "L’aglio"
+   ],
+   "perche": "Basilico, pinoli e aglio sono nella ricetta del pesto genovese; il prezzemolo no.",
+   "rif": "italia.it: pesto alla genovese"
+  },
+  {
+   "livello": "media",
+   "testo": "Quale colle di Roma non c’entra?",
+   "intruso": "Il Gianicolo",
+   "altre": [
+    "L’Aventino",
+    "Il Palatino",
+    "L’Esquilino"
+   ],
+   "perche": "Aventino, Palatino ed Esquilino sono tra i sette colli; il Gianicolo no.",
+   "rif": "Wikipedia: Seven hills of Rome"
+  },
+  {
+   "livello": "media",
+   "testo": "Quale cantante non c’entra?",
+   "intruso": "Mick Jagger",
+   "altre": [
+    "John Lennon",
+    "Paul McCartney",
+    "Ringo Starr"
+   ],
+   "perche": "Lennon, McCartney e Starr erano dei Beatles; Jagger è dei Rolling Stones.",
+   "rif": "Wikipedia: The Beatles"
+  },
+  {
+   "livello": "media",
+   "testo": "Quale uccello non c’entra?",
+   "intruso": "Il fenicottero",
+   "altre": [
+    "Lo struzzo",
+    "Il pinguino",
+    "L’emù"
+   ],
+   "perche": "Struzzo, pinguino ed emù non volano; il fenicottero sì.",
+   "rif": "Smithsonian National Zoo: flamingos"
+  },
+  {
+   "livello": "media",
+   "testo": "Quale isola non c’entra?",
+   "intruso": "L’Elba",
+   "altre": [
+    "Capri",
+    "Ischia",
+    "Procida"
+   ],
+   "perche": "Capri, Ischia e Procida sono nel golfo di Napoli; l’Elba è in Toscana.",
+   "rif": "italia.it: isole del golfo, Elba"
+  },
+  {
+   "livello": "media",
+   "testo": "Quale osso non c’entra?",
+   "intruso": "L’omero",
+   "altre": [
+    "Il femore",
+    "La tibia",
+    "Il perone"
+   ],
+   "perche": "Femore, tibia e perone sono ossa della gamba; l’omero è del braccio.",
+   "rif": "Univ. Ferrara: scheletro appendicolare"
+  },
+  {
+   "livello": "media",
+   "testo": "Quale colore non c’entra con i cerchi olimpici?",
+   "intruso": "Viola",
+   "altre": [
+    "Blu",
+    "Giallo",
+    "Nero"
+   ],
+   "perche": "I cerchi olimpici sono blu, giallo, nero, verde e rosso.",
+   "rif": "Olympics.com: Olympic rings"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Quale non c’entra?",
+   "intruso": "L’arachide",
+   "altre": [
+    "La noce",
+    "La mandorla",
+    "La nocciola"
+   ],
+   "perche": "Noce, mandorla e nocciola crescono sugli alberi; l’arachide è un legume che matura sottoterra.",
+   "rif": "Dilei: arachidi; jw.org: l’arachide"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Quale scrittore non c’entra?",
+   "intruso": "Giuseppe Ungaretti",
+   "altre": [
+    "Giosuè Carducci",
+    "Luigi Pirandello",
+    "Eugenio Montale"
+   ],
+   "perche": "Carducci, Pirandello e Montale hanno vinto il Nobel; Ungaretti no.",
+   "rif": "Sky TG24: Nobel italiani letteratura"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Quale numero non c’entra?",
+   "intruso": "21",
+   "altre": [
+    "13",
+    "17",
+    "23"
+   ],
+   "perche": "13, 17 e 23 sono numeri primi; 21 è 3 per 7.",
+   "rif": "Calcolo: 21 = 3 × 7"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Quale Stato europeo non c’entra?",
+   "intruso": "La Danimarca",
+   "altre": [
+    "La Croazia",
+    "La Grecia",
+    "L’Estonia"
+   ],
+   "perche": "Croazia, Grecia ed Estonia usano l’euro; la Danimarca ha la corona.",
+   "rif": "Commissione europea: euro area"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Quale film d’animazione non c’entra?",
+   "intruso": "Your Name",
+   "altre": [
+    "Il mio vicino Totoro",
+    "Ponyo sulla scogliera",
+    "Porco Rosso"
+   ],
+   "perche": "Totoro, Ponyo e Porco Rosso sono di Hayao Miyazaki; Your Name è di Makoto Shinkai.",
+   "rif": "Wikipedia: Studio Ghibli"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Quale numero non c’entra?",
+   "intruso": "50",
+   "altre": [
+    "16",
+    "36",
+    "64"
+   ],
+   "perche": "16, 36 e 64 sono quadrati (4 × 4, 6 × 6, 8 × 8); 50 no.",
+   "rif": "Calcolo: 4 × 4, 6 × 6, 8 × 8"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Quale torneo di tennis non c’entra?",
+   "intruso": "La Coppa Davis",
+   "altre": [
+    "Wimbledon",
+    "Il Roland Garros",
+    "Gli US Open"
+   ],
+   "perche": "Gli altri sono tornei del Grande Slam; la Coppa Davis è a squadre nazionali.",
+   "rif": "LTA e daviscup.com: Davis Cup"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Quale personaggio non c’entra?",
+   "intruso": "Mirandolina",
+   "altre": [
+    "Don Abbondio",
+    "Perpetua",
+    "L’Innominato"
+   ],
+   "perche": "Gli altri sono nei Promessi sposi; Mirandolina è la Locandiera di Goldoni.",
+   "rif": "Studenti.it: personaggi Promessi sposi"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Quale città non c’entra?",
+   "intruso": "Reggio Calabria",
+   "altre": [
+    "Catanzaro",
+    "Ancona",
+    "L’Aquila"
+   ],
+   "perche": "Catanzaro, Ancona e L’Aquila sono capoluoghi di regione; Reggio Calabria no.",
+   "rif": "Wikipedia: Catanzaro, capoluoghi"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Quale regione non c’entra?",
+   "intruso": "Il Veneto",
+   "altre": [
+    "Il Friuli-Venezia Giulia",
+    "Il Trentino-Alto Adige",
+    "La Valle d’Aosta"
+   ],
+   "perche": "Le altre tre sono a statuto speciale; il Veneto è a statuto ordinario.",
+   "rif": "Treccani: Regioni a statuto speciale"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Quale animale non c’entra?",
+   "intruso": "La salamandra",
+   "altre": [
+    "La lucertola",
+    "La tartaruga",
+    "Il coccodrillo"
+   ],
+   "perche": "Lucertola, tartaruga e coccodrillo sono rettili; la salamandra è un anfibio.",
+   "rif": "Skuola.net: i rettili"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Per chi usa il computer: quale non c’entra?",
+   "intruso": "HTML",
+   "altre": [
+    "Python",
+    "Java",
+    "JavaScript"
+   ],
+   "perche": "Python, Java e JavaScript sono linguaggi di programmazione; HTML serve a strutturare le pagine.",
+   "rif": "html.it: introduzione a HTML"
+  }
+ ],
+ "legame": [
+  {
+   "livello": "facile",
+   "nome": "Gli scacchi",
+   "indizi": [
+    "Arrocco",
+    "Alfiere",
+    "Pedone",
+    "Scacco matto"
+   ],
+   "perche": "Una mossa, due pezzi e la fine della partita a scacchi.",
+   "rif": "FSI: Regolamento FIDE"
+  },
+  {
+   "livello": "facile",
+   "nome": "Le api",
+   "indizi": [
+    "Fuco",
+    "Regina",
+    "Alveare",
+    "Miele"
+   ],
+   "perche": "Il maschio, la regina, la casa e il prodotto delle api.",
+   "rif": "Geopop e Focus: la società delle api"
+  },
+  {
+   "livello": "facile",
+   "nome": "Il cinema",
+   "indizi": [
+    "Botteghino",
+    "Ciak",
+    "Popcorn",
+    "Grande schermo"
+   ],
+   "perche": "Gli incassi, le riprese, lo spuntino in sala e lo schermo.",
+   "rif": "Rolling Stone Italia: botteghino"
+  },
+  {
+   "livello": "facile",
+   "nome": "La neve",
+   "indizi": [
+    "Cristalli a sei punte",
+    "Valanga",
+    "Spazzaneve",
+    "Pupazzo"
+   ],
+   "perche": "La forma dei fiocchi, la massa che scivola, il mezzo per toglierla e il pupazzo.",
+   "rif": "Focus: fiocchi di neve"
+  },
+  {
+   "livello": "facile",
+   "nome": "La bicicletta",
+   "indizi": [
+    "Catena",
+    "Sellino",
+    "Pedali",
+    "Giro d’Italia"
+   ],
+   "perche": "Tre parti della bicicletta e la grande corsa a tappe.",
+   "rif": "Decathlon e iFixit: parti bici"
+  },
+  {
+   "livello": "media",
+   "nome": "Il treno",
+   "indizi": [
+    "Scambio",
+    "Capostazione",
+    "Vagone",
+    "Binario"
+   ],
+   "perche": "Lo scambio lo devia, il capostazione lo dirige, il vagone ne fa parte e corre sul binario.",
+   "rif": "RFI: deviatoi"
+  },
+  {
+   "livello": "media",
+   "nome": "Il cuore",
+   "indizi": [
+    "Atrio",
+    "Ventricolo",
+    "Battito",
+    "Simbolo dell’amore"
+   ],
+   "perche": "Due cavità del cuore, il suo ritmo e il suo significato.",
+   "rif": "Manuale MSD: biologia del cuore"
+  },
+  {
+   "livello": "media",
+   "nome": "La pallavolo",
+   "indizi": [
+    "Libero",
+    "Bagher",
+    "Muro",
+    "Schiacciata"
+   ],
+   "perche": "Un ruolo e tre gesti della pallavolo.",
+   "rif": "Federvolley e Geopop: pallavolo"
+  },
+  {
+   "livello": "media",
+   "nome": "Il libro",
+   "indizi": [
+    "Quarta di copertina",
+    "Dorso",
+    "Segnalibro",
+    "Biblioteca"
+   ],
+   "perche": "Il retro, il lato, il segno per la pagina e il luogo dei libri.",
+   "rif": "Sololibri: parti del libro"
+  },
+  {
+   "livello": "media",
+   "nome": "Il vulcano",
+   "indizi": [
+    "Caldera",
+    "Lapilli",
+    "Cratere",
+    "Lava"
+   ],
+   "perche": "Sono tutti termini dei vulcani.",
+   "rif": "INGV: Glossario vulcani"
+  },
+  {
+   "livello": "media",
+   "nome": "La chitarra",
+   "indizi": [
+    "Capotasto",
+    "Paletta",
+    "Plettro",
+    "Sei corde"
+   ],
+   "perche": "Parti, accessorio e numero di corde della chitarra.",
+   "rif": "Superprof: strumento a sei corde"
+  },
+  {
+   "livello": "media",
+   "nome": "Il golf",
+   "indizi": [
+    "Par",
+    "Green",
+    "Buca",
+    "Mazza"
+   ],
+   "perche": "Il punteggio di riferimento, il prato finale, l’obiettivo e l’attrezzo del golf.",
+   "rif": "LiveSicilia: glossario del golf"
+  },
+  {
+   "livello": "media",
+   "nome": "Superman",
+   "indizi": [
+    "Smallville",
+    "Daily Planet",
+    "Kryptonite",
+    "Clark Kent"
+   ],
+   "perche": "La cittadina, il giornale, il punto debole e l’identità segreta.",
+   "rif": "Wikipedia: Daily Planet, Kryptonite"
+  },
+  {
+   "livello": "media",
+   "nome": "Il semaforo",
+   "indizi": [
+    "Lanterne",
+    "Incrocio",
+    "Verde",
+    "Rosso"
+   ],
+   "perche": "Le sue luci (lanterne semaforiche), dove si trova e due dei suoi colori.",
+   "rif": "ACI: Codice della strada art. 41"
+  },
+  {
+   "livello": "media",
+   "nome": "Le Olimpiadi",
+   "indizi": [
+    "Tedoforo",
+    "Villaggio degli atleti",
+    "Braciere",
+    "Cinque cerchi"
+   ],
+   "perche": "Chi porta la fiamma, dove vivono gli atleti, dove arde il fuoco e il simbolo.",
+   "rif": "Olympics.com: torch relay, rings"
+  },
+  {
+   "livello": "media",
+   "nome": "L’orologio",
+   "indizi": [
+    "Quadrante",
+    "Cinturino",
+    "Cucù",
+    "Lancette"
+   ],
+   "perche": "Parti di un orologio e il famoso orologio a cucù.",
+   "rif": "Schede di orologi: Yeppon, WatchNation"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Il sale",
+   "indizi": [
+    "Salario",
+    "Salgemma",
+    "Saline",
+    "Cloruro di sodio"
+   ],
+   "perche": "La parola salario viene dal sale; il minerale, le vasche sul mare e il nome chimico.",
+   "rif": "Libero: salario; INGV: sale"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Il tennis",
+   "indizi": [
+    "Love",
+    "Rovescio",
+    "Tie-break",
+    "Wimbledon"
+   ],
+   "perche": "Lo zero, un colpo, il gioco decisivo e il torneo più famoso.",
+   "rif": "Intesa Sanpaolo: love e tie-break"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Genova",
+   "indizi": [
+    "Boccadasse",
+    "Caruggi",
+    "Lanterna",
+    "Pesto"
+   ],
+   "perche": "Il borgo, i vicoli, il faro simbolo e la salsa tipica di Genova.",
+   "rif": "italia.it: Lanterna, Boccadasse"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Il giallo",
+   "indizi": [
+    "Romanzo poliziesco",
+    "Primo cartellino",
+    "Maglia del Tour de France",
+    "Tuorlo"
+   ],
+   "perche": "Il romanzo giallo, l’ammonizione, la maglia del primo in classifica e il colore del tuorlo.",
+   "rif": "Libreriamo: giallo; france.it: maglia"
+  },
+  {
+   "livello": "difficile",
+   "nome": "La chiave",
+   "indizi": [
+    "Di volta",
+    "Inglese",
+    "Di violino",
+    "Serratura"
+   ],
+   "perche": "Chiave di volta, chiave inglese, chiave di violino e la chiave che apre la serratura.",
+   "rif": "MuseScore: chiavi; RS: chiave inglese"
+  },
+  {
+   "livello": "difficile",
+   "nome": "La corona",
+   "indizi": [
+    "Moneta danese",
+    "La mette il dentista",
+    "Si vede nell’eclissi totale",
+    "La porta il re"
+   ],
+   "perche": "La corona danese, la corona dentale, la corona del Sole e quella reale.",
+   "rif": "NASA Space Place: Sun’s corona"
+  },
+  {
+   "livello": "difficile",
+   "nome": "La penna",
+   "indizi": [
+    "Cappello degli alpini",
+    "Pasta rigata",
+    "Uccello",
+    "Biro"
+   ],
+   "perche": "La penna sul cappello, le penne rigate, quelle degli uccelli e quella a sfera.",
+   "rif": "Wikipedia: Cappello alpino"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Il pianoforte",
+   "indizi": [
+    "Cristofori",
+    "Martelletti",
+    "A coda",
+    "Tasti bianchi e neri"
+   ],
+   "perche": "L’inventore, il meccanismo, un tipo di strumento e la tastiera.",
+   "rif": "Metropolitan Museum: Cristofori"
+  }
+ ],
+ "lampo": [
+  {
+   "livello": "facile",
+   "d": "Come si chiama l’elefantino Disney che vola con le orecchie?",
+   "r": "Dumbo",
+   "rif": "Wikipedia: Dumbo"
+  },
+  {
+   "livello": "facile",
+   "d": "Qual è l’animale terrestre più alto?",
+   "r": "La giraffa",
+   "rif": "WWF: Giraffe"
+  },
+  {
+   "livello": "facile",
+   "d": "In quale sport si fanno battuta, muro e bagher?",
+   "r": "La pallavolo",
+   "rif": "Federvolley: Regole di Gioco"
+  },
+  {
+   "livello": "facile",
+   "d": "Quale strumento musicale ha grancassa, rullante e piatti?",
+   "r": "La batteria",
+   "rif": "Superprof: composizione batteria"
+  },
+  {
+   "livello": "facile",
+   "d": "Come si chiama il verso del cavallo?",
+   "r": "Il nitrito",
+   "rif": "Cavallo Magazine: nitriti"
+  },
+  {
+   "livello": "facile",
+   "d": "In quale sport su ghiaccio si usa un disco al posto della palla?",
+   "r": "Hockey",
+   "rif": "IIHF: Regolamento ufficiale"
+  },
+  {
+   "livello": "facile",
+   "d": "Come si chiama l’arte di piegare la carta?",
+   "r": "L’origami",
+   "rif": "marcotogni.it: origami"
+  },
+  {
+   "livello": "facile",
+   "d": "Come si chiama la casa fatta di blocchi di neve?",
+   "r": "L’igloo",
+   "rif": "The Canadian Encyclopedia: igloo"
+  },
+  {
+   "livello": "facile",
+   "d": "Da quale animale si ricava la lana più comune?",
+   "r": "La pecora",
+   "rif": "Studenti.it: la lana"
+  },
+  {
+   "livello": "facile",
+   "d": "Quale dolce si fa con mascarpone, savoiardi, caffè e cacao?",
+   "r": "Il tiramisù",
+   "rif": "Sky TG24: ricetta tiramisù"
+  },
+  {
+   "livello": "facile",
+   "d": "Come si chiama il riccio blu dei videogiochi Sega?",
+   "r": "Sonic",
+   "rif": "Wikipedia: Sonic the Hedgehog"
+  },
+  {
+   "livello": "media",
+   "d": "Qual è la capitale dell’Argentina?",
+   "r": "Buenos Aires",
+   "rif": "Wikipedia: Capitali degli Stati"
+  },
+  {
+   "livello": "media",
+   "d": "In quale città si trova il ponte Golden Gate?",
+   "r": "San Francisco",
+   "rif": "Il Post: Golden Gate Bridge"
+  },
+  {
+   "livello": "media",
+   "d": "Quale catena di monti attraversa l’Italia da nord a sud?",
+   "r": "Gli Appennini",
+   "rif": "Wikipedia: Apennines"
+  },
+  {
+   "livello": "media",
+   "d": "Quale stretto separa la Spagna dal Marocco?",
+   "r": "Lo stretto di Gibilterra",
+   "rif": "Focus: stretto di Gibilterra"
+  },
+  {
+   "livello": "media",
+   "d": "Di quale vitamina sono ricchi gli agrumi?",
+   "r": "La vitamina C",
+   "rif": "Altroconsumo: vitamina C"
+  },
+  {
+   "livello": "media",
+   "d": "Qual è l’organo più esteso del corpo umano?",
+   "r": "La pelle",
+   "rif": "Manuale MSD: la cute"
+  },
+  {
+   "livello": "media",
+   "d": "Come si chiama il mago nemico dei Puffi?",
+   "r": "Gargamella",
+   "rif": "Sky TG24: i Puffi"
+  },
+  {
+   "livello": "media",
+   "d": "Come si chiama l’eroe della saga “The Legend of Zelda”?",
+   "r": "Link",
+   "rif": "Tokyo Weekender: game characters"
+  },
+  {
+   "livello": "media",
+   "d": "Chi scrisse la commedia “La locandiera”?",
+   "r": "Carlo Goldoni",
+   "rif": "Univ. Trieste: La locandiera"
+  },
+  {
+   "livello": "media",
+   "d": "Come si chiama il gatto di Gargamella, il nemico dei Puffi?",
+   "r": "Birba",
+   "rif": "Sky TG24: i Puffi"
+  },
+  {
+   "livello": "media",
+   "d": "Chi ha diretto il film d’animazione “Il mio vicino Totoro”?",
+   "r": "Hayao Miyazaki",
+   "rif": "Wikipedia: Studio Ghibli"
+  },
+  {
+   "livello": "media",
+   "d": "Chi è il cantante dei Rolling Stones?",
+   "r": "Mick Jagger",
+   "rif": "Wikipedia: Rolling Stones"
+  },
+  {
+   "livello": "media",
+   "d": "Quale Paese dell’Unione europea è passato all’euro nel 2023?",
+   "r": "La Croazia",
+   "rif": "Commissione europea: euro area"
+  },
+  {
+   "livello": "media",
+   "d": "Come si chiama l’osso del braccio tra la spalla e il gomito?",
+   "r": "L’omero",
+   "rif": "My-personaltrainer: omero"
+  },
+  {
+   "livello": "media",
+   "d": "In quale Stato degli USA si trova San Francisco?",
+   "r": "La California",
+   "rif": "Il Post e WorldAtlas: Golden Gate"
+  },
+  {
+   "livello": "media",
+   "d": "Chi ha diretto il film “Titanic” del 1997?",
+   "r": "James Cameron",
+   "rif": "Oscars.org: Titanic"
+  },
+  {
+   "livello": "media",
+   "d": "Quante buche ha di solito un campo da golf regolare?",
+   "r": "18",
+   "rif": "Federgolf; glossario del golf"
+  },
+  {
+   "livello": "media",
+   "d": "Qual è il tessuto più duro del corpo umano?",
+   "r": "Lo smalto dei denti",
+   "rif": "Manuale MSD: biologia dei denti"
+  },
+  {
+   "livello": "media",
+   "d": "Qual è la capitale dell’Irlanda?",
+   "r": "Dublino",
+   "rif": "Touring Club: Dublino"
+  },
+  {
+   "livello": "media",
+   "d": "Qual è la capitale della Svezia?",
+   "r": "Stoccolma",
+   "rif": "Wikivoyage: Stoccolma"
+  },
+  {
+   "livello": "media",
+   "d": "Chi scrisse il romanzo “Moby Dick”?",
+   "r": "Herman Melville",
+   "rif": "Studenti.it: Moby Dick"
+  },
+  {
+   "livello": "media",
+   "d": "Quale pittore austriaco dipinse “Il bacio”?",
+   "r": "Gustav Klimt",
+   "rif": "Belvedere di Vienna: Il bacio"
+  },
+  {
+   "livello": "media",
+   "d": "Nella scherma le armi sono tre: fioretto, spada e…?",
+   "r": "La sciabola",
+   "rif": "Federscherma"
+  },
+  {
+   "livello": "difficile",
+   "d": "Quale ormone abbassa lo zucchero nel sangue?",
+   "r": "L’insulina",
+   "rif": "Manuale MSD: diabete"
+  },
+  {
+   "livello": "difficile",
+   "d": "Quante vertebre ha nel collo una giraffa?",
+   "r": "7",
+   "rif": "MeteoWeb (WWF): giraffe"
+  },
+  {
+   "livello": "difficile",
+   "d": "Quale fumettista belga creò i Puffi?",
+   "r": "Peyo",
+   "rif": "Sky TG24: i Puffi"
+  },
+  {
+   "livello": "difficile",
+   "d": "Come si chiamano le due lune di Marte?",
+   "r": "Phobos e Deimos",
+   "rif": "INAF: domande di astronomia"
+  },
+  {
+   "livello": "difficile",
+   "d": "Nell’Apollo 11, quale astronauta rimase in orbita mentre gli altri due scendevano sulla Luna?",
+   "r": "Michael Collins",
+   "rif": "ESA: The Apollo 11 crew"
+  },
+  {
+   "livello": "difficile",
+   "d": "In quale città debuttò l’opera “Don Giovanni” di Mozart?",
+   "r": "Praga",
+   "rif": "Studenti.it: Mozart"
+  },
+  {
+   "livello": "difficile",
+   "d": "Qual è la capitale della Finlandia?",
+   "r": "Helsinki",
+   "rif": "visitfinland.com: Helsinki"
+  },
+  {
+   "livello": "difficile",
+   "d": "In quale città debuttò l’opera “Tosca” di Puccini?",
+   "r": "Roma",
+   "rif": "Wikipedia: Tosca"
+  },
+  {
+   "livello": "difficile",
+   "d": "Quale regista giapponese ha diretto il film “Your Name”?",
+   "r": "Makoto Shinkai",
+   "rif": "Wikipedia: Your Name"
+  },
+  {
+   "livello": "difficile",
+   "d": "Quale autore di videogiochi giapponese ha creato Super Mario?",
+   "r": "Shigeru Miyamoto",
+   "rif": "Wikipedia: Mario"
+  },
+  {
+   "livello": "difficile",
+   "d": "Chi scrisse il racconto poliziesco “I delitti della Rue Morgue”?",
+   "r": "Edgar Allan Poe",
+   "rif": "Libreriamo: il giallo"
+  },
+  {
+   "livello": "difficile",
+   "d": "Quale gas nobile ha un nome che in greco vuol dire “nuovo”?",
+   "r": "Il neon",
+   "rif": "Unicam: il neon"
+  },
+  {
+   "livello": "difficile",
+   "d": "Come si chiama la valvola del cuore tra atrio sinistro e ventricolo sinistro?",
+   "r": "La mitrale (bicuspide)",
+   "rif": "Manuale MSD: biologia del cuore"
+  },
+  {
+   "livello": "difficile",
+   "d": "In che anno il Tour de France introdusse la maglia gialla?",
+   "r": "1919",
+   "rif": "france.it: 100 anni di maglia gialla"
+  },
+  {
+   "livello": "difficile",
+   "d": "Quale editore italiano, con le sue copertine, diede il nome ai libri “gialli”?",
+   "r": "Mondadori",
+   "rif": "Libreriamo: il giallo"
+  },
+  {
+   "livello": "difficile",
+   "d": "Come si chiama il capitano che dà la caccia a Moby Dick?",
+   "r": "Achab",
+   "rif": "Studenti.it: Moby Dick"
+  }
+ ]
+}

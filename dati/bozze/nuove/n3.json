@@ -1,0 +1,106 @@
+{
+"scala": [
+ {"domande": [
+  {"d": "Quale di questi animali è un marsupiale?", "giusta": "Il koala", "altre": ["Il castoro", "Il riccio"], "rif": "NSW Environment: koala"},
+  {"d": "Qual è la capitale del Marocco?", "giusta": "Rabat", "altre": ["Casablanca", "Marrakech"], "rif": "Larousse: Rabat"},
+  {"d": "Nel tennis, come si chiama il punteggio di 40 pari?", "giusta": "Parità", "altre": ["Tie-break", "Match point"], "rif": "Wilson: punteggio nel tennis"},
+  {"d": "Su quale pianeta un giro su se stesso dura più di un anno?", "giusta": "Venere", "altre": ["Mercurio", "Marte"], "rif": "NASA: Venus"},
+  {"d": "Chi dipinse la “Ragazza con l’orecchino di perla”?", "giusta": "Vermeer", "altre": ["Rembrandt", "Rubens"], "rif": "Wikipedia: Ragazza col turbante"},
+  {"d": "Chi fu il primo Presidente della Repubblica Italiana?", "giusta": "Enrico De Nicola", "altre": ["Luigi Einaudi", "Alcide De Gasperi"], "rif": "Quirinale: Enrico De Nicola"}
+ ]},
+ {"domande": [
+  {"d": "Quale di questi alimenti si ottiene dal latte?", "giusta": "Lo yogurt", "altre": ["Il tofu", "La marmellata"], "rif": "Wikipedia: Tofu"},
+  {"d": "Che cosa misura il barometro?", "giusta": "La pressione atmosferica", "altre": ["L’umidità dell’aria", "La velocità del vento"], "rif": "Focus: come funziona il barometro"},
+  {"d": "Quale popolo antico inventò la scrittura cuneiforme?", "giusta": "I Sumeri", "altre": ["Gli Egizi", "I Fenici"], "rif": "World History Encyclopedia: cuneiforme"},
+  {"d": "Quale di questi paesi NON è bagnato dal mare?", "giusta": "Paraguay", "altre": ["Uruguay", "Ecuador"], "rif": "CIA World Factbook: Paraguay"},
+  {"d": "Quale compositore francese scrisse il celebre “Bolero”?", "giusta": "Maurice Ravel", "altre": ["Claude Debussy", "Georges Bizet"], "rif": "Wikipedia: Boléro (Ravel)"},
+  {"d": "Quanti giocatori per squadra scendono in campo nel curling, riserve escluse?", "giusta": "4", "altre": ["3", "5"], "rif": "Wikipedia: Curling"}
+ ]},
+ {"domande": [
+  {"d": "Di che forma è il segnale di STOP?", "giusta": "Un ottagono", "altre": ["Un cerchio", "Un triangolo"], "rif": "DPR 495/1992, art. 107"},
+  {"d": "Chi scrisse “Il giro del mondo in ottanta giorni”?", "giusta": "Jules Verne", "altre": ["Emilio Salgari", "Robert L. Stevenson"], "rif": "Project Gutenberg: ebook 65736"},
+  {"d": "Quale scienziato francese sviluppò il vaccino contro la rabbia?", "giusta": "Louis Pasteur", "altre": ["Robert Koch", "Alexander Fleming"], "rif": "Wikipedia: Louis Pasteur"},
+  {"d": "Nel nuoto, nei misti individuali, con quale stile si comincia?", "giusta": "Farfalla", "altre": ["Dorso", "Rana"], "rif": "World Aquatics: regole del nuoto"},
+  {"d": "Chi scrisse il romanzo “Il deserto dei Tartari”?", "giusta": "Dino Buzzati", "altre": ["Cesare Pavese", "Italo Svevo"], "rif": "Wikipedia: Il deserto dei Tartari"},
+  {"d": "Quanti presidenti americani sono scolpiti nel Monte Rushmore?", "giusta": "4", "altre": ["3", "5"], "rif": "Wikipedia: Monte Rushmore"}
+ ]},
+ {"domande": [
+  {"d": "Che cosa vuol dire “avere la testa tra le nuvole”?", "giusta": "Essere distratti", "altre": ["Essere molto alti", "Essere molto felici"], "rif": "Treccani: nuvola"},
+  {"d": "Quale di queste montagne si trova in Africa?", "giusta": "Il Kilimangiaro", "altre": ["L’Aconcagua", "L’Elbrus"], "rif": "UNESCO: Kilimanjaro National Park"},
+  {"d": "Quale città fu la prima capitale del Regno d’Italia?", "giusta": "Torino", "altre": ["Firenze", "Roma"], "rif": "MiC: Torino prima capitale"},
+  {"d": "Quale poeta italiano vinse il Nobel per la letteratura nel 1906?", "giusta": "Giosuè Carducci", "altre": ["Giovanni Pascoli", "Gabriele D’Annunzio"], "rif": "Wikipedia: Giosuè Carducci"},
+  {"d": "Nella pallavolo maschile, a che altezza è la rete?", "giusta": "2,43 metri", "altre": ["2,24 metri", "2,60 metri"], "rif": "Virgilio Sport: altezza della rete"},
+  {"d": "L’hertz (Hz) è l’unità di misura di quale grandezza?", "giusta": "La frequenza", "altre": ["La potenza", "La pressione"], "rif": "Wikipedia: Hertz"}
+ ]},
+ {"domande": [
+  {"d": "Quale di questi è un frutto secco con il guscio?", "giusta": "La noce", "altre": ["La pesca", "La fragola"], "rif": "Wikipedia: Frutta secca"},
+  {"d": "Quale organo del corpo produce l’insulina?", "giusta": "Il pancreas", "altre": ["Il fegato", "La milza"], "rif": "Manuale MSD: pancreas"},
+  {"d": "Di quale paese è capitale Oslo?", "giusta": "Norvegia", "altre": ["Svezia", "Danimarca"], "rif": "Wikipedia: Oslo"},
+  {"d": "Chi compose la musica del balletto “Il lago dei cigni”?", "giusta": "Čajkovskij", "altre": ["Stravinskij", "Chopin"], "rif": "Ca’ Foscari, M. Girardi: Il lago dei cigni"},
+  {"d": "Quale disegnatore diede per primo il volto a Tex?", "giusta": "Galep", "altre": ["Hugo Pratt", "Milo Manara"], "rif": "Wikipedia: Aurelio Galleppini"},
+  {"d": "Quale elemento chimico ha come simbolo la lettera K?", "giusta": "Il potassio", "altre": ["Il calcio", "Il kripton"], "rif": "Wikipedia: Potassio"}
+ ]},
+ {"domande": [
+  {"d": "Quale di questi strumenti ha le corde?", "giusta": "La chitarra", "altre": ["Il flauto", "La batteria"], "rif": "Wikipedia: Chitarra"},
+  {"d": "In quale città si trova il museo dell’Ermitage?", "giusta": "San Pietroburgo", "altre": ["Mosca", "Praga"], "rif": "Wikipedia: Museo Ermitage"},
+  {"d": "Chi scrisse “Il fu Mattia Pascal”?", "giusta": "Luigi Pirandello", "altre": ["Italo Svevo", "Giovanni Verga"], "rif": "Wikisource: Luigi Pirandello"},
+  {"d": "Quale gas forma la maggior parte dell’atmosfera di Marte?", "giusta": "Anidride carbonica", "altre": ["Azoto", "Ossigeno"], "rif": "NASA: Mars facts"},
+  {"d": "Quale filosofo greco fu il maestro di Alessandro Magno?", "giusta": "Aristotele", "altre": ["Platone", "Socrate"], "rif": "World History Encyclopedia: Aristotele"},
+  {"d": "Qual è il lago più profondo d’Italia?", "giusta": "Il lago di Como", "altre": ["Il lago di Garda", "Il lago Maggiore"], "rif": "Wikipedia: Lago di Como"}
+ ]},
+ {"domande": [
+  {"d": "Quanti sono i cerchi del simbolo olimpico?", "giusta": "5", "altre": ["4", "6"], "rif": "Olympics.com: Olympic rings"},
+  {"d": "Quale ingrediente NON c’è nel pesto alla genovese tradizionale?", "giusta": "Il prezzemolo", "altre": ["I pinoli", "L’aglio"], "rif": "Italia.it: pesto alla genovese"},
+  {"d": "Lo Stretto di Gibilterra separa la Spagna da quale paese?", "giusta": "Marocco", "altre": ["Algeria", "Tunisia"], "rif": "Wikipedia: Stretto di Gibilterra"},
+  {"d": "Quale medico inglese descrisse nel 1628 la circolazione del sangue?", "giusta": "William Harvey", "altre": ["Galeno", "Andrea Vesalio"], "rif": "PMC: William Harvey"},
+  {"d": "Quale fiume, non il Danubio, attraversa la città di Praga?", "giusta": "La Moldava", "altre": ["L’Oder", "La Vistola"], "rif": "Wikipedia: Moldava (fiume)"},
+  {"d": "Quanti giocatori per squadra sono in campo nel rugby a 15?", "giusta": "15", "altre": ["13", "14"], "rif": "Wikipedia: Rugby a 15"}
+ ]},
+ {"domande": [
+  {"d": "Di che colore è la pelle dei Puffi?", "giusta": "Blu", "altre": ["Verde", "Viola"], "rif": "Wikipedia: I Puffi"},
+  {"d": "Che cosa studia la sismologia?", "giusta": "I terremoti", "altre": ["I vulcani spenti", "Le stelle comete"], "rif": "Treccani: sismologia"},
+  {"d": "In quale specialità Marcell Jacobs vinse l’oro olimpico individuale a Tokyo?", "giusta": "100 metri", "altre": ["200 metri", "Salto in lungo"], "rif": "Sky Sport: Jacobs, 100 metri"},
+  {"d": "Chi compose la musica dell’Inno di Mameli?", "giusta": "Michele Novaro", "altre": ["Goffredo Mameli", "Giuseppe Verdi"], "rif": "Wikipedia: Michele Novaro"},
+  {"d": "Come si chiama lo strumento che misura l’umidità dell’aria?", "giusta": "Igrometro", "altre": ["Anemometro", "Altimetro"], "rif": "Wikipedia: Igrometro"},
+  {"d": "Qual è la montagna più alta delle Dolomiti?", "giusta": "La Marmolada", "altre": ["Il Sassolungo", "Le Tre Cime di Lavaredo"], "rif": "Wikipedia: Marmolada"}
+ ]}
+],
+"versetti": [
+ {"livello": "media", "testo": "Quale di queste NON è una delle isole Eolie?", "r": "Elba", "altre": ["Lipari", "Stromboli", "Vulcano"], "rif": "Wikipedia: Isole Eolie"},
+ {"livello": "difficile", "testo": "Che cosa studia l’entomologia?", "r": "Gli insetti", "altre": ["L’origine delle parole", "Gli uccelli", "I funghi"], "rif": "Treccani: entomologia"},
+ {"livello": "facile", "testo": "Quale di questi animali NON va in letargo?", "r": "Il cavallo", "altre": ["Il riccio", "Il ghiro", "La marmotta"], "rif": "My-personaltrainer: letargo"},
+ {"livello": "media", "testo": "A che cosa serve il defibrillatore?", "r": "A ripristinare il ritmo del cuore", "altre": ["A misurare la pressione", "A far respirare meglio", "A fermare un’emorragia"], "rif": "Ministero Salute: DM 16/3/2023"},
+ {"livello": "difficile", "testo": "Quale di queste città NON è mai stata capitale del Regno d’Italia?", "r": "Milano", "altre": ["Torino", "Firenze", "Roma"], "rif": "Focus: Torino, Firenze e Roma capitali"},
+ {"livello": "facile", "testo": "A che cosa serve un estintore?", "r": "A spegnere un piccolo incendio", "altre": ["A misurare la temperatura", "A segnalare una fuga di gas", "A gonfiare un canotto"], "rif": "Vigili del Fuoco: dispensa antincendio"},
+ {"livello": "media", "testo": "Nel rugby, quanti punti vale una meta?", "r": "5", "altre": ["3", "6", "7"], "rif": "World Rugby: Law 8, scoring"},
+ {"livello": "difficile", "testo": "Che cos’è una “vittoria di Pirro”?", "r": "Una vittoria costata troppo cara", "altre": ["Una vittoria senza combattere", "Una vittoria all’ultimo momento", "Una vittoria con grande distacco"], "rif": "Wikipedia: Vittoria di Pirro"},
+ {"livello": "facile", "testo": "Che cosa annuncia la luce gialla fissa del semaforo?", "r": "Che sta per arrivare il rosso", "altre": ["Che sta per arrivare il verde", "Che il semaforo è guasto", "Che si deve accelerare"], "rif": "Wikipedia: Semaforo"},
+ {"livello": "media", "testo": "Quale di queste opere NON è di Shakespeare?", "r": "Don Chisciotte", "altre": ["Amleto", "Otello", "Macbeth"], "rif": "Wikipedia: Don Chisciotte della Mancia"},
+ {"livello": "difficile", "testo": "Quale di questi elementi è un gas nobile?", "r": "Argon", "altre": ["Azoto", "Idrogeno", "Cloro"], "rif": "Wikipedia: Argon"},
+ {"livello": "facile", "testo": "Quale di questi piatti è tipico della Spagna?", "r": "La paella", "altre": ["La moussaka", "Il gulasch", "La fonduta"], "rif": "Wikipedia: Paella"},
+ {"livello": "media", "testo": "Quale moneta si usa in Giappone?", "r": "Lo yen", "altre": ["Lo yuan", "Il won", "Il baht"], "rif": "Wikipedia: Yen giapponese"},
+ {"livello": "difficile", "testo": "Chi dipinse “La persistenza della memoria”, il quadro degli orologi molli?", "r": "Salvador Dalí", "altre": ["René Magritte", "Joan Miró", "Pablo Picasso"], "rif": "MoMA: The Persistence of Memory"},
+ {"livello": "facile", "testo": "Quale di questi sport si gioca in piscina?", "r": "La pallanuoto", "altre": ["Il rugby", "La pallamano", "Il lacrosse"], "rif": "World Aquatics: Water Polo Regulations"},
+ {"livello": "media", "testo": "Che cosa vuol dire “avere la coda di paglia”?", "r": "Sentirsi in colpa e sospettosi", "altre": ["Essere molto pigri", "Avere una memoria corta", "Cambiare spesso idea"], "rif": "Treccani: paglia"},
+ {"livello": "difficile", "testo": "Nella pallanuoto, quanti minuti di gioco effettivo dura ognuno dei quattro tempi?", "r": "8", "altre": ["7", "10", "12"], "rif": "World Aquatics: Water Polo Regulations"},
+ {"livello": "facile", "testo": "Quale di questi animali NON è un mammifero?", "r": "Il pinguino", "altre": ["Il pipistrello", "La balena", "La foca"], "rif": "Wikipedia: Spheniscidae"},
+ {"livello": "media", "testo": "Se in casa senti odore di gas, che cosa NON devi fare?", "r": "Accendere la luce", "altre": ["Aprire le finestre", "Chiudere il rubinetto del gas", "Uscire di casa"], "rif": "Geopop: fuga di gas, Vigili del Fuoco"},
+ {"livello": "difficile", "testo": "Quale di questi cereali contiene glutine?", "r": "L’orzo", "altre": ["Il riso", "Il mais", "Il miglio"], "rif": "Ministero Salute, FAQ celiachia"},
+ {"livello": "facile", "testo": "Quale strumento usa il medico per ascoltare il cuore?", "r": "Lo stetoscopio", "altre": ["Il termometro", "Il microscopio", "Il telescopio"], "rif": "Treccani: stetoscopio"},
+ {"livello": "media", "testo": "Quale di queste regioni NON è bagnata dal mare?", "r": "Umbria", "altre": ["Marche", "Molise", "Basilicata"], "rif": "Wikipedia: Umbria"},
+ {"livello": "difficile", "testo": "Quale architetto progettò il Museo Guggenheim di Bilbao?", "r": "Frank Gehry", "altre": ["Renzo Piano", "Norman Foster", "Zaha Hadid"], "rif": "Guggenheim Bilbao: the building"},
+ {"livello": "facile", "testo": "Nel film “Frozen”, che animale è Sven, l’amico di Kristoff?", "r": "Una renna", "altre": ["Un cavallo", "Un cane", "Un orso"], "rif": "Wikipedia: Frozen - Il regno di ghiaccio"},
+ {"livello": "media", "testo": "Quale astronomo mise il Sole al centro nel libro “De revolutionibus”, del 1543?", "r": "Copernico", "altre": ["Keplero", "Tolomeo", "Newton"], "rif": "Wikipedia: Niccolò Copernico"},
+ {"livello": "difficile", "testo": "L’ohm (Ω) è l’unità di misura di quale grandezza?", "r": "La resistenza elettrica", "altre": ["La corrente elettrica", "La tensione elettrica", "La potenza elettrica"], "rif": "Wikipedia: Ohm"},
+ {"livello": "media", "testo": "Quale di questi animali è un crostaceo?", "r": "Il gambero", "altre": ["La cozza", "Il polpo", "La stella marina"], "rif": "Wikipedia: Crustacea"},
+ {"livello": "difficile", "testo": "Chi dipinse “La Libertà che guida il popolo”?", "r": "Eugène Delacroix", "altre": ["Théodore Géricault", "Jacques-Louis David", "Édouard Manet"], "rif": "Wikipedia: La Libertà che guida il popolo"},
+ {"livello": "media", "testo": "Nei cartoni “I Simpson”, come si chiama la città della famiglia?", "r": "Springfield", "altre": ["Quahog", "South Park", "Smallville"], "rif": "Wikipedia: I Simpson"},
+ {"livello": "difficile", "testo": "Chi scrisse il romanzo “Il Gattopardo”?", "r": "Tomasi di Lampedusa", "altre": ["Leonardo Sciascia", "Giovanni Verga", "Elio Vittorini"], "rif": "Wikipedia: Il Gattopardo"},
+ {"livello": "media", "testo": "Chi dipinse il celebre quadro “Ronda di notte”?", "r": "Rembrandt", "altre": ["Vermeer", "Rubens", "Van Dyck"], "rif": "Wikipedia: Ronda di notte"},
+ {"livello": "difficile", "testo": "Quale fisico scoprì i raggi X nel 1895?", "r": "Wilhelm Röntgen", "altre": ["Heinrich Hertz", "Henri Becquerel", "Max Planck"], "rif": "Wikipedia: Wilhelm Conrad Röntgen"},
+ {"livello": "media", "testo": "Con quali piante fece i suoi esperimenti Gregor Mendel, padre della genetica?", "r": "I piselli", "altre": ["I fagioli", "Le rose", "Il grano"], "rif": "Wikipedia: Gregor Mendel"},
+ {"livello": "difficile", "testo": "Chi scrisse “Il vecchio e il mare”?", "r": "Ernest Hemingway", "altre": ["John Steinbeck", "Jack London", "Herman Melville"], "rif": "Wikipedia: Il vecchio e il mare"},
+ {"livello": "media", "testo": "Quale invenzione rese famoso Alfred Nobel, il fondatore del premio?", "r": "La dinamite", "altre": ["Il telefono", "La lampadina", "La radio"], "rif": "Wikipedia: Alfred Nobel"},
+ {"livello": "media", "testo": "Chi dipinse “L’urlo”?", "r": "Edvard Munch", "altre": ["Vincent van Gogh", "Gustav Klimt", "Paul Gauguin"], "rif": "Wikipedia: L’urlo"}
+]
+}

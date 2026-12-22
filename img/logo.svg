@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="50 34 570 222" width="570" height="222" role="img" aria-label="Bible Buzz">
+<style>.f{font-family:'Arial Black','Segoe UI Black',Impact,sans-serif;font-weight:900;paint-order:stroke;stroke:#141414;stroke-linejoin:round;stroke-width:12px}</style>
+<g stroke="#ffd21f" stroke-width="9" stroke-linecap="round"><line x1="180" y1="76" x2="180" y2="46"/><line x1="128" y1="86" x2="110" y2="62"/><line x1="232" y1="86" x2="250" y2="62"/></g>
+<g stroke="#141414" stroke-width="5" stroke-linejoin="round">
+<path d="M70 118 L180 142 L290 118 L290 208 L180 232 L70 208 Z" fill="#8a4b25"/>
+<path d="M180 126 C150 98 112 94 82 106 L82 196 C112 186 150 190 180 216 Z" fill="#fff6dc"/>
+<path d="M180 126 C210 98 248 94 278 106 L278 196 C248 186 210 190 180 216 Z" fill="#fff6dc"/>
+<path d="M180 214 L180 244 L190 234 L200 244 L196 214" fill="#ff3b46"/>
+</g>
+<g stroke="#b59a6a" stroke-width="4" stroke-linecap="round" fill="none"><path d="M98 126C122 120 142 126 160 138"/><path d="M98 148C122 142 142 148 160 160"/><path d="M98 170C122 164 142 170 160 182"/><path d="M262 126C238 120 218 126 200 138"/><path d="M262 148C238 142 218 148 200 160"/><path d="M262 170C238 164 218 170 200 182"/></g>
+<g transform="rotate(-4 460 145)">
+<text class="f" x="460" y="132" text-anchor="middle" font-size="66" textLength="250" lengthAdjust="spacingAndGlyphs" fill="#ffffff">BIBLE</text>
+<text class="f" x="460" y="209" text-anchor="middle" font-size="76" textLength="274" lengthAdjust="spacingAndGlyphs" fill="#ffd21f">BUZZ!</text>
+</g>
+</svg>

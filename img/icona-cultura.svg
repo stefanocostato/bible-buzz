@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<rect width="256" height="256" rx="48" fill="#0a1442"/>
+<circle cx="128" cy="128" r="104" fill="#1b36a8" stroke="#8fd6ff" stroke-width="10"/>
+<text x="128" y="168" text-anchor="middle" font-family="Bahnschrift,'Segoe UI Black','Arial Black',Roboto,sans-serif" font-weight="800" font-size="118" textLength="146" lengthAdjust="spacingAndGlyphs" fill="#ffc93d">IO!</text>
+</svg>

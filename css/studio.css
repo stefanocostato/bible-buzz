@@ -1,0 +1,76 @@
+/* STILE STUDIO TV di "Lo So Io!": blu notte, raggi di luce, neon e oro.
+   Si carica dopo gli stili delle pagine, al posto di fumetto.css (lo decide EDIZIONI.vesti in js/edizioni.js). */
+:root{--bg:#060a24;--pan:#0f1c5c;--pan2:#1a2f8a;--oro:#ffc93d;--mut:#b9c8ff;--txt:#fff;--neon:#58b7ff;--riga:#3d6fe0;
+  --titoli:Bahnschrift,"Segoe UI",Roboto,system-ui,sans-serif}
+
+/* sfondo: raggi dei fari */
+body,body.A,body.B,body.C,body.D{background:
+  radial-gradient(ellipse 65% 45% at 50% 0,var(--faro,#2647c9) 0,transparent 100%) fixed,
+  repeating-conic-gradient(from 180deg at 50% -10%,#ffffff0d 0 6deg,transparent 6deg 14deg) fixed,var(--bg)}
+body.A{--faro:#1f7de0}body.B{--faro:#c4501c}body.C{--faro:#7b3fd6}body.D{--faro:#168044}
+
+/* bottoni: a pillola, con il bordo luminoso */
+button{border:2px solid var(--riga);border-radius:999px;background:linear-gradient(#2340b0,#13226b);box-shadow:0 3px 10px #0008}
+button:active{transform:scale(.97);box-shadow:none}
+button:focus-visible,a:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+button.pri,.gira:not(.tasto),.entra,.ico.on,.qt-sel button.on{background:linear-gradient(#ffe08a,#ffb21f);border-color:#fff1c2;color:#231500}
+button.pri{box-shadow:0 0 18px #ffb30066}
+button.ok,.conf{background:linear-gradient(#3fdc88,#1ea85c);border-color:#a8ffd0;color:#04210f}
+button.ko{background:linear-gradient(#f04a5c,#b81f33);border-color:#ffb3bc;color:#fff}
+button.bA{background:#1767bd;border-color:#8cc8ff}button.bB{background:#bd4513;border-color:#ffb690}
+button.bC{background:#7237cf;border-color:#cfb0ff}button.bD{background:#147a3c;border-color:#8ff0b2}
+button.big{font-family:var(--titoli)}
+button.mini,.sqbtn button{box-shadow:none;border-width:1px}
+footer button,.scal .nm{border:0;background:none;box-shadow:none}
+.links a{border-radius:999px;border-color:var(--riga)}
+
+/* titoli luminosi */
+h1,h2,h3,.sqpunti,.domanda,.sp-tit,.lampo-tit,.mistero,.count,.chi-nome,.risposta,.sg-r,.esito,.cd{font-family:var(--titoli)}
+.sp-tit,.lampo-tit,.mistero,.count,.chi-nome,.risposta,.big{text-shadow:0 0 22px #ff9d0099}
+h1.domanda{text-shadow:0 0 20px #1f7dff}
+
+/* riquadri */
+.top,header{background:#050818;border-bottom:2px solid var(--neon);box-shadow:0 0 18px #1f7dff88}
+.pan{background:linear-gradient(#122170ee,#0a1346ee);border:1px solid var(--riga);border-radius:22px}
+.indizi li,.sp-righe li,.scal li,.gradini li,.tel-sq,.pos{background:linear-gradient(#152780,#0c1750);border:2px solid var(--riga);border-radius:22px}
+.indizi li.nuovo,.scal li.cur,.gradini li.sicuro,.tel-sq.turno{border-color:var(--oro)}
+.gradini li.fatto{background:#1a7a48}
+.gradini li.cur{background:linear-gradient(#ffe08a,#ffb21f);color:#231500}
+.scal li.lampo{background:linear-gradient(#55309a,#301a60)}.scal li.fin{background:linear-gradient(#7a5a10,#46330a)}
+.fincard{background:linear-gradient(160deg,#6b4f10,#13226b);border-color:var(--oro);border-radius:26px}
+.sq{border:2px solid var(--riga);border-radius:22px}
+.pill:not([class*="sq"]):not(.oro):not(.liv){background:#13226b;border:1px solid var(--riga)}
+.sol,.sp-es{border-radius:16px}
+.testo,.dom,.segreto{border:2px solid var(--neon);border-radius:22px;background:linear-gradient(#152780,#0c1750)}
+
+/* domanda e risposte, come nei quiz in televisione */
+.vtesto{border:2px solid var(--neon);border-radius:44px;background:linear-gradient(#12236e,#0a1442);box-shadow:0 0 20px #1f7dff99;text-align:center;font-style:normal;padding:.8em 1.4em}
+.opz-lista>.opz,.vopz>.opz,.opz button,.carta{border:2px solid var(--riga);border-radius:40px;background:linear-gradient(#182c8c,#0b1650);box-shadow:none}
+.opz .let,.let{background:none;color:var(--oro);font-size:1.15em;font-weight:900}
+.opz-lista>.opz.giusta,.vopz>.opz.giusta,.carta.giusta{background:linear-gradient(#1f9d5b,#0c6b3c);border-color:#8dffc0;color:#fff;box-shadow:0 0 20px #25b56a}
+.opz.giusta .let,.opz.giusta .rif{color:#fff}
+.opz-lista>.opz.sbagliata,.vopz>.opz.sbagliata{background:linear-gradient(#c22a3e,#7d1424);border-color:#ffb3bc}
+.opz-lista>.opz.hint,.vopz>.opz.hint{border-color:var(--oro);border-style:dashed}
+.opz button.sel{background:linear-gradient(#ffe08a,#ffb21f);border-color:#fff1c2;color:#231500;box-shadow:none}
+.opz button.sel .let{color:#231500}
+.opz.vf .o0{background:linear-gradient(#1f9d5b,#0c6b3c)}.opz.vf .o1{background:linear-gradient(#c22a3e,#7d1424)}
+
+/* campi da scrivere */
+input,select,.setup input,.setup select,.inp,.num input{border:2px solid var(--riga);background:#070d33;color:#fff}
+
+/* prenotazione e pulsantone del telefono */
+.buzz.aperto{border:2px solid var(--oro);border-radius:40px;box-shadow:0 0 20px #ffb30055}
+.buzz.on{border-radius:40px}
+.tasto,.tasto.gira{border:8px solid #fff;color:#fff;font-family:var(--titoli);background:radial-gradient(circle at 50% 25%,#fff7,transparent 45%),var(--c);box-shadow:0 0 0 6px var(--c),0 0 60px var(--c)}
+.tasto.gira{--c:#d98a00}
+.tasto:active,.tasto.giu{transform:scale(.95);box-shadow:0 0 0 6px var(--c),0 0 20px var(--c)}
+.tasto:disabled{box-shadow:none}
+.tasto.vinto,.tasto.vinto:disabled{background:#1f9d5b;color:#fff}
+
+/* risposte lunghe: il testo va a capo accanto alla lettera, non sotto */
+.vopz .opz .let+span{flex:1;min-width:0}
+
+/* le fonti possono essere lunghe: vanno a capo e non allargano lo schermo */
+.opz-lista>*{min-width:0}
+.rif{white-space:normal;overflow-wrap:anywhere}
+.vopz .opz .rif{flex-basis:100%;font-weight:400}

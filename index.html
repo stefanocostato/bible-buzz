@@ -265,6 +265,7 @@ window.onerror = function (msg, src, riga) {
 </script>
 <script src="dati/domande.js?v=20261223b"></script>
 <script src="dati/domande-cultura.js?v=20261223b"></script>
+<script src="dati/penitenze.js?v=20261223b"></script>
 <script src="js/edizioni.js?v=20261223b"></script>
 <script src="js/comune.js?v=20261223b"></script>
 <script src="js/firebase-config.js?v=20261223b"></script>
@@ -457,7 +458,7 @@ function secContr() { return S.nsq >= 4 ? 30 : SEC_CONTR; }
 function fx(v) { return typeof v === "function" ? v() : v; }
 function nuovoStato() {
   return { ed: ED, serata: "T", flip: Math.random() < .5 ? 0 : 1, nsq: 2, nomi: { A: NOMI_DEF.A, B: NOMI_DEF.B, C: NOMI_DEF.C, D: NOMI_DEF.D }, punti: zeri(),
-    log: [], senza: false, scop: null, risposte: false, palco: false, audio: true, schermo: "home", spiega: null, inCorso: null, timer: { fine: 0, suonato: true },
+    log: [], senza: false, scop: null, penOn: false, pen: null, penFatta: "", penUsate: {}, risposte: false, palco: false, audio: true, schermo: "home", spiega: null, inCorso: null, timer: { fine: 0, suonato: true },
     scaletta: sorteggia(), passo: -1, usate: {}, profilo: "misto", ang: 0,
     buzz: { id: 0, aperto: false, escluse: [], primo: null }, seg: null, sceglie: null,
     singolo: false, scalettaSalvata: null, /* modalità "solo un gioco": la scaletta della serata resta da parte */
@@ -783,7 +784,7 @@ function suono(tipo) { if (!TV && S.audio) MUSICA.suono(tipo); }
 function musica() {
   if (TV || SUGG) return;
   var n = null, id = S.schermo;
-  if (S.audio && S.musica !== false && !S.buzz.primo) {
+  if (S.audio && S.musica !== false && !S.buzz.primo && !penQui()) {
     var q = quizOra(), s = S[S.schermo];
     if (S.schermo === "vincitore") n = "vittoria";
     else if (S.schermo === "spiega") { n = "sigla"; id = S.spiega; }
@@ -995,6 +996,8 @@ function vHome() {
     '<label>Livello delle domande<select data-c="profilo">' + Object.keys(PROFILI).map(function (p) { return '<option value="' + p + '"' + (p === S.profilo ? " selected" : "") + ">" + PROFILI[p] + "</option>"; }).join("") + "</select></label>" +
     '<label>Chi conduce<select data-c="senza"><option value=""' + (S.senza ? "" : " selected") + '>🎤 Con conduttore (vede le risposte)</option><option value="1"' + (S.senza ? " selected" : "") + ">🙋 Senza conduttore: clicca un giocatore</option></select></label>" +
     (S.senza ? '<p class="nota">Le risposte restano nascoste a tutti. Nei giochi a voce premete <b>👁 Scopri la risposta</b> prima di dare i punti. In Due parole e Mimo a catena serve il telefono del caposquadra.</p>' : "") +
+    '<label>Penitenze<select data-c="pen"><option value=""' + (S.penOn ? "" : " selected") + '>No</option><option value="1"' + (S.penOn ? " selected" : "") + ">🎡 Sì, con la ruota</option></select></label>" +
+    (S.penOn ? '<p class="nota">Nel Quiz per tutti: a fine manche, per uno a caso tra gli ultimi in classifica (+' + PEN_PT + ' se la fa bene). A squadre: una sola, alla classifica finale, per l’ultima squadra. Si può sempre cambiare o saltare.</p>' : "") +
     '<label>Numero di squadre<select data-c="nsq">' + [2, 3, 4].map(function (n) { return '<option value="' + n + '"' + (n === S.nsq ? " selected" : "") + ">" + n + " squadre</option>"; }).join("") + "</select></label>" +
     SQ().map(function (q) { return '<label>Nome squadra ' + COLORE[q] + '<input data-c="nome:' + q + '" value="' + nome(q) + '"></label>'; }).join("") +
     '<div class="riga">' + btn("azzera", null, "Azzera punteggi") + btn("ricomincia", null, "🆕 Nuova partita") + "</div>" + archivio +
@@ -1183,7 +1186,7 @@ function vRuota() {
   }
   return '<main class="ruota"><div class="ruota-box"><canvas id="ruota" width="560" height="560"></canvas><div class="freccia">▼</div></div><div>' + info + ctrl(cc) + "</div></main>";
 }
-function disegnaRuota(ang) {
+function disegnaRuota(ang, SETTORI) {
   var cv = document.getElementById("ruota"); if (!cv) return;
   var x = cv.getContext("2d"), W = cv.width, R = W / 2 - 10, n = SETTORI.length, seg = 2 * Math.PI / n;
   x.clearRect(0, 0, W, W); x.save(); x.translate(W / 2, W / 2);
@@ -1193,7 +1196,7 @@ function disegnaRuota(ang) {
     x.fillStyle = SETTORI[i].c; x.fill(); x.strokeStyle = "#0b1430"; x.lineWidth = 4; x.stroke();
     x.save(); x.rotate(a0 + seg / 2); x.textAlign = "right"; x.textBaseline = "middle";
     x.fillStyle = SETTORI[i].scuro ? "#14213d" : "#fff";
-    x.font = "900 " + (SETTORI[i].t.length > 3 ? 32 : 44) + "px system-ui, sans-serif";
+    x.font = "900 " + (SETTORI[i].px || (SETTORI[i].t.length > 3 ? 32 : 44)) + "px system-ui, sans-serif";
     x.fillText(SETTORI[i].t, R - 24, 0); x.restore();
   }
   x.beginPath(); x.arc(0, 0, R * .17, 0, 2 * Math.PI); x.fillStyle = "#0b1430"; x.fill(); x.lineWidth = 6; x.strokeStyle = "#f5c84c"; x.stroke();
@@ -1201,21 +1204,29 @@ function disegnaRuota(ang) {
   x.restore();
 }
 function angoloOra() {
-  var g = S.ruota && S.ruota.giro; if (!g) return S.ang || 0;
+  var p = penQui(), g = p ? p.giro : S.ruota && S.ruota.giro; if (!g) return (p ? p.ang : S.ang) || 0;
   var t = Math.min(1, Math.max(0, (ora() - g.inizio) / g.dur)), e = 1 - Math.pow(1 - t, 4);
   return g.da + (g.a - g.da) * e;
 }
 var animOn = false;
 function animaRuota() {
   if (animOn) return; animOn = true;
-  (function f() { disegnaRuota(angoloOra()); if (S.schermo === "ruota" && S.ruota && S.ruota.giro) requestAnimationFrame(f); else animOn = false; })();
+  (function f() {
+    var p = penQui();
+    disegnaRuota(angoloOra(), p ? p.ci.map(function (k, i) { return { t: PENITENZE[p.tipo][k].e, c: PEN_COL[i], px: 72 }; }) : SETTORI);
+    if (p ? p.giro : S.schermo === "ruota" && S.ruota && S.ruota.giro) requestAnimationFrame(f); else animOn = false;
+  })();
+}
+/* un giro della ruota con n spicchi, che parte dall'angolo da e si ferma su uno a caso (k) */
+function giroNuovo(n, da) {
+  var seg = 2 * Math.PI / n, k = Math.floor(Math.random() * n), P = 2 * Math.PI;
+  var target = -Math.PI / 2 - (k + .5) * seg + (Math.random() - .5) * seg * .6;
+  var delta = (((target - da) % P) + P) % P + P * 5;
+  return { da: da, a: da + delta, inizio: ora(), dur: 4500, k: k };
 }
 AZ.gira = function () {
   var s = S.ruota; if (!s || s.fase !== "gira") return;
-  var n = SETTORI.length, seg = 2 * Math.PI / n, k = Math.floor(Math.random() * n), P = 2 * Math.PI;
-  var target = -Math.PI / 2 - (k + .5) * seg + (Math.random() - .5) * seg * .6;
-  var da = S.ang || 0, delta = (((target - da) % P) + P) % P + P * 5;
-  s.giro = { da: da, a: da + delta, inizio: ora(), dur: 4500, k: k }; s.fase = "giro"; fermaTimer();
+  s.giro = giroNuovo(SETTORI.length, S.ang || 0); s.fase = "giro"; fermaTimer();
 };
 function chiudiGiro() {
   var s = S.ruota, g = s.giro;
@@ -1537,6 +1548,7 @@ function pubQt() {
     o.id = s.id; o.tipo = QUIZ[t].seg || "scelta"; o.opzioni = s.opz; o.fine = s.fine; o.testo = QUIZ[t].testo(v);
     if (s.fase === "rivelata") o.giusta = QUIZ[t].giusta(v); /* mai prima della rivelazione */
   }
+  var pe = penQui(), pv = penVoce(); if (pe) o.pen = { p: pe.chi, t: pv ? pv.t : "" };
   return o;
 }
 function qtNuovo(vecchio) {
@@ -1553,6 +1565,7 @@ AZ.qtApri = function () {
   var s = S.qt;
   if (s && ["lobby", "fine"].indexOf(s.fase) < 0 && !confirm("Ricominciare da capo il Quiz per tutti? I punti dei giocatori ripartono da 0.")) return;
   chiudiBuzz(); S.seg = null; fermaTimer(); S.attesa = false; S.inCorso = null;
+  S.pen = null; S.penFatta = "";
   S.qt = qtNuovo(s); S.schermo = "qt";
 };
 AZ.qtInizia = function () {
@@ -1561,6 +1574,7 @@ AZ.qtInizia = function () {
 };
 function qtSpiega() {
   var s = S.qt; s.k = s.sel[s.mi]; s.fase = "spiega"; s.lst = prendiQ(s.k, quanteQ(s.k)); s.i = 0; s.ris = {}; s.t = {}; s.ult = null;
+  S.pen = null; S.penFatta = "";
   segnaManche(s.k);
 }
 function qtApriDomanda() {
@@ -1589,9 +1603,9 @@ AZ.qtNext = function () {
 AZ.qtFineManche = function () { var s = S.qt; if (!s || ["spiega", "domanda", "rivelata"].indexOf(s.fase) < 0) return; s.fase = "fineManche"; s.ris = {}; s.fine = 0; };
 AZ.qtProssima = function () {
   var s = S.qt; if (!s || s.fase !== "fineManche") return;
-  s.mi++; if (s.mi < s.sel.length) qtSpiega(); else { s.fase = "fine"; s.k = null; suono("fine"); }
+  S.pen = null; s.mi++; if (s.mi < s.sel.length) qtSpiega(); else { s.fase = "fine"; s.k = null; suono("fine"); }
 };
-AZ.qtFine = function () { var s = S.qt; if (!s || s.fase !== "fineManche") return; s.fase = "fine"; s.k = null; suono("fine"); };
+AZ.qtFine = function () { var s = S.qt; if (!s || s.fase !== "fineManche") return; S.pen = null; s.fase = "fine"; s.k = null; suono("fine"); };
 AZ.qtTogli = function (pid) {
   var s = S.qt; if (!s || !s.g[pid]) return;
   if (!confirm("Togliere «" + s.g[pid].n + "» dal quiz? Dovrà rientrare con un altro nome.")) return;
@@ -1670,9 +1684,10 @@ function vQt() {
     return '<main class="vers">' + testa + dom + '<div class="opz-lista vopz">' + opz + "</div>" + sotto + (riv ? "" : sol("<b>" + esc(giusta) + "</b>")) + ctrl(cc) + "</main>";
   }
   if (s.fase === "fineManche") {
-    var ultima = s.mi + 1 >= s.sel.length;
-    return '<main class="centro"><h1 class="domanda">' + (s.k ? CAT[s.k].ico + " " + CAT[s.k].n + ": finita!" : "Manche finita!") + "</h1>" + qtLista(10, true) +
-      ctrl(ultima ? btn("qtProssima", null, "🏆 Classifica finale", "pri big") : btn("qtProssima", null, "▶ Prossima manche: " + CAT[s.sel[s.mi + 1]].ico + " " + CAT[s.sel[s.mi + 1]].n, "pri big") + btn("qtFine", null, "🏆 Finisci qui")) + "</main>";
+    if (penQui()) return vPen();
+    var ultima = s.mi + 1 >= s.sel.length, pb = penBtn(), pc = pb ? "" : "pri big";
+    return '<main class="centro"><h1 class="domanda">' + (s.k ? CAT[s.k].ico + " " + CAT[s.k].n + ": finita!" : "Manche finita!") + "</h1>" + penMsg() + qtLista(10, true) +
+      ctrl(pb + (ultima ? btn("qtProssima", null, "🏆 Classifica finale", pc) : btn("qtProssima", null, "▶ Prossima manche: " + CAT[s.sel[s.mi + 1]].ico + " " + CAT[s.sel[s.mi + 1]].n, pc) + btn("qtFine", null, "🏆 Finisci qui"))) + "</main>";
   }
   /* fine */
   var cl = qtClassifica(), primi = cl.filter(function (x) { return cl.length && x.p === cl[0].p; });
@@ -1955,7 +1970,8 @@ function vSugg() {
   if (S.schermo === "qt") pt = '<div class="tel-sq"><b>📱 Quiz per tutti</b><span>' + qtNumero() + (qtNumero() === 1 ? " giocatore" : " giocatori") + "</span></div>";
   if (vs && vs.fase === "domanda" && vs.fine > ora()) tim ='<div class="tel-timer">⏱ <b data-cd="' + vs.fine + '">' + resto(vs.fine) + "</b></div>";
   if (S.senza && !scoperta()) x = dt ? { d: esc(dt.d) + (dt.l && dt.l.length ? "<br>" + dt.l.map(esc).join("<br>") : ""), r: "" } : null; /* niente risposte nemmeno qui */
-  var vo = x && voceOra();
+  var pe = penQui(), pv = penVoce(); if (pe) x = { d: "🎡 " + penNome(pe) + (pv ? "<br>" + esc(pv.t) : ""), r: "" };
+  var vo = x && !pe && voceOra();
   var dom = x ? (nomeOrig(vo) ? "<p>" + origPill(vo) + "</p>" : "") + (x.d ? '<div class="sg-d">' + x.d + "</div>" : "") + '<div class="sg-r">' + x.r + "</div>" + (x.rif ? "<p>" + rif(x.rif) + "</p>" : "") + (x.note ? '<p class="lead">' + x.note + "</p>" : "") : "";
   return '<div class="sg"><div class="sg-top"><b>🎮 Telecomando</b><span>' + esc(titolo() || "Menu") + "</span></div>" +
     '<div class="tel-pt">' + pt + "</div>" + turno + att + tim + buzz + dom +
@@ -1964,11 +1980,77 @@ function vSugg() {
     (siPuoSaltare() ? ' &nbsp; <button class="mini" data-a="salta">⏭ Salta questa manche</button>' : "") + "</div></div>";
 }
 
+/* ---------- RUOTA DELLE PENITENZE (S.penOn, spenta di partenza; testi in dati/penitenze.js) ----------
+   S.pen = { dove: "qt" | "vincitore", tipo: "uno" | "sq", chi: pid o lettera, ci: 8 penitenze sulla ruota, fase: gira → giro → esce, giro, ang, k }
+   Quiz per tutti: a fine manche, uno a caso tra gli ultimi (+10 se la fa bene). Squadre: una volta, alla classifica finale, senza punti.
+   S.penFatta = messaggio dopo la penitenza (finché c'è, il pulsante non torna). */
+var PEN_COL = ["#e63946", "#2a9df4", "#f5a623", "#2eb872", "#8e5be8", "#ff6fb5", "#12b5b0", "#f26b38"], PEN_PT = 10;
+function penQui() { return S.pen && S.pen.dove === S.schermo ? S.pen : null; }
+function penVoce() { var p = penQui(); return p && p.fase === "esce" ? PENITENZE[p.tipo][p.k] : null; }
+function penNome(p) { return p.tipo === "sq" ? nomeC(p.chi) : "<b>" + esc(S.qt && S.qt.g[p.chi] ? S.qt.g[p.chi].n : "?") + "</b>"; }
+/* a chi tocca: null se non c'è nessuno da sorteggiare */
+function penChi() {
+  if (S.schermo === "qt") {
+    var s = S.qt, cl = qtClassifica(), n = Math.min(3, Math.floor(cl.length / 2)); if (!n || cl[0].p === cl[cl.length - 1].p) return null;
+    var soglia = cl[cl.length - n].p, L = cl.filter(function (x) { return x.p <= soglia && x.p < cl[0].p; }).map(function (x) { return x.pid; });
+    var gia = s.penGia || [], nuovi = L.filter(function (p) { return gia.indexOf(p) < 0; }); if (nuovi.length) L = nuovi;
+    return L[Math.floor(Math.random() * L.length)];
+  }
+  var c = classifica(), min = S.punti[c[c.length - 1]]; if (S.punti[c[0]] === min) return null;
+  var U = c.filter(function (q) { return S.punti[q] === min; });
+  return U[Math.floor(Math.random() * U.length)];
+}
+function penBtn() { return S.penOn && !S.penFatta && penChi() != null ? btn("penApri", null, "🎡 Ruota delle penitenze", "pri big") : ""; }
+function penMsg() { return S.penFatta ? '<p class="invito">🎡 ' + S.penFatta + "</p>" : ""; }
+/* 8 penitenze per la ruota, prima quelle mai uscite */
+function penSpicchi(tipo) {
+  var tutte = PENITENZE[tipo].map(function (x, i) { return i; }), us = S.penUsate[tipo] || [];
+  var nuove = tutte.filter(function (i) { return us.indexOf(i) < 0; });
+  if (nuove.length < 8) { S.penUsate[tipo] = us.slice(-4); nuove = tutte.filter(function (i) { return S.penUsate[tipo].indexOf(i) < 0; }); }
+  for (var i = nuove.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = nuove[i]; nuove[i] = nuove[j]; nuove[j] = t; }
+  return nuove.slice(0, 8);
+}
+AZ.penApri = function () {
+  if (!S.penOn || S.penFatta || penQui() || !(S.schermo === "vincitore" || (S.schermo === "qt" && S.qt && S.qt.fase === "fineManche"))) return;
+  var chi = penChi(); if (chi == null) return;
+  var tipo = S.schermo === "qt" ? "uno" : "sq";
+  if (tipo === "uno") S.qt.penGia = (S.qt.penGia || []).concat(chi);
+  S.pen = { dove: S.schermo, tipo: tipo, chi: chi, ci: penSpicchi(tipo), fase: "gira", giro: null, ang: 0, k: null }; suono("tic");
+};
+AZ.penGira = function () {
+  var p = penQui(); if (!p || p.fase !== "gira") return;
+  var g = giroNuovo(8, p.ang); p.giro = g; p.fase = "giro"; fermaTimer();
+};
+function chiudiPen() {
+  var p = S.pen, g = p.giro; p.ang = g.a % (2 * Math.PI); p.giro = null; p.k = p.ci[g.k]; p.fase = "esce";
+  S.penUsate[p.tipo] = (S.penUsate[p.tipo] || []).concat(p.k); suono("ok");
+}
+AZ.penAltra = function () { var p = penQui(); if (!p || p.fase !== "esce") return; p.ci = penSpicchi(p.tipo); p.k = null; p.fase = "gira"; AZ.penGira(); };
+AZ.penOk = function () {
+  var p = penQui(); if (!p || p.fase !== "esce") return;
+  if (p.tipo === "uno") { if (S.qt.g[p.chi]) S.qt.g[p.chi].p += PEN_PT; S.penFatta = "Un applauso a " + penNome(p) + ": +" + PEN_PT + "!"; }
+  else S.penFatta = "Un applauso a " + penNome(p) + "!";
+  S.pen = null; fermaTimer(); suono("ok");
+};
+AZ.penNo = function () { if (!penQui()) return; S.pen = null; S.penFatta = "Penitenza finita: si va avanti!"; fermaTimer(); };
+function vPen() {
+  var p = penQui(), v = penVoce(), info = '<div class="mhead"><span class="pill oro">🎡 Ruota delle penitenze</span></div>', cc;
+  if (v) {
+    info += '<p class="invito">' + penNome(p) + '</p><div class="sp-ico">' + v.e + '</div><h1 class="domanda">' + esc(v.t) + "</h1>";
+    cc = btn("penOk", null, p.tipo === "uno" ? "👏 Fatta bene (+" + PEN_PT + ")" : "👏 Fatta!", "ok") + btn("penAltra", null, "🔄 Un’altra") + (v.s ? btn("timer", v.s, "⏱ " + v.s + " s") : "") + btn("penNo", null, "Avanti senza " + (p.tipo === "uno" ? "punti" : "farla"));
+  } else {
+    info += '<h1 class="domanda">Tocca a ' + penNome(p) + "!</h1>" + '<p class="lead">' + (p.fase === "giro" ? "Che cosa uscirà?" : "Una penitenza veloce e divertente." + (p.tipo === "uno" ? " Fatta bene vale +" + PEN_PT + " punti!" : "")) + "</p>";
+    cc = p.fase === "gira" ? btn("penGira", null, "🎡 Gira la ruota", "pri big") + btn("penNo", null, "Salta la penitenza") : "";
+  }
+  return '<main class="ruota"><div class="ruota-box"><canvas id="ruota" width="560" height="560"></canvas><div class="freccia">▼</div></div><div>' + info + (cc ? ctrl(cc) : "") + "</div></main>";
+}
+
 /* ---------- VINCITORE ---------- */
 /* squadre in ordine di punteggio, dalla prima all'ultima */
 function elenco(l) { return l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " e " + l[l.length - 1]; }
 function classifica() { return SQ().slice().sort(function (x, y) { return S.punti[y] - S.punti[x]; }); }
 function vVinc() {
+  if (penQui()) return vPen();
   var cl = classifica(), primi = cl.filter(function (q) { return S.punti[q] === S.punti[cl[0]]; }), w = primi.length === 1 ? cl[0] : null;
   var MED = ["🥇", "🥈", "🥉", "4°"], pos = 0;
   var lista = S.nsq > 2 ? '<ol class="classifica">' + cl.map(function (q, i) {
@@ -1976,7 +2058,7 @@ function vVinc() {
     return '<li class="sq' + q + '"><span class="pos">' + MED[pos] + '</span><span class="nm">' + nome(q) + "</span><span>" + S.punti[q] + "</span></li>";
   }).join("") + "</ol>" : '<p class="invito">' + rigaPunti() + "</p>";
   return '<main class="centro"><div class="trofeo">🏆</div><h1 class="domanda">' + (w ? "Vince " + nomeC(w) + "!" : "Parità" + (S.nsq > 2 ? " in testa: " + elenco(primi.map(nomeC)) : "") + "!") + "</h1>" + lista +
-    '<p class="lead">Grazie a tutti per aver giocato!</p>' + ctrl((w ? "" : btn("spareggio", null, "⚡ Spareggio", "pri")) + (S.singolo ? btn("menu", null, "🎮 Un altro gioco") : btn("menu", null, "Torna al menu"))) + "</main>";
+    '<p class="lead">Grazie a tutti per aver giocato!</p>' + penMsg() + ctrl((w ? penBtn() : btn("spareggio", null, "⚡ Spareggio", "pri")) + (S.singolo ? btn("menu", null, "🎮 Un altro gioco") : btn("menu", null, "Torna al menu"))) + "</main>";
 }
 
 /* ---------- azioni generali ---------- */
@@ -1997,7 +2079,7 @@ function vAttesa(pills, tit, sotto, extra) {
   return '<main class="centro"><div class="mhead" style="justify-content:center">' + pills + '</div><div class="sp-ico">⏸</div><h1 class="domanda">' + tit + "</h1>" +
     (sotto ? '<p class="invito">' + sotto + "</p>" : "") + (extra || "") + ctrl(btn("mostra", null, "▶ Mostra la domanda", "pri big")) + "</main>";
 }
-AZ.prossima = function () { completaPasso(); var j = prossimo(); chiudiBuzz(); S.seg = null; if (j < 0) { S.schermo = "vincitore"; S.passo = -1; } else avviaPasso(j); };
+AZ.prossima = function () { completaPasso(); var j = prossimo(); chiudiBuzz(); S.seg = null; if (j < 0) { S.pen = null; S.penFatta = ""; S.schermo = "vincitore"; S.passo = -1; } else avviaPasso(j); };
 /* ⏭ Salta: chiude la manche in corso (i punti già presi restano) e passa alla prossima della scaletta */
 function siPuoSaltare() { return S.passo >= 0 && ["home", "vincitore", "qt"].indexOf(S.schermo) < 0; }
 AZ.salta = function () {
@@ -2005,7 +2087,7 @@ AZ.salta = function () {
   chiudiBuzz(); S.seg = null; fermaTimer(); S.attesa = false; S.inCorso = null;
   AZ.prossima();
 };
-AZ.aVincitore = function () { completaPasso(); chiudiBuzz(); S.seg = null; fermaTimer(); S.inCorso = null; S.schermo = "vincitore"; suono("fine"); };
+AZ.aVincitore = function () { completaPasso(); chiudiBuzz(); S.seg = null; fermaTimer(); S.inCorso = null; S.pen = null; S.penFatta = ""; S.schermo = "vincitore"; suono("fine"); };
 AZ.sorpresa = function () {
   var dove;
   if (S.schermo === "home") { var j = prossimo(); dove = j < 0 ? S.scaletta.length : j; }
@@ -2055,7 +2137,7 @@ AZ.tstop = function () { fermaTimer(); };
 AZ.azzera = function () { if (confirm("Azzerare i punteggi delle squadre?")) zeraPunti(); };
 function azzeraSerata() {
   var n = nuovoStato();
-  ["usate", "flip", "scop", "attesa", "seg", "sceglie", "inCorso"].concat(STATI).forEach(function (k) { S[k] = n[k]; });
+  ["usate", "flip", "scop", "pen", "penFatta", "attesa", "seg", "sceglie", "inCorso"].concat(STATI).forEach(function (k) { S[k] = n[k]; });
   S.scaletta.forEach(function (v) { v.fatto = false; delete v.scelta; });
   S.passo = -1; S.schermo = "home"; zeraPunti(); chiudiBuzz(); fermaTimer();
 }
@@ -2125,7 +2207,7 @@ var TELECOMANDO = ["mostra", "scopri", "chiAltra", "ruotaAltra", "filoAltra", "c
   "scalaRisp", "aiuto", "sali", "fermati", "scalaAvanti", "conStart", "conOk", "conKo", "conPass", "conDopo", "lampoVia", "lampoOk", "lampoKo", "lampoSalta",
   "versRiv", "versPt", "versNext", "versAltri","dpVia", "dpOk", "dpPassa", "dpDopo", "mimoVia", "mimoPassa", "mimoRisp", "mimoEs", "mimoDopo", "salta","filoRiv", "filoPt", "filoNext", "filoOk", "filoKo", "filoRivela", "tuttoDom", "tuttoGiu", "tuttoRiv",
   "via", "avvia", "riprendi", "prossima", "aVincitore", "sorpresa", "spareggio", "sceltaFin", "sorteFin", "pren", "pt", "annulla", "timer", "tstop",
-  "qtInizia", "qtVia", "qtRiv", "qtNext", "qtFineManche", "qtProssima", "qtFine"];
+  "qtInizia", "qtVia", "qtRiv", "qtNext", "qtFineManche", "qtProssima", "qtFine", "penApri", "penGira", "penAltra", "penOk", "penNo"];
 
 document.addEventListener("click", function (e) {
   var b = e.target.closest("[data-a]");
@@ -2151,6 +2233,7 @@ document.addEventListener("change", function (e) {
   if (c === "profilo" && PROFILI[v]) S.profilo = v; /* vale per le domande che usciranno da ora in poi */
   if (c.indexOf("nome:") === 0 && NOMI_DEF[c.slice(5)]) S.nomi[c.slice(5)] = v || NOMI_DEF[c.slice(5)];
   if (c === "senza") { S.senza = v === "1"; S.scop = null; if (S.senza) S.risposte = false; }
+  if (c === "pen") { S.penOn = v === "1"; S.pen = null; }
   if (c === "nsq") {
     var n = +v;
     if ([2, 3, 4].indexOf(n) >= 0 && n !== S.nsq) {
@@ -2192,7 +2275,7 @@ function render() {
   var a = document.activeElement, foc = a && a.getAttribute && a.getAttribute("data-c");
   document.getElementById("app").innerHTML = avvisoAltroDispositivo() + topbar() + timerBar() + v();
   if (foc) { var el = document.querySelector('[data-c="' + foc + '"]'); if (el) el.focus(); }
-  if (S.schermo === "ruota") animaRuota();
+  if (S.schermo === "ruota" || penQui()) animaRuota();
 }
 setInterval(function () {
   var now = ora();
@@ -2210,6 +2293,7 @@ setInterval(function () {
   var l = S.lampo;
   if (S.schermo === "lampo" && l && l.fase === "gioco" && !l.morte && now >= l.fine && !S.buzz.primo) { l.fase = "fine"; chiudiBuzz(); suono("fine"); cambia = true; }
   if (S.ruota && S.ruota.giro && now >= S.ruota.giro.inizio + S.ruota.giro.dur) { chiudiGiro(); cambia = true; }
+  if (S.pen && S.pen.giro && now >= S.pen.giro.inizio + S.pen.giro.dur) { chiudiPen(); cambia = true; }
   var vs = quizOra();
   if (vs && vs.fase === "domanda" && !S.attesa && vs.fine && now >= vs.fine) { quizRivela(); cambia = true; }
   var qq = S.qt; /* Quiz per tutti: allo scadere si rivela (con un attimo di margine per le risposte in viaggio) */

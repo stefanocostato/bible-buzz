@@ -132,6 +132,10 @@ function render() {
       (ok ? "" : "<div class='msg'><small>La risposta giusta era</small>" + esc(giusta) + "</div>") + posHtml(p);
     return;
   }
+  if (q.fase === "fineManche" && q.pen && q.pen.p === io.pid) { /* ruota delle penitenze */
+    M.innerHTML = "<div class='big'>🎡</div><h1>Tocca a te, " + esc(io.nome) + "!</h1><div class='msg'>" + (q.pen.t ? esc(q.pen.t) + "<small>Se la fai bene prendi 10 punti!</small>" : "Guarda la ruota sullo schermo…<small>Sta per uscire la tua penitenza.</small>") + "</div>" + posHtml(p);
+    return;
+  }
   if (q.fase === "fineManche" || q.fase === "fine") {
     var fine = q.fase === "fine", med = p && p.pos <= 3 ? ["🥇", "🥈", "🥉"][p.pos - 1] : "🏁";
     M.innerHTML = "<div class='big'>" + (fine ? med : "🏁") + "</div><h1>" + (fine ? "Classifica finale" : esc(q.nm) + ": finita!") + "</h1>" + posHtml(p) +

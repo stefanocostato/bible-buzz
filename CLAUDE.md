@@ -48,6 +48,7 @@ Gioco a squadre per serate tra giovani (14–30 anni, 2 squadre da 4–10 person
 - `.gitignore` esclude `.claude/settings.local.json`, `__pycache__`, file di sistema. La cartella `python/` (~26 MB) è inclusa apposta, così il Surface funziona subito dopo il clone.
 
 ## Dove siamo (23/12/2026)
+- **App su Chrome (23/12/2026):** l'utente ha installato https://stefanocostato.github.io/bible-buzz/ come app sul Surface. Icona unica per i due giochi scelta da lui: `img/icona-giochi.svg` (da cui `icona-192.png`, `icona-512.png` e `icona-giochi.ico`), collegata con `app.webmanifest` in `index.html`. Le icone delle schede restano quelle di ogni edizione. Installazione con la nuova icona non ancora confermata dall'utente.
 - **ARCHIVIO "LO SO IO!" INGRANDITO E 2 MANCHE NUOVE NELLE DUE EDIZIONI (notte 22-23/12/2026, fatto da Claude in autonomia su richiesta dell'utente).** Da provare con i telefoni veri e da commentare con l'utente (le regole delle 2 manche le ha decise Claude).
   - **🔎 L'intruso** (`intruso`): 4 voci, 3 hanno un legame e una no; 6 gruppi, 20 s, risposta segreta sul telefono, +20 (difficili +30), +10 alla più veloce. È un `QUIZ` come gli altri (quindi anche nel Mischione e nel Quiz per tutti). Voci: `{ testo?, intruso, altre: [3], perche, rif, livello }`.
   - **🔗 Il legame** (`legame`): fino a 4 indizi (50-40-30-20), a pulsante; usa il codice di Chi sono (`INDIZI`, `vChi`, `indUlt()`), 5 a manche (`N_LEG`). Voci: `{ nome, perche, indizi: [4 × {t, rif}], livello }`.

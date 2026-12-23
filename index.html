@@ -247,8 +247,8 @@ main{padding:1.4rem clamp(.8rem,3vw,2.5rem) 3rem;max-width:1200px;margin:0 auto}
 .tocca-carta{cursor:pointer;color:inherit;font-family:inherit}
 .pill.orig{background:#5b2fc0!important;border:1px solid #cfb0ff!important;color:#fff!important}.pill.orig.cu{background:#1767bd!important;border-color:#8cc8ff!important}
 </style>
-<link rel="stylesheet" id="st-bibbia" href="css/fumetto.css?v=20261223b">
-<link rel="stylesheet" id="st-cultura" href="css/studio.css?v=20261223b" media="not all">
+<link rel="stylesheet" id="st-bibbia" href="css/fumetto.css?v=20261223c">
+<link rel="stylesheet" id="st-cultura" href="css/studio.css?v=20261223c" media="not all">
 </head>
 <body>
 <div id="app"></div>
@@ -263,15 +263,15 @@ window.onerror = function (msg, src, riga) {
   }
 };
 </script>
-<script src="dati/domande.js?v=20261223b"></script>
-<script src="dati/domande-cultura.js?v=20261223b"></script>
-<script src="dati/penitenze.js?v=20261223b"></script>
-<script src="js/edizioni.js?v=20261223b"></script>
-<script src="js/comune.js?v=20261223b"></script>
-<script src="js/firebase-config.js?v=20261223b"></script>
-<script src="js/rete.js?v=20261223b"></script>
-<script src="js/musica.js?v=20261223b"></script>
-<script src="js/qr.js?v=20261223b"></script>
+<script src="dati/domande.js?v=20261223c"></script>
+<script src="dati/domande-cultura.js?v=20261223c"></script>
+<script src="dati/penitenze.js?v=20261223c"></script>
+<script src="js/edizioni.js?v=20261223c"></script>
+<script src="js/comune.js?v=20261223c"></script>
+<script src="js/firebase-config.js?v=20261223c"></script>
+<script src="js/rete.js?v=20261223c"></script>
+<script src="js/musica.js?v=20261223c"></script>
+<script src="js/qr.js?v=20261223c"></script>
 <script>
 (function () {
 if (window.ERRORE_DATI || !window.GIOCO) {
@@ -1548,7 +1548,7 @@ function pubQt() {
     o.id = s.id; o.tipo = QUIZ[t].seg || "scelta"; o.opzioni = s.opz; o.fine = s.fine; o.testo = QUIZ[t].testo(v);
     if (s.fase === "rivelata") o.giusta = QUIZ[t].giusta(v); /* mai prima della rivelazione */
   }
-  var pe = penQui(), pv = penVoce(); if (pe) o.pen = { p: pe.chi, t: pv ? pv.t : "" };
+  var pe = penQui(), pv = penVoce(); if (pe) o.pen = { p: pe.chi, t: pv ? pv.t : "", a: penIdea() };
   return o;
 }
 function qtNuovo(vecchio) {
@@ -1970,7 +1970,7 @@ function vSugg() {
   if (S.schermo === "qt") pt = '<div class="tel-sq"><b>📱 Quiz per tutti</b><span>' + qtNumero() + (qtNumero() === 1 ? " giocatore" : " giocatori") + "</span></div>";
   if (vs && vs.fase === "domanda" && vs.fine > ora()) tim ='<div class="tel-timer">⏱ <b data-cd="' + vs.fine + '">' + resto(vs.fine) + "</b></div>";
   if (S.senza && !scoperta()) x = dt ? { d: esc(dt.d) + (dt.l && dt.l.length ? "<br>" + dt.l.map(esc).join("<br>") : ""), r: "" } : null; /* niente risposte nemmeno qui */
-  var pe = penQui(), pv = penVoce(); if (pe) x = { d: "🎡 " + penNome(pe) + (pv ? "<br>" + esc(pv.t) : ""), r: "" };
+  var pe = penQui(), pv = penVoce(); if (pe) x = { d: "🎡 " + penNome(pe) + (pv ? "<br>" + esc(pv.t) + (penIdea() && !(pv.z && S.senza) ? "<br>💡 " + esc(penIdea()) : "") : ""), r: "" };
   var vo = x && !pe && voceOra();
   var dom = x ? (nomeOrig(vo) ? "<p>" + origPill(vo) + "</p>" : "") + (x.d ? '<div class="sg-d">' + x.d + "</div>" : "") + '<div class="sg-r">' + x.r + "</div>" + (x.rif ? "<p>" + rif(x.rif) + "</p>" : "") + (x.note ? '<p class="lead">' + x.note + "</p>" : "") : "";
   return '<div class="sg"><div class="sg-top"><b>🎮 Telecomando</b><span>' + esc(titolo() || "Menu") + "</span></div>" +
@@ -1987,6 +1987,9 @@ function vSugg() {
 var PEN_COL = ["#e63946", "#2a9df4", "#f5a623", "#2eb872", "#8e5be8", "#ff6fb5", "#12b5b0", "#f26b38"], PEN_PT = 10;
 function penQui() { return S.pen && S.pen.dove === S.schermo ? S.pen : null; }
 function penVoce() { var p = penQui(); return p && p.fase === "esce" ? PENITENZE[p.tipo][p.k] : null; }
+/* idea pronta per la penitenza uscita (S.pen.id = numero dell'idea) */
+function penIdea() { var v = penVoce(); return v && v.a ? v.a[(S.pen.id || 0) % v.a.length] : ""; }
+AZ.penIdea = function () { var v = penVoce(); if (v && v.a) S.pen.id = ((S.pen.id || 0) + 1) % v.a.length; };
 function penNome(p) { return p.tipo === "sq" ? nomeC(p.chi) : "<b>" + esc(S.qt && S.qt.g[p.chi] ? S.qt.g[p.chi].n : "?") + "</b>"; }
 /* a chi tocca: null se non c'è nessuno da sorteggiare */
 function penChi() {
@@ -2022,7 +2025,7 @@ AZ.penGira = function () {
   var g = giroNuovo(8, p.ang); p.giro = g; p.fase = "giro"; fermaTimer();
 };
 function chiudiPen() {
-  var p = S.pen, g = p.giro; p.ang = g.a % (2 * Math.PI); p.giro = null; p.k = p.ci[g.k]; p.fase = "esce";
+  var p = S.pen, g = p.giro; p.ang = g.a % (2 * Math.PI); p.giro = null; p.k = p.ci[g.k]; p.id = Math.floor(Math.random() * 60); p.fase = "esce";
   S.penUsate[p.tipo] = (S.penUsate[p.tipo] || []).concat(p.k); suono("ok");
 }
 AZ.penAltra = function () { var p = penQui(); if (!p || p.fase !== "esce") return; p.ci = penSpicchi(p.tipo); p.k = null; p.fase = "gira"; AZ.penGira(); };
@@ -2036,8 +2039,8 @@ AZ.penNo = function () { if (!penQui()) return; S.pen = null; S.penFatta = "Peni
 function vPen() {
   var p = penQui(), v = penVoce(), info = '<div class="mhead"><span class="pill oro">🎡 Ruota delle penitenze</span></div>', cc;
   if (v) {
-    info += '<p class="invito">' + penNome(p) + '</p><div class="sp-ico">' + v.e + '</div><h1 class="domanda">' + esc(v.t) + "</h1>";
-    cc = btn("penOk", null, p.tipo === "uno" ? "👏 Fatta bene (+" + PEN_PT + ")" : "👏 Fatta!", "ok") + btn("penAltra", null, "🔄 Un’altra") + (v.s ? btn("timer", v.s, "⏱ " + v.s + " s") : "") + btn("penNo", null, "Avanti senza " + (p.tipo === "uno" ? "punti" : "farla"));
+    info += '<p class="invito">' + penNome(p) + '</p><div class="sp-ico">' + v.e + '</div><h1 class="domanda">' + esc(v.t) + "</h1>" + (v.z ? '<p class="invito">🤫 Che cosa mimare lo leggi solo tu, sul tuo telefono!</p>' : penIdea() ? '<p class="invito">💡 <i>' + esc(penIdea()) + "</i></p>" : "");
+    cc = btn("penOk", null, p.tipo === "uno" ? "👏 Fatta bene (+" + PEN_PT + ")" : "👏 Fatta!", "ok") + btn("penAltra", null, "🔄 Un’altra") + (v.a && v.a.length > 1 ? btn("penIdea", null, "💡 Altra idea") : "") + (v.s ? btn("timer", v.s, "⏱ " + v.s + " s") : "") + btn("penNo", null, "Avanti senza " + (p.tipo === "uno" ? "punti" : "farla"));
   } else {
     info += '<h1 class="domanda">Tocca a ' + penNome(p) + "!</h1>" + '<p class="lead">' + (p.fase === "giro" ? "Che cosa uscirà?" : "Una penitenza veloce e divertente." + (p.tipo === "uno" ? " Fatta bene vale +" + PEN_PT + " punti!" : "")) + "</p>";
     cc = p.fase === "gira" ? btn("penGira", null, "🎡 Gira la ruota", "pri big") + btn("penNo", null, "Salta la penitenza") : "";
@@ -2207,7 +2210,7 @@ var TELECOMANDO = ["mostra", "scopri", "chiAltra", "ruotaAltra", "filoAltra", "c
   "scalaRisp", "aiuto", "sali", "fermati", "scalaAvanti", "conStart", "conOk", "conKo", "conPass", "conDopo", "lampoVia", "lampoOk", "lampoKo", "lampoSalta",
   "versRiv", "versPt", "versNext", "versAltri","dpVia", "dpOk", "dpPassa", "dpDopo", "mimoVia", "mimoPassa", "mimoRisp", "mimoEs", "mimoDopo", "salta","filoRiv", "filoPt", "filoNext", "filoOk", "filoKo", "filoRivela", "tuttoDom", "tuttoGiu", "tuttoRiv",
   "via", "avvia", "riprendi", "prossima", "aVincitore", "sorpresa", "spareggio", "sceltaFin", "sorteFin", "pren", "pt", "annulla", "timer", "tstop",
-  "qtInizia", "qtVia", "qtRiv", "qtNext", "qtFineManche", "qtProssima", "qtFine", "penApri", "penGira", "penAltra", "penOk", "penNo"];
+  "qtInizia", "qtVia", "qtRiv", "qtNext", "qtFineManche", "qtProssima", "qtFine", "penApri", "penGira", "penAltra", "penIdea", "penOk", "penNo"];
 
 document.addEventListener("click", function (e) {
   var b = e.target.closest("[data-a]");

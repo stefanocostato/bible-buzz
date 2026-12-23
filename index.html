@@ -243,10 +243,11 @@ main{padding:1.4rem clamp(.8rem,3vw,2.5rem) 3rem;max-width:1200px;margin:0 auto}
 .scelta-ed button{width:min(84vw,430px);padding:1.6rem 1.2rem;border:5px solid #fff;border-radius:26px;font-weight:800;box-shadow:none;color:#fff;font-size:1.25rem}
 .scelta-ed button:hover,.scelta-ed button:focus-visible{border-color:#ffd21f}
 .scelta-ed img{display:block;width:100%;height:auto;margin-bottom:.8rem}
-.scelta-ed .ed-bibbia{background:#7b4ddb}.scelta-ed .ed-cultura{background:#0a1442}
+.scelta-ed .ed-bibbia{background:#7b4ddb}.scelta-ed .ed-cultura{background:#0a1442}.scelta-ed .ed-mix{background:linear-gradient(135deg,#7b4ddb 50%,#0a1442 50%)}
+.pill.orig{background:#5b2fc0!important;border:1px solid #cfb0ff!important;color:#fff!important}.pill.orig.cu{background:#1767bd!important;border-color:#8cc8ff!important}
 </style>
-<link rel="stylesheet" id="st-bibbia" href="css/fumetto.css?v=20261223a">
-<link rel="stylesheet" id="st-cultura" href="css/studio.css?v=20261223a" media="not all">
+<link rel="stylesheet" id="st-bibbia" href="css/fumetto.css?v=20261223b">
+<link rel="stylesheet" id="st-cultura" href="css/studio.css?v=20261223b" media="not all">
 </head>
 <body>
 <div id="app"></div>
@@ -261,14 +262,14 @@ window.onerror = function (msg, src, riga) {
   }
 };
 </script>
-<script src="dati/domande.js?v=20261223a"></script>
-<script src="dati/domande-cultura.js?v=20261223a"></script>
-<script src="js/edizioni.js?v=20261223a"></script>
-<script src="js/comune.js?v=20261223a"></script>
-<script src="js/firebase-config.js?v=20261223a"></script>
-<script src="js/rete.js?v=20261223a"></script>
-<script src="js/musica.js?v=20261223a"></script>
-<script src="js/qr.js?v=20261223a"></script>
+<script src="dati/domande.js?v=20261223b"></script>
+<script src="dati/domande-cultura.js?v=20261223b"></script>
+<script src="js/edizioni.js?v=20261223b"></script>
+<script src="js/comune.js?v=20261223b"></script>
+<script src="js/firebase-config.js?v=20261223b"></script>
+<script src="js/rete.js?v=20261223b"></script>
+<script src="js/musica.js?v=20261223b"></script>
+<script src="js/qr.js?v=20261223b"></script>
 <script>
 (function () {
 if (window.ERRORE_DATI || !window.GIOCO) {
@@ -282,11 +283,11 @@ if (SUGG) TV = true;
 /* EDIZIONE (js/edizioni.js): lo schermo del gioco la ricorda e, quando cambia, ricarica la pagina;
    TV e telecomando prendono quella dello stato ricevuto (ricevi) */
 var ED = (function () {
-  var m = /[?&]ed=(bibbia|cultura)/.exec(location.search), e = m && m[1];
+  var m = /[?&]ed=(bibbia|cultura|mix)/.exec(location.search), e = m && m[1];
   try { if (!e) e = localStorage.getItem("bibleBuzz.edizione"); else if (!TV) localStorage.setItem("bibleBuzz.edizione", e); } catch (x) {}
-  return e === "cultura" && window.GIOCO_CULTURA ? "cultura" : "bibbia";
+  return EDIZIONI.valida(e);
 })();
-if (ED === "cultura") G = window.GIOCO_CULTURA;
+G = EDIZIONI.archivio(ED);
 var PRE = EDIZIONI.di(ED).pre; /* prefisso dei salvataggi: ogni edizione ha i suoi */
 var CHIAVE = PRE + "v2";
 var VAL_CHI = [50, 40, 30, 20, 10];
@@ -454,7 +455,7 @@ function nGrad() { return S.nsq >= 4 ? 5 : 6; }
 function secContr() { return S.nsq >= 4 ? 30 : SEC_CONTR; }
 function fx(v) { return typeof v === "function" ? v() : v; }
 function nuovoStato() {
-  return { ed: ED, serata: "T", nsq: 2, nomi: { A: NOMI_DEF.A, B: NOMI_DEF.B, C: NOMI_DEF.C, D: NOMI_DEF.D }, punti: zeri(),
+  return { ed: ED, serata: "T", flip: Math.random() < .5 ? 0 : 1, nsq: 2, nomi: { A: NOMI_DEF.A, B: NOMI_DEF.B, C: NOMI_DEF.C, D: NOMI_DEF.D }, punti: zeri(),
     log: [], risposte: false, palco: false, audio: true, schermo: "home", spiega: null, inCorso: null, timer: { fine: 0, suonato: true },
     scaletta: sorteggia(), passo: -1, usate: {}, profilo: "misto", ang: 0,
     buzz: { id: 0, aperto: false, escluse: [], primo: null }, seg: null, sceglie: null,
@@ -475,6 +476,7 @@ function carica() {
   /* salvataggi di prima delle 4 squadre: mancano C e D */
   if ([2, 3, 4].indexOf(d.nsq) < 0) d.nsq = 2;
   LETTERE.forEach(function (q) { if (!d.nomi[q]) d.nomi[q] = NOMI_DEF[q]; if (typeof d.punti[q] !== "number") d.punti[q] = 0; });
+  if (ED === "mix") d.serata = "T"; /* il Mix pesca sempre a caso */
   if (String(d.serata) !== "T" && SB.serate(G).indexOf(String(d.serata)) < 0) d.serata = "T";
   if (!Array.isArray(d.qtSel)) d.qtSel = MIX_TIPI.slice();
   d.qtSel = QT_MANCHE.filter(function (k) { return d.qtSel.indexOf(k) >= 0; });
@@ -499,15 +501,15 @@ function save() {
 }
 if (TV) {
   if (bc) bc.onmessage = function (e) { try { ricevi(JSON.parse(e.data)); } catch (er) {} };
-  window.addEventListener("storage", function (e) { if (/^(bibleBuzz|loSoIo)\.v2$/.test(e.key) && e.newValue) { try { ricevi(JSON.parse(e.newValue)); } catch (er) {} } });
+  window.addEventListener("storage", function (e) { if (/^(bibleBuzz|loSoIo|mix)\.v2$/.test(e.key) && e.newValue) { try { ricevi(JSON.parse(e.newValue)); } catch (er) {} } });
 }
 /* TV e telecomando: nuovo stato dallo schermo del gioco (che può aver cambiato edizione) */
-function ricevi(st) { S = st; applicaEd(S.ed === "cultura" ? "cultura" : "bibbia"); render(); }
+function ricevi(st) { S = st; applicaEd(EDIZIONI.valida(S.ed)); render(); }
 /* domande e testi dell'edizione. Gli originali restano in BASE, così si può andare avanti e indietro */
 var BASE = null;
 function applicaEd(ed) {
   if (BASE && ed === ED) return;
-  ED = ed; G = ed === "cultura" && window.GIOCO_CULTURA ? window.GIOCO_CULTURA : window.GIOCO;
+  ED = ed; G = EDIZIONI.archivio(ed);
   function unisci(a, b) { var o = {}, k; for (k in a) o[k] = a[k]; for (k in b || {}) o[k] = b[k]; return o; }
   if (!BASE) BASE = { cat: unisci(CAT), quiz: unisci(QUIZ), qt: unisci(QT_REGOLE) };
   var E = EDIZIONI.di(ed), k;
@@ -524,8 +526,8 @@ function logoEd(cls) { var e = EDIZIONI.di(ED); return '<img class="' + cls + '"
 function scegliEdizione() {
   if (document.getElementById("sceltaEd")) return;
   var d = document.createElement("div"); d.id = "sceltaEd"; d.className = "scelta-ed";
-  d.innerHTML = "<h1>A cosa giochiamo?</h1><div>" + ["bibbia", "cultura"].map(function (k) {
-    var e = EDIZIONI[k], manca = k === "cultura" && !window.GIOCO_CULTURA;
+  d.innerHTML = "<h1>A cosa giochiamo?</h1><div>" + EDIZIONI.TUTTE.map(function (k) {
+    var e = EDIZIONI[k], manca = EDIZIONI.valida(k) !== k;
     return '<button class="ed-' + k + '" data-ed="' + k + '"' + (manca ? " disabled" : "") + '><img src="' + e.logo + '" alt="' + esc(e.nome) + '"><span>' +
       (manca ? "Errore nel file dati/domande-cultura.js" : e.sotto) + "</span></button>";
   }).join("") + "</div>";
@@ -561,16 +563,38 @@ function pub() {
 function segreto() {
   var s = S.dueparole;
   if (S.schermo === "dueparole" && s && s.fase === "gioco" && s.q != null)
-    return { sq: s.ord[s.k], tit: "💬 Mostrate la frase ai due suggeritori", testo: pool("dueparole")[s.q].f, nota: "Una parola a testa! Chi indovina non deve guardare." };
+    return { sq: s.ord[s.k], tit: conOrig(pool("dueparole")[s.q]) + "💬 Mostrate la frase ai due suggeritori", testo: pool("dueparole")[s.q].f, nota: "Una parola a testa! Chi indovina non deve guardare." };
   var m = S.mimo;
   if (S.schermo === "mimo" && m && m.q != null && (m.fase === "prepara" || (m.fase === "mima" && m.p === 1)))
-    return { sq: m.ord[m.k], tit: "🤫 Episodio da mimare (solo per il primo della fila)", testo: pool("mimo")[m.q].scena, nota: "Niente parole, niente suoni!" };
+    return { sq: m.ord[m.k], tit: conOrig(pool("mimo")[m.q]) + "🤫 Episodio da mimare (solo per il primo della fila)", testo: pool("mimo")[m.q].scena, nota: "Niente parole, niente suoni!" };
   return null;
 }
 /* DOMANDA SUL TELEFONO dei capisquadra, per chi è lontano dallo schermo (manche a pulsante e a turno).
    Solo ciò che i partecipanti vedono già sullo schermo, mai la risposta; niente durante l'attesa ("Mostra la domanda").
    { d: testo, l: righe sotto (indizi, opzioni, parole), num: righe numerate, sopra: etichetta piccola (tipo di domanda della Ruota) } */
 function domTel() {
+  var r = domTelBase(), x = r && voceOra();
+  if (x && nomeOrig(x)) r.sopra = conOrig(x) + (r.sopra || "");
+  if (r && r.sopra) r.sopra = r.sopra.replace(/ · $/, "");
+  return r;
+}
+/* MIX: da quale archivio viene la domanda ("" nelle altre edizioni) */
+function nomeOrig(x) { return ED === "mix" && x && x._o ? (x._o === "cultura" ? "💡 Cultura" : "📖 Bibbia") : ""; }
+function conOrig(x) { var n = nomeOrig(x); return n ? n + " · " : ""; }
+function origPill(x) { var n = nomeOrig(x); return n ? '<span class="pill orig' + (x._o === "cultura" ? " cu" : "") + '">' + n + "</span>" : ""; }
+/* la domanda (o il personaggio, la frase…) in gioco adesso, in qualunque manche */
+function voceOra() {
+  var k = S.schermo, s = S[k]; if (!s) return null;
+  if (k === "qt") return qtAtt();
+  if (isQuiz(k)) return quizAtt(k);
+  if (INDIZI[k] || k === "ruota") return pool(k)[s.lst[s.i]];
+  if (k === "scala") return s.ok && s.fase !== "fine" ? pool(k)[s.set[s.sq]].domande[s.g[s.sq]] : null;
+  if (k === "contrario") return s.ok && s.fase === "gioco" ? domContr(s, s.ord[s.k], s.i) : null;
+  if (k === "filo") return s.fi != null ? pool(k)[s.fi] : null;
+  if (k === "tutto") return s.qi != null && s.fase !== "punta" ? pool(k)[s.qi] : null;
+  return s.q != null ? pool(k)[s.q] : null;
+}
+function domTelBase() {
   if (S.attesa) return null;
   var s, d;
   switch (S.schermo) {
@@ -629,13 +653,28 @@ function chiaveDom(x) {
   var d = x.domande && x.domande[0];
   return String(x.nome || x.domanda || x.d || x.parola || (x.intruso ? x.intruso + "|" + x.altre.join("|") : "") || x.testo || x.a || (x.e && x.e[0] ? x.tema + "|" + x.e[0].t : "") || (d ? (x.squadra || "") + "|" + d.d : "") || JSON.stringify(x).slice(0, 80));
 }
-function storico() { try { return JSON.parse(localStorage.getItem(CHIAVE_ST)) || {}; } catch (e) { return {}; } }
-function giaGiocata(k, x, st) { var l = st[k]; return !!(l && l.indexOf(chiaveDom(x)) >= 0); }
+function leggiStorico(ch) { try { return JSON.parse(localStorage.getItem(ch)) || {}; } catch (e) { return {}; } }
+/* nel Mix lo storico è quello delle due edizioni: una domanda uscita di là non torna subito qui, e viceversa */
+function storico() { return ED === "mix" ? { bibbia: leggiStorico(EDIZIONI.bibbia.pre + "storico"), cultura: leggiStorico(EDIZIONI.cultura.pre + "storico") } : leggiStorico(CHIAVE_ST); }
+function giaGiocata(k, x, st) {
+  if (ED === "mix") {
+    if (x._parti) return x._parti.some(function (p) { return giaGiocata(k, p, st); });
+    st = st[x._o];
+  }
+  var l = st[k]; return !!(l && l.indexOf(chiaveDom(x)) >= 0);
+}
 function segnaStorico(k, lista) {
   if (TV || !lista.length) return;
-  var st = storico(), l = st[k] || (st[k] = []);
-  lista.forEach(function (x) { var c = chiaveDom(x); if (l.indexOf(c) < 0) l.push(c); });
-  try { localStorage.setItem(CHIAVE_ST, JSON.stringify(st)); } catch (e) {}
+  var tutto = storico();
+  function segna(st, voci, ch) {
+    if (!voci.length) return;
+    var l = st[k] || (st[k] = []);
+    voci.forEach(function (x) { var c = chiaveDom(x); if (l.indexOf(c) < 0) l.push(c); });
+    try { localStorage.setItem(ch, JSON.stringify(st)); } catch (e) {}
+  }
+  if (ED !== "mix") { segna(tutto, lista, CHIAVE_ST); return; }
+  var sing = []; lista.forEach(function (x) { sing = sing.concat(x._parti || [x]); });
+  ["bibbia", "cultura"].forEach(function (o) { segna(tutto[o], sing.filter(function (x) { return x._o === o; }), EDIZIONI[o].pre + "storico"); });
 }
 /* quante voci di una sezione non sono mai uscite nelle serate passate */
 function maiGiocate(k) { var st = storico(), P = G[FONTI[k]] || []; return P.filter(function (x) { return !giaGiocata(k, x, st); }).length; }
@@ -650,13 +689,17 @@ function livDi(x) { var l = LIV[x && x.livello]; return l == null ? 1 : l; }
    da = posizione di partenza nel giro dei livelli (se manca: quante ne sono già uscite);
    passo = quante domande di fila con lo stesso livello: nelle manche a turno è il numero di squadre,
    così ogni squadra riceve la stessa sequenza di livelli (A facile, B facile, A media, B media…). */
+/* MIX: anche l'archivio (0 = Bibbia, 1 = cultura) va a giro. Il giro è lungo 8 e non 2, così Bibbia e cultura capitano
+   in parti uguali a ogni livello (CICLO); S.flip, sorteggiato a ogni partita, decide da quale si comincia. */
+var GIRO_ORIG = [0, 1, 1, 0, 1, 0, 0, 1];
 function ordinaPerLivello(lista, gia, k, da, passo) {
-  var lib = [], out = [], pos = da != null ? da : gia.length, st = k && aCaso() ? storico() : null, ps = passo || 1;
+  var lib = [], out = [], pos = da != null ? da : gia.length, st = k && aCaso() ? storico() : null, ps = passo || 1, fl = (S.flip || 0) + Math.max(0, Object.keys(FONTI).indexOf(k)), orig = null;
   for (var i = 0; i < lista.length; i++) if (gia.indexOf(i) < 0) lib.push(i);
   function costo(x, ob) {
-    return Math.abs(livDi(x) - ob) + (!aCaso() && x && String(x.serata) === "R" ? 1.5 : 0) + (st && giaGiocata(k, x, st) ? 3 : 0);
+    return (ED === "mix" && x && x._o && x._o !== orig ? 2.5 : 0) + Math.abs(livDi(x) - ob) + (!aCaso() && x && String(x.serata) === "R" ? 1.5 : 0) + (st && giaGiocata(k, x, st) ? 3 : 0);
   }
   while (lib.length) {
+    orig = (GIRO_ORIG[Math.floor(pos / ps) % 8] + fl) % 2 ? "cultura" : "bibbia";
     var ob = S.profilo === "facile" ? 0 : (S.profilo === "difficile" ? 2 : CICLO[Math.floor(pos / ps) % CICLO.length]), m = 0, pari = 1;
     for (var j = 1; j < lib.length; j++) {
       var cj = costo(lista[lib[j]], ob), cm = costo(lista[lib[m]], ob);
@@ -675,7 +718,7 @@ function prendi(k, n, da, passo) {
   return r;
 }
 function rimaste(k) { return pool(k).length - usate(k).length; }
-function livPill(l) { l = LIV[l] != null ? l : "media"; return '<span class="pill liv ' + l + '">' + l + "</span>"; }
+function livPill(l, x) { l = LIV[l] != null ? l : "media"; return origPill(x) + '<span class="pill liv ' + l + '">' + l + "</span>"; }
 /* l'ultima in classifica, se è una sola (altrimenti null) */
 function svantaggio() {
   var L = SQ(), min = Math.min.apply(null, L.map(function (q) { return S.punti[q]; }));
@@ -901,7 +944,7 @@ function vHome() {
         '<div class="qr qr-tv">' + qrDi(ub) + '</div><div class="url" style="font-size:1.3em">' + esc(ub.replace(/^https?:\/\//, "")) + "</div>" : "") + "</main>";
   }
   var ser = '<option value="T"' + (aCaso() ? " selected" : "") + ">🎲 A caso da tutto l’archivio</option>" +
-    SB.serate(G).map(function (s) { return '<option value="' + s + '"' + (String(s) === String(S.serata) ? " selected" : "") + ">Serata " + s + " (domande fisse)</option>"; }).join("");
+    (ED === "mix" ? [] : SB.serate(G)).map(function (s) { return '<option value="' + s + '"' + (String(s) === String(S.serata) ? " selected" : "") + ">Serata " + s + " (domande fisse)</option>"; }).join("");
   /* archivio: quante voci per gioco e quante mai uscite nelle serate passate */
   var NOMI_ARC = { chi: "Chi sono", ruota: "Ruota", scala: "Scale", contrario: "Al Contrario", versetto: "Indovina il versetto", chidetto: "Chi l’ha detto?", dueparole: "Due parole", mimo: "Mimo a catena",
     verofalso: "Vero o Falso", ordine: "Metti in ordine", dove: "Dove siamo?", intruso: "L’intruso", legame: "Il legame", lampo: "Lampo", tutto: "Tutto o Niente", filo: "Filo d’Oro" };
@@ -938,7 +981,7 @@ function vHome() {
     '<label>Numero di squadre<select data-c="nsq">' + [2, 3, 4].map(function (n) { return '<option value="' + n + '"' + (n === S.nsq ? " selected" : "") + ">" + n + " squadre</option>"; }).join("") + "</select></label>" +
     SQ().map(function (q) { return '<label>Nome squadra ' + COLORE[q] + '<input data-c="nome:' + q + '" value="' + nome(q) + '"></label>'; }).join("") +
     '<div class="riga">' + btn("azzera", null, "Azzera punteggi") + btn("ricomincia", null, "🆕 Nuova partita") + "</div>" + archivio +
-    '<div class="riga links"><a href="regolamento' + (ED === "cultura" ? "-cultura" : "") + '.html" target="_blank">📜 Regolamento</a>' + (ED === "cultura" ? "" : '<a href="card-stampabili.html" target="_blank">🖨 Card stampabili</a>') + "</div>" + "</section>" +
+    '<div class="riga links"><a href="regolamento' + (ED === "bibbia" ? "" : "-" + ED) + '.html" target="_blank">📜 Regolamento</a>' + (ED !== "bibbia" ? "" : '<a href="card-stampabili.html" target="_blank">🖨 Card stampabili</a>') + "</div>" + "</section>" +
     '<section class="pan"><h3>Telefoni e TV</h3><div id="info">' + infoRete() + "</div></section>" +
     '<section class="pan"><p class="nota"><b>🙈 / 👁</b> nasconde o mostra le risposte su questo schermo. <b>↶</b> annulla l’ultimo punteggio. Il gioco si salva da solo.</p></section></div>' +
     '<div>' + solo + '<section class="pan"><h2>' + (S.singolo ? "Gioco scelto" : "Scaletta della serata") + '</h2><p class="nota">Tocca una voce per giocarla subito. Prima di ogni manche compare la spiegazione. ' + (S.nsq > 2 ? "La finale si tira a sorte." : "La finale la sceglie la squadra in svantaggio.") + '</p>' +
@@ -1029,12 +1072,12 @@ function vChi() {
   var k = indK(), W = INDIZI[k], s = S[k], P = pool(k);
   if (!s || s.i >= s.lst.length) return fineManche(s && s.lst.length ? W.fin : W.vuoto, rimaste(k) ? btn("chiAltri", null, W.altri) : "");
   var c = P[s.lst[s.i]], fatto = !!s.esito, val = VAL_CHI[s.ind];
-  if (S.attesa) return vAttesa('<span class="pill">' + W.voce + " " + (s.i + 1) + " di " + s.lst.length + "</span>" + livPill(c.livello), W.dom,
+  if (S.attesa) return vAttesa('<span class="pill">' + W.voce + " " + (s.i + 1) + " di " + s.lst.length + "</span>" + livPill(c.livello, c), W.dom,
     W.voce + " " + (s.i + 1) + ": capisquadra, pronti a prenotarvi!", sol(esc(c.nome)));
   var ind = c.indizi.slice(0, s.ind + 1).map(function (x, j) {
     return '<li class="' + (j === s.ind && !fatto ? "nuovo" : "") + '"><span class="n">' + (j + 1) + '</span><span class="t">' + esc(x.t) + "</span>" + (!c.perche && (fatto || mostra()) ? rif(x.rif) : "") + "</li>";
   }).join("");
-  var h = '<div class="mhead"><span class="pill">' + W.voce + " " + (s.i + 1) + " di " + s.lst.length + "</span>" + livPill(c.livello) +
+  var h = '<div class="mhead"><span class="pill">' + W.voce + " " + (s.i + 1) + " di " + s.lst.length + "</span>" + livPill(c.livello, c) +
     (fatto ? "" : '<span class="pill oro">Indizio ' + (s.ind + 1) + " · vale " + val + " punti</span>") + "</div>";
   var testa = fatto ? '<div class="reveal"><div class="chi-nome">' + esc(c.nome) + '</div><div class="esito">' +
     (s.esito === "nessuno" ? "Nessuno ha indovinato" : nomeC(s.esito) + " +" + s.punti) + "</div>" + (c.perche ? '<p class="lead">' + esc(c.perche) + "</p><p>" + rif(c.indizi[0].rif) + "</p>" : "") + "</div>" : '<h1 class="domanda">' + W.dom + "</h1>";
@@ -1077,11 +1120,11 @@ function vRuota() {
   } else if (s.fase === "giro") info = '<h2 class="invito">La ruota gira…</h2>';
   else if (s.fase === "passa") { info = '<h2 class="invito">PASSA! Il turno va a ' + nomeC(dopo(s.turno)) + "</h2>"; cc = btn("passaOk", null, "OK, gira " + nome(dopo(s.turno)), "pri"); }
   else if (S.attesa && s.fase === "domanda") {
-    info = '<div class="mhead"><span class="pill">Domanda ' + (s.i + 1) + " di " + s.lst.length + "</span>" + livPill(q.livello) + '<span class="pill oro">' + descSett(t) + "</span></div>" +
+    info = '<div class="mhead"><span class="pill">Domanda ' + (s.i + 1) + " di " + s.lst.length + "</span>" + livPill(q.livello, q) + '<span class="pill oro">' + descSett(t) + "</span></div>" +
       '<h1 class="domanda">⏸ Pronti?</h1><p class="lead">Risponde ' + nomeC(s.turno) + "</p>" + sol(esc(q.domanda) + "<br><b>" + esc(q.risposta) + "</b>");
     cc = btn("mostra", null, "▶ Mostra la domanda", "pri big");
   } else {
-    info = '<div class="mhead"><span class="pill">Domanda ' + (s.i + 1) + " di " + s.lst.length + '</span><span class="pill">' + esc(q.tipo) + "</span>" + livPill(q.livello) + '<span class="pill oro">' + descSett(t) + "</span></div>" +
+    info = '<div class="mhead"><span class="pill">Domanda ' + (s.i + 1) + " di " + s.lst.length + '</span><span class="pill">' + esc(q.tipo) + "</span>" + livPill(q.livello, q) + '<span class="pill oro">' + descSett(t) + "</span></div>" +
       '<h1 class="domanda">' + esc(q.domanda) + "</h1>";
     if (s.fase === "domanda") { info += '<p class="lead">Risponde ' + nomeC(s.turno) + "</p>"; cc = btn("ruotaOk", null, "✔ Esatta", "ok") + btn("ruotaKo", null, "✗ Sbagliata", "ko") + btn("timer", 20, "⏱ 20 s"); }
     if (s.fase === "ruba" && S.nsq > 2) {
@@ -1224,7 +1267,7 @@ function vScala() {
     msg = '<p class="avviso">Risposta sbagliata! ' + (g > SICURO ? "Il gradino sicuro vi salva: " + VAL_SCALA[SICURO] + " punti." : "Si cade a zero.") + "</p>";
     cc = btn("scalaAvanti", null, "Continua →" + poi, "pri");
   }
-  return '<main class="scala n' + S.nsq + '"><div><div class="mhead"><span class="pill sq' + q + '">' + nome(q) + '</span><span class="pill oro">Gradino ' + (g + 1) + " · " + VAL_SCALA[g] + " punti</span>" + livPill(d.livello || ["facile", "facile", "media", "media", "difficile", "difficile"][g]) + (s.aiuto[q] ? '<span class="pill">50/50 usato</span>' : "") + "</div>" +
+  return '<main class="scala n' + S.nsq + '"><div><div class="mhead"><span class="pill sq' + q + '">' + nome(q) + '</span><span class="pill oro">Gradino ' + (g + 1) + " · " + VAL_SCALA[g] + " punti</span>" + livPill(d.livello || ["facile", "facile", "media", "media", "difficile", "difficile"][g], d) + (s.aiuto[q] ? '<span class="pill">50/50 usato</span>' : "") + "</div>" +
     '<h1 class="domanda">' + esc(d.d) + '</h1><div class="opz-lista">' + opz + "</div>" + (riv || mostra() ? "<p>" + rif(d.rif) + "</p>" : "") + msg + ctrl(cc) +
     '</div><div class="due-scale">' + colonne + "</div></main>";
 }
@@ -1274,7 +1317,7 @@ function vContrario() {
   var ord = SB.mescolaFisso([d.giusta, d.sbagliata], d.d);
   var carte = ord.map(function (w) { return '<div class="carta">' + (mostra() && w === d.sbagliata ? '<span class="tag">da dire ✔</span>' : "") + esc(w) + "</div>"; }).join("");
   var fl = { ok: "✔ Bravi! +10", ko: "✗ Era quella giusta!", pass: "Passo" }[s.ultimo] || "";
-  return '<main class="cont"><div class="count" data-cd="' + s.fine + '">' + resto(s.fine) + '</div><div class="mhead" style="justify-content:center"><span class="pill sq' + q + '">' + nome(q) + '</span><span class="pill">Domanda ' + (s.i + 1) + " di " + set.domande.length + "</span>" + livPill(d.livello) + '<span class="pill oro">✔ ' + s.ok_ + "</span></div>" +
+  return '<main class="cont"><div class="count" data-cd="' + s.fine + '">' + resto(s.fine) + '</div><div class="mhead" style="justify-content:center"><span class="pill sq' + q + '">' + nome(q) + '</span><span class="pill">Domanda ' + (s.i + 1) + " di " + set.domande.length + "</span>" + livPill(d.livello, d) + '<span class="pill oro">✔ ' + s.ok_ + "</span></div>" +
     '<h1 class="domanda">' + esc(d.d) + '</h1><div class="duo">' + carte + '</div><div class="flash ' + s.ultimo + '">' + fl + "</div>" +
     ctrl(btn("conOk", null, "✔ Ha detto la sbagliata (+10)", "ok") + btn("conKo", null, "✗ Ha detto quella giusta", "ko") + btn("conPass", null, "Passo")) + "</main>";
 }
@@ -1322,6 +1365,9 @@ function opzOrdine(v) {
 }
 /* parametri del quiz (con i valori di Indovina il versetto se il quiz non ne ha di suoi) */
 /* nelle manche a risposta contemporanea le domande difficili valgono il 50% in più (bonus velocità invariato) */
+/* la domanda da fare: nel Mix "A, B, C o D?" contiene anche versetti di cui trovare il riferimento */
+function versettoMix(k, v) { return ED === "mix" && k === "versetto" && v && !v.r; }
+function domQ(k, v) { return ED === "mix" && k === "versetto" ? (v.r ? "🔠 Qual è la risposta giusta?" : "📖 Quale versetto è?") : QUIZ[k].dom; }
 function difV(n) { return Math.round(n * 1.5 / 5) * 5; }
 function valQ(k, v) { var n = qp(k, "val"); return livDi(v) === 2 ? difV(n) : n; }
 function pillVal(k, v) { return livDi(v) === 2 ? '<span class="pill oro">⭐ vale ' + valQ(k, v) + "</span>" : ""; }
@@ -1358,7 +1404,7 @@ function nuovoQuiz(k) { S[k] = { lst: prendiQ(k, quanteQ(k)), i: 0, fase: "doman
 function apriSegQuiz() {
   var s = S[S.schermo], v = quizAtt(S.schermo), k = tipoQ(S.schermo, s); if (!v) return;
   s.fine = ora() + qp(k, "sec") * 1000;
-  S.seg = { id: nuovoId(), tipo: QUIZ[k].seg || "scelta", blocca: true, titolo: QUIZ[k].dom, fine: s.fine, opzioni: opzQuiz(k, v), ris: perSq(null), t: perSq(null) };
+  S.seg = { id: nuovoId(), tipo: QUIZ[k].seg || "scelta", blocca: true, titolo: conOrig(v) + domQ(k, v), fine: s.fine, opzioni: opzQuiz(k, v), ris: perSq(null), t: perSq(null) };
 }
 function quizRivela() {
   var k = S.schermo; if (!isQuiz(k)) return;
@@ -1376,7 +1422,7 @@ function vQuiz() {
   var sch = S.schermo, s = S[sch], mix = sch === "mix";
   if (!s || s.i >= s.lst.length) return fineManche(s && s.lst.length ? CAT[sch].n + ": finito!" : "Non ci sono altre domande.", rimasteQ(sch) ? btn("versAltri", null, "+2 " + (mix ? "domande" : QUIZ[sch].plur)) : "");
   var k = tipoQ(sch, s), Q = QUIZ[k], voce = mix ? "Domanda" : Q.voce, v = quizAtt(sch), giusta = Q.giusta(v), riv = s.fase === "rivelata", ord = Q.seg === "ordine";
-  var pills = '<span class="pill">' + voce + " " + (s.i + 1) + " di " + s.lst.length + "</span>" + (mix && !S.attesa ? '<span class="pill">' + CAT[k].ico + " " + CAT[k].n + "</span>" : "") + livPill(v.livello) + pillVal(k, v);
+  var pills = '<span class="pill">' + voce + " " + (s.i + 1) + " di " + s.lst.length + "</span>" + (mix && !S.attesa ? '<span class="pill">' + CAT[k].ico + " " + CAT[k].n + "</span>" : "") + livPill(v.livello, v) + pillVal(k, v);
   if (S.attesa) return vAttesa(pills, Q.tit, voce + " " + (s.i + 1) + ": capisquadra, pronti a rispondere!", sol("<b>" + esc(giusta) + "</b><br>" + esc(Q.testo(v))));
   function pillsDi(f) { return SQ().filter(f).map(function (q) { return '<span class="pill sq' + q + '">' + nome(q) + (q === s.veloce ? " ⚡" : "") + "</span>"; }).join(" "); }
   var opz = (riv || !S.seg ? opzQuiz(k, v) : S.seg.opzioni).map(function (o, n) {
@@ -1411,7 +1457,7 @@ function vQuiz() {
       btn("versNext", null, s.i + 1 < s.lst.length ? (mix ? "Prossima domanda →" : Q.pross) : "Fine manche →", "pri");
   }
   var dom = ord ? '<h1 class="domanda">' + esc(Q.testo(v)) + '</h1><p class="lead">' + (riv ? "Ecco l’ordine giusto:" : "Dal primo all’ultimo avvenimento") + "</p>" :
-    '<blockquote class="vtesto">' + esc(Q.testo(v)) + "</blockquote>";
+    (versettoMix(k, v) ? '<p class="lead">' + domQ(k, v) + "</p>" : "") + '<blockquote class="vtesto">' + esc(Q.testo(v)) + "</blockquote>";
   return '<main class="vers">' + testa + dom +
     '<div class="opz-lista vopz">' + opz + "</div>" + sotto + (riv ? "" : sol("<b>" + esc(giusta) + "</b>")) + ctrl(cc) + "</main>";
 }
@@ -1443,7 +1489,7 @@ function pubQt() {
   Object.keys(s.g).forEach(function (p) { var x = s.g[p]; o.g[p] = [x.p, x.d, s.ris[p] != null ? 1 : 0]; });
   var v = qtAtt();
   if (v && (s.fase === "domanda" || s.fase === "rivelata")) {
-    var t = qtTipo(); o.k = t; o.nm = CAT[t].n; o.ico = CAT[t].ico;
+    var t = qtTipo(); o.k = t; o.nm = CAT[t].n + (nomeOrig(v) ? " · " + nomeOrig(v) : ""); o.ico = CAT[t].ico;
     o.id = s.id; o.tipo = QUIZ[t].seg || "scelta"; o.opzioni = s.opz; o.fine = s.fine; o.testo = QUIZ[t].testo(v);
     if (s.fase === "rivelata") o.giusta = QUIZ[t].giusta(v); /* mai prima della rivelazione */
   }
@@ -1551,10 +1597,10 @@ function vQt() {
   if (s.fase === "domanda" || s.fase === "rivelata") {
     var k = qtTipo(), Q = QUIZ[k], v = qtAtt(), giusta = Q.giusta(v), riv = s.fase === "rivelata", ord = Q.seg === "ordine";
     var conta = {}; Object.keys(s.ris).forEach(function (p) { if (s.g[p]) conta[s.ris[p]] = (conta[s.ris[p]] || 0) + 1; });
-    var testa = '<div class="mhead"><span class="pill">' + CAT[k].ico + " " + CAT[k].n + '</span><span class="pill">Domanda ' + (s.i + 1) + " di " + s.lst.length + "</span>" + livPill(v.livello) + pillVal(k, v) +
+    var testa = '<div class="mhead"><span class="pill">' + CAT[k].ico + " " + CAT[k].n + '</span><span class="pill">Domanda ' + (s.i + 1) + " di " + s.lst.length + "</span>" + livPill(v.livello, v) + pillVal(k, v) +
       (riv ? "" : '<span class="pill oro">⏱ <b data-cd="' + s.fine + '">' + resto(s.fine) + "</b></span>") + "</div>";
     var dom = ord ? '<h1 class="domanda">' + esc(Q.testo(v)) + '</h1><p class="lead">' + (riv ? "Ecco l’ordine giusto:" : "Dal primo all’ultimo avvenimento") + "</p>" :
-      '<blockquote class="vtesto">' + esc(Q.testo(v)) + "</blockquote>";
+      (versettoMix(k, v) ? '<p class="lead">' + domQ(k, v) + "</p>" : "") + '<blockquote class="vtesto">' + esc(Q.testo(v)) + "</blockquote>";
     var opz;
     if (ord && riv) {
       opz = v.e.map(function (x, j) { return '<div class="opz giusta"><span class="let">' + (j + 1) + "</span><span><b>" + "ABCD"[s.opz.indexOf(x.t)] + "</b> · " + esc(x.t) + "</span>" + rif(x.rif) + "</div>"; }).join("");
@@ -1617,7 +1663,7 @@ function vDueParole() {
   }
   var d = pool("dueparole")[s.q];
   var fl = s.ultimo ? '<div class="flash ' + (s.ultimo.p ? "ok" : "pass") + '">' + (s.ultimo.p ? "✔ +" + s.ultimo.p + ": " : "Passo: era ") + esc(s.ultimo.f) + "</div>" : '<div class="flash"></div>';
-  return '<main class="cont"><div class="count" data-cd="' + s.fine + '">' + resto(s.fine) + '</div><div class="mhead" style="justify-content:center"><span class="pill sq' + q + '">' + nome(q) + '</span><span class="pill">Frase ' + s.n + "</span>" + livPill(d.livello) + '<span class="pill oro">+' + (s.turno || 0) + "</span></div>" +
+  return '<main class="cont"><div class="count" data-cd="' + s.fine + '">' + resto(s.fine) + '</div><div class="mhead" style="justify-content:center"><span class="pill sq' + q + '">' + nome(q) + '</span><span class="pill">Frase ' + s.n + "</span>" + livPill(d.livello, d) + '<span class="pill oro">+' + (s.turno || 0) + "</span></div>" +
     '<h1 class="domanda">💬 Una parola a testa!</h1><p class="lead">' + (RETE.online ? "La frase è sul telefono del caposquadra." : "Il conduttore mostra la frase ai due suggeritori.") + "</p>" +
     sol("<b>" + esc(d.f) + "</b> &nbsp; " + rif(d.rif)) + fl +
     ctrl(btn("dpOk", 0, "✔ 1-2 parole (+" + DP_PUNTI[0] + ")", "ok") + btn("dpOk", 1, "✔ 3-4 parole (+" + DP_PUNTI[1] + ")", "ok") + btn("dpOk", 2, "✔ 5-6 parole (+" + DP_PUNTI[2] + ")", "ok") + btn("dpPassa", null, "Passo / parola vietata")) + "</main>";
@@ -1640,7 +1686,7 @@ function vMimo() {
   if (!s) return fineManche("Mimo a catena");
   if (s.fase === "finito") return fineManche("Mimo a catena: " + SQ().map(function (x) { return nomeC(x) + " +" + s.tot[x]; }).join(" · "));
   var q = s.ord[s.k], d = pool("mimo")[s.q], giro = s.ord.length > S.nsq ? " (giro " + (s.k < S.nsq ? 1 : 2) + ")" : "";
-  var head = '<div class="mhead" style="justify-content:center"><span class="pill sq' + q + '">' + nome(q) + giro + "</span>" + livPill(d.livello) + "</div>";
+  var head = '<div class="mhead" style="justify-content:center"><span class="pill sq' + q + '">' + nome(q) + giro + "</span>" + livPill(d.livello, d) + "</div>";
   if (s.fase === "prepara") return '<main class="centro">' + head + '<div class="sp-ico">🤫</div><h1 class="domanda">Tocca a ' + nomeC(q) + "!</h1>" +
     '<p class="invito">Mettete <b>4 o 5 giocatori in fila</b>, tutti di spalle. Il primo della fila legge l’episodio ' + (RETE.online ? "sul telefono del caposquadra" : "dal conduttore") + ". Niente parole, niente suoni!</p>" +
     sol("<b>" + esc(d.r) + "</b><br>" + esc(d.scena)) + ctrl(btn("mimoVia", null, "▶ Via! Primo mimo", "pri big")) + "</main>";
@@ -1679,7 +1725,7 @@ function vLampo() {
   var d = P[s.q];
   var cc = S.buzz.primo ? btn("lampoOk", null, "✔ Esatta (+" + s.val + ")", "ok") + btn("lampoKo", null, "✗ Sbagliata", "ko") : btn("lampoSalta", null, "Nessuno risponde: avanti →");
   return '<main class="cont">' + (s.morte ? '<div class="lampo-tit" style="font-size:2.5em;animation:none">⚡ Spareggio</div>' : '<div class="count" data-cd="' + s.fine + '">' + resto(s.fine) + "</div>") + riep +
-    '<div class="mhead" style="justify-content:center">' + livPill(d.livello) + "</div>" +
+    '<div class="mhead" style="justify-content:center">' + livPill(d.livello, d) + "</div>" +
     '<h1 class="domanda">' + esc(d.d) + "</h1>" + buzzBox() + ult + sol(esc(d.r) + " &nbsp; " + rif(d.rif)) + ctrl(cc) + "</main>";
 }
 function lampoDomanda() {
@@ -1718,7 +1764,7 @@ function vFilo() {
   var s = S.filo, f = s && s.fi != null ? pool("filo")[s.fi] : null;
   if (!f) return fineManche("Non ci sono altre finali “Filo d’Oro” per questa serata.");
   var giuste = f.coppie.map(function (c) { return c.giusta; });
-  if (S.attesa) return vAttesa('<span class="pill oro">' + (s.fase === "coppie" ? "Coppia " + (s.c + 1) + " di 5" : "Parola misteriosa") + "</span>",
+  if (S.attesa) return vAttesa(origPill(f) + '<span class="pill oro">' + (s.fase === "coppie" ? "Coppia " + (s.c + 1) + " di 5" : "Parola misteriosa") + "</span>",
     s.fase === "coppie" ? "Prossima coppia di parole" : "Ora la parola misteriosa!", "", '<div class="chips">' + giuste.slice(0, s.fase === "coppie" ? s.c : 5).map(function (w) { return '<span class="chip">' + esc(w) + "</span>"; }).join("") + "</div>");
   if (s.fase === "coppie") {
     var c = f.coppie[s.c], ord = SB.mescolaFisso([c.giusta, c.altra], f.parola + s.c);
@@ -1731,7 +1777,7 @@ function vFilo() {
     var cc = !s.riv ? btn("filoRiv", null, "Rivela la parola giusta", "pri") + btn("timer", 15, "⏱ 15 s") :
       SQ().map(function (q) { return btn("filoPt", q, "+20 a " + nome(q) + " (foglio)", "b" + q, s.ass[s.c + q]); }).join("") +
       btn("filoNext", null, s.c < 4 ? "Coppia successiva →" : "Vai alla parola misteriosa →", "pri");
-    return '<main class="centro"><div class="mhead" style="justify-content:center"><span class="pill oro">Coppia ' + (s.c + 1) + " di 5</span></div>" +
+    return '<main class="centro"><div class="mhead" style="justify-content:center">' + origPill(f) + '<span class="pill oro">Coppia ' + (s.c + 1) + " di 5</span></div>" +
       '<div class="chips">' + raccolti + "</div>" +
       '<p class="lead">' + (s.riv ? esc(c.spiegazione) + " " + rif(c.rif) : "Quale delle due parole è collegata alla <b>parola misteriosa</b>? Scegliete sul telefono o scrivetela su un foglio.") + "</p>" +
       '<div class="duo">' + carte + "</div>" + (s.riv ? "" : statoSeg()) + (s.riv ? "" : sol("Parola misteriosa: <b>" + esc(f.parola) + "</b>")) + ctrl(cc) + "</main>";
@@ -1781,7 +1827,7 @@ function vTutto() {
     var giu = SQ().map(function (q) {
       return '<div class="riga" style="justify-content:center">' + nomeC(q) + " &nbsp;" + btn("tuttoGiu", q + ":1", "✔ Giusta", s.giu[q] === true ? "ok" : "") + btn("tuttoGiu", q + ":0", "✗ Sbagliata", s.giu[q] === false ? "ko" : "") + "</div>";
     }).join("");
-    return '<main class="centro"><span class="pill oro">Tutto o Niente</span><h1 class="domanda">' + esc(t.d) + '</h1><p class="lead">Scrivete la risposta su un foglio: avete 30 secondi.</p>' +
+    return '<main class="centro"><div class="mhead" style="justify-content:center"><span class="pill oro">Tutto o Niente</span>' + origPill(t) + '</div><h1 class="domanda">' + esc(t.d) + '</h1><p class="lead">Scrivete la risposta su un foglio: avete 30 secondi.</p>' +
       sol(esc(t.r) + " &nbsp; " + rif(t.rif)) + (TV ? soloTel(btn("timer", 30, "⏱ 30 secondi") + giu) : btn("timer", 30, "⏱ 30 secondi") + giu) +
       ctrl(btn("tuttoRiv", null, "Rivela la risposta", "pri big", !tuttiGiudicati())) + "</main>";
   }
@@ -1858,7 +1904,8 @@ function vSugg() {
   var vs = quizOra() || (S.schermo === "qt" ? S.qt : null);
   if (S.schermo === "qt") pt = '<div class="tel-sq"><b>📱 Quiz per tutti</b><span>' + qtNumero() + (qtNumero() === 1 ? " giocatore" : " giocatori") + "</span></div>";
   if (vs && vs.fase === "domanda" && vs.fine > ora()) tim ='<div class="tel-timer">⏱ <b data-cd="' + vs.fine + '">' + resto(vs.fine) + "</b></div>";
-  var dom = x ? (x.d ? '<div class="sg-d">' + x.d + "</div>" : "") + '<div class="sg-r">' + x.r + "</div>" + (x.rif ? "<p>" + rif(x.rif) + "</p>" : "") + (x.note ? '<p class="lead">' + x.note + "</p>" : "") : "";
+  var vo = x && voceOra();
+  var dom = x ? (nomeOrig(vo) ? "<p>" + origPill(vo) + "</p>" : "") + (x.d ? '<div class="sg-d">' + x.d + "</div>" : "") + '<div class="sg-r">' + x.r + "</div>" + (x.rif ? "<p>" + rif(x.rif) + "</p>" : "") + (x.note ? '<p class="lead">' + x.note + "</p>" : "") : "";
   return '<div class="sg"><div class="sg-top"><b>🎮 Telecomando</b><span>' + esc(titolo() || "Menu") + "</span></div>" +
     '<div class="tel-pt">' + pt + "</div>" + turno + att + tim + buzz + dom +
     '<div class="tel-btn">' + pulsantiTel() + "</div>" +
@@ -1957,11 +2004,11 @@ AZ.tstop = function () { fermaTimer(); };
 AZ.azzera = function () { if (confirm("Azzerare i punteggi delle squadre?")) zeraPunti(); };
 function azzeraSerata() {
   var n = nuovoStato();
-  ["usate", "attesa", "seg", "sceglie", "inCorso"].concat(STATI).forEach(function (k) { S[k] = n[k]; });
+  ["usate", "flip", "attesa", "seg", "sceglie", "inCorso"].concat(STATI).forEach(function (k) { S[k] = n[k]; });
   S.scaletta.forEach(function (v) { v.fatto = false; delete v.scelta; });
   S.passo = -1; S.schermo = "home"; zeraPunti(); chiudiBuzz(); fermaTimer();
 }
-AZ.dimentica = function () { if (confirm("Dimenticare quali domande sono uscite nelle serate passate? Tutte le domande torneranno “nuove”.")) { try { localStorage.removeItem(CHIAVE_ST); } catch (e) {} } };
+AZ.dimentica = function () { if (confirm("Dimenticare quali domande sono uscite nelle serate passate? Tutte le domande torneranno “nuove”." + (ED === "mix" ? " Vale anche per Bible Buzz e Lo So Io!" : ""))) { try { (ED === "mix" ? [EDIZIONI.bibbia.pre + "storico", EDIZIONI.cultura.pre + "storico"] : [CHIAVE_ST]).forEach(function (c) { localStorage.removeItem(c); }); } catch (e) {} } };
 /* nuova partita: punti e domande azzerati e una nuova scaletta a caso */
 AZ.ricomincia = function () { if (confirm("Iniziare una nuova partita? Punteggi azzerati e nuova scaletta a caso.")) { azzeraSerata(); S.scaletta = sorteggia(); S.singolo = false; S.scalettaSalvata = null; } };
 AZ.tv = function () {

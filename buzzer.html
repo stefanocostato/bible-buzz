@@ -47,6 +47,9 @@ h1{margin:0;font-size:1.6rem}
 .num{display:flex;align-items:center;gap:.6rem;justify-content:center}
 .num button{font-size:1.6rem;width:3em}
 .num input{font:inherit;font-size:2.2rem;font-weight:900;width:5em;text-align:center;border-radius:14px;border:2px solid var(--c);background:#0c1640;color:#fff;padding:.3em}
+.scaz{display:grid;gap:.8rem;width:100%;max-width:460px}
+.scaz button{font-size:1.15rem;border:2px solid var(--oro)}
+.scaz .su{background:var(--ok) !important;color:#06210f !important}
 .conf{background:var(--ok);color:#06210f;font-size:1.4rem;padding:.9em 2em}
 .fin{display:grid;gap:.8rem;width:100%;max-width:460px}
 .fin button{text-align:left;background:var(--pan);border:2px solid var(--oro);font-size:1.2rem}
@@ -168,13 +171,21 @@ function render() {
   }
   // La Scala: la squadra di turno decide a voce, il caposquadra tocca la risposta e conferma
   var sc = pub && pub.scala;
+  var az = sc && sc.az || {}, bAz = (az.aiuto ? "<button data-scalaz='aiuto'>🤝 Aiuto 50/50</button>" : "") +
+    (az.sali ? "<button class='su' data-scalaz='sali'>🪜 Rischiate: salite al gradino " + az.sali + "</button>" : "") +
+    (az.fermati ? "<button data-scalaz='fermati'>💰 Fermatevi e incassate " + az.fermati + "</button>" : "");
+  if (sc && sc.sq === sq && !sc.opz.length) {
+    M.innerHTML = tit + "<h1>✔ Esatto!</h1><div class='msg'>Avete " + az.fermati + " punti: che cosa fate?</div><div class='scaz'>" + bAz + "</div>";
+    return;
+  }
   if (sc && sc.sq === sq) {
     var mio = scSel && scSel.id === sc.id ? sc.opz.filter(function (o) { return o.x === scSel.x; })[0] : null, inviata = mio && scSel.inviata;
     M.innerHTML = tit + "<div class='dom'>" + (pub.dom && pub.dom.sopra ? "<div class='tit'>" + esc(pub.dom.sopra) + "</div>" : "") + "<div class='dq'>" + esc(pub.dom && pub.dom.d) + "</div></div>" +
       "<div class='opz lett'>" + sc.opz.map(function (o) {
         return "<button data-scala='" + o.x + "' class='" + (mio === o ? "sel" : "") + "'" + (inviata ? " disabled" : "") + "><span class='let'>" + o.l + "</span>" + esc(o.t) + "</button>";
       }).join("") + "</div>" +
-      (inviata ? "<div class='msg'>✔ Risposta inviata</div>" : mio ? "<button class='conf' data-scalaok='1'>✔ Conferma la " + mio.l + "</button>" : "<div class='msg'><small>Decidete insieme a voce, poi tocca la risposta.</small></div>");
+      (inviata ? "<div class='msg'>✔ Risposta inviata</div>" : mio ? "<button class='conf' data-scalaok='1'>✔ Conferma la " + mio.l + "</button>" : "<div class='msg'><small>Decidete insieme a voce, poi tocca la risposta.</small></div>") +
+      (bAz && !mio ? "<div class='scaz'>" + bAz + "</div>" : "");
     return;
   }
   // pulsante di prenotazione
@@ -214,6 +225,11 @@ document.addEventListener("click", function (e) {
   if (t.getAttribute("data-fin")) { if (confirm("Confermi questa finale?")) RETE.post("/api/cmd", { sq: sq, tipo: "finale", valore: t.getAttribute("data-fin") }); return; }
   var sc = pub && pub.scala;
   if (sc && sc.sq === sq && t.hasAttribute("data-scala")) { if (scSel && scSel.id === sc.id && scSel.inviata) return; scSel = { id: sc.id, x: +t.getAttribute("data-scala") }; vibra(30); render(); return; }
+  if (sc && sc.sq === sq && t.hasAttribute("data-scalaz")) {
+    var az = t.getAttribute("data-scalaz"), idAz = sc.id;
+    if (!confirm({ aiuto: "Usare l’aiuto 50/50? Ne avete uno solo.", fermati: "Fermarvi e incassare " + sc.az.fermati + " punti? Per voi la Scala finisce qui.", sali: "Rischiare e salire al gradino " + sc.az.sali + "?" }[az])) return;
+    vibra(60); RETE.post("/api/cmd", { sq: sq, tipo: "scalaAz", id: idAz, valore: az }); return;
+  }
   if (sc && sc.sq === sq && t.hasAttribute("data-scalaok") && scSel && scSel.id === sc.id && !scSel.inviata) {
     var mia = scSel; mia.inviata = true; vibra(60); RETE.post("/api/cmd", { sq: sq, tipo: "scala", id: mia.id, valore: mia.x });
     setTimeout(function () { mia.inviata = false; render(); }, 4000); /* se non è arrivata si può riprovare */

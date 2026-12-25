@@ -587,12 +587,18 @@ function pub() {
   };
 }
 
-/* La Scala sul telefono della squadra di turno: { sq, id, opz: [{ x: numero dell'opzione, l: lettera, t: testo }] }, senza quella tolta dal 50/50 */
+/* La Scala sul telefono della squadra di turno: { sq, id, opz: [{ x: numero dell'opzione, l: lettera, t: testo }] }, senza quella tolta dal 50/50;
+   az = che cosa può premere: aiuto (50/50), fermati (punti da incassare), sali (gradino dopo). Con la risposta svelata opz è vuoto. */
 function scalaId() { var s = S.scala; return s.sq + s.set[s.sq] + "-" + s.g[s.sq]; }
 function scalaTel() {
-  var s = S.scala; if (S.schermo !== "scala" || S.attesa || !s || !s.ok || s.fase !== "domanda") return null;
-  var d = pool("scala")[s.set[s.sq]].domande[s.g[s.sq]];
-  return { sq: s.sq, id: scalaId(), opz: SB.mescolaFisso([0, 1, 2], d.d).map(function (o, n) { return { x: o, l: "ABC"[n], t: d.opzioni[o] }; }).filter(function (o) { return o.x !== s.nasc; }) };
+  var s = S.scala; if (S.schermo !== "scala" || S.attesa || !s || !s.ok) return null;
+  var g = s.g[s.sq];
+  if (s.fase === "rivelata" && s.esatta && g < (s.ng || 6) - 1) return { sq: s.sq, id: scalaId() + "r", opz: [], az: { fermati: VAL_SCALA[g], sali: g + 2 } };
+  if (s.fase !== "domanda") return null;
+  var d = pool("scala")[s.set[s.sq]].domande[g], az = {};
+  if (!s.aiuto[s.sq]) az.aiuto = 1;
+  if (g > 0) az.fermati = VAL_SCALA[g - 1];
+  return { sq: s.sq, id: scalaId(), az: az, opz: SB.mescolaFisso([0, 1, 2], d.d).map(function (o, n) { return { x: o, l: "ABC"[n], t: d.opzioni[o] }; }).filter(function (o) { return o.x !== s.nasc; }) };
 }
 /* testo segreto per il telefono di UN caposquadra (Due parole: la frase; Mimo: l'episodio).
    Arriva a tutti i telefoni, ma buzzer.html lo mostra solo alla squadra "sq". */
@@ -2194,6 +2200,10 @@ var CMD = {
   scala: function (c) {
     var t = scalaTel(); if (!t || t.sq !== c.sq || t.id !== c.id || !t.opz.some(function (o) { return o.x === c.valore; })) return;
     AZ.scalaRisp(c.valore); return true;
+  },
+  scalaAz: function (c) {
+    var t = scalaTel(); if (!t || t.sq !== c.sq || t.id !== c.id || ["aiuto", "fermati", "sali"].indexOf(c.valore) < 0 || !t.az[c.valore]) return;
+    AZ[c.valore](); return true;
   },
   seg: function (c) {
     var g = S.seg; if (!g || g.chiuso || g.id !== c.id) return;

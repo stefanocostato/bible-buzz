@@ -77,7 +77,7 @@ footer button{background:none;color:var(--mut);font-weight:400;font-size:.9rem;t
 <script>
 (function () {
 var pub = null, buzz = { aperto: false, escluse: [], primo: null, id: 0 }, sq = null, premuto = 0;
-var mieScelte = {}, scSel = null; /* scSel = risposta della Scala scelta ma non ancora confermata: { id, x, inviata } */
+var mieScelte = {}, avT = 0, scSel = null; /* scSel = risposta della Scala scelta ma non ancora confermata: { id, x, inviata } */
 try { sq = localStorage.getItem("bibleBuzz.squadra"); mieScelte = JSON.parse(localStorage.getItem("bibleBuzz.scelte") || "{}"); } catch (e) {}
 if (["A", "B", "C", "D"].indexOf(sq) < 0) sq = null;
 var M = document.getElementById("m");
@@ -93,7 +93,16 @@ function resta(fine) { return Math.max(0, Math.ceil((fine - RETE.ora()) / 1000))
 setInterval(function () { var e = document.querySelector("[data-cd]"); if (e) { var r = String(resta(+e.getAttribute("data-cd"))); if (e.textContent !== r) e.textContent = r; } }, 250);
 function vibra(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
 
+/* senza conduttore: "Mostra la domanda", "Continua"… (pub.avanti) */
+function mioAvanti() { var a = pub && pub.avanti; return a && sq && RETE.online && squadre().indexOf(sq) >= 0 && (!a.sq || a.sq === sq) ? a : null; }
 function render() {
+  disegna();
+  var a = mioAvanti(); if (!a) return;
+  var d = document.createElement("div"); d.className = "scaz";
+  d.innerHTML = a.b.map(function (b, i) { return "<button class='su' data-av='" + i + "'>" + esc(b.t) + "</button>"; }).join("");
+  M.appendChild(d);
+}
+function disegna() {
   document.body.className = sq || "";
   var E = EDIZIONI.vesti(pub && pub.ed, " · Pulsante");
   document.getElementById("cambia").style.display = sq ? "" : "none";
@@ -197,6 +206,7 @@ function render() {
   else if (buzz.aperto && escluso) msg = squadre().length > 2 ? "Ora possono rispondere solo le altre squadre" : "Ora può rispondere solo l’altra squadra";
   else msg = "Aspettate la prossima domanda…";
   var dh = domHtml();
+  if (mioAvanti() && !buzz.aperto && !buzz.primo) { M.innerHTML = tit + dh + "<h1>Quando siete pronti, andate avanti</h1>"; return; }
   M.innerHTML = tit + dh + "<button class='tasto" + (dh ? " pic" : "") + (buzz.primo === sq ? " vinto" : "") + "' data-buzz='1'" + (attivo ? "" : " disabled") + ">" + testo + "</button><div class='msg'>" + msg + "</div>";
 }
 /* la domanda che è sullo schermo, per chi è lontano (pub.dom: mai la risposta) */
@@ -221,6 +231,11 @@ document.addEventListener("click", function (e) {
   var t = e.target.closest("button"); if (!t) return;
   if (t.getAttribute("data-sq")) { sq = t.getAttribute("data-sq"); try { localStorage.setItem("bibleBuzz.squadra", sq); } catch (x) {} RETE.riapri("&sq=" + sq); render(); return; }
   if (t.id === "cambia") { if (confirm("Cambiare squadra?")) { sq = null; try { localStorage.removeItem("bibleBuzz.squadra"); } catch (x) {} RETE.riapri(""); render(); } return; }
+  if (t.hasAttribute("data-av")) {
+    var av = mioAvanti(), vb = av && av.b[+t.getAttribute("data-av")];
+    if (!vb || Date.now() - avT < 800) return; /* un doppio tocco non salta la schermata dopo */
+    avT = Date.now(); vibra(60); RETE.post("/api/cmd", { sq: sq, tipo: "avanti", v: av.v, a: vb.a, x: vb.x }); return;
+  }
   if (t.getAttribute("data-gira")) { vibra(80); t.disabled = true; RETE.post("/api/cmd", { sq: sq, tipo: "gira" }); return; }
   if (t.getAttribute("data-fin")) { if (confirm("Confermi questa finale?")) RETE.post("/api/cmd", { sq: sq, tipo: "finale", valore: t.getAttribute("data-fin") }); return; }
   var sc = pub && pub.scala;

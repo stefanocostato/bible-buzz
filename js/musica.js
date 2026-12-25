@@ -2,7 +2,7 @@
    nessun file, nessun diritto, funzionano senza internet. Strumenti: ottoni, archi, timpani,
    batteria, campane, con un riverbero da studio.
    MUSICA.suono(tipo)      effetto breve: ok, ko, buzz, tic, conto, fine
-   MUSICA.brano(nome, id)  "sigla" e "vittoria" suonano una volta; "attesa" e "suspense" girano
+   MUSICA.brano(nome, id)  "sigla" suona una volta; "attesa", "suspense" e "vittoria" girano
                            finché non si chiede altro; brano(null) = silenzio.
                            Con lo stesso nome e id il brano non riparte. */
 (function () {
@@ -153,8 +153,8 @@ var BRANI = {
     }
     if (i >= 28 && i < 33) campana(d, [84, 88, 91, 96, 100][i - 28], t, .9, .08);
   } },
-  /* vittoria: rullo di timpani, fanfara e coriandoli di campane */
-  vittoria: { passo: .14, lungo: 60, giro: false, suona: function (d, i, t) {
+  /* vittoria: rullo di timpani, fanfara e campane, poi (dal passo 56) una marcia di festa che gira finché resta la classifica */
+  vittoria: { passo: .14, lungo: 184, da: 56, giro: true, suona: function (d, i, t) {
     if (i < 8) { timpano(d, 43, t, .25 + i * .09); timpano(d, 43, t + .07, .2 + i * .08); }
     if (i === 0) crescendo(d, t, 1.1, 1.2);
     var f = { 8: [[60, 67, 72], .1], 10: [[60, 67, 72], .1], 12: [[60, 67, 72], .1], 14: [[64, 72, 76], .7], 20: [[65, 72, 77], .7], 26: [[67, 74, 79], .35],
@@ -164,6 +164,21 @@ var BRANI = {
     if (i === 34) { archi(d, [60, 64, 67, 72, 76], t, 3, .03); timpano(d, 36, t, 1.3); }
     if (i >= 14 && i < 34 && i % 2 === 0) { rullante(d, t, .6); charleston(d, t); }
     if (i >= 34 && i < 52) campana(d, [84, 91, 88, 96, 93, 100][i % 6], t, .8, .09 * (1 - (i - 34) / 22));
+    if (i < 56) return;
+    var n = i - 56, b = Math.floor(n / 16), s = n % 16;
+    var acc = [[60, 64, 67], [59, 62, 67], [57, 60, 64], [57, 60, 65], [60, 64, 67], [57, 60, 65], [59, 62, 67], [60, 64, 67]][b];
+    var bas = [36, 31, 33, 29, 36, 29, 31, 36][b];
+    var mel = [[76, 79, 84, 83, 79], [74, 79, 83, 81, 79], [72, 76, 81, 79, 76], [77, 81, 84, 81, 77],
+      [76, 79, 84, 86, 88], [84, 81, 77, 81, 84], [83, 79, 74, 79, 83], [84, 84, 88, 84, 72]][b];
+    if (n === 0) piatto(d, t, .8);
+    if (s % 8 === 0 || s === 10) cassa(d, t, .8);
+    if (s === 4 || s === 12) { rullante(d, t, .7); fruscio(d, t, "bandpass", 1300, .004, .13, .16, .6); } /* rullante e battimani */
+    if (s % 2 === 0) charleston(d, t, s % 4 === 2 ? 1 : .6);
+    if (s % 4 === 0) basso(d, bas + (s === 8 ? 7 : (s === 12 ? 12 : 0)), t, .32, .24);
+    if (s === 2 || s === 6 || s === 10 || s === 14) piano(d, acc, t, .25, .05);
+    var m = { 0: 0, 3: 1, 6: 2, 8: 3, 12: 4 }[s];
+    if (m != null) { ottoni(d, [mel[m], mel[m] - 12], t, m === 3 || m === 4 ? .38 : .22, .042); if (b > 3) campana(d, mel[m] + 12, t, .6, .05); }
+    if (b === 7 && s === 8) crescendo(d, t, 1, .8);
   } },
   /* attesa: ritmo allegro e leggero mentre i giocatori entrano */
   attesa: { passo: .135, lungo: 64, giro: true, suona: function (d, i, t) {
@@ -213,7 +228,7 @@ function brano(nome, id) {
       /* se la pagina era in pausa non recuperiamo tutte le note saltate */
       if (t < ctx.currentTime - .5) t = ctx.currentTime + .05;
       while (uscita && t < ctx.currentTime + .5) {
-        if (i >= b.lungo) { if (!b.giro) { clearInterval(timer); timer = null; return; } i = 0; }
+        if (i >= b.lungo) { if (!b.giro) { clearInterval(timer); timer = null; return; } i = b.da || 0; }
         b.suona(uscita, i, t); i++; t += b.passo;
       }
     };

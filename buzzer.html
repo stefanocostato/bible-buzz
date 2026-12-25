@@ -74,7 +74,7 @@ footer button{background:none;color:var(--mut);font-weight:400;font-size:.9rem;t
 <script>
 (function () {
 var pub = null, buzz = { aperto: false, escluse: [], primo: null, id: 0 }, sq = null, premuto = 0;
-var mieScelte = {};
+var mieScelte = {}, scSel = null; /* scSel = risposta della Scala scelta ma non ancora confermata: { id, x, inviata } */
 try { sq = localStorage.getItem("bibleBuzz.squadra"); mieScelte = JSON.parse(localStorage.getItem("bibleBuzz.scelte") || "{}"); } catch (e) {}
 if (["A", "B", "C", "D"].indexOf(sq) < 0) sq = null;
 var M = document.getElementById("m");
@@ -166,6 +166,17 @@ function render() {
     M.innerHTML = tit + "<h1>🎡 Ora gira la ruota:<br>" + nome(pub.gira) + "</h1><div class='msg'>Al vostro turno qui comparirà il pulsante GIRA.</div>";
     return;
   }
+  // La Scala: la squadra di turno decide a voce, il caposquadra tocca la risposta e conferma
+  var sc = pub && pub.scala;
+  if (sc && sc.sq === sq) {
+    var mio = scSel && scSel.id === sc.id ? sc.opz.filter(function (o) { return o.x === scSel.x; })[0] : null, inviata = mio && scSel.inviata;
+    M.innerHTML = tit + "<div class='dom'>" + (pub.dom && pub.dom.sopra ? "<div class='tit'>" + esc(pub.dom.sopra) + "</div>" : "") + "<div class='dq'>" + esc(pub.dom && pub.dom.d) + "</div></div>" +
+      "<div class='opz lett'>" + sc.opz.map(function (o) {
+        return "<button data-scala='" + o.x + "' class='" + (mio === o ? "sel" : "") + "'" + (inviata ? " disabled" : "") + "><span class='let'>" + o.l + "</span>" + esc(o.t) + "</button>";
+      }).join("") + "</div>" +
+      (inviata ? "<div class='msg'>✔ Risposta inviata</div>" : mio ? "<button class='conf' data-scalaok='1'>✔ Conferma la " + mio.l + "</button>" : "<div class='msg'><small>Decidete insieme a voce, poi tocca la risposta.</small></div>");
+    return;
+  }
   // pulsante di prenotazione
   var escluso = buzz.escluse.indexOf(sq) >= 0, attivo = buzz.aperto && !escluso;
   var testo = "BUZZ", msg = "";
@@ -201,6 +212,13 @@ document.addEventListener("click", function (e) {
   if (t.id === "cambia") { if (confirm("Cambiare squadra?")) { sq = null; try { localStorage.removeItem("bibleBuzz.squadra"); } catch (x) {} RETE.riapri(""); render(); } return; }
   if (t.getAttribute("data-gira")) { vibra(80); t.disabled = true; RETE.post("/api/cmd", { sq: sq, tipo: "gira" }); return; }
   if (t.getAttribute("data-fin")) { if (confirm("Confermi questa finale?")) RETE.post("/api/cmd", { sq: sq, tipo: "finale", valore: t.getAttribute("data-fin") }); return; }
+  var sc = pub && pub.scala;
+  if (sc && sc.sq === sq && t.hasAttribute("data-scala")) { if (scSel && scSel.id === sc.id && scSel.inviata) return; scSel = { id: sc.id, x: +t.getAttribute("data-scala") }; vibra(30); render(); return; }
+  if (sc && sc.sq === sq && t.hasAttribute("data-scalaok") && scSel && scSel.id === sc.id && !scSel.inviata) {
+    var mia = scSel; mia.inviata = true; vibra(60); RETE.post("/api/cmd", { sq: sq, tipo: "scala", id: mia.id, valore: mia.x });
+    setTimeout(function () { mia.inviata = false; render(); }, 4000); /* se non è arrivata si può riprovare */
+    render(); return;
+  }
   var g = pub && pub.seg;
   if (t.hasAttribute("data-scelta") && g) {
     if (g.blocca && (mieScelte[g.id] != null || g.fatto[sq])) return;

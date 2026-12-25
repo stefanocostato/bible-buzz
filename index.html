@@ -578,6 +578,7 @@ function pub() {
     seg: g && !g.chiuso ? { id: g.id, tipo: g.tipo, opzioni: g.opzioni || null, max: g.max || null, fatto: perSq(function (q) { return g.ris[q] != null; }),
       titolo: g.titolo || null, blocca: !!g.blocca, fine: g.fine || 0 } : null,
     segreto: segreto(),
+    avanti: avantiTel(), /* senza conduttore: "Mostra la domanda", "Continua"… */
     scala: scalaTel(), /* La Scala: il caposquadra di turno tocca la risposta */
     dom: domTel(), /* la domanda anche sul telefono dei capisquadra (mai la risposta) */
     /* "AB" = scelgono tutte; "sorte" = con 3-4 squadre la finale si sorteggia */
@@ -587,6 +588,18 @@ function pub() {
   };
 }
 
+/* SENZA CONDUTTORE: i pulsanti per andare avanti ("Mostra la domanda", "Via!", "Prossima domanda", "Continua"…) stanno anche
+   sul telefono dei capisquadra; con il conduttore li preme solo lui (schermo o telecomando). Nei giochi a turno li vede solo la
+   squadra di turno. { v: stato a cui si riferiscono, sq: squadra o null = tutte, b: [{ a, x, t }] }. Mai pulsanti che danno punti o risposte. */
+var AVANTI = ["mostra", "via", "prossima", "aVincitore", "chiNext", "passaOk", "ruotaNext", "scalaAvanti", "conStart", "conDopo", "versNext",
+  "dpVia", "dpDopo", "mimoVia", "mimoDopo", "lampoVia", "filoNext", "tuttoDom", "sorteFin"];
+function avantiTel() {
+  if (!S.senza || TV || ["home", "qt", "vincitore"].indexOf(S.schermo) >= 0 || (S.schermo === "sceltaFinale" && S.nsq === 2)) return null;
+  var div = document.createElement("div"); div.innerHTML = pulsantiTel();
+  var b = [].slice.call(div.querySelectorAll("[data-a]")).filter(function (e) { return !e.disabled && AVANTI.indexOf(e.getAttribute("data-a")) >= 0; })
+    .map(function (e) { return { a: e.getAttribute("data-a"), x: e.getAttribute("data-x"), t: e.textContent }; });
+  return b.length ? { v: S._t, sq: S.schermo === "spiega" ? null : turnoOra() || null, b: b } : null;
+}
 /* La Scala sul telefono della squadra di turno: { sq, id, opz: [{ x: numero dell'opzione, l: lettera, t: testo }] }, senza quella tolta dal 50/50;
    az = che cosa può premere: aiuto (50/50), fermati (punti da incassare), sali (gradino dopo). Con la risposta svelata opz è vuoto. */
 function scalaId() { var s = S.scala; return s.sq + s.set[s.sq] + "-" + s.g[s.sq]; }
@@ -1067,7 +1080,7 @@ function vSpiega() {
   return '<main class="spiega" style="margin:0 auto"><div class="sp-sopra">' + sopra + '</div><div class="sp-ico">' + c.ico + '</div><h1 class="sp-tit">' + c.n + "</h1>" +
     '<ol class="sp-righe">' + c.righe.map(function (r, i) { return "<li>" + (S.senza && SENZA[k] && SENZA[k][i] || fx(r)) + "</li>"; }).join("") + "</ol>" +
     '<div class="sp-es"><span>Esempio</span>' + c.es + '</div><span class="pill oro sp-punti">' + fx(c.punti) + "</span>" +
-    (TV ? soloTel(btn("via", null, "▶ Via! (inizia la manche)", "pri big")) : '<div class="ctrl" style="justify-content:center">' + btn("via", null, "▶ Via!", "pri big") + btn("menu", null, "← Scaletta") + "</div>") + "</main>";
+    (TV || RACC ? soloTel(btn("via", null, "▶ Via! (inizia la manche)", "pri big")) : '<div class="ctrl" style="justify-content:center">' + btn("via", null, "▶ Via!", "pri big") + btn("menu", null, "← Scaletta") + "</div>") + "</main>";
 }
 
 /* ---------- SCELTA DELLA FINALE ---------- */
@@ -2200,6 +2213,12 @@ var CMD = {
   scala: function (c) {
     var t = scalaTel(); if (!t || t.sq !== c.sq || t.id !== c.id || !t.opz.some(function (o) { return o.x === c.valore; })) return;
     AZ.scalaRisp(c.valore); return true;
+  },
+  avanti: function (c) {
+    var t = avantiTel(); if (!t || c.v !== t.v || SQ().indexOf(c.sq) < 0 || (t.sq && t.sq !== c.sq)) return;
+    var b = t.b.filter(function (e) { return e.a === c.a && e.x === (c.x == null ? null : String(c.x)); })[0];
+    if (!b) return;
+    AZ[b.a](b.x); return true;
   },
   scalaAz: function (c) {
     var t = scalaTel(); if (!t || t.sq !== c.sq || t.id !== c.id || ["aiuto", "fermati", "sali"].indexOf(c.valore) < 0 || !t.az[c.valore]) return;

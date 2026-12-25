@@ -247,8 +247,8 @@ main{padding:1.4rem clamp(.8rem,3vw,2.5rem) 3rem;max-width:1200px;margin:0 auto}
 .tocca-carta{cursor:pointer;color:inherit;font-family:inherit}
 .pill.orig{background:#5b2fc0!important;border:1px solid #cfb0ff!important;color:#fff!important}.pill.orig.cu{background:#1767bd!important;border-color:#8cc8ff!important}
 </style>
-<link rel="stylesheet" id="st-bibbia" href="css/fumetto.css?v=20261223c">
-<link rel="stylesheet" id="st-cultura" href="css/studio.css?v=20261223c" media="not all">
+<link rel="stylesheet" id="st-bibbia" href="css/fumetto.css?v=20261225a">
+<link rel="stylesheet" id="st-cultura" href="css/studio.css?v=20261225a" media="not all">
 </head>
 <body>
 <div id="app"></div>
@@ -263,15 +263,15 @@ window.onerror = function (msg, src, riga) {
   }
 };
 </script>
-<script src="dati/domande.js?v=20261223c"></script>
-<script src="dati/domande-cultura.js?v=20261223c"></script>
-<script src="dati/penitenze.js?v=20261223c"></script>
-<script src="js/edizioni.js?v=20261223c"></script>
-<script src="js/comune.js?v=20261223c"></script>
-<script src="js/firebase-config.js?v=20261223c"></script>
-<script src="js/rete.js?v=20261223c"></script>
-<script src="js/musica.js?v=20261223c"></script>
-<script src="js/qr.js?v=20261223c"></script>
+<script src="dati/domande.js?v=20261225a"></script>
+<script src="dati/domande-cultura.js?v=20261225a"></script>
+<script src="dati/penitenze.js?v=20261225a"></script>
+<script src="js/edizioni.js?v=20261225a"></script>
+<script src="js/comune.js?v=20261225a"></script>
+<script src="js/firebase-config.js?v=20261225a"></script>
+<script src="js/rete.js?v=20261225a"></script>
+<script src="js/musica.js?v=20261225a"></script>
+<script src="js/qr.js?v=20261225a"></script>
 <script>
 (function () {
 if (window.ERRORE_DATI || !window.GIOCO) {
@@ -458,7 +458,7 @@ function secContr() { return S.nsq >= 4 ? 30 : SEC_CONTR; }
 function fx(v) { return typeof v === "function" ? v() : v; }
 function nuovoStato() {
   return { ed: ED, serata: "T", flip: Math.random() < .5 ? 0 : 1, nsq: 2, nomi: { A: NOMI_DEF.A, B: NOMI_DEF.B, C: NOMI_DEF.C, D: NOMI_DEF.D }, punti: zeri(),
-    log: [], senza: false, scop: null, penOn: false, pen: null, penFatta: "", penUsate: {}, risposte: false, palco: false, audio: true, schermo: "home", spiega: null, inCorso: null, timer: { fine: 0, suonato: true },
+    log: [], senza: false, scop: null, penOn: false, pen: null, penFatta: "", penUsate: {}, tKey: null, risposte: false, palco: false, audio: true, schermo: "home", spiega: null, inCorso: null, timer: { fine: 0, suonato: true },
     scaletta: sorteggia(), passo: -1, usate: {}, profilo: "misto", ang: 0,
     buzz: { id: 0, aperto: false, escluse: [], primo: null }, seg: null, sceglie: null,
     singolo: false, scalettaSalvata: null, /* modalità "solo un gioco": la scaletta della serata resta da parte */
@@ -490,7 +490,33 @@ var INFO = null;
 
 /* ---------- salvataggio e sincronizzazione ---------- */
 var invioT = null;
+/* IL TEMPO PARTE DA SOLO con la domanda (chiesto dall'utente il 25/12/2026): a ogni cambio di stato si guarda
+   "che cosa si sta aspettando" [chiave, secondi]; se è una cosa nuova parte il suo tempo, se non si aspetta più niente si ferma.
+   Le manche con un tempo proprio (quiz sui telefoni, Al Contrario, Lampo, Due parole, Mimo) non passano da qui. */
+function tempoOra() {
+  var k = S.schermo, s = S[k], b = S.buzz; if (!s || S.attesa) return null;
+  var pren = b.primo || "";
+  if (INDIZI[k]) return s.i < s.lst.length && !s.esito && (b.aperto || pren) ? [k + s.i + "|" + b.id + pren, pren ? 10 : 20] : null;
+  if (k === "ruota") {
+    if (s.i >= s.lst.length) return null;
+    if (s.fase === "domanda") return [k + s.i, 20];
+    if (s.fase === "ruba") return S.nsq > 2 ? [k + s.i + "r" + b.id + pren, pren ? 15 : 10] : [k + s.i + "r", 15];
+  }
+  if (k === "scala" && s.ok && s.fase === "domanda") return [k + s.sq + s.g[s.sq], 30];
+  if (k === "tutto" && s.fase === "domanda") return [k + s.qi, 30];
+  if (k === "filo" && s.fi != null) {
+    if (s.fase === "coppie" && !s.riv) return [k + s.c, 15];
+    if (s.fase === "parola") return [k + "p" + b.id + pren, pren ? 15 : (s.err && s.err.length ? 30 : 60)];
+  }
+  return null;
+}
+function tempoAuto() {
+  var t = tempoOra(), k = t ? t[0] : null; if (k === S.tKey) return;
+  if (t) AZ.timer(t[1]); else fermaTimer();
+  S.tKey = k;
+}
 function save() {
+  if (!TV) tempoAuto();
   S._t = ora();
   var j = JSON.stringify(S);
   try { localStorage.setItem(CHIAVE, j); } catch (e) {}
@@ -780,6 +806,8 @@ function statoSeg() {
 
 /* ---------- suoni e musiche (js/musica.js) ---------- */
 function suono(tipo) { if (!TV && S.audio) MUSICA.suono(tipo); }
+/* classifica finale: parte la musica della vittoria (niente gong sopra); se la musica è spenta, solo un effetto */
+function suonoFinale() { if (S.musica === false) suono("ok"); }
 /* quale musica ci vuole adesso: suona solo sullo schermo del gioco */
 function musica() {
   if (TV || SUGG) return;
@@ -1603,9 +1631,9 @@ AZ.qtNext = function () {
 AZ.qtFineManche = function () { var s = S.qt; if (!s || ["spiega", "domanda", "rivelata"].indexOf(s.fase) < 0) return; s.fase = "fineManche"; s.ris = {}; s.fine = 0; };
 AZ.qtProssima = function () {
   var s = S.qt; if (!s || s.fase !== "fineManche") return;
-  S.pen = null; s.mi++; if (s.mi < s.sel.length) qtSpiega(); else { s.fase = "fine"; s.k = null; suono("fine"); }
+  S.pen = null; s.mi++; if (s.mi < s.sel.length) qtSpiega(); else { s.fase = "fine"; s.k = null; suonoFinale(); }
 };
-AZ.qtFine = function () { var s = S.qt; if (!s || s.fase !== "fineManche") return; S.pen = null; s.fase = "fine"; s.k = null; suono("fine"); };
+AZ.qtFine = function () { var s = S.qt; if (!s || s.fase !== "fineManche") return; S.pen = null; s.fase = "fine"; s.k = null; suonoFinale(); };
 AZ.qtTogli = function (pid) {
   var s = S.qt; if (!s || !s.g[pid]) return;
   if (!confirm("Togliere «" + s.g[pid].n + "» dal quiz? Dovrà rientrare con un altro nome.")) return;
@@ -2090,7 +2118,7 @@ AZ.salta = function () {
   chiudiBuzz(); S.seg = null; fermaTimer(); S.attesa = false; S.inCorso = null;
   AZ.prossima();
 };
-AZ.aVincitore = function () { completaPasso(); chiudiBuzz(); S.seg = null; fermaTimer(); S.inCorso = null; S.pen = null; S.penFatta = ""; S.schermo = "vincitore"; suono("fine"); };
+AZ.aVincitore = function () { completaPasso(); chiudiBuzz(); S.seg = null; fermaTimer(); S.inCorso = null; S.pen = null; S.penFatta = ""; S.schermo = "vincitore"; suonoFinale(); };
 AZ.sorpresa = function () {
   var dove;
   if (S.schermo === "home") { var j = prossimo(); dove = j < 0 ? S.scaletta.length : j; }

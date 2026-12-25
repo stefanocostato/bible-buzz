@@ -330,7 +330,7 @@ var CAT = {
     es: "Esce 60: «Dio è ____» → «amore!» → +60. Se sbagliate, gli avversari possono rubare 30.",
     punti: function () { return "PASSA = turno agli altri · JOLLY = 50 e niente furto · RUBA = +30 a voi e −30 " + (S.nsq > 2 ? "alla squadra che scegliete" : "a loro"); } },
   scala: { n: "La Scala", ico: "🪜", tipo: "manche",
-    righe: [function () { return "Ogni squadra ha la sua scala: " + nGrad() + " domande a 3 opzioni, sempre più difficili. Si gioca a turno."; },
+    righe: [function () { return "Ogni squadra ha la sua scala: " + nGrad() + " domande a 3 opzioni, sempre più difficili. Si gioca a turno" + (RETE.online ? ": decidete a voce, poi il caposquadra tocca la risposta sul telefono." : "."); },
       "Dopo ogni risposta esatta decidete: vi fermate e incassate, o salite al gradino dopo?",
       "Se sbagliate cadete a zero, ma dal 3° gradino 🛡 in poi vi restano 40 punti. Avete un solo aiuto 50/50."],
     es: "Blu è al 4° gradino e si ferma: incassa 80. Arancio rischia, sbaglia al 5° e si tiene 40.",
@@ -578,6 +578,7 @@ function pub() {
     seg: g && !g.chiuso ? { id: g.id, tipo: g.tipo, opzioni: g.opzioni || null, max: g.max || null, fatto: perSq(function (q) { return g.ris[q] != null; }),
       titolo: g.titolo || null, blocca: !!g.blocca, fine: g.fine || 0 } : null,
     segreto: segreto(),
+    scala: scalaTel(), /* La Scala: il caposquadra di turno tocca la risposta */
     dom: domTel(), /* la domanda anche sul telefono dei capisquadra (mai la risposta) */
     /* "AB" = scelgono tutte; "sorte" = con 3-4 squadre la finale si sorteggia */
     finale: S.schermo === "sceltaFinale" ? (S.nsq > 2 ? "sorte" : (S.sceglie || "AB")) : null,
@@ -586,6 +587,13 @@ function pub() {
   };
 }
 
+/* La Scala sul telefono della squadra di turno: { sq, id, opz: [{ x: numero dell'opzione, l: lettera, t: testo }] }, senza quella tolta dal 50/50 */
+function scalaId() { var s = S.scala; return s.sq + s.set[s.sq] + "-" + s.g[s.sq]; }
+function scalaTel() {
+  var s = S.scala; if (S.schermo !== "scala" || S.attesa || !s || !s.ok || s.fase !== "domanda") return null;
+  var d = pool("scala")[s.set[s.sq]].domande[s.g[s.sq]];
+  return { sq: s.sq, id: scalaId(), opz: SB.mescolaFisso([0, 1, 2], d.d).map(function (o, n) { return { x: o, l: "ABC"[n], t: d.opzioni[o] }; }).filter(function (o) { return o.x !== s.nasc; }) };
+}
 /* testo segreto per il telefono di UN caposquadra (Due parole: la frase; Mimo: l'episodio).
    Arriva a tutti i telefoni, ma buzzer.html lo mostra solo alla squadra "sq". */
 function segreto() {
@@ -2183,6 +2191,10 @@ AZ.tv = function () {
 /* comandi dai telefoni */
 var CMD = {
   gira: function (c) { if (S.schermo === "ruota" && S.ruota && S.ruota.fase === "gira" && S.ruota.turno === c.sq) { AZ.gira(); return true; } },
+  scala: function (c) {
+    var t = scalaTel(); if (!t || t.sq !== c.sq || t.id !== c.id || !t.opz.some(function (o) { return o.x === c.valore; })) return;
+    AZ.scalaRisp(c.valore); return true;
+  },
   seg: function (c) {
     var g = S.seg; if (!g || g.chiuso || g.id !== c.id) return;
     if (SQ().indexOf(c.sq) < 0) return;

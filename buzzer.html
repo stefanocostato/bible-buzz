@@ -64,16 +64,17 @@ footer{padding:.5rem;text-align:center}
 footer button{background:none;color:var(--mut);font-weight:400;font-size:.9rem;text-decoration:underline;box-shadow:none}
 @keyframes pulsa{50%{transform:scale(1.04)}}
 </style>
-<link rel="stylesheet" id="st-bibbia" href="css/fumetto.css?v=20261226b">
-<link rel="stylesheet" id="st-cultura" href="css/studio.css?v=20261226b" media="not all">
+<link rel="stylesheet" id="st-bibbia" href="css/fumetto.css?v=20261226c">
+<link rel="stylesheet" id="st-cultura" href="css/studio.css?v=20261226c" media="not all">
 </head>
 <body>
 <header><span><span class="dot" id="dot"></span><span id="sq">Bible Buzz</span></span><span class="p" id="pt"></span></header>
 <main id="m"><h1>Collegamento…</h1></main>
-<footer><button id="cambia" style="display:none">Cambia squadra</button></footer>
-<script src="js/edizioni.js?v=20261226b"></script>
-<script src="js/firebase-config.js?v=20261226b"></script>
-<script src="js/rete.js?v=20261226b"></script>
+<footer><button id="micro" style="display:none">🎤 Registra il tuo pulsante</button><button id="cambia" style="display:none">Cambia squadra</button></footer>
+<script src="js/edizioni.js?v=20261226c"></script>
+<script src="js/firebase-config.js?v=20261226c"></script>
+<script src="js/rete.js?v=20261226c"></script>
+<script src="js/registra.js?v=20261226c"></script>
 <script>
 (function () {
 var pub = null, buzz = { aperto: false, escluse: [], primo: null, id: 0 }, sq = null, premuto = 0;
@@ -106,6 +107,7 @@ function disegna() {
   document.body.className = sq || "";
   var E = EDIZIONI.vesti(pub && pub.ed, " · Pulsante");
   document.getElementById("cambia").style.display = sq ? "" : "none";
+  document.getElementById("micro").style.display = sq && RETE.online ? "" : "none";
   document.getElementById("sq").textContent = sq ? (pub ? pub.nomi[sq] : "") : E.nome;
   document.getElementById("pt").textContent = puntiTesta();
   if (!RETE.online) { M.innerHTML = "<h1>Non collegato</h1><p class='tit'>Inquadra il codice QR che compare sullo schermo del gioco (con il Wi-Fi: telefono sulla stessa rete del PC).</p>"; return; }
@@ -230,6 +232,7 @@ document.addEventListener("pointerdown", function (e) {
 document.addEventListener("click", function (e) {
   var t = e.target.closest("button"); if (!t) return;
   if (t.getAttribute("data-sq")) { sq = t.getAttribute("data-sq"); try { localStorage.setItem("bibleBuzz.squadra", sq); } catch (x) {} RETE.riapri("&sq=" + sq); render(); return; }
+  if (t.id === "micro") { REG.apri({ titolo: "🎤 Il suono del vostro pulsante", manda: function (testo, id) { RETE.post("/api/cmd", { sq: sq, tipo: "rec", id: id, valore: testo }); } }); return; }
   if (t.id === "cambia") { if (confirm("Cambiare squadra?")) { sq = null; try { localStorage.removeItem("bibleBuzz.squadra"); } catch (x) {} RETE.riapri(""); render(); } return; }
   if (t.hasAttribute("data-av")) {
     var av = mioAvanti(), vb = av && av.b[+t.getAttribute("data-av")];
@@ -275,8 +278,8 @@ document.addEventListener("click", function (e) {
 document.addEventListener("input", function (e) { if (e.target.id === "pv" && pub && pub.seg) { mieScelte[pub.seg.id] = +e.target.value || 0; salvaScelte(); } });
 
 function puoiRidisegnare() { var a = document.activeElement; return !(a && a.id === "pv"); }
-RETE.on.pub = function (p) { pub = p; if (puoiRidisegnare()) render(); else { document.getElementById("pt").textContent = puntiTesta(); } };
-RETE.on.buzz = function (b) { var prima = buzz.primo; buzz = b; if (b.primo === sq && prima !== sq) vibra([80, 60, 160]); if (puoiRidisegnare()) render(); };
+RETE.on.pub = function (p) { pub = p; if (p && p.rec) REG.arrivato(p.rec[sq]); if (p && (p.seg || p.gira === sq || (p.scala && p.scala.sq === sq))) REG.chiudi(); /* tocca a voi: via il riquadro */ if (puoiRidisegnare()) render(); else { document.getElementById("pt").textContent = puntiTesta(); } };
+RETE.on.buzz = function (b) { var prima = buzz.primo; buzz = b; if (b.aperto) REG.chiudi(); if (b.primo === sq && prima !== sq) vibra([80, 60, 160]); if (puoiRidisegnare()) render(); };
 RETE.on.conn = function (on) { document.getElementById("dot").className = "dot" + (on ? " on" : ""); };
 RETE.avvia("cap", sq ? "&sq=" + sq : "", function () { render(); });
 render();

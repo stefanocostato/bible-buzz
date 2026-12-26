@@ -2,8 +2,6 @@
    Regola: si scherza solo sul gioco, mai sulle persone, sulla squadra che perde o sui racconti biblici.
    Quando escono: veloce = giusta al primo indizio; giusta; sbagliata; nessuno = nessuno la sapeva;
    tutti = hanno indovinato tutti; caduta = errore dal 3° gradino della Scala in su; rimonta = cambia chi è in testa. */
-/* Urli "in dialetto" per il pulsante di una squadra: li dice la voce italiana del computer, ogni volta uno diverso. */
-window.URLI = ["Uè, uagliò!", "Aò, ce sto io!", "Uè, ghe pensi mi!", "Mizzica, la so!", "Ajò, la so!", "Ostregheta, la so mi!"];
 window.BATTUTE = {
   veloce: [
     "🚀 Al primo indizio! Ma avevate già letto il copione?",

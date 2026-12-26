@@ -3,7 +3,8 @@
    batteria, campane, con un riverbero da studio.
    MUSICA.suono(tipo)      effetto breve: ok, ko, buzz, tic, conto, fine; buffi: trombone, grilli, rullo;
                            versi dei pulsanti: papera, mucca, gallo, rana, pecora, clacson,
-                           fischio, starnuto, russata, campanello
+                           fischio, campanello
+   MUSICA.campione(f, hz)  una registrazione (js/registra.js)
    MUSICA.brano(nome, id)  "sigla" suona una volta; "attesa", "suspense" e "vittoria" girano
                            finché non si chiede altro; brano(null) = silenzio.
                            Con lo stesso nome e id il brano non riparte. */
@@ -154,25 +155,13 @@ var EFFETTI = {
       [65, 69].forEach(function (m) { osc("square", hz(m), 0, t + x[0], t + x[0] + x[1] + .1, filtro("lowpass", 2400, 1, busta(d, t + x[0], .008, x[1], .05, .13, .15))); });
     });
   },
-  /* scene di vita: il fischio per strada, lo starnuto, chi russa, il campanello di casa */
+  /* scene di vita: il fischio per strada e il campanello di casa */
   fischio: function (d, t) {
     [[0, .2, [[0, 1250], [.16, 2500], [.2, 2450]]], [.3, .55, [[0, 1300], [.17, 2350], [.32, 2100], [.55, 950]]]].forEach(function (x) {
       var g = busta(d, t + x[0], .02, x[1] - .08, .08, .3, .5), o = osc("sine", x[2][0][1], 0, t + x[0], t + x[0] + x[1] + .1, g);
       x[2].slice(1).forEach(function (p) { o.frequency.linearRampToValueAtTime(p[1], t + x[0] + p[0]); });
       fruscio(d, t + x[0], "bandpass", 2200, .02, x[1], .05, .3); /* il soffio */
     });
-  },
-  starnuto: function (d, t) {
-    voce(d, t, [[0, 260], [.14, 330]], .15, [550, 650], [1900, 2000], .35);
-    voce(d, t + .19, [[0, 320], [.2, 430]], .2, [550, 700], [1900, 2100], .45);
-    fruscio(d, t + .43, "highpass", 3200, .006, .16, .42, .5); fruscio(d, t + .43, "bandpass", 1500, .004, .12, .34, .3);
-    voce(d, t + .5, [[0, 520], [.06, 560], [.36, 230]], .36, [330, 320], [2300, 800], .6);
-  },
-  russata: function (d, t) {
-    voce(d, t, [[0, 62], [.35, 78], [.6, 66]], .6, [300, 480], [1100, 1400], .9, [27, .48]);
-    fruscio(d, t, "bandpass", 700, .35, .3, .3, .1);
-    var o = osc("sine", 900, 0, t + .75, t + 1.55, busta(d, t + .75, .06, .5, .2, .13, .4)); /* "fiuuu" */
-    o.frequency.linearRampToValueAtTime(1500, t + 1); o.frequency.linearRampToValueAtTime(700, t + 1.5);
   },
   campanello: function (d, t) { campana(d, 76, t, 1, .34); campana(d, 72, t + .38, 1.5, .34); },
   /* trombone triste: quattro note che scendono, l'ultima trema */
@@ -311,5 +300,11 @@ function brano(nome, id) {
   } catch (e) {}
 }
 
-window.MUSICA = { suono: suono, brano: brano, attuale: function () { return attuale; } };
+function campione(f, hz) {
+  try {
+    ac(); var b = ctx.createBuffer(1, f.length, hz), s = ctx.createBufferSource(), g = ctx.createGain();
+    b.getChannelData(0).set(f); s.buffer = b; g.gain.value = .9; s.connect(g); g.connect(mix); s.start();
+  } catch (e) {}
+}
+window.MUSICA = { suono: suono, campione: campione, brano: brano, attuale: function () { return attuale; } };
 })();

@@ -250,8 +250,8 @@ main{padding:1.4rem clamp(.8rem,3vw,2.5rem) 3rem;max-width:1200px;margin:0 auto}
 @keyframes batt{from{transform:translateY(40%) scale(.6);opacity:0}}
 @media (prefers-reduced-motion:reduce){#battuta{animation:none}}
 </style>
-<link rel="stylesheet" id="st-bibbia" href="css/fumetto.css?v=20261226a">
-<link rel="stylesheet" id="st-cultura" href="css/studio.css?v=20261226a" media="not all">
+<link rel="stylesheet" id="st-bibbia" href="css/fumetto.css?v=20261226b">
+<link rel="stylesheet" id="st-cultura" href="css/studio.css?v=20261226b" media="not all">
 </head>
 <body>
 <div id="app"></div>
@@ -266,16 +266,16 @@ window.onerror = function (msg, src, riga) {
   }
 };
 </script>
-<script src="dati/domande.js?v=20261226a"></script>
-<script src="dati/domande-cultura.js?v=20261226a"></script>
-<script src="dati/penitenze.js?v=20261226a"></script>
-<script src="dati/battute.js?v=20261226a"></script>
-<script src="js/edizioni.js?v=20261226a"></script>
-<script src="js/comune.js?v=20261226a"></script>
-<script src="js/firebase-config.js?v=20261226a"></script>
-<script src="js/rete.js?v=20261226a"></script>
-<script src="js/musica.js?v=20261226a"></script>
-<script src="js/qr.js?v=20261226a"></script>
+<script src="dati/domande.js?v=20261226b"></script>
+<script src="dati/domande-cultura.js?v=20261226b"></script>
+<script src="dati/penitenze.js?v=20261226b"></script>
+<script src="dati/battute.js?v=20261226b"></script>
+<script src="js/edizioni.js?v=20261226b"></script>
+<script src="js/comune.js?v=20261226b"></script>
+<script src="js/firebase-config.js?v=20261226b"></script>
+<script src="js/rete.js?v=20261226b"></script>
+<script src="js/musica.js?v=20261226b"></script>
+<script src="js/qr.js?v=20261226b"></script>
 <script>
 (function () {
 if (window.ERRORE_DATI || !window.GIOCO) {
@@ -862,14 +862,23 @@ function mostraBattuta() {
   clearTimeout(battT); battT = setTimeout(function () { e.remove(); }, resta);
 }
 /* il pulsante di ogni squadra ha il suo verso (S.versi, menu nella schermata iniziale) */
-var VERSI = { papera: "🦆 Papera", mucca: "🐮 Mucca", gallo: "🐓 Gallo", rana: "🐸 Rana", pecora: "🐑 Pecora", clacson: "🚗 Clacson", voce: "🗣 Voce che dice il nome", buzz: "🔔 Suono normale" };
-var VERSI_DEF = { A: "papera", B: "mucca", C: "gallo", D: "rana" };
+var VERSI = { papera: "🦆 Papera", mucca: "🐮 Mucca", gallo: "🐓 Gallo", rana: "🐸 Rana", pecora: "🐑 Pecora", clacson: "🚗 Clacson", fischio: "😗 Fischio", starnuto: "🤧 Starnuto", russata: "😴 Russata", campanello: "🚪 Campanello",
+  dialetto: "📣 Urlo in dialetto", voce: "🗣 Voce che dice il nome", sorpresa: "🎲 A sorpresa, ogni volta diverso", buzz: "🔔 Suono normale" };
+var VERSI_DEF = { A: "papera", B: "starnuto", C: "fischio", D: "dialetto" }, urloUlt = -1;
+try { if (!TV) speechSynthesis.getVoices(); } catch (e) {} /* la prima richiesta le fa caricare: al primo urlo sono pronte */
 function verso(q) { return VERSI[S.versi[q]] ? S.versi[q] : VERSI_DEF[q]; }
 function suonoBuzz(q) {
   var v = verso(q); if (TV || !S.audio) return;
-  if (v !== "voce") return suono(v);
-  suono("tic");
-  try { var u = new SpeechSynthesisUtterance(S.nomi[q] + "!"); u.lang = "it-IT"; u.pitch = 1.9; u.rate = 1.15; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
+  if (v === "sorpresa") { var tutti = Object.keys(VERSI).filter(function (k) { return ["sorpresa", "buzz", "voce"].indexOf(k) < 0; }); v = tutti[Math.floor(Math.random() * tutti.length)]; }
+  if (v !== "voce" && v !== "dialetto") return suono(v);
+  /* la voce italiana del computer; se non c'è, un fischio */
+  try {
+    var it = speechSynthesis.getVoices().filter(function (x) { return /^it/i.test(x.lang); }), U = window.URLI || [], testo = S.nomi[q] + "!";
+    if (!it.length) return suono("fischio");
+    if (v === "dialetto" && U.length) { var i; do { i = Math.floor(Math.random() * U.length); } while (U.length > 1 && i === urloUlt); urloUlt = i; testo = U[i]; }
+    var u = new SpeechSynthesisUtterance(testo); u.voice = it.filter(function (x) { return x.localService; })[0] || it[0]; u.lang = "it-IT";
+    u.pitch = v === "dialetto" ? .7 : 1.9; u.rate = 1.2; suono("tic"); speechSynthesis.cancel(); speechSynthesis.speak(u);
+  } catch (e) { suono("fischio"); }
 }
 /* classifica finale: parte la musica della vittoria (niente gong sopra); se la musica è spenta, solo un effetto */
 function suonoFinale() { if (S.musica === false) suono("ok"); }

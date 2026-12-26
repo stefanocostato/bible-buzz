@@ -47,16 +47,18 @@ input{font:800 1.6rem system-ui,sans-serif;width:100%;text-align:center;border-r
 footer{padding:.5rem;text-align:center}
 footer button{background:none;color:var(--mut);font-weight:400;font-size:.9rem;text-decoration:underline}
 </style>
-<link rel="stylesheet" id="st-bibbia" href="css/fumetto.css?v=20261226c">
-<link rel="stylesheet" id="st-cultura" href="css/studio.css?v=20261226c" media="not all">
+<link rel="stylesheet" id="st-bibbia" href="css/fumetto.css?v=20261226d">
+<link rel="stylesheet" id="st-cultura" href="css/studio.css?v=20261226d" media="not all">
 </head>
 <body>
 <header><span><span class="dot" id="dot"></span><span id="nm">Quiz per tutti</span></span><span class="p" id="pt"></span></header>
 <main id="m"><h1>Collegamento…</h1></main>
-<footer><button id="cambia" style="display:none">Cambia nome</button></footer>
-<script src="js/edizioni.js?v=20261226c"></script>
-<script src="js/firebase-config.js?v=20261226c"></script>
-<script src="js/rete.js?v=20261226c"></script>
+<footer><button id="micro" style="display:none">🎵 Il mio suono</button><button id="cambia" style="display:none">Cambia nome</button></footer>
+<script src="js/edizioni.js?v=20261226d"></script>
+<script src="js/firebase-config.js?v=20261226d"></script>
+<script src="js/rete.js?v=20261226d"></script>
+<script src="js/musica.js?v=20261226d"></script>
+<script src="js/registra.js?v=20261226d"></script>
 <script>
 (function () {
 /* QUIZ PER TUTTI: ogni giocatore risponde dal suo telefono e ha il suo punteggio.
@@ -89,6 +91,30 @@ function invia(id, valore) {
   ultInvio[id] = Date.now();
   RETE.post("/api/cmd", { tipo: "qtRisp", pid: io.pid, id: id, valore: valore });
 }
+/* IL MIO SUONO: si sente sullo schermo del gioco quando questo giocatore è il più veloce a indovinare.
+   io.s = { v: suono pronto oppure "mio", id }; la registrazione sta in CH_S. Lo schermo conferma con g[pid][3] = id. */
+var CH_S = "bibleBuzz.mioSuono", sVisto = false, sProve = 0, sUlt = 0, registrato = leggi(CH_S);
+if (io.s && io.s.v === "mio" && !registrato) delete io.s;
+function apriSuono() {
+  REG.apri({ titolo: "🎵 Il tuo suono", intro: "Si sentirà sullo schermo ogni volta che sei <b>il più veloce a indovinare</b>!", mio: "tuo suono", pronti: true,
+    manda: function (v, id) {
+      if (REG.VERSI[v]) io.s = { v: v, id: id }; else { registrato = v; metti(CH_S, v); io.s = { v: "mio", id: id }; }
+      metti(CH_IO, io); sVisto = false; sProve = 0; sUlt = 0; controllaSuono();
+    } });
+}
+function controllaSuono() {
+  var q = qt(), me = mioG(); if (!me) { sVisto = false; sProve = 0; return; }
+  if (q.fase === "domanda") { REG.chiudi(); return; }
+  if (!io.s) { /* appena entrati, prima che il quiz inizi: lo chiediamo noi (una volta) */
+    if (q.fase !== "lobby" || REG.aperto()) return;
+    try { if (sessionStorage.getItem("bibleBuzz.chiestoQt") === io.pid) return; sessionStorage.setItem("bibleBuzz.chiestoQt", io.pid); } catch (e) { return; }
+    apriSuono(); return;
+  }
+  if (me[3] === io.s.id) { sVisto = true; REG.arrivato(io.s.id); return; }
+  if (sVisto || sProve >= 4 || Date.now() - sUlt < 8000) return;
+  sProve++; sUlt = Date.now();
+  RETE.post("/api/cmd", { tipo: "qtEntra", pid: io.pid, nome: io.nome, sid: io.s.id, suono: io.s.v === "mio" ? registrato : io.s.v });
+}
 /* conto alla rovescia */
 setInterval(function () {
   var e = document.querySelector("[data-cd]"); if (!e) return;
@@ -106,6 +132,7 @@ function render() {
   document.getElementById("nm").textContent = io.nome ? io.nome + (RETE.modo === "online" ? " · stanza " + RETE.stanza : "") : "Quiz per tutti";
   document.getElementById("pt").textContent = me ? me[0] + " punti" : "";
   document.getElementById("cambia").style.display = io.nome ? "" : "none";
+  document.getElementById("micro").style.display = me && qt().fase !== "domanda" ? "" : "none";
   if (!RETE.online) { M.innerHTML = "<h1>Non collegato</h1><p class='tit'>Inquadra il codice QR che compare sullo schermo del gioco (con il Wi-Fi: telefono sulla stessa rete del PC).</p>"; return; }
   if (!io.nome) {
     M.innerHTML = "<img src='" + E.logo + "' alt='" + E.nome + "' style='width:min(70vw,320px)'><h1>Quiz per tutti</h1>" + (avviso ? "<p class='avv'>" + esc(avviso) + "</p>" : "") +
@@ -117,7 +144,8 @@ function render() {
   if (!me) { entra(); M.innerHTML = "<div class='big'>⏳</div><h1>Sto entrando…</h1><p class='tit'>Un attimo, " + esc(io.nome) + ".</p>"; return; }
   var tot = Object.keys(q.g).length;
   if (q.fase === "lobby") {
-    M.innerHTML = "<div class='big'>✅</div><h1>Sei dentro, " + esc(io.nome) + "!</h1><div class='msg'>Giocatori: " + tot + "<small>Guarda lo schermo: il quiz inizia tra poco.</small></div>";
+    M.innerHTML = "<div class='big'>✅</div><h1>Sei dentro, " + esc(io.nome) + "!</h1><div class='msg'>Giocatori: " + tot + "<small>Guarda lo schermo: il quiz inizia tra poco.</small></div>" +
+      "<div class='msg'><small>" + (io.s ? "Il tuo suono: <b>" + (io.s.v === "mio" ? "🎤 registrato da te" : REG.VERSI[io.s.v]) + "</b>" : "Non hai ancora un suono.") + "</small></div><button class='conf' data-suono='1'>🎵 " + (io.s ? "Cambia suono" : "Scegli o registra il tuo suono") + "</button>";
     return;
   }
   if (q.fase === "spiega") {
@@ -191,6 +219,7 @@ document.addEventListener("submit", function (e) {
 });
 document.addEventListener("click", function (e) {
   var t = e.target.closest("button"); if (!t) return;
+  if (t.id === "micro" || t.hasAttribute("data-suono")) { apriSuono(); return; }
   if (t.id === "cambia") {
     var n = prompt("Nuovo nome:", io.nome || ""); if (n == null) return;
     n = n.replace(/\s+/g, " ").trim().slice(0, 16); if (!n) return;
@@ -219,10 +248,11 @@ RETE.on.pub = function (p) {
   pub = p;
   var q = qt();
   /* il presentatore ci ha tolto dalla lista: si sceglie un altro nome (con un nuovo codice) */
-  if (q && io.pid && q.fuori && q.fuori.indexOf(io.pid) >= 0) { io = { vecchio: io.nome }; metti(CH_IO, io); avviso = "Il presentatore ti ha tolto dalla lista: scegli un altro nome."; }
+  if (q && io.pid && q.fuori && q.fuori.indexOf(io.pid) >= 0) { io = { vecchio: io.nome, s: io.s }; REG.chiudi(); metti(CH_IO, io); avviso = "Il presentatore ti ha tolto dalla lista: scegli un altro nome."; }
   else if (q && io.nome && !mioG()) entra();
   if (q && (!prima || prima.id !== q.id) && q.fase === "domanda") vibra(40);
   if (!staScrivendo()) render(); else document.getElementById("pt").textContent = mioG() ? mioG()[0] + " punti" : "";
+  controllaSuono();
 };
 RETE.on.conn = function (on) { document.getElementById("dot").className = "dot" + (on ? " on" : ""); };
 RETE.avvia("cap", "", function () { render(); });

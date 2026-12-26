@@ -250,8 +250,8 @@ main{padding:1.4rem clamp(.8rem,3vw,2.5rem) 3rem;max-width:1200px;margin:0 auto}
 @keyframes batt{from{transform:translateY(40%) scale(.6);opacity:0}}
 @media (prefers-reduced-motion:reduce){#battuta{animation:none}}
 </style>
-<link rel="stylesheet" id="st-bibbia" href="css/fumetto.css?v=20261226c">
-<link rel="stylesheet" id="st-cultura" href="css/studio.css?v=20261226c" media="not all">
+<link rel="stylesheet" id="st-bibbia" href="css/fumetto.css?v=20261226d">
+<link rel="stylesheet" id="st-cultura" href="css/studio.css?v=20261226d" media="not all">
 </head>
 <body>
 <div id="app"></div>
@@ -266,17 +266,17 @@ window.onerror = function (msg, src, riga) {
   }
 };
 </script>
-<script src="dati/domande.js?v=20261226c"></script>
-<script src="dati/domande-cultura.js?v=20261226c"></script>
-<script src="dati/penitenze.js?v=20261226c"></script>
-<script src="dati/battute.js?v=20261226c"></script>
-<script src="js/edizioni.js?v=20261226c"></script>
-<script src="js/comune.js?v=20261226c"></script>
-<script src="js/firebase-config.js?v=20261226c"></script>
-<script src="js/rete.js?v=20261226c"></script>
-<script src="js/musica.js?v=20261226c"></script>
-<script src="js/registra.js?v=20261226c"></script>
-<script src="js/qr.js?v=20261226c"></script>
+<script src="dati/domande.js?v=20261226d"></script>
+<script src="dati/domande-cultura.js?v=20261226d"></script>
+<script src="dati/penitenze.js?v=20261226d"></script>
+<script src="dati/battute.js?v=20261226d"></script>
+<script src="js/edizioni.js?v=20261226d"></script>
+<script src="js/comune.js?v=20261226d"></script>
+<script src="js/firebase-config.js?v=20261226d"></script>
+<script src="js/rete.js?v=20261226d"></script>
+<script src="js/musica.js?v=20261226d"></script>
+<script src="js/registra.js?v=20261226d"></script>
+<script src="js/qr.js?v=20261226d"></script>
 <script>
 (function () {
 if (window.ERRORE_DATI || !window.GIOCO) {
@@ -497,7 +497,9 @@ var INFO = null;
 var invioT = null;
 /* IL TEMPO PARTE DA SOLO con la domanda (chiesto dall'utente il 25/12/2026): a ogni cambio di stato si guarda
    "che cosa si sta aspettando" [chiave, secondi]; se è una cosa nuova parte il suo tempo, se non si aspetta più niente si ferma.
-   Le manche con un tempo proprio (quiz sui telefoni, Al Contrario, Lampo, Due parole, Mimo) non passano da qui. */
+   Le manche con un tempo proprio (quiz sui telefoni, Al Contrario, Due parole, Mimo) non passano da qui; del Lampo solo i SEC_LAMPO_RISP
+   secondi per rispondere dopo il pulsante, con il ticchettio (ticchetta). */
+var SEC_LAMPO_RISP = 5, ticT = null;
 function tempoOra() {
   var k = S.schermo, s = S[k], b = S.buzz; if (!s || S.attesa) return null;
   var pren = b.primo || "";
@@ -508,6 +510,7 @@ function tempoOra() {
     if (s.fase === "ruba") return S.nsq > 2 ? [k + s.i + "r" + b.id + pren, pren ? 15 : 10] : [k + s.i + "r", 15];
   }
   if (k === "scala" && s.ok && s.fase === "domanda") return [k + s.sq + s.g[s.sq], 30];
+  if (k === "lampo") return s.fase === "gioco" && pren ? [k + b.id + pren, SEC_LAMPO_RISP] : null;
   if (k === "tutto" && s.fase === "domanda") return [k + s.qi, 30];
   if (k === "filo" && s.fi != null) {
     if (s.fase === "coppie" && !s.riv) return [k + s.c, 15];
@@ -519,6 +522,15 @@ function tempoAuto() {
   var t = tempoOra(), k = t ? t[0] : null; if (k === S.tKey) return;
   if (t) AZ.timer(t[1]); else fermaTimer();
   S.tKey = k;
+  if (t && S.schermo === "lampo") ticchetta();
+}
+/* tic-toc finché scorre questo tempo: si ferma con la risposta, con "Stop" o allo scadere */
+function ticchetta() {
+  var k = S.tKey, n = 0; clearInterval(ticT); suono("tick");
+  ticT = setInterval(function () {
+    if (S.tKey !== k || S.timer.fine - ora() < 100) { clearInterval(ticT); return; }
+    suono(++n % 2 ? "tock" : "tick");
+  }, 500);
 }
 function save() {
   if (!TV) tempoAuto();
@@ -866,22 +878,48 @@ function mostraBattuta() {
 /* il pulsante di ogni squadra: un suono pronto (S.versi, menu nella schermata iniziale) oppure registrato dalla squadra
    ("mio"; js/registra.js, dal telefono del caposquadra o da qui). Le registrazioni (REC) restano solo su questo computer,
    fuori da S per non spedirle a TV e telefoni; si cancellano con "🗑 Cancella le registrazioni". S.recId = conferma per il telefono. */
-var VERSI = { papera: "🦆 Papera", mucca: "🐮 Mucca", gallo: "🐓 Gallo", rana: "🐸 Rana", pecora: "🐑 Pecora", clacson: "🚗 Clacson", fischio: "😗 Fischio", campanello: "🚪 Campanello",
-  sorpresa: "🎲 A sorpresa, ogni volta diverso", buzz: "🔔 Suono normale" };
+var VERSI = REG.VERSI;
+function pronto(v) { return typeof v === "string" && Object.prototype.hasOwnProperty.call(VERSI, v); }
 var VERSI_DEF = { A: "papera", B: "clacson", C: "gallo", D: "fischio" };
 var REC = {}; try { if (!TV) REC = JSON.parse(localStorage.getItem("bibleBuzz.rec") || "{}") || {}; } catch (e) {}
 function salvaRec() { try { localStorage.setItem("bibleBuzz.rec", JSON.stringify(REC)); } catch (e) {} }
 function verso(q) { var v = S.versi[q]; return v === "mio" && REC[q] ? v : (VERSI[v] ? v : VERSI_DEF[q]); }
 function suonoBuzz(q) {
-  var v = verso(q); if (TV || !S.audio) return;
-  if (v === "mio") return MUSICA.campione(REG.campioni(REC[q]), REG.HZ);
+  suonaVerso(verso(q), REC[q]);
+}
+function suonaVerso(v, rec) {
+  if (TV || !S.audio) return;
+  if (v === "mio") { if (rec) MUSICA.campione(REG.campioni(rec), REG.HZ); return; }
   if (v === "sorpresa") { var pronti = Object.keys(VERSI).filter(function (k) { return k !== "sorpresa" && k !== "buzz"; }); v = pronti[Math.floor(Math.random() * pronti.length)]; }
   suono(v);
 }
 function nuovaRec(q, testo, id) {
-  if (SQ().indexOf(q) < 0 || !REG.valido(testo)) return false;
-  REC[q] = testo; salvaRec(); S.versi[q] = "mio"; S.recId[q] = String(id || "").slice(0, 20);
+  if (SQ().indexOf(q) < 0) return false;
+  if (pronto(testo)) S.versi[q] = testo; /* dal telefono: un suono pronto */
+  else if (REG.valido(testo)) { REC[q] = testo; salvaRec(); S.versi[q] = "mio"; }
+  else return false;
+  S.recId[q] = String(id || "").slice(0, 20);
   if (S.schermo === "home") suonoBuzz(q); /* durante il gioco arriva in silenzio */
+  return true;
+}
+/* Quiz per tutti: il suono di ogni giocatore (g[pid].s = suono pronto oppure "mio", g[pid].sid = conferma per il telefono).
+   Si sente nella sala d'attesa quando lo sceglie e, alla rivelazione, per il più veloce che ha indovinato.
+   RECG = registrazioni, solo su questo computer; nel browser se ne salvano al massimo 40 (lo spazio è poco), le altre
+   valgono finché la pagina resta aperta e poi il telefono le rimanda. */
+var RECG = {}, MAX_RECG = 40, recgT = 0; try { if (!TV) RECG = JSON.parse(localStorage.getItem("bibleBuzz.recg") || "{}") || {}; } catch (e) {}
+function salvaRecg() {
+  var o = {}; Object.keys(RECG).slice(-MAX_RECG).forEach(function (p) { o[p] = RECG[p]; });
+  try { localStorage.setItem("bibleBuzz.recg", JSON.stringify(o)); } catch (e) { try { localStorage.removeItem("bibleBuzz.recg"); } catch (x) {} }
+}
+function qtHaSuono(p) { var x = S.qt.g[p]; return !!(x && x.sid && (x.s !== "mio" || RECG[p])); }
+function qtSuona(p) { if (qtHaSuono(p)) suonaVerso(S.qt.g[p].s, RECG[p]); }
+function qtSuono(p, v, sid) {
+  var x = S.qt.g[p]; if (!/^[a-z0-9]{1,12}$/.test(sid) || (x.sid === sid && qtHaSuono(p))) return false;
+  if (pronto(v)) { x.s = v; if (RECG[p]) { delete RECG[p]; salvaRecg(); } }
+  else if (REG.valido(v)) { x.s = "mio"; delete RECG[p]; RECG[p] = v; salvaRecg(); }
+  else return false;
+  x.sid = sid;
+  if (S.schermo === "qt" && S.qt.fase === "lobby" && Date.now() - recgT > 1500) { recgT = Date.now(); qtSuona(p); } /* non tutti insieme */
   return true;
 }
 /* classifica finale: parte la musica della vittoria (niente gong sopra); se la musica è spenta, solo un effetto */
@@ -1110,7 +1148,7 @@ function vHome() {
     SQ().map(function (q) { return '<label>Pulsante ' + nome(q) + '<select data-c="verso:' + q + '">' + (REC[q] ? ["mio"] : []).concat(Object.keys(VERSI)).map(function (k) { return '<option value="' + k + '"' + (k === verso(q) ? " selected" : "") + ">" + (VERSI[k] || "🎤 Registrato da voi") + "</option>"; }).join("") + "</select></label>"; }).join("") +
     '<div class="riga">' + SQ().map(function (q) { return btn("sentiVerso", q, "🔊 Senti " + nome(q)) + btn("registra", q, "🎤 Registra " + nome(q)); }).join("") + "</div>" +
     '<p class="nota">Ogni squadra può <b>registrare il suono del suo pulsante</b>: da qui, oppure dal telefono del caposquadra se giocate online. Le registrazioni restano solo su questo computer.</p>' +
-    (Object.keys(REC).length ? '<div class="riga">' + btn("cancellaRec", null, "🗑 Cancella le registrazioni") + "</div>" : "") +
+    (Object.keys(REC).length || Object.keys(RECG).length ? '<div class="riga">' + btn("cancellaRec", null, "🗑 Cancella le registrazioni") + "</div>" : "") +
     '<div class="riga">' + btn("azzera", null, "Azzera punteggi") + btn("ricomincia", null, "🆕 Nuova partita") + "</div>" + archivio +
     '<div class="riga links"><a href="regolamento' + (ED === "bibbia" ? "" : "-" + ED) + '.html" target="_blank">📜 Regolamento</a>' + (ED !== "bibbia" ? "" : '<a href="card-stampabili.html" target="_blank">🖨 Card stampabili</a>') + "</div>" + "</section>" +
     '<section class="pan"><h3>Telefoni e TV</h3><div id="info">' + infoRete() + "</div></section>" +
@@ -1652,7 +1690,7 @@ function qtRisposte() { var s = S.qt; return s ? Object.keys(s.ris).filter(funct
 function pubQt() {
   var s = S.qt; if (!s || S.schermo !== "qt") return null;
   var o = { fase: s.fase, k: s.k, nm: s.k ? CAT[s.k].n : "", ico: s.k ? CAT[s.k].ico : "", i: s.i, n: s.lst.length, g: {}, fuori: s.fuori.slice(-30) };
-  Object.keys(s.g).forEach(function (p) { var x = s.g[p]; o.g[p] = [x.p, x.d, s.ris[p] != null ? 1 : 0]; });
+  Object.keys(s.g).forEach(function (p) { var x = s.g[p]; o.g[p] = [x.p, x.d, s.ris[p] != null ? 1 : 0]; if (qtHaSuono(p)) o.g[p].push(x.sid); });
   var v = qtAtt();
   if (v && (s.fase === "domanda" || s.fase === "rivelata")) {
     var t = qtTipo(); o.k = t; o.nm = CAT[t].n + (nomeOrig(v) ? " · " + nomeOrig(v) : ""); o.ico = CAT[t].ico;
@@ -1664,7 +1702,7 @@ function pubQt() {
 }
 function qtNuovo(vecchio) {
   var g = {};
-  if (vecchio) Object.keys(vecchio.g).forEach(function (p) { g[p] = { n: vecchio.g[p].n, p: 0, d: 0 }; }); /* i telefoni restano collegati */
+  if (vecchio) Object.keys(vecchio.g).forEach(function (p) { g[p] = { n: vecchio.g[p].n, p: 0, d: 0, s: vecchio.g[p].s, sid: vecchio.g[p].sid }; }); /* i telefoni restano collegati */
   return { sel: [], mi: -1, k: null, fase: "lobby", lst: [], i: 0, id: 0, opz: null, fine: 0, g: g, ris: {}, t: {}, fuori: vecchio ? vecchio.fuori.slice(-30) : [], ult: null };
 }
 AZ.qtSel = function (k) {
@@ -1678,6 +1716,7 @@ AZ.qtApri = function () {
   chiudiBuzz(); S.seg = null; fermaTimer(); S.attesa = false; S.inCorso = null;
   S.pen = null; S.penFatta = "";
   S.qt = qtNuovo(s); S.schermo = "qt";
+  Object.keys(RECG).forEach(function (p) { if (!S.qt.g[p]) delete RECG[p]; }); salvaRecg(); /* via i suoni di chi non c'è più */
 };
 AZ.qtInizia = function () {
   var s = S.qt; if (!s || s.fase !== "lobby" || !S.qtSel.length) return;
@@ -1704,6 +1743,7 @@ function qtRivela() {
   s.ult = { giusti: giusti.length, risposte: qtRisposte(), veloci: giusti.slice(0, 3) };
   s.fase = "rivelata"; s.fine = 0; fermaTimer();
   var tuttiG = giusti.length > 1 && giusti.length === qtNumero(); buffo(!giusti.length ? "nessuno" : (tuttiG ? "tutti" : "giusta"), giusti.length ? "ok" : "ko", !giusti.length || tuttiG ? .5 : .15);
+  if (giusti.length) setTimeout(function () { if (S.qt === s && s.fase === "rivelata") qtSuona(giusti[0]); }, 900); /* il suono del più veloce, dopo quello della risposta giusta */
 }
 AZ.qtRiv = function () { qtRivela(); };
 AZ.qtNext = function () {
@@ -1720,7 +1760,7 @@ AZ.qtFine = function () { var s = S.qt; if (!s || s.fase !== "fineManche") retur
 AZ.qtTogli = function (pid) {
   var s = S.qt; if (!s || !s.g[pid]) return;
   if (!confirm("Togliere «" + s.g[pid].n + "» dal quiz? Dovrà rientrare con un altro nome.")) return;
-  delete s.g[pid]; delete s.ris[pid]; s.fuori.push(pid); if (s.fuori.length > 60) s.fuori.shift();
+  delete s.g[pid]; delete s.ris[pid]; if (RECG[pid]) { delete RECG[pid]; salvaRecg(); } s.fuori.push(pid); if (s.fuori.length > 60) s.fuori.shift();
 };
 /* nome e punteggio, in una lista ordinata (top = quanti mostrare) */
 function qtLista(top, grande) {
@@ -1744,13 +1784,13 @@ function vQt() {
   if (s.fase === "lobby") {
     var u = RETE.online && INFO ? linkDi("p") : "";
     var nomi = Object.keys(s.g).sort(function (a, b) { return s.g[a].n.localeCompare(s.g[b].n); }).map(function (p) {
-      return '<span class="chip">' + esc(s.g[p].n) + (TV ? "" : ' <button class="mini" data-a="qtTogli" data-x="' + esc(p) + '" title="Togli dal quiz">✕</button>') + "</span>";
+      return '<span class="chip">' + (s.g[p].sid ? "🎵 " : "") + esc(s.g[p].n) + (TV ? "" : ' <button class="mini" data-a="qtTogli" data-x="' + esc(p) + '" title="Togli dal quiz">✕</button>') + "</span>";
     }).join("");
     var entra = !RETE.online ? '<p class="lead"><b>📵 Servono i telefoni.</b> Avvia il gioco con AVVIA BIBLE BUZZ.bat (Wi-Fi) oppure apri la versione online.</p>' :
       (u ? '<p class="invito">Inquadrate il codice QR e scrivete il vostro nome</p><div class="qr qr-tv">' + qrDi(u) + '</div><div class="url">' + esc(u.replace(/^https?:\/\//, "")) + "</div>" +
         (RETE.modo === "online" ? '<p class="lead">Codice della stanza: <b class="codice">' + RETE.stanza + "</b></p>" : "") : '<p class="lead">Collegamento…</p>');
     return '<main class="centro qt"><h1 class="domanda">📱 Quiz per tutti</h1>' + entra +
-      '<p class="invito"><b>' + n + "</b> " + (n === 1 ? "giocatore" : "giocatori") + "</p>" + '<div class="chips qt-nomi">' + nomi + "</div>" +
+      '<p class="invito"><b>' + n + "</b> " + (n === 1 ? "giocatore" : "giocatori") + "</p>" + (n ? '<p class="lead">🎵 Sul telefono ognuno sceglie o registra il suo suono: fatto <b>' + Object.keys(s.g).filter(function (p) { return s.g[p].sid; }).length + "</b> su <b>" + n + "</b>. Si sentirà quando è il più veloce a indovinare!</p>" : "") + '<div class="chips qt-nomi">' + nomi + "</div>" +
       '<p class="lead">Manche del quiz:</p>' + qtManche() +
       ctrl(btn("qtInizia", null, "▶ Inizia il quiz", "pri big", !n || !S.qtSel.length) + btn("menu", null, "← Menu")) + "</main>";
   }
@@ -1883,7 +1923,7 @@ function vLampo() {
   if (!s) return fineManche("Lampo");
   var tit = s.morte ? "SPAREGGIO" : (s.fin ? "LAMPO FINALE" : "LAMPO!");
   if (s.fase === "pronti") {
-    var sotto = s.morte ? "Una domanda alla volta: la prima squadra che risponde giusto vince!" : s.dur + " secondi · +" + s.val + " per ogni risposta esatta · prenotatevi con il pulsante";
+    var sotto = s.morte ? "Una domanda alla volta: la prima squadra che risponde giusto vince!" : s.dur + " secondi · +" + s.val + " per ogni risposta esatta · prenotatevi con il pulsante, poi " + SEC_LAMPO_RISP + " secondi per rispondere";
     return '<main class="centro"><div class="lampo-tit">⚡ ' + tit + '</div><p class="invito">' + sotto + "</p>" + ctrl(btn("lampoVia", null, "▶ Via!", "pri big")) + "</main>";
   }
   var ult = s.ult ? '<div class="flash ' + (s.ult.ok ? "ok" : "pass") + '">' + (s.ult.ok ? "✔ " + nome(s.ult.chi) + " +" + s.val + ": " : "Era: ") + esc(s.ult.r) + "</div>" : '<div class="flash"></div>';
@@ -2247,7 +2287,7 @@ AZ.annulla = function () { var l = S.log.pop(); if (l) S.punti[l.q] -= l.d; };
 AZ.risp = function () { if (S.senza) return; S.risposte = !S.risposte; };
 AZ.palco = function () { S.palco = !S.palco; if (S.palco) S.risposte = false; };
 AZ.audio = function () { S.audio = !S.audio; };
-AZ.cancellaRec = function () { if (!confirm("Cancellare i suoni registrati dalle squadre?")) return; REC = {}; salvaRec(); S.recId = {}; LETTERE.forEach(function (q) { if (S.versi[q] === "mio") delete S.versi[q]; }); };
+AZ.cancellaRec = function () { if (!confirm("Cancellare i suoni registrati dalle squadre e dai giocatori?")) return; REC = {}; salvaRec(); RECG = {}; salvaRecg(); if (S.qt) Object.keys(S.qt.g).forEach(function (p) { if (S.qt.g[p].s === "mio") { S.qt.g[p].s = null; S.qt.g[p].sid = ""; } }); S.recId = {}; LETTERE.forEach(function (q) { if (S.versi[q] === "mio") delete S.versi[q]; }); };
 AZ.registra = function (q) { REG.apri({ titolo: "🎤 " + nome(q), manda: function (t, id) { if (nuovaRec(q, t, id)) { save(); REG.arrivato(id); } } }); };
 AZ.sentiVerso = function (q) { if (SQ().indexOf(q) >= 0) suonoBuzz(q); };
 AZ.musica = function () { S.musica = S.musica === false; };
@@ -2312,9 +2352,11 @@ var CMD = {
   qtEntra: function (c) {
     var s = S.qt, pid = String(c.pid || ""); if (!s || !/^[a-z0-9]{4,40}$/i.test(pid) || s.fuori.indexOf(pid) >= 0) return;
     var nm = String(c.nome || "").replace(/\s+/g, " ").trim().slice(0, 16); if (!nm) return;
-    if (s.g[pid]) { if (s.g[pid].n === nm) return; s.g[pid].n = nm; return true; }
-    s.g[pid] = { n: nm, p: 0, d: 0 }; if (s.fase === "lobby") suono("tic");
-    return true;
+    var x = s.g[pid], cambia = !x || x.n !== nm;
+    if (!x) { x = s.g[pid] = { n: nm, p: 0, d: 0 }; if (s.fase === "lobby") suono("tic"); }
+    x.n = nm;
+    if (c.sid && qtSuono(pid, c.suono, String(c.sid))) cambia = true; /* il suo suono, scelto o registrato */
+    return cambia || undefined;
   },
   /* Quiz per tutti: la risposta di un giocatore (la prima è definitiva) */
   qtRisp: function (c) {
@@ -2420,7 +2462,7 @@ setInterval(function () {
   var els = document.querySelectorAll("[data-cd]");
   for (var i = 0; i < els.length; i++) {
     var r = Math.max(0, Math.ceil((+els[i].getAttribute("data-cd") - now) / 1000));
-    if (els[i].textContent !== String(r)) { els[i].textContent = r; if (i === 0 && r > 0 && r <= 5) suono("conto"); }
+    if (els[i].textContent !== String(r)) { els[i].textContent = r; if (i === 0 && r > 0 && r <= 5 && !(S.schermo === "lampo" && S.buzz.primo)) suono("conto"); }
     els[i].classList.toggle("basso", r <= 10);
   }
   if (TV) return;

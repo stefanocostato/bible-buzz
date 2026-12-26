@@ -64,17 +64,18 @@ footer{padding:.5rem;text-align:center}
 footer button{background:none;color:var(--mut);font-weight:400;font-size:.9rem;text-decoration:underline;box-shadow:none}
 @keyframes pulsa{50%{transform:scale(1.04)}}
 </style>
-<link rel="stylesheet" id="st-bibbia" href="css/fumetto.css?v=20261226c">
-<link rel="stylesheet" id="st-cultura" href="css/studio.css?v=20261226c" media="not all">
+<link rel="stylesheet" id="st-bibbia" href="css/fumetto.css?v=20261226d">
+<link rel="stylesheet" id="st-cultura" href="css/studio.css?v=20261226d" media="not all">
 </head>
 <body>
 <header><span><span class="dot" id="dot"></span><span id="sq">Bible Buzz</span></span><span class="p" id="pt"></span></header>
 <main id="m"><h1>Collegamento…</h1></main>
-<footer><button id="micro" style="display:none">🎤 Registra il tuo pulsante</button><button id="cambia" style="display:none">Cambia squadra</button></footer>
-<script src="js/edizioni.js?v=20261226c"></script>
-<script src="js/firebase-config.js?v=20261226c"></script>
-<script src="js/rete.js?v=20261226c"></script>
-<script src="js/registra.js?v=20261226c"></script>
+<footer><button id="micro" style="display:none">🎵 Il suono del tuo pulsante</button><button id="cambia" style="display:none">Cambia squadra</button></footer>
+<script src="js/edizioni.js?v=20261226d"></script>
+<script src="js/firebase-config.js?v=20261226d"></script>
+<script src="js/rete.js?v=20261226d"></script>
+<script src="js/musica.js?v=20261226d"></script>
+<script src="js/registra.js?v=20261226d"></script>
 <script>
 (function () {
 var pub = null, buzz = { aperto: false, escluse: [], primo: null, id: 0 }, sq = null, premuto = 0;
@@ -218,6 +219,17 @@ function domHtml() {
   return "<div class='dom'>" + (d.sopra ? "<div class='tit'>" + esc(d.sopra) + "</div>" : "") + (d.d === pub.titolo ? "" : "<div class='dq'>" + esc(d.d) + "</div>") + l + "</div>";
 }
 
+/* il suono del pulsante: si sceglie o si registra. Lo chiediamo da soli una volta, appena collegati, se non si sta giocando. */
+function apriSuono() {
+  REG.apri({ titolo: "🎵 Il suono del vostro pulsante", intro: "Si sentirà ogni volta che premete BUZZ per primi. Idee: un urlo, uno starnuto, il nome della squadra in coro…", pronti: true,
+    manda: function (v, id) { RETE.post("/api/cmd", { sq: sq, tipo: "rec", id: id, valore: v }); } });
+}
+function chiediSuono() {
+  if (!sq || !pub || !RETE.online || squadre().indexOf(sq) < 0 || REG.aperto()) return;
+  if (buzz.aperto || buzz.primo || pub.seg || pub.gira || pub.segreto || pub.finale || pub.scala || pub.dom || pub.qt) return;
+  try { if (sessionStorage.getItem("bibleBuzz.chiesto") === sq) return; sessionStorage.setItem("bibleBuzz.chiesto", sq); } catch (e) { return; }
+  apriSuono();
+}
 /* tocchi: pointerdown per essere il più veloci possibile */
 document.addEventListener("pointerdown", function (e) {
   var b = e.target.closest("[data-buzz]");
@@ -231,8 +243,8 @@ document.addEventListener("pointerdown", function (e) {
 });
 document.addEventListener("click", function (e) {
   var t = e.target.closest("button"); if (!t) return;
-  if (t.getAttribute("data-sq")) { sq = t.getAttribute("data-sq"); try { localStorage.setItem("bibleBuzz.squadra", sq); } catch (x) {} RETE.riapri("&sq=" + sq); render(); return; }
-  if (t.id === "micro") { REG.apri({ titolo: "🎤 Il suono del vostro pulsante", manda: function (testo, id) { RETE.post("/api/cmd", { sq: sq, tipo: "rec", id: id, valore: testo }); } }); return; }
+  if (t.getAttribute("data-sq")) { sq = t.getAttribute("data-sq"); try { localStorage.setItem("bibleBuzz.squadra", sq); } catch (x) {} RETE.riapri("&sq=" + sq); render(); chiediSuono(); return; }
+  if (t.id === "micro") { apriSuono(); return; }
   if (t.id === "cambia") { if (confirm("Cambiare squadra?")) { sq = null; try { localStorage.removeItem("bibleBuzz.squadra"); } catch (x) {} RETE.riapri(""); render(); } return; }
   if (t.hasAttribute("data-av")) {
     var av = mioAvanti(), vb = av && av.b[+t.getAttribute("data-av")];
@@ -278,7 +290,7 @@ document.addEventListener("click", function (e) {
 document.addEventListener("input", function (e) { if (e.target.id === "pv" && pub && pub.seg) { mieScelte[pub.seg.id] = +e.target.value || 0; salvaScelte(); } });
 
 function puoiRidisegnare() { var a = document.activeElement; return !(a && a.id === "pv"); }
-RETE.on.pub = function (p) { pub = p; if (p && p.rec) REG.arrivato(p.rec[sq]); if (p && (p.seg || p.gira === sq || (p.scala && p.scala.sq === sq))) REG.chiudi(); /* tocca a voi: via il riquadro */ if (puoiRidisegnare()) render(); else { document.getElementById("pt").textContent = puntiTesta(); } };
+RETE.on.pub = function (p) { pub = p; if (p && p.rec) REG.arrivato(p.rec[sq]); if (p && (p.seg || p.gira === sq || (p.scala && p.scala.sq === sq))) REG.chiudi(); /* tocca a voi: via il riquadro */ if (puoiRidisegnare()) render(); else { document.getElementById("pt").textContent = puntiTesta(); } chiediSuono(); };
 RETE.on.buzz = function (b) { var prima = buzz.primo; buzz = b; if (b.aperto) REG.chiudi(); if (b.primo === sq && prima !== sq) vibra([80, 60, 160]); if (puoiRidisegnare()) render(); };
 RETE.on.conn = function (on) { document.getElementById("dot").className = "dot" + (on ? " on" : ""); };
 RETE.avvia("cap", sq ? "&sq=" + sq : "", function () { render(); });

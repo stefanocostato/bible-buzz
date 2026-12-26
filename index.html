@@ -250,8 +250,8 @@ main{padding:1.4rem clamp(.8rem,3vw,2.5rem) 3rem;max-width:1200px;margin:0 auto}
 @keyframes batt{from{transform:translateY(40%) scale(.6);opacity:0}}
 @media (prefers-reduced-motion:reduce){#battuta{animation:none}}
 </style>
-<link rel="stylesheet" id="st-bibbia" href="css/fumetto.css?v=20261226b">
-<link rel="stylesheet" id="st-cultura" href="css/studio.css?v=20261226b" media="not all">
+<link rel="stylesheet" id="st-bibbia" href="css/fumetto.css?v=20261226c">
+<link rel="stylesheet" id="st-cultura" href="css/studio.css?v=20261226c" media="not all">
 </head>
 <body>
 <div id="app"></div>
@@ -266,16 +266,17 @@ window.onerror = function (msg, src, riga) {
   }
 };
 </script>
-<script src="dati/domande.js?v=20261226b"></script>
-<script src="dati/domande-cultura.js?v=20261226b"></script>
-<script src="dati/penitenze.js?v=20261226b"></script>
-<script src="dati/battute.js?v=20261226b"></script>
-<script src="js/edizioni.js?v=20261226b"></script>
-<script src="js/comune.js?v=20261226b"></script>
-<script src="js/firebase-config.js?v=20261226b"></script>
-<script src="js/rete.js?v=20261226b"></script>
-<script src="js/musica.js?v=20261226b"></script>
-<script src="js/qr.js?v=20261226b"></script>
+<script src="dati/domande.js?v=20261226c"></script>
+<script src="dati/domande-cultura.js?v=20261226c"></script>
+<script src="dati/penitenze.js?v=20261226c"></script>
+<script src="dati/battute.js?v=20261226c"></script>
+<script src="js/edizioni.js?v=20261226c"></script>
+<script src="js/comune.js?v=20261226c"></script>
+<script src="js/firebase-config.js?v=20261226c"></script>
+<script src="js/rete.js?v=20261226c"></script>
+<script src="js/musica.js?v=20261226c"></script>
+<script src="js/registra.js?v=20261226c"></script>
+<script src="js/qr.js?v=20261226c"></script>
 <script>
 (function () {
 if (window.ERRORE_DATI || !window.GIOCO) {
@@ -462,7 +463,7 @@ function secContr() { return S.nsq >= 4 ? 30 : SEC_CONTR; }
 function fx(v) { return typeof v === "function" ? v() : v; }
 function nuovoStato() {
   return { ed: ED, serata: "T", flip: Math.random() < .5 ? 0 : 1, nsq: 2, nomi: { A: NOMI_DEF.A, B: NOMI_DEF.B, C: NOMI_DEF.C, D: NOMI_DEF.D }, punti: zeri(),
-    log: [], senza: false, scop: null, penOn: false, pen: null, penFatta: "", penUsate: {}, tKey: null, buffo: true, batt: null, battUsate: {}, versi: {}, risposte: false, palco: false, audio: true, schermo: "home", spiega: null, inCorso: null, timer: { fine: 0, suonato: true },
+    log: [], senza: false, scop: null, penOn: false, pen: null, penFatta: "", penUsate: {}, tKey: null, buffo: true, batt: null, battUsate: {}, versi: {}, recId: {}, risposte: false, palco: false, audio: true, schermo: "home", spiega: null, inCorso: null, timer: { fine: 0, suonato: true },
     scaletta: sorteggia(), passo: -1, usate: {}, profilo: "misto", ang: 0,
     buzz: { id: 0, aperto: false, escluse: [], primo: null }, seg: null, sceglie: null,
     singolo: false, scalettaSalvata: null, /* modalità "solo un gioco": la scaletta della serata resta da parte */
@@ -582,6 +583,7 @@ function pub() {
     seg: g && !g.chiuso ? { id: g.id, tipo: g.tipo, opzioni: g.opzioni || null, max: g.max || null, fatto: perSq(function (q) { return g.ris[q] != null; }),
       titolo: g.titolo || null, blocca: !!g.blocca, fine: g.fine || 0 } : null,
     segreto: segreto(),
+    rec: S.recId, /* registrazioni arrivate (solo la conferma) */
     avanti: avantiTel(), /* senza conduttore: "Mostra la domanda", "Continua"… */
     scala: scalaTel(), /* La Scala: il caposquadra di turno tocca la risposta */
     dom: domTel(), /* la domanda anche sul telefono dei capisquadra (mai la risposta) */
@@ -861,24 +863,26 @@ function mostraBattuta() {
   e = document.createElement("div"); e.id = "battuta"; e.setAttribute("role", "status"); e.textContent = b.x; document.body.appendChild(e);
   clearTimeout(battT); battT = setTimeout(function () { e.remove(); }, resta);
 }
-/* il pulsante di ogni squadra ha il suo verso (S.versi, menu nella schermata iniziale) */
-var VERSI = { papera: "🦆 Papera", mucca: "🐮 Mucca", gallo: "🐓 Gallo", rana: "🐸 Rana", pecora: "🐑 Pecora", clacson: "🚗 Clacson", fischio: "😗 Fischio", starnuto: "🤧 Starnuto", russata: "😴 Russata", campanello: "🚪 Campanello",
-  dialetto: "📣 Urlo in dialetto", voce: "🗣 Voce che dice il nome", sorpresa: "🎲 A sorpresa, ogni volta diverso", buzz: "🔔 Suono normale" };
-var VERSI_DEF = { A: "papera", B: "starnuto", C: "fischio", D: "dialetto" }, urloUlt = -1;
-try { if (!TV) speechSynthesis.getVoices(); } catch (e) {} /* la prima richiesta le fa caricare: al primo urlo sono pronte */
-function verso(q) { return VERSI[S.versi[q]] ? S.versi[q] : VERSI_DEF[q]; }
+/* il pulsante di ogni squadra: un suono pronto (S.versi, menu nella schermata iniziale) oppure registrato dalla squadra
+   ("mio"; js/registra.js, dal telefono del caposquadra o da qui). Le registrazioni (REC) restano solo su questo computer,
+   fuori da S per non spedirle a TV e telefoni; si cancellano con "🗑 Cancella le registrazioni". S.recId = conferma per il telefono. */
+var VERSI = { papera: "🦆 Papera", mucca: "🐮 Mucca", gallo: "🐓 Gallo", rana: "🐸 Rana", pecora: "🐑 Pecora", clacson: "🚗 Clacson", fischio: "😗 Fischio", campanello: "🚪 Campanello",
+  sorpresa: "🎲 A sorpresa, ogni volta diverso", buzz: "🔔 Suono normale" };
+var VERSI_DEF = { A: "papera", B: "clacson", C: "gallo", D: "fischio" };
+var REC = {}; try { if (!TV) REC = JSON.parse(localStorage.getItem("bibleBuzz.rec") || "{}") || {}; } catch (e) {}
+function salvaRec() { try { localStorage.setItem("bibleBuzz.rec", JSON.stringify(REC)); } catch (e) {} }
+function verso(q) { var v = S.versi[q]; return v === "mio" && REC[q] ? v : (VERSI[v] ? v : VERSI_DEF[q]); }
 function suonoBuzz(q) {
   var v = verso(q); if (TV || !S.audio) return;
-  if (v === "sorpresa") { var tutti = Object.keys(VERSI).filter(function (k) { return ["sorpresa", "buzz", "voce"].indexOf(k) < 0; }); v = tutti[Math.floor(Math.random() * tutti.length)]; }
-  if (v !== "voce" && v !== "dialetto") return suono(v);
-  /* la voce italiana del computer; se non c'è, un fischio */
-  try {
-    var it = speechSynthesis.getVoices().filter(function (x) { return /^it/i.test(x.lang); }), U = window.URLI || [], testo = S.nomi[q] + "!";
-    if (!it.length) return suono("fischio");
-    if (v === "dialetto" && U.length) { var i; do { i = Math.floor(Math.random() * U.length); } while (U.length > 1 && i === urloUlt); urloUlt = i; testo = U[i]; }
-    var u = new SpeechSynthesisUtterance(testo); u.voice = it.filter(function (x) { return x.localService; })[0] || it[0]; u.lang = "it-IT";
-    u.pitch = v === "dialetto" ? .7 : 1.9; u.rate = 1.2; suono("tic"); speechSynthesis.cancel(); speechSynthesis.speak(u);
-  } catch (e) { suono("fischio"); }
+  if (v === "mio") return MUSICA.campione(REG.campioni(REC[q]), REG.HZ);
+  if (v === "sorpresa") { var pronti = Object.keys(VERSI).filter(function (k) { return k !== "sorpresa" && k !== "buzz"; }); v = pronti[Math.floor(Math.random() * pronti.length)]; }
+  suono(v);
+}
+function nuovaRec(q, testo, id) {
+  if (SQ().indexOf(q) < 0 || !REG.valido(testo)) return false;
+  REC[q] = testo; salvaRec(); S.versi[q] = "mio"; S.recId[q] = String(id || "").slice(0, 20);
+  if (S.schermo === "home") suonoBuzz(q); /* durante il gioco arriva in silenzio */
+  return true;
 }
 /* classifica finale: parte la musica della vittoria (niente gong sopra); se la musica è spenta, solo un effetto */
 function suonoFinale() { if (S.musica === false) suono("ok"); }
@@ -1103,8 +1107,10 @@ function vHome() {
     '<label>Battute e suoni buffi<select data-c="buffo"><option value="1"' + (S.buffo !== false ? " selected" : "") + '>😄 Sì, ogni tanto</option><option value=""' + (S.buffo === false ? " selected" : "") + ">No</option></select></label>" +
     '<label>Numero di squadre<select data-c="nsq">' + [2, 3, 4].map(function (n) { return '<option value="' + n + '"' + (n === S.nsq ? " selected" : "") + ">" + n + " squadre</option>"; }).join("") + "</select></label>" +
     SQ().map(function (q) { return '<label>Nome squadra ' + COLORE[q] + '<input data-c="nome:' + q + '" value="' + nome(q) + '"></label>'; }).join("") +
-    SQ().map(function (q) { return '<label>Pulsante ' + nome(q) + '<select data-c="verso:' + q + '">' + Object.keys(VERSI).map(function (k) { return '<option value="' + k + '"' + (k === verso(q) ? " selected" : "") + ">" + VERSI[k] + "</option>"; }).join("") + "</select></label>"; }).join("") +
-    '<div class="riga">' + SQ().map(function (q) { return btn("sentiVerso", q, "🔊 Senti " + nome(q)); }).join("") + "</div>" +
+    SQ().map(function (q) { return '<label>Pulsante ' + nome(q) + '<select data-c="verso:' + q + '">' + (REC[q] ? ["mio"] : []).concat(Object.keys(VERSI)).map(function (k) { return '<option value="' + k + '"' + (k === verso(q) ? " selected" : "") + ">" + (VERSI[k] || "🎤 Registrato da voi") + "</option>"; }).join("") + "</select></label>"; }).join("") +
+    '<div class="riga">' + SQ().map(function (q) { return btn("sentiVerso", q, "🔊 Senti " + nome(q)) + btn("registra", q, "🎤 Registra " + nome(q)); }).join("") + "</div>" +
+    '<p class="nota">Ogni squadra può <b>registrare il suono del suo pulsante</b>: da qui, oppure dal telefono del caposquadra se giocate online. Le registrazioni restano solo su questo computer.</p>' +
+    (Object.keys(REC).length ? '<div class="riga">' + btn("cancellaRec", null, "🗑 Cancella le registrazioni") + "</div>" : "") +
     '<div class="riga">' + btn("azzera", null, "Azzera punteggi") + btn("ricomincia", null, "🆕 Nuova partita") + "</div>" + archivio +
     '<div class="riga links"><a href="regolamento' + (ED === "bibbia" ? "" : "-" + ED) + '.html" target="_blank">📜 Regolamento</a>' + (ED !== "bibbia" ? "" : '<a href="card-stampabili.html" target="_blank">🖨 Card stampabili</a>') + "</div>" + "</section>" +
     '<section class="pan"><h3>Telefoni e TV</h3><div id="info">' + infoRete() + "</div></section>" +
@@ -2241,6 +2247,8 @@ AZ.annulla = function () { var l = S.log.pop(); if (l) S.punti[l.q] -= l.d; };
 AZ.risp = function () { if (S.senza) return; S.risposte = !S.risposte; };
 AZ.palco = function () { S.palco = !S.palco; if (S.palco) S.risposte = false; };
 AZ.audio = function () { S.audio = !S.audio; };
+AZ.cancellaRec = function () { if (!confirm("Cancellare i suoni registrati dalle squadre?")) return; REC = {}; salvaRec(); S.recId = {}; LETTERE.forEach(function (q) { if (S.versi[q] === "mio") delete S.versi[q]; }); };
+AZ.registra = function (q) { REG.apri({ titolo: "🎤 " + nome(q), manda: function (t, id) { if (nuovaRec(q, t, id)) { save(); REG.arrivato(id); } } }); };
 AZ.sentiVerso = function (q) { if (SQ().indexOf(q) >= 0) suonoBuzz(q); };
 AZ.musica = function () { S.musica = S.musica === false; };
 AZ.timer = function (x) { S.timer = { fine: ora() + (+x) * 1000, suonato: false }; };
@@ -2273,6 +2281,8 @@ var CMD = {
     if (!b) return;
     AZ[b.a](b.x); return true;
   },
+  /* il suono del pulsante registrato dal telefono del caposquadra */
+  rec: function (c) { return nuovaRec(c.sq, c.valore, c.id); },
   scalaAz: function (c) {
     var t = scalaTel(); if (!t || t.sq !== c.sq || t.id !== c.id || ["aiuto", "fermati", "sali"].indexOf(c.valore) < 0 || !t.az[c.valore]) return;
     AZ[c.valore](); return true;
@@ -2360,7 +2370,7 @@ document.addEventListener("change", function (e) {
   if (c === "senza") { S.senza = v === "1"; S.scop = null; if (S.senza) S.risposte = false; }
   if (c === "pen") { S.penOn = v === "1"; S.pen = null; }
   if (c === "buffo") S.buffo = v === "1";
-  if (c.indexOf("verso:") === 0 && VERSI[v]) { S.versi[c.slice(6)] = v; suonoBuzz(c.slice(6)); }
+  if (c.indexOf("verso:") === 0 && (VERSI[v] || v === "mio")) { S.versi[c.slice(6)] = v; suonoBuzz(c.slice(6)); }
   if (c === "nsq") {
     var n = +v;
     if ([2, 3, 4].indexOf(n) >= 0 && n !== S.nsq) {

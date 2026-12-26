@@ -1,7 +1,8 @@
 /* MUSICHE E SUONI in stile quiz televisivo, creati dal browser (Web Audio): composizioni originali,
    nessun file, nessun diritto, funzionano senza internet. Strumenti: ottoni, archi, timpani,
    batteria, campane, con un riverbero da studio.
-   MUSICA.suono(tipo)      effetto breve: ok, ko, buzz, tic, conto, fine
+   MUSICA.suono(tipo)      effetto breve: ok, ko, buzz, tic, conto, fine; buffi: trombone, grilli, rullo;
+                           versi dei pulsanti: papera, mucca, gallo, rana, pecora, clacson
    MUSICA.brano(nome, id)  "sigla" suona una volta; "attesa", "suspense" e "vittoria" girano
                            finché non si chiede altro; brano(null) = silenzio.
                            Con lo stesso nome e id il brano non riparte. */
@@ -114,8 +115,60 @@ function gong(d, t) {
   fruscio(d, t, "bandpass", 900, .25, 2.2, .12, .8);
 }
 
+/* ---------- versi buffi ----------
+   voce(): un suono ricco (sega) dentro due "bocche" (filtri): così sembra un verso e non un fischio.
+   p = [[secondi, frequenza]…] la melodia; b1 e b2 = risonanze [inizio, fine]; trema = [volte al secondo, quanto] */
+function voce(d, t, p, dur, b1, b2, vol, trema) {
+  var g = busta(d, t, .02, Math.max(.01, dur - .08), .09, vol, .12), ing = ctx.createGain();
+  if (trema) {
+    var l = ctx.createOscillator(), q = ctx.createGain(); l.frequency.value = trema[0]; q.gain.value = trema[1];
+    ing.gain.value = 1 - trema[1]; l.connect(q); q.connect(ing.gain); l.start(t); l.stop(t + dur + .1);
+  }
+  [[b1, 1, 5], [b2, .55, 7]].forEach(function (x) {
+    var v = ctx.createGain(); v.gain.value = x[1] * 2.2; v.connect(g);
+    var fl = filtro("bandpass", x[0][0], x[2], v); fl.frequency.setValueAtTime(x[0][0], t); fl.frequency.linearRampToValueAtTime(x[0][1], t + dur);
+    ing.connect(fl);
+  });
+  [0, 11].forEach(function (s) {
+    var o = osc("sawtooth", p[0][1], s, t, t + dur + .1, ing);
+    p.slice(1).forEach(function (x) { o.frequency.linearRampToValueAtTime(x[1], t + x[0]); });
+  });
+}
+
 /* ---------- effetti ---------- */
 var EFFETTI = {
+  /* un verso per il pulsante di ogni squadra: iniziano subito, durano circa un secondo */
+  papera: function (d, t) { [0, .19, .38].forEach(function (x, i) { voce(d, t + x, [[0, 300], [.04, 330], [.15, 215]], .15, [1100, 850], [2300, 1900], .95 - i * .1, [70, .3]); }); },
+  mucca: function (d, t) { voce(d, t, [[0, 135], [.25, 175], [.8, 165], [1.15, 115]], 1.15, [260, 520], [650, 1000], .42, [6, .06]); },
+  gallo: function (d, t) {
+    voce(d, t, [[0, 520], [.1, 640]], .12, [1100, 1300], [2500, 2700], .42);
+    voce(d, t + .15, [[0, 640], [.1, 700]], .12, [1100, 1300], [2500, 2700], .42);
+    voce(d, t + .3, [[0, 700], [.08, 900], [.22, 880]], .22, [1200, 1700], [2700, 3000], .48);
+    voce(d, t + .55, [[0, 800], [.12, 1000], [.4, 900], [.65, 480]], .65, [1500, 1000], [3000, 2400], .5, [22, .12]);
+  },
+  rana: function (d, t) { [0, .36].forEach(function (x) { voce(d, t + x, [[0, 95], [.12, 130], [.28, 105]], .28, [480, 900], [1500, 1900], .75, [38, .48]); }); },
+  pecora: function (d, t) { voce(d, t, [[0, 330], [.15, 390], [.7, 350], [.95, 300]], .95, [750, 650], [1700, 1500], .55, [9, .38]); },
+  clacson: function (d, t) {
+    [[0, .11], [.17, .45]].forEach(function (x) {
+      [65, 69].forEach(function (m) { osc("square", hz(m), 0, t + x[0], t + x[0] + x[1] + .1, filtro("lowpass", 2400, 1, busta(d, t + x[0], .008, x[1], .05, .13, .15))); });
+    });
+  },
+  /* trombone triste: quattro note che scendono, l'ultima trema */
+  trombone: function (d, t) {
+    [[58, 0, .3], [57, .36, .3], [56, .72, .3], [55, 1.08, 1.1]].forEach(function (n, i) {
+      var f0 = hz(n[0]), p = i < 3 ? [[0, f0], [n[2], f0 * .985]] : [[0, f0], [.25, f0 * .98], [.4, f0], [.55, f0 * .97], [.7, f0 * .985], [.85, f0 * .95], [1.1, f0 * .84]];
+      voce(d, t + n[1], p, n[2], [450, 950], [1100, 1500], .55, i < 3 ? null : [6, .15]);
+    });
+  },
+  grilli: function (d, t) {
+    [0, .62, 1.24, 1.86].forEach(function (x, i) {
+      for (var k = 0; k < 4; k++) osc("sine", 4300 + (i % 2) * 260, 0, t + x + k * .055, t + x + k * .055 + .06, busta(d, t + x + k * .055, .008, .018, .02, .24, .5));
+    });
+  },
+  rullo: function (d, t) {
+    for (var i = 0; i < 26; i++) fruscio(d, t + i * .055, "bandpass", 1900, .003, .07, .1 + i * .008, .2);
+    crescendo(d, t, 1.4, .8); cassa(d, t + 1.46, 1.1); piatto(d, t + 1.46, 1);
+  },
   buzz: function (d, t) { campana(d, 76, t, 1.1, .3); campana(d, 83, t + .11, 1.3, .3); cassa(d, t, .9); ottoni(d, [64, 71], t, .12, .07); },
   ok: function (d, t) {
     [72, 76, 79, 84].forEach(function (m, i) { campana(d, m, t + i * .075, 1.2, .2); });

@@ -189,6 +189,9 @@ var EFFETTI = {
     ottoni(d, [46, 52], t, .22, .13); ottoni(d, [43, 49], t + .32, .65, .14);
     timpano(d, 31, t + .32, 1.1);
   },
+  /* l'orologio dei 5 secondi per rispondere (Lampo) */
+  tick: function (d, t) { colpo(d, t, 2300, 1700, .05, 1.2); fruscio(d, t, "bandpass", 3200, .002, .03, .3, .1); },
+  tock: function (d, t) { colpo(d, t, 1500, 1100, .06, 1.2); fruscio(d, t, "bandpass", 2000, .002, .03, .3, .1); },
   tic: function (d, t) { piano(d, [88], t, .12, .18); },
   conto: function (d, t) { colpo(d, t, 130, 50, .2, .7); colpo(d, t + .22, 110, 45, .2, .45); campana(d, 86, t, .25, .1); },
   fine: function (d, t) { gong(d, t); }

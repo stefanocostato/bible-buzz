@@ -40,6 +40,7 @@ h1{margin:0;font-size:1.6rem}
 .opz.lett{gap:.7rem}
 .opz.lett button{font-size:1.25rem;padding:.6em .8em;display:flex;align-items:center;gap:.6em;text-align:left}
 .opz button:disabled{opacity:.45}
+.opz.cons button:disabled{opacity:.9}
 .opz button.sel:disabled{opacity:1}
 .let{flex:none;width:1.8em;height:1.8em;border-radius:50%;background:var(--oro);color:#222;display:grid;place-items:center;font-size:.8em}
 .cd{font-size:1.6rem;font-weight:900;color:var(--oro)}
@@ -92,7 +93,13 @@ function puntiTesta() { return pub ? squadre().map(function (q) { return String(
 function salvaScelte() { try { localStorage.setItem("bibleBuzz.scelte", JSON.stringify(mieScelte)); } catch (e) {} }
 function resta(fine) { return Math.max(0, Math.ceil((fine - RETE.ora()) / 1000)); }
 /* conto alla rovescia (Indovina il versetto) */
-setInterval(function () { var e = document.querySelector("[data-cd]"); if (e) { var r = String(resta(+e.getAttribute("data-cd"))); if (e.textContent !== r) e.textContent = r; } }, 250);
+setInterval(function () { var e = document.querySelector("[data-cd]"); if (e) { var r = String(resta(+e.getAttribute("data-cd"))); if (e.textContent !== r) e.textContent = r; }
+  /* finito il tempo per consultarsi: si sbloccano le risposte */
+  var g = pub && pub.seg, c = !!(g && consulta(g)); if (consPrima && !c && puoiRidisegnare()) { vibra(80); render(); } consPrima = c; }, 250);
+var consPrima = false;
+/* manche a risposta segreta: nei primi secondi (fino a g.da) le opzioni si leggono ma non si toccano */
+function consulta(g) { return g.da && RETE.ora() < g.da && !g.fatto[sq] ? g.da : 0; }
+function consHtml(da) { return "<div class='msg'>🗣 Consultatevi!<small>Le risposte si sbloccano tra poco.</small></div><div class='cd'>🔒 <b data-cd='" + da + "'>" + resta(da) + "</b></div>"; }
 function vibra(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
 
 /* senza conduttore: "Mostra la domanda", "Continua"… (pub.avanti) */
@@ -140,11 +147,11 @@ function disegna() {
   var g = pub && pub.seg;
   if (g && g.tipo === "scelta") {
     var mia = mieScelte[g.id], chiusa = g.blocca && (g.fatto[sq] || mia != null);
-    var lett = g.opzioni.length > 2;
+    var lett = g.opzioni.length > 2, co = consulta(g);
     M.innerHTML = tit + "<h1>" + esc(g.titolo || "Quale parola è collegata?") + "</h1>" +
-      (g.fine ? "<div class='cd'>⏱ <b data-cd='" + g.fine + "'>" + resta(g.fine) + "</b></div>" : "") +
-      "<div class='opz" + (lett ? " lett" : "") + "'>" + g.opzioni.map(function (o, n) {
-      return "<button data-scelta='" + esc(o) + "' class='" + (mia === o ? "sel" : "") + "'" + (chiusa ? " disabled" : "") + ">" + (lett ? "<span class='let'>" + "ABCD"[n] + "</span>" : "") + esc(o) + "</button>";
+      (co ? consHtml(co) : g.fine ? "<div class='cd'>⏱ <b data-cd='" + g.fine + "'>" + resta(g.fine) + "</b></div>" : "") +
+      "<div class='opz" + (lett ? " lett" : "") + (co ? " cons" : "") + "'>" + g.opzioni.map(function (o, n) {
+      return "<button data-scelta='" + esc(o) + "' class='" + (mia === o ? "sel" : "") + "'" + (chiusa || co ? " disabled" : "") + ">" + (lett ? "<span class='let'>" + "ABCD"[n] + "</span>" : "") + esc(o) + "</button>";
     }).join("") + "</div><div class='msg'>" + (chiusa ? "✔ Risposta inviata" + (mia ? ": " + esc(mia) : "") + "<small>Aspettate la risposta giusta sullo schermo.</small>" :
       (g.fatto[sq] ? "✔ Scelta inviata<small>Potete cambiarla finché il conduttore non rivela.</small>" : (g.blocca ? "<small>Attenti: la prima scelta è quella che conta!</small>" : ""))) + "</div>";
     return;
@@ -152,15 +159,15 @@ function disegna() {
   // Metti in ordine: si toccano gli avvenimenti dal primo all'ultimo, poi si invia
   if (g && g.tipo === "ordine") {
     var inv = g.fatto[sq] || (mieScelte[g.id] && mieScelte[g.id].inviato), seq = (mieScelte[g.id] && mieScelte[g.id].seq) || [];
-    var n = g.opzioni.length;
+    var n = g.opzioni.length, co2 = consulta(g);
     M.innerHTML = tit + "<h1>" + esc(g.titolo || "Mettete in ordine") + "</h1>" +
-      (g.fine ? "<div class='cd'>⏱ <b data-cd='" + g.fine + "'>" + resta(g.fine) + "</b></div>" : "") +
-      (inv ? "<div class='msg'>✔ Ordine inviato: " + esc(seq.join(" ")) + "<small>Aspettate la risposta giusta sullo schermo.</small></div>" :
+      (co2 ? consHtml(co2) : g.fine ? "<div class='cd'>⏱ <b data-cd='" + g.fine + "'>" + resta(g.fine) + "</b></div>" : "") +
+      (co2 ? "" : inv ? "<div class='msg'>✔ Ordine inviato: " + esc(seq.join(" ")) + "<small>Aspettate la risposta giusta sullo schermo.</small></div>" :
         "<div class='num'>" + (seq.length ? "<button data-ordz='1'>↺ Ricomincia</button>" : "") + (seq.length === n ? "<button class='conf' data-ordok='1'>Invia</button>" : "") + "</div>" +
         "<div class='msg'><small>" + (seq.length < n ? "Toccate l’avvenimento n° " + (seq.length + 1) : "Controllate e inviate: non si può cambiare!") + "</small></div>") +
-      "<div class='opz lett'>" + g.opzioni.map(function (o, i) {
+      "<div class='opz lett" + (co2 ? " cons" : "") + "'>" + g.opzioni.map(function (o, i) {
         var L = "ABCD"[i], p = seq.indexOf(L);
-        return "<button data-ord='" + L + "' class='" + (p >= 0 ? "sel" : "") + "'" + (inv || p >= 0 ? " disabled" : "") + "><span class='let'>" + (p >= 0 ? p + 1 : L) + "</span>" + esc(o) + "</button>";
+        return "<button data-ord='" + L + "' class='" + (p >= 0 ? "sel" : "") + "'" + (inv || co2 || p >= 0 ? " disabled" : "") + "><span class='let'>" + (p >= 0 ? p + 1 : L) + "</span>" + esc(o) + "</button>";
       }).join("") + "</div>";
     return;
   }
@@ -266,6 +273,7 @@ document.addEventListener("click", function (e) {
     render(); return;
   }
   var g = pub && pub.seg;
+  if (g && consulta(g)) return;
   if (t.hasAttribute("data-scelta") && g) {
     if (g.blocca && (mieScelte[g.id] != null || g.fatto[sq])) return;
     var v = t.getAttribute("data-scelta"); mieScelte[g.id] = v; salvaScelte(); vibra(40); RETE.post("/api/cmd", { sq: sq, tipo: "seg", id: g.id, valore: v }); render(); return; }

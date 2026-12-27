@@ -316,9 +316,10 @@ var N_VF = 10, SEC_VF = 10, VAL_VF = 10, BONUS_VF = 5, N_ORD = 5, SEC_ORD = 40, 
 /* Indovina il versetto: domande per manche, secondi per rispondere, punti e bonus al più veloce */
 var N_VERS = 6, SEC_VERS = 20, VAL_VERS = 20, BONUS_VERS = 10;
 /* A SQUADRE (deciso con l'utente il 26/12/2026): la velocità non conta, per far consultare la squadra. Quindi niente bonus,
-   e un tempo unico (SQ_*) per leggere, consultarsi e rispondere; negli ultimi 5 secondi il tic-toc.
+   e un tempo unico (SQ_*) per leggere, consultarsi e rispondere; negli ultimi SEC_TIC secondi il tic-toc.
    I bonus BONUS_* e i secondi SEC_* qui sopra valgono solo per il Quiz per tutti. */
 var SQ_VERS = 10, SQ_INTR = 15, SQ_VF = 10, SQ_ORD = 30;
+var SEC_TIC = 10; /* in tutti i giochi a tempo il tic-toc parte quando mancano questi secondi */
 var SEC_RISP = 5; /* secondi per rispondere a voce dopo il BUZZ, in tutti i giochi */
 function tempoTxt(n, lungo) { return n + " secondi" + (lungo ? " (di più se il testo è lungo)" : "") + " per leggere, consultarvi e rispondere. "; }
 /* il tempo di una domanda a squadre: i testi oltre 12 parole hanno 1 secondo in più ogni 3 parole (al massimo 10 in più) */
@@ -533,13 +534,17 @@ function tempoAuto() {
   var t = tempoOra(), k = t ? t[0] : null; if (k === S.tKey) return;
   if (t) AZ.timer(t[1]); else fermaTimer();
   S.tKey = k;
-  if (t && S.buzz.primo) ticchetta(function () { return S.tKey === k ? S.timer.fine : 0; });
 }
-/* tic-toc finché scorre un tempo: fine() = quando scade, 0 = non c'è più (risposta data o "Stop") */
-function ticchetta(fine) {
-  var n = 0; clearInterval(ticT); suono("tick");
+/* tic-toc degli ultimi SEC_TIC secondi del tempo che scorre: dopo un BUZZ quello per rispondere, altrimenti quello sullo schermo */
+function ticOra() {
+  var e = document.querySelector("[data-cd]"), m = (S.buzz.primo ? S.timer.fine || 0 : e ? +e.getAttribute("data-cd") : 0) - ora();
+  return m >= 100 && m <= SEC_TIC * 1000;
+}
+function ticchetta() {
+  if (ticT || !ticOra()) return;
+  var n = 0; suono("tick");
   ticT = setInterval(function () {
-    if (fine() - ora() < 100) { clearInterval(ticT); return; }
+    if (!ticOra()) { clearInterval(ticT); ticT = null; return; }
     suono(++n % 2 ? "tock" : "tick");
   }, 500);
 }
@@ -1552,7 +1557,6 @@ AZ.conDopo = function () { var s = S.contrario; if (s.fase !== "fine") return; i
 
 /* ---------- 5. QUIZ A RISPOSTE SEGRETE: INDOVINA IL VERSETTO e CHI L'HA DETTO? ----------
    Tutte le squadre rispondono insieme sul telefono: S.seg con blocca = la prima scelta è definitiva,
-   tic = true quando è partito il tic-toc degli ultimi secondi.
    Le due manche sono uguali: cambiano solo i dati (QUIZ). Lo stato è S.versetto o S.chidetto. */
 var QUIZ = {
   /* in Lo So Io! è "A, B, C o D?": la risposta giusta è v.r e v.rif è la fonte */
@@ -1619,7 +1623,7 @@ function nuovoQuiz(k) { S[k] = { lst: prendiQ(k, quanteQ(k)), i: 0, fase: "doman
 function apriSegQuiz() {
   var s = S[S.schermo], v = quizAtt(S.schermo), k = tipoQ(S.schermo, s); if (!v) return;
   s.fine = ora() + secSq(k, v) * 1000;
-  S.seg = { id: nuovoId(), tipo: QUIZ[k].seg || "scelta", blocca: true, titolo: conOrig(v) + domQ(k, v), tic: false, fine: s.fine, opzioni: opzQuiz(k, v), ris: perSq(null) };
+  S.seg = { id: nuovoId(), tipo: QUIZ[k].seg || "scelta", blocca: true, titolo: conOrig(v) + domQ(k, v), fine: s.fine, opzioni: opzQuiz(k, v), ris: perSq(null) };
 }
 function quizRivela() {
   var k = S.schermo; if (!isQuiz(k)) return;
@@ -2471,10 +2475,11 @@ setInterval(function () {
   var els = document.querySelectorAll("[data-cd]");
   for (var i = 0; i < els.length; i++) {
     var r = Math.max(0, Math.ceil((+els[i].getAttribute("data-cd") - now) / 1000));
-    if (els[i].textContent !== String(r)) { els[i].textContent = r; if (i === 0 && r > 0 && r <= 5 && !S.buzz.primo && !(S.seg && S.seg.tic)) suono("conto"); }
+    if (els[i].textContent !== String(r)) els[i].textContent = r;
     els[i].classList.toggle("basso", r <= 10);
   }
   if (TV) return;
+  ticchetta();
   var cambia = false;
   if (S.timer.fine && !S.timer.suonato && now >= S.timer.fine) { S.timer.suonato = true; suono("fine"); }
   var c = S.contrario;
@@ -2483,8 +2488,7 @@ setInterval(function () {
   if (S.schermo === "lampo" && l && l.fase === "gioco" && !l.morte && now >= l.fine && !S.buzz.primo) { l.fase = "fine"; chiudiBuzz(); suono("fine"); cambia = true; }
   if (S.ruota && S.ruota.giro && now >= S.ruota.giro.inizio + S.ruota.giro.dur) { chiudiGiro(); cambia = true; }
   if (S.pen && S.pen.giro && now >= S.pen.giro.inizio + S.pen.giro.dur) { chiudiPen(); cambia = true; }
-  var vs = quizOra(), sg = S.seg;
-  if (sg && sg.blocca && !sg.tic && vs && vs.fase === "domanda" && vs.fine && now >= vs.fine - SEC_RISP * 1000) { sg.tic = true; ticchetta(function () { return S.seg && S.seg.id === sg.id ? vs.fine : 0; }); } /* ultimi secondi */
+  var vs = quizOra();
   if (vs && vs.fase === "domanda" && !S.attesa && vs.fine && now >= vs.fine + 800) { /* un attimo per le risposte in viaggio */ quizRivela(); cambia = true; }
   var qq = S.qt; /* Quiz per tutti: allo scadere si rivela (con un attimo di margine per le risposte in viaggio) */
   if (S.schermo === "qt" && qq && qq.fase === "domanda" && qq.fine && now >= qq.fine + 800) { qtRivela(); cambia = true; }

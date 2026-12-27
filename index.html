@@ -250,8 +250,8 @@ main{padding:1.4rem clamp(.8rem,3vw,2.5rem) 3rem;max-width:1200px;margin:0 auto}
 @keyframes batt{from{transform:translateY(40%) scale(.6);opacity:0}}
 @media (prefers-reduced-motion:reduce){#battuta{animation:none}}
 </style>
-<link rel="stylesheet" id="st-bibbia" href="css/fumetto.css?v=20261226d">
-<link rel="stylesheet" id="st-cultura" href="css/studio.css?v=20261226d" media="not all">
+<link rel="stylesheet" id="st-bibbia" href="css/fumetto.css?v=20261227a">
+<link rel="stylesheet" id="st-cultura" href="css/studio.css?v=20261227a" media="not all">
 </head>
 <body>
 <div id="app"></div>
@@ -266,17 +266,17 @@ window.onerror = function (msg, src, riga) {
   }
 };
 </script>
-<script src="dati/domande.js?v=20261226d"></script>
-<script src="dati/domande-cultura.js?v=20261226d"></script>
-<script src="dati/penitenze.js?v=20261226d"></script>
-<script src="dati/battute.js?v=20261226d"></script>
-<script src="js/edizioni.js?v=20261226d"></script>
-<script src="js/comune.js?v=20261226d"></script>
-<script src="js/firebase-config.js?v=20261226d"></script>
-<script src="js/rete.js?v=20261226d"></script>
-<script src="js/musica.js?v=20261226d"></script>
-<script src="js/registra.js?v=20261226d"></script>
-<script src="js/qr.js?v=20261226d"></script>
+<script src="dati/domande.js?v=20261227a"></script>
+<script src="dati/domande-cultura.js?v=20261227a"></script>
+<script src="dati/penitenze.js?v=20261227a"></script>
+<script src="dati/battute.js?v=20261227a"></script>
+<script src="js/edizioni.js?v=20261227a"></script>
+<script src="js/comune.js?v=20261227a"></script>
+<script src="js/firebase-config.js?v=20261227a"></script>
+<script src="js/rete.js?v=20261227a"></script>
+<script src="js/musica.js?v=20261227a"></script>
+<script src="js/registra.js?v=20261227a"></script>
+<script src="js/qr.js?v=20261227a"></script>
 <script>
 (function () {
 if (window.ERRORE_DATI || !window.GIOCO) {
@@ -316,15 +316,15 @@ var N_VF = 10, SEC_VF = 10, VAL_VF = 10, BONUS_VF = 5, N_ORD = 5, SEC_ORD = 40, 
 /* Indovina il versetto: domande per manche, secondi per rispondere, punti e bonus al più veloce */
 var N_VERS = 6, SEC_VERS = 20, VAL_VERS = 20, BONUS_VERS = 10;
 /* A SQUADRE (deciso con l'utente il 26/12/2026): la velocità non conta, per far consultare la squadra. Quindi niente bonus,
-   e due tempi: prima si legge e ci si consulta (CONS_*, telefono bloccato), poi si risponde (RISP_*, con il tic-toc).
+   e un tempo unico (SQ_*) per leggere, consultarsi e rispondere; negli ultimi 5 secondi il tic-toc.
    I bonus BONUS_* e i secondi SEC_* qui sopra valgono solo per il Quiz per tutti. */
-var CONS_VERS = 5, RISP_VERS = 5, CONS_INTR = 10, CONS_VF = 5, RISP_VF = 5, CONS_ORD = 10, RISP_ORD = 10;
+var SQ_VERS = 10, SQ_INTR = 15, SQ_VF = 10, SQ_ORD = 30;
 var SEC_RISP = 5; /* secondi per rispondere a voce dopo il BUZZ, in tutti i giochi */
-function duetempi(c, r, lungo) { return c + " secondi per leggere e consultarvi (il telefono è bloccato" + (lungo ? "; di più se il testo è lungo" : "") + "), poi " + r + " per rispondere. "; }
-/* secondi per leggere e consultarsi: i testi oltre 12 parole hanno 1 secondo in più ogni 3 parole (al massimo 15 in tutto) */
-function secCons(k, v) {
-  var c = qp(k, "cons"); if (k !== "versetto" && k !== "chidetto") return c;
-  var p = QUIZ[k].testo(v).trim().split(/\s+/).length; return Math.min(15, c + Math.ceil(Math.max(0, p - 12) / 3));
+function tempoTxt(n, lungo) { return n + " secondi" + (lungo ? " (di più se il testo è lungo)" : "") + " per leggere, consultarvi e rispondere. "; }
+/* il tempo di una domanda a squadre: i testi oltre 12 parole hanno 1 secondo in più ogni 3 parole (al massimo 10 in più) */
+function secSq(k, v) {
+  var c = qp(k, "secSq"); if (k !== "versetto" && k !== "chidetto") return c;
+  var p = QUIZ[k].testo(v).trim().split(/\s+/).length; return c + Math.min(10, Math.ceil(Math.max(0, p - 12) / 3));
 }
 /* Due parole: secondi per turno e punti per 1-2, 3-4, 5-6 parole. Mimo a catena: secondi per ogni mimo e punti */
 var SEC_DP = 60, DP_PUNTI = [30, 20, 10], SEC_MIMO = 30, VAL_MIMO = 50, MEZZO_MIMO = 25;
@@ -359,13 +359,13 @@ var CAT = {
     punti: "+10 per ogni risposta sbagliata… giusta" },
   versetto: { n: "Indovina il versetto", ico: "📖", tipo: "manche",
     righe: ["Sullo schermo compare il testo di un versetto e 4 riferimenti: solo uno è quello giusto.",
-      function () { return RETE.online ? "Tutte le squadre rispondono insieme e in segreto sul telefono del caposquadra: " + duetempi(CONS_VERS, RISP_VERS, true) + "Attenti: la scelta non si può cambiare!" : "Tutte le squadre rispondono insieme: scrivete la lettera su un foglio prima che scada il tempo."; },
+      function () { return RETE.online ? "Tutte le squadre rispondono insieme e in segreto sul telefono del caposquadra: " + tempoTxt(SQ_VERS, true) + "Attenti: la scelta non si può cambiare!" : "Tutte le squadre rispondono insieme: scrivete la lettera su un foglio prima che scada il tempo."; },
       "Risposta giusta: +" + VAL_VERS + " (le difficili +" + difV(VAL_VERS) + "). La velocità non conta: decidete insieme!"],
     es: "«Dio è amore» → A) Giovanni 3:16 · B) 1 Giovanni 4:8 · C) Romani 5:8 · D) Giovanni 15:13 → è la B!",
     punti: "+" + VAL_VERS + " per la risposta giusta (difficile +" + difV(VAL_VERS) + ") · la velocità non conta" },
   chidetto: { n: "Chi l’ha detto?", ico: "🗣", tipo: "manche",
     righe: ["Sullo schermo compare una frase della Bibbia e 4 personaggi: chi l’ha detta?",
-      function () { return RETE.online ? "Tutte le squadre rispondono insieme e in segreto sul telefono del caposquadra: " + duetempi(CONS_VERS, RISP_VERS, true) + "La scelta non si può cambiare!" : "Tutte le squadre rispondono insieme: scrivete la lettera su un foglio prima che scada il tempo."; },
+      function () { return RETE.online ? "Tutte le squadre rispondono insieme e in segreto sul telefono del caposquadra: " + tempoTxt(SQ_VERS, true) + "La scelta non si può cambiare!" : "Tutte le squadre rispondono insieme: scrivete la lettera su un foglio prima che scada il tempo."; },
       "Risposta giusta: +" + VAL_VERS + " (le difficili +" + difV(VAL_VERS) + "). La velocità non conta: decidete insieme!"],
     es: "«Eccomi! Manda me!» → A) Geremia · B) Isaia · C) Samuele · D) Mosè → è Isaia!",
     punti: "+" + VAL_VERS + " per la risposta giusta (difficile +" + difV(VAL_VERS) + ") · la velocità non conta" },
@@ -383,13 +383,13 @@ var CAT = {
     punti: "Giusta +" + VAL_MIMO + " · quasi giusta +" + MEZZO_MIMO + " · " + SEC_MIMO + " secondi per ogni mimo" },
   verofalso: { n: "Vero o Falso lampo", ico: "✅", tipo: "manche",
     righe: ["Sullo schermo compare un’affermazione sulla Bibbia: è vera o falsa?",
-      function () { return RETE.online ? "Tutte le squadre rispondono insieme e in segreto sul telefono del caposquadra: " + duetempi(CONS_VF, RISP_VF) + "La prima scelta è quella che conta." : "Tutte le squadre rispondono insieme: alzate un foglio con V o F entro " + (CONS_VF + RISP_VF) + " secondi."; },
+      function () { return RETE.online ? "Tutte le squadre rispondono insieme e in segreto sul telefono del caposquadra: " + tempoTxt(SQ_VF) + "La prima scelta è quella che conta." : "Tutte le squadre rispondono insieme: alzate un foglio con V o F entro " + SQ_VF + " secondi."; },
       "Tante affermazioni una dopo l’altra: attenti ai dettagli, spesso il trucco è in un numero o in un nome!"],
     es: "«Davide uccise Golia con una spada» → FALSO: con una fionda e una pietra!",
     punti: "+" + VAL_VF + " per la risposta giusta (difficile +" + difV(VAL_VF) + ") · la velocità non conta" },
   ordine: { n: "Metti in ordine", ico: "🔢", tipo: "manche",
     righe: ["Sullo schermo compaiono 4 avvenimenti biblici, mescolati e con le lettere A, B, C, D.",
-      function () { return RETE.online ? "Il caposquadra tocca sul telefono gli avvenimenti dal primo all’ultimo e invia, tutte le squadre insieme e in segreto: " + duetempi(CONS_ORD, RISP_ORD) : "Scrivete su un foglio le lettere nell’ordine giusto (es. C A D B) entro " + (CONS_ORD + RISP_ORD) + " secondi."; },
+      function () { return RETE.online ? "Il caposquadra tocca sul telefono gli avvenimenti dal primo all’ultimo e invia, tutte le squadre insieme e in segreto: " + tempoTxt(SQ_ORD) : "Scrivete su un foglio le lettere nell’ordine giusto (es. C A D B) entro " + SQ_ORD + " secondi."; },
       "Vale solo l’ordine perfetto! La velocità non conta: decidete insieme."],
     es: "A) Davide diventa re · B) Il Diluvio · C) Mosè sul Sinai · D) Abraamo lascia Ur → B D C A",
     punti: "+" + VAL_ORD + " per l’ordine giusto (difficile +" + difV(VAL_ORD) + ") · la velocità non conta" },
@@ -401,7 +401,7 @@ var CAT = {
     punti: "1° indizio 50 · 2° 40 · 3° 30 · 4° 20 · 5° 10" },
   intruso: { n: "L’intruso", ico: "🔎", tipo: "manche",
     righe: ["Sullo schermo compaiono 4 nomi o parole: 3 hanno qualcosa in comune, una non c’entra. Qual è l’intruso?",
-      function () { return RETE.online ? "Tutte le squadre rispondono insieme e in segreto sul telefono del caposquadra: " + duetempi(CONS_INTR, RISP_VERS) + "La prima scelta è quella che conta." : "Tutte le squadre rispondono insieme: scrivete la lettera su un foglio prima che scada il tempo."; },
+      function () { return RETE.online ? "Tutte le squadre rispondono insieme e in segreto sul telefono del caposquadra: " + tempoTxt(SQ_INTR) + "La prima scelta è quella che conta." : "Tutte le squadre rispondono insieme: scrivete la lettera su un foglio prima che scada il tempo."; },
       "Risposta giusta: +" + VAL_VERS + " (le difficili +" + difV(VAL_VERS) + "). La velocità non conta: decidete insieme!"],
     es: "Pietro · Giovanni · Davide · Andrea → l’intruso è Davide: gli altri erano apostoli!",
     punti: "+" + VAL_VERS + " per la risposta giusta (difficile +" + difV(VAL_VERS) + ") · la velocità non conta" },
@@ -413,7 +413,7 @@ var CAT = {
     punti: "1° indizio 50 · 2° 40 · 3° 30 · 4° 20" },
   mix: { n: "Mischione", ico: "🌀", tipo: "manche",
     righe: ["Domande di tipo sempre diverso, una dopo l’altra: scegliere la risposta, trovare chi l’ha detto o l’intruso, vero o falso, mettere in ordine.",
-      function () { return RETE.online ? "Prima di ogni domanda lo schermo dice che cosa arriva. Tutte le squadre rispondono insieme e in segreto sul telefono del caposquadra: prima vi consultate, poi si sblocca." : "Prima di ogni domanda lo schermo dice che cosa arriva. Tutte le squadre rispondono insieme, su un foglio."; },
+      function () { return RETE.online ? "Prima di ogni domanda lo schermo dice che cosa arriva. Tutte le squadre rispondono insieme e in segreto sul telefono del caposquadra." : "Prima di ogni domanda lo schermo dice che cosa arriva. Tutte le squadre rispondono insieme, su un foglio."; },
       "Attenti al tempo: cambia da una domanda all’altra! La prima scelta è quella che conta."],
     es: "Prima «Chi l’ha detto?», poi un Vero o Falso, poi 4 avvenimenti da mettere in ordine…",
     punti: "Vero o Falso +" + VAL_VF + " · scelta tra 4 +" + VAL_VERS + " · Metti in ordine +" + VAL_ORD + " · la velocità non conta" },
@@ -604,7 +604,7 @@ function pub() {
     ed: ED, sq: SQ(), nomi: S.nomi, punti: S.punti, titolo: titolo(),
     gira: S.schermo === "ruota" && S.ruota && S.ruota.fase === "gira" ? S.ruota.turno : null,
     seg: g && !g.chiuso ? { id: g.id, tipo: g.tipo, opzioni: g.opzioni || null, max: g.max || null, fatto: perSq(function (q) { return g.ris[q] != null; }),
-      titolo: g.titolo || null, blocca: !!g.blocca, da: g.da || 0, fine: g.fine || 0 } : null,
+      titolo: g.titolo || null, blocca: !!g.blocca, fine: g.fine || 0 } : null,
     segreto: segreto(),
     rec: S.recId, /* registrazioni arrivate (solo la conferma) */
     avanti: avantiTel(), /* senza conduttore: "Mostra la domanda", "Continua"… */
@@ -1552,7 +1552,7 @@ AZ.conDopo = function () { var s = S.contrario; if (s.fase !== "fine") return; i
 
 /* ---------- 5. QUIZ A RISPOSTE SEGRETE: INDOVINA IL VERSETTO e CHI L'HA DETTO? ----------
    Tutte le squadre rispondono insieme sul telefono: S.seg con blocca = la prima scelta è definitiva,
-   da = quando si può cominciare a rispondere (prima ci si consulta), via = momento già passato.
+   tic = true quando è partito il tic-toc degli ultimi secondi.
    Le due manche sono uguali: cambiano solo i dati (QUIZ). Lo stato è S.versetto o S.chidetto. */
 var QUIZ = {
   /* in Lo So Io! è "A, B, C o D?": la risposta giusta è v.r e v.rif è la fonte */
@@ -1562,16 +1562,16 @@ var QUIZ = {
     rif: function (v) { return v.rif; }, dom: "🗣 Chi l’ha detto?", tit: "🗣 Chi l’ha detto?", voce: "Frase", plur: "frasi", pross: "Prossima frase →" },
   /* L'intruso: 4 parole, una non c'entra; alla rivelazione si mostra il perché */
   intruso: { giusta: function (v) { return v.intruso; }, altre: function (v) { return v.altre; }, testo: function (v) { return v.testo || "Tre hanno qualcosa in comune, uno no: qual è l\u2019intruso?"; },
-    rif: function (v) { return v.rif; }, perche: function (v) { return v.perche; }, cons: CONS_INTR, dom: "🔎 Qual è l’intruso?", tit: "🔎 L’intruso", voce: "Gruppo", plur: "gruppi", pross: "Prossimo gruppo →" },
+    rif: function (v) { return v.rif; }, perche: function (v) { return v.perche; }, secSq: SQ_INTR, dom: "🔎 Qual è l’intruso?", tit: "🔎 L’intruso", voce: "Gruppo", plur: "gruppi", pross: "Prossimo gruppo →" },
   /* Vero o Falso lampo: due opzioni fisse, tempi e punti più brevi; alla rivelazione si mostra il perché */
   verofalso: { giusta: function (v) { return v.v ? "Vero" : "Falso"; }, opz: function () { return ["Vero", "Falso"]; }, testo: function (v) { return v.a; },
     rif: function (v) { return v.rif; }, perche: function (v) { return v.perche; }, dom: "✅ Vero o falso?", tit: "✅ Vero o Falso", voce: "Affermazione", plur: "affermazioni", pross: "Prossima →",
-    n: N_VF, sec: SEC_VF, cons: CONS_VF, risp: RISP_VF, val: VAL_VF, bonus: BONUS_VF },
+    n: N_VF, sec: SEC_VF, secSq: SQ_VF, val: VAL_VF, bonus: BONUS_VF },
   /* Metti in ordine: 4 avvenimenti mescolati (A-D); la risposta è la sequenza di lettere, es. "B D C A" */
   ordine: { giusta: function (v) { var o = opzOrdine(v); return v.e.map(function (x) { return "ABCD"[o.indexOf(x.t)]; }).join(" "); }, opz: function (v) { return opzOrdine(v); },
     testo: function (v) { return v.tema; }, rif: function () { return ""; }, seg: "ordine",
     dom: "🔢 Mettete in ordine, dal primo all’ultimo", tit: "🔢 Metti in ordine", voce: "Serie", plur: "serie", pross: "Prossima serie →",
-    n: N_ORD, sec: SEC_ORD, cons: CONS_ORD, risp: RISP_ORD, val: VAL_ORD, bonus: BONUS_ORD }
+    n: N_ORD, sec: SEC_ORD, secSq: SQ_ORD, val: VAL_ORD, bonus: BONUS_ORD }
 };
 function opzOrdine(v) {
   var t = v.e.map(function (x) { return x.t; }), o = SB.mescolaFisso(t, v.tema + t.join(""));
@@ -1586,7 +1586,7 @@ function domQ(k, v) { return ED === "mix" && k === "versetto" ? (v.r ? "🔠 Qua
 function difV(n) { return Math.round(n * 1.5 / 5) * 5; }
 function valQ(k, v) { var n = qp(k, "val"); return livDi(v) === 2 ? difV(n) : n; }
 function pillVal(k, v) { return livDi(v) === 2 ? '<span class="pill oro">⭐ vale ' + valQ(k, v) + "</span>" : ""; }
-function qp(k, x) { var Q = QUIZ[k]; return Q[x] != null ? Q[x] : { n: N_VERS, sec: SEC_VERS, cons: CONS_VERS, risp: RISP_VERS, val: VAL_VERS, bonus: BONUS_VERS }[x]; }
+function qp(k, x) { var Q = QUIZ[k]; return Q[x] != null ? Q[x] : { n: N_VERS, sec: SEC_VERS, secSq: SQ_VERS, val: VAL_VERS, bonus: BONUS_VERS }[x]; }
 function isQuiz(k) { return k === "mix" || !!QUIZ[k]; }
 /* MISCHIONE (k = "mix"): stesso funzionamento dei quiz, ma ogni voce di lst è { k: tipo, i: numero } e il tipo
    cambia a ogni domanda. tipoQ e voceQ danno tipo e domanda attuali per qualunque quiz (s = S[k] oppure S.qt). */
@@ -1618,8 +1618,8 @@ function opzQuiz(k, v) { var Q = QUIZ[k]; return Q.opz ? Q.opz(v) : SB.mescolaFi
 function nuovoQuiz(k) { S[k] = { lst: prendiQ(k, quanteQ(k)), i: 0, fase: "domanda", fine: 0, scelte: null, giusti: [], ass: {} }; S.attesa = S[k].lst.length > 0; }
 function apriSegQuiz() {
   var s = S[S.schermo], v = quizAtt(S.schermo), k = tipoQ(S.schermo, s); if (!v) return;
-  var da = ora() + secCons(k, v) * 1000; s.fine = da + qp(k, "risp") * 1000;
-  S.seg = { id: nuovoId(), tipo: QUIZ[k].seg || "scelta", blocca: true, titolo: conOrig(v) + domQ(k, v), da: da, via: false, fine: s.fine, opzioni: opzQuiz(k, v), ris: perSq(null) };
+  s.fine = ora() + secSq(k, v) * 1000;
+  S.seg = { id: nuovoId(), tipo: QUIZ[k].seg || "scelta", blocca: true, titolo: conOrig(v) + domQ(k, v), tic: false, fine: s.fine, opzioni: opzQuiz(k, v), ris: perSq(null) };
 }
 function quizRivela() {
   var k = S.schermo; if (!isQuiz(k)) return;
@@ -1657,11 +1657,10 @@ function vQuiz() {
       var r = s.scelte[q]; return '<span class="pill sq' + q + '">' + nome(q) + ": " + (r ? esc(r) + (r === giusta ? " ✔" : " ✗") : "—") + "</span>";
     }).join("") + "</div>";
   }
-  var cons = !riv && S.seg && S.seg.da && !S.seg.via; /* ci si sta consultando: conta solo quel tempo */
-  var testa = '<div class="mhead">' + pills + (riv || cons ? "" : '<span class="pill oro">⏱ <b data-cd="' + s.fine + '">' + resto(s.fine) + "</b></span>") + "</div>";
+  var testa = '<div class="mhead">' + pills + (riv ? "" : '<span class="pill oro">⏱ <b data-cd="' + s.fine + '">' + resto(s.fine) + "</b></span>") + "</div>";
   var cc, sotto, val = valQ(k, v);
   if (!riv) {
-    sotto = (cons ? '<p class="invito">🗣 Consultatevi! Si risponde tra <b data-cd="' + S.seg.da + '">' + resto(S.seg.da) + "</b></p>" : "") + (RETE.online ? (cons ? "" : statoSeg()) : '<p class="lead">' + (ord ? "Scrivete le lettere nell’ordine giusto su un foglio!" : (k === "verofalso" ? "Alzate un foglio con V o F!" : "Scrivete la lettera su un foglio!")) + "</p>");
+    sotto = (RETE.online ? '<p class="lead">🗣 Consultatevi, poi il caposquadra risponde</p>' + statoSeg() : '<p class="lead">' + (ord ? "Scrivete le lettere nell’ordine giusto su un foglio!" : (k === "verofalso" ? "Alzate un foglio con V o F!" : "Scrivete la lettera su un foglio!")) + "</p>");
     cc = btn("versRiv", null, "Rivela la risposta", "pri");
   } else {
     var es = s.giusti.length ? s.giusti.map(function (q) { return nomeC(q) + " +" + val; }).join(" · ") : (RETE.online ? "Nessuno ha indovinato" : "");
@@ -2340,7 +2339,6 @@ var CMD = {
   seg: function (c) {
     var g = S.seg; if (!g || g.chiuso || g.id !== c.id) return;
     if (SQ().indexOf(c.sq) < 0) return;
-    if (g.da && ora() < g.da - 1000) return; /* ci si sta ancora consultando */
     if (g.tipo === "scelta") {
       if (g.opzioni.indexOf(c.valore) < 0) return;
       if (g.blocca && g.ris[c.sq] != null) return; /* Indovina il versetto: la prima scelta è definitiva */
@@ -2473,7 +2471,7 @@ setInterval(function () {
   var els = document.querySelectorAll("[data-cd]");
   for (var i = 0; i < els.length; i++) {
     var r = Math.max(0, Math.ceil((+els[i].getAttribute("data-cd") - now) / 1000));
-    if (els[i].textContent !== String(r)) { els[i].textContent = r; if (i === 0 && r > 0 && r <= 5 && !S.buzz.primo && !(S.seg && S.seg.da)) suono("conto"); }
+    if (els[i].textContent !== String(r)) { els[i].textContent = r; if (i === 0 && r > 0 && r <= 5 && !S.buzz.primo && !(S.seg && S.seg.tic)) suono("conto"); }
     els[i].classList.toggle("basso", r <= 10);
   }
   if (TV) return;
@@ -2486,7 +2484,7 @@ setInterval(function () {
   if (S.ruota && S.ruota.giro && now >= S.ruota.giro.inizio + S.ruota.giro.dur) { chiudiGiro(); cambia = true; }
   if (S.pen && S.pen.giro && now >= S.pen.giro.inizio + S.pen.giro.dur) { chiudiPen(); cambia = true; }
   var vs = quizOra(), sg = S.seg;
-  if (sg && sg.da && !sg.via && now >= sg.da) { sg.via = true; cambia = true; if (vs && vs.fase === "domanda") ticchetta(function () { return S.seg && S.seg.id === sg.id ? vs.fine : 0; }); } /* finito di consultarsi: si risponde */
+  if (sg && sg.blocca && !sg.tic && vs && vs.fase === "domanda" && vs.fine && now >= vs.fine - SEC_RISP * 1000) { sg.tic = true; ticchetta(function () { return S.seg && S.seg.id === sg.id ? vs.fine : 0; }); } /* ultimi secondi */
   if (vs && vs.fase === "domanda" && !S.attesa && vs.fine && now >= vs.fine + 800) { /* un attimo per le risposte in viaggio */ quizRivela(); cambia = true; }
   var qq = S.qt; /* Quiz per tutti: allo scadere si rivela (con un attimo di margine per le risposte in viaggio) */
   if (S.schermo === "qt" && qq && qq.fase === "domanda" && qq.fine && now >= qq.fine + 800) { qtRivela(); cambia = true; }

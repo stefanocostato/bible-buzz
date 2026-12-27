@@ -329,8 +329,7 @@ function secSq(k, v) {
 }
 /* Due parole: secondi per turno e punti per 1-2, 3-4, 5-6 parole. Mimo a catena: secondi per ogni mimo e punti */
 var SEC_DP = 60, DP_PUNTI = [30, 20, 10], SEC_MIMO = 30, VAL_MIMO = 50, MEZZO_MIMO = 25;
-/* scaletta casuale: quante manche in una serata standard (più 2 lampi e la finale) */
-var N_MANCHE_SERATA = 5, CHIAVE_MAN = PRE + "manche";
+var CHIAVE_MAN = PRE + "manche";
 
 /* ---------- catalogo delle manche, con la loro spiegazione ---------- */
 var CAT = {
@@ -1004,9 +1003,15 @@ function timerBar() {
 }
 
 /* ---------- scaletta ---------- */
+/* la voce che viene DOPO quella in corso; se dopo non c'è più niente, quelle saltate prima; la finale sempre per ultima */
 function prossimo() {
-  for (var i = 0; i < S.scaletta.length; i++) if (!S.scaletta[i].fatto && i !== S.passo) return i;
-  return -1;
+  var L = S.scaletta, n = L.length, fin = -1;
+  for (var d = 1; d <= n; d++) {
+    var i = (S.passo + d) % n; if (L[i].fatto || i === S.passo) continue;
+    if (L[i].k !== "finale") return i;
+    if (fin < 0) fin = i;
+  }
+  return fin;
 }
 function nomeVoce(v) { var k = v.scelta || v.k; return CAT[k].ico + " " + CAT[k].n; }
 function completaPasso() { if (S.passo >= 0 && S.scaletta[S.passo]) S.scaletta[S.passo].fatto = true; }
@@ -1020,15 +1025,17 @@ function avviaPasso(i) {
 }
 function bottoneProssima() {
   var j = prossimo();
-  return j < 0 ? btn("aVincitore", null, "🏆 Classifica finale", "pri") : btn("prossima", null, "▶ Prossima: " + nomeVoce(S.scaletta[j]), "pri");
+  return j < 0 ? btn("aVincitore", null, "🏆 Classifica finale", "pri") + (RACC ? tornaTel() : "") : btn("prossima", null, "▶ Prossima: " + nomeVoce(S.scaletta[j]), "pri");
 }
+/* sul telecomando, dopo "Solo un gioco": si torna alla scaletta (il Lampo a sorpresa c'è solo sullo schermo del gioco) */
+function tornaTel() { return S.singolo && S.scalettaSalvata ? btn("tornaSerata", null, "↩ Torna alla scaletta della serata") : ""; }
 function fineManche(msg, extra) {
   return '<main class="centro"><h1 class="domanda">' + msg + "</h1>" +
     '<p class="invito">' + rigaPunti() + "</p>" +
-    ctrl(bottoneProssima() + btn("sorpresa", null, "⚡ Lampo a sorpresa") + (extra || "")) + "</main>";
+    ctrl(bottoneProssima() + (RACC ? "" : btn("sorpresa", null, "⚡ Lampo a sorpresa")) + (extra || "")) + "</main>";
 }
-/* SCALETTA CASUALE: N_MANCHE_SERATA manche pescate a caso tra tutte, 2 lampi in mezzo e la finale.
-   Le manche giocate nelle ultime serate (bibleBuzz.manche) vanno in fondo alla fila: escono prima quelle non giocate da più tempo. */
+/* SCALETTA DI PARTENZA: tutti i giochi una volta in ordine casuale, un Lampo in mezzo e la finale.
+   Le manche giocate nelle ultime serate (bibleBuzz.manche) vanno nella seconda metà. */
 function mancheGiocate() { try { return JSON.parse(localStorage.getItem(CHIAVE_MAN)) || []; } catch (e) { return []; } }
 function segnaManche(k) {
   if (TV || MANCHE.indexOf(k) < 0) return;
@@ -1039,14 +1046,8 @@ function mescola(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floo
 function sorteggia() {
   var gioc = mancheGiocate();
   /* "età" = da quanto non si gioca (mai giocata = la più vecchia); a parità decide il caso */
-  var m = mescola(MANCHE.slice()).sort(function (a, b) { return gioc.indexOf(a) - gioc.indexOf(b); }).slice(0, N_MANCHE_SERATA);
-  mescola(m);
-  /* 2 lampi in 2 spazi diversi tra le manche (mai prima della prima né dopo l'ultima) */
-  var spazi = []; for (var s = 1; s < m.length; s++) spazi.push(s);
-  var lampi = mescola(spazi).slice(0, 2);
-  var out = [];
-  m.forEach(function (k, n) { out.push(k); if (lampi.indexOf(n + 1) >= 0) out.push("lampo"); });
-  out.push("finale");
+  var m = mescola(MANCHE.slice()).sort(function (a, b) { return gioc.indexOf(a) - gioc.indexOf(b); }), mez = Math.ceil(m.length / 2);
+  var out = mescola(m.slice(0, mez)).concat("lampo", mescola(m.slice(mez)), "finale");
   return out.map(function (k) { return { k: k, fatto: false }; });
 }
 
@@ -1114,7 +1115,7 @@ function vHome() {
   if (TV) {
     var ub = RETE.online && INFO ? linkDi("b") : "", jj = prossimo();
     soloTel(S.inCorso ? btn("riprendi", null, "▶ Riprendi: " + titoloDi(S.inCorso), "pri big") :
-      (jj >= 0 ? btn("avvia", jj, "▶ " + nomeVoce(S.scaletta[jj]), "pri big") : btn("aVincitore", null, "🏆 Classifica finale", "pri big")));
+      (jj >= 0 ? btn("avvia", jj, "▶ " + nomeVoce(S.scaletta[jj]), "pri big") : btn("aVincitore", null, "🏆 Classifica finale", "pri big") + tornaTel()));
     return '<main class="tvhome">' + logoEd("big-logo") + '<p class="lead">' + (aCaso() ? "" : nomeSerata()) + "</p>" + percorso() +
       (ub ? '<p class="lead">📱 Capisquadra, inquadrate il codice QR' + (RETE.modo === "online" ? " (codice stanza <b>" + RETE.stanza + "</b>)" : "") + ":</p>" +
         '<div class="qr qr-tv">' + qrDi(ub) + '</div><div class="url" style="font-size:1.3em">' + esc(ub.replace(/^https?:\/\//, "")) + "</div>" : "") + "</main>";
@@ -1169,7 +1170,7 @@ function vHome() {
     '<div class="riga links"><a href="regolamento' + (ED === "bibbia" ? "" : "-" + ED) + '.html" target="_blank">📜 Regolamento</a>' + (ED !== "bibbia" ? "" : '<a href="card-stampabili.html" target="_blank">🖨 Card stampabili</a>') + "</div>" + "</section>" +
     '<section class="pan"><h3>Telefoni e TV</h3><div id="info">' + infoRete() + "</div></section>" +
     '<section class="pan"><p class="nota">' + (S.senza ? "" : "<b>🙈 / 👁</b> nasconde o mostra le risposte su questo schermo. ") + '<b>↶</b> annulla l’ultimo punteggio. Il gioco si salva da solo.</p></section></div>' +
-    '<div>' + solo + '<section class="pan"><h2>' + (S.singolo ? "Gioco scelto" : "Scaletta della serata") + '</h2><p class="nota">Tocca una voce per giocarla subito. Prima di ogni manche compare la spiegazione. ' + (S.nsq > 2 ? "La finale si tira a sorte." : "La finale la sceglie la squadra in svantaggio.") + '</p>' +
+    '<div>' + solo + '<section class="pan"><h2>' + (S.singolo ? "Gioco scelto" : "Scaletta della serata") + '</h2><p class="nota">Ci sono tutti i giochi: togli con ✕ quelli che non vuoi fare. Tocca una voce per giocarla subito. Prima di ogni manche compare la spiegazione. ' + (S.nsq > 2 ? "La finale si tira a sorte." : "La finale la sceglie la squadra in svantaggio.") + '</p>' +
     '<ol class="scal">' + righe + "</ol>" +
     '<div class="riga">' + via + "</div>" +
     '<div class="riga">' + btn("sorteggia", null, "🎲 Sorteggia la serata") + btn("base", null, "Scaletta classica") + btn("sorpresa", null, "⚡ Lampo a sorpresa") + "</div>" +
@@ -1942,7 +1943,7 @@ function vLampo() {
   var ult = s.ult ? '<div class="flash ' + (s.ult.ok ? "ok" : "pass") + '">' + (s.ult.ok ? "✔ " + nome(s.ult.chi) + " +" + s.val + ": " : "Era: ") + esc(s.ult.r) + "</div>" : '<div class="flash"></div>';
   var riep = '<div class="stati">' + (s.pari || SQ()).map(function (q) { return '<span class="pill sq' + q + '">' + nome(q) + " +" + (s.cont[q] || 0) + "</span>"; }).join("") + "</div>";
   if (s.fase === "fine") {
-    var dopo = (s.fin || s.morte) ? btn("aVincitore", null, "🏆 Classifica finale", "pri big") : bottoneProssima() + btn("sorpresa", null, "⚡ Un altro lampo");
+    var dopo = (s.fin || s.morte) ? btn("aVincitore", null, "🏆 Classifica finale", "pri big") : bottoneProssima() + (RACC ? "" : btn("sorpresa", null, "⚡ Un altro lampo"));
     return '<main class="centro"><div class="lampo-tit" style="animation:none">' + (s.morte ? "🏆" : "⏱ Tempo!") + "</div>" + ult + riep + ctrl(dopo) + "</main>";
   }
   var d = P[s.q];
@@ -2225,7 +2226,7 @@ function vVinc() {
     return '<li class="sq' + q + '"><span class="pos">' + MED[pos] + '</span><span class="nm">' + nome(q) + "</span><span>" + S.punti[q] + "</span></li>";
   }).join("") + "</ol>" : '<p class="invito">' + rigaPunti() + "</p>";
   return '<main class="centro"><div class="trofeo">🏆</div><h1 class="domanda">' + (w ? "Vince " + nomeC(w) + "!" : "Parità" + (S.nsq > 2 ? " in testa: " + elenco(primi.map(nomeC)) : "") + "!") + "</h1>" + lista +
-    '<p class="lead">Grazie a tutti per aver giocato!</p>' + penMsg() + ctrl((w ? penBtn() : btn("spareggio", null, "⚡ Spareggio", "pri")) + (S.singolo ? btn("menu", null, "🎮 Un altro gioco") : btn("menu", null, "Torna al menu"))) + "</main>";
+    '<p class="lead">Grazie a tutti per aver giocato!</p>' + penMsg() + ctrl((w ? penBtn() : btn("spareggio", null, "⚡ Spareggio", "pri")) + (S.singolo ? btn("menu", null, "🎮 Un altro gioco") + (RACC ? tornaTel() : "") : btn("menu", null, "Torna al menu"))) + "</main>";
 }
 
 /* ---------- azioni generali ---------- */
@@ -2292,7 +2293,7 @@ AZ.solo = function (k) {
 function ciSonoPunti() { return LETTERE.some(function (q) { return S.punti[q]; }); }
 AZ.tornaSerata = function () {
   if (S.scalettaSalvata) S.scaletta = S.scalettaSalvata;
-  S.singolo = false; S.scalettaSalvata = null; S.passo = -1; S.inCorso = null;
+  chiudiBuzz(); S.seg = null; fermaTimer(); S.schermo = "home"; S.singolo = false; S.scalettaSalvata = null; S.passo = -1; S.inCorso = null;
 };
 AZ.pren = function (q) { if (prenotato(q)) inviaBuzz(); };
 AZ.pt = function (x) { var p = x.split(":"); dai(p[0], +p[1], "Manuale"); };
@@ -2396,7 +2397,7 @@ var CMD = {
 var TELECOMANDO = ["mostra", "scopri", "chiAltra", "ruotaAltra", "filoAltra", "conParola", "chiOk", "chiKo", "chiInd", "chiNext", "chiAltri", "gira", "passaOk", "ruotaOk", "ruotaKo", "rubaOk", "rubaKo", "rubaNo", "rubaChi", "ruotaNext", "ruotaAltri",
   "scalaRisp", "aiuto", "sali", "fermati", "scalaAvanti", "conStart", "conOk", "conKo", "conPass", "conDopo", "lampoVia", "lampoOk", "lampoKo", "lampoSalta",
   "versRiv", "versPt", "versNext", "versAltri","dpVia", "dpOk", "dpPassa", "dpDopo", "mimoVia", "mimoPassa", "mimoRisp", "mimoEs", "mimoDopo", "salta","filoRiv", "filoPt", "filoNext", "filoOk", "filoKo", "filoRivela", "tuttoDom", "tuttoGiu", "tuttoRiv",
-  "via", "avvia", "riprendi", "prossima", "aVincitore", "sorpresa", "spareggio", "sceltaFin", "sorteFin", "pren", "pt", "annulla", "timer", "tstop",
+  "via", "avvia", "riprendi", "prossima", "tornaSerata", "aVincitore", "sorpresa", "spareggio", "sceltaFin", "sorteFin", "pren", "pt", "annulla", "timer", "tstop",
   "qtInizia", "qtVia", "qtRiv", "qtNext", "qtFineManche", "qtProssima", "qtFine", "penApri", "penGira", "penAltra", "penIdea", "penOk", "penNo"];
 
 document.addEventListener("click", function (e) {

@@ -423,24 +423,24 @@ var CAT = {
       "Se sbaglia, possono prenotarsi gli avversari."],
     es: "«Come si chiamava il giardino di Adamo ed Eva?» Blu preme: «Eden!» → +20.",
     punti: "+20 per ogni risposta esatta: punti doppi!" },
-  filo: { n: "Il Filo d’Oro", ico: "🧵", tipo: "finale", breve: "5 coppie di parole e una parola misteriosa da 100 punti.",
+  filo: { n: "Il Filo d’Oro", ico: "🧵", tipo: "finale", breve: function () { return "5 coppie di parole e una parola misteriosa da " + valFin("filo") * 5 + " punti."; },
     righe: ["5 coppie di parole: in ogni coppia una sola è legata alla parola misteriosa. Sceglietela sul telefono (o scrivetela su un foglio).",
-      "Ogni scelta giusta vale 20 punti e la parola resta sullo schermo come indizio.",
-      "Alla fine prenotatevi con il pulsante e indovinate la parola che le collega tutte: vale 100!"],
+      function () { return "Ogni scelta giusta vale " + valFin("filo") + " punti e la parola resta sullo schermo come indizio."; },
+      function () { return "Alla fine prenotatevi con il pulsante e indovinate la parola che le collega tutte: vale " + valFin("filo") * 5 + "!"; }],
     es: "Vita · Lievito · Cielo · Spezzare · Pietre … → PANE!",
-    punti: "+20 per ogni coppia · +100 la parola misteriosa" },
+    punti: function () { return "+" + valFin("filo") + " per ogni coppia · +" + valFin("filo") * 5 + " la parola misteriosa"; } },
   tutto: { n: "Tutto o Niente", ico: "🎯", tipo: "finale", breve: "Una puntata segreta su una sola domanda difficile.",
-    righe: ["Ogni squadra punta in segreto una parte dei suoi punti (sul telefono o su un foglio).",
+    righe: ["Ogni squadra punta in segreto dei punti (sul telefono o su un foglio). La seconda in classifica può sempre puntare abbastanza da superare la prima!",
       "Poi arriva una sola domanda difficile: ogni squadra scrive la risposta su un foglio entro 30 secondi.",
-      "Risposta giusta: guadagnate la puntata. Sbagliata: la perdete!"],
+      "Risposta giusta: guadagnate la puntata. Sbagliata: la perdete, ma non si scende mai sotto zero!"],
     es: "Blu ha 180 punti e ne punta 100: se indovina sale a 280, se sbaglia scende a 80.",
     punti: "Si punta fino a tutti i propri punti (almeno 50 per chi ne ha meno)" },
-  lampoF: { n: "Lampo Finale", ico: "⚡", tipo: "finale", breve: "90 secondi di domande a raffica, punti tripli.",
+  lampoF: { n: "Lampo Finale", ico: "⚡", tipo: "finale", breve: function () { return "90 secondi di domande a raffica, " + valFin("lampoF") + " punti l’una."; },
     righe: ["90 secondi di domande secche, a prenotazione con il pulsante.",
-      "Ogni risposta esatta vale il triplo: 30 punti!",
+      function () { return "Ogni risposta esatta vale " + valFin("lampoF") + " punti!"; },
       "Se una squadra sbaglia, possono prenotarsi gli avversari. Allo scadere vince chi ha più punti."],
     es: "Mancano 10 secondi e Arancio è sotto di 20: una sola risposta può ribaltare tutto!",
-    punti: "+30 per ogni risposta esatta" },
+    punti: function () { return "+" + valFin("lampoF") + " per ogni risposta esatta"; } },
   finale: { n: "Finale a scelta", ico: "🏆", tipo: "scelta" }
 };
 var MANCHE = ["chi", "ruota", "scala", "contrario", "versetto", "chidetto", "dueparole", "mimo", "verofalso", "ordine", "dove", "intruso", "legame", "mix"];
@@ -471,6 +471,13 @@ function perSq(v) { var o = {}; SQ().forEach(function (q) { o[q] = typeof v === 
 /* con 4 squadre Scala e Al Contrario sono più corte (deciso con l'utente) */
 function nGrad() { return S.nsq >= 4 ? 5 : 6; }
 function secContr() { return S.nsq >= 4 ? 30 : SEC_CONTR; }
+/* FINALE IN BASE ALLA CLASSIFICA: quanto vale una coppia del Filo d'Oro (base 20, la parola misteriosa 5 volte tanto) o una risposta
+   del Lampo Finale (base 30). Cresce con il distacco tra prima e SECONDA: la seconda può ancora vincere, ma le servono la parola
+   misteriosa e 2 coppie più della prima (7 volte il valore), o 5 risposte in più nel Lampo. Per terza e quarta contano i punti fatti. */
+function valFin(k) {
+  var p = SQ().map(function (q) { return S.punti[q]; }).sort(function (a, b) { return b - a; }), d = p[0] - p[1], filo = k === "filo";
+  return Math.max(filo ? 20 : 30, (Math.floor(d / (filo ? 70 : 50)) + 1) * 10);
+}
 function fx(v) { return typeof v === "function" ? v() : v; }
 function nuovoStato() {
   return { ed: ED, serata: "T", flip: Math.random() < .5 ? 0 : 1, nsq: 2, nomi: { A: NOMI_DEF.A, B: NOMI_DEF.B, C: NOMI_DEF.C, D: NOMI_DEF.D }, punti: zeri(),
@@ -616,7 +623,7 @@ function pub() {
     dom: domTel(), /* la domanda anche sul telefono dei capisquadra (mai la risposta) */
     /* "AB" = scelgono tutte; "sorte" = con 3-4 squadre la finale si sorteggia */
     finale: S.schermo === "sceltaFinale" ? (S.nsq > 2 ? "sorte" : (S.sceglie || "AB")) : null,
-    finali: FINALI.map(function (k) { return { k: k, n: CAT[k].n, ico: CAT[k].ico, breve: CAT[k].breve }; }),
+    finali: FINALI.map(function (k) { return { k: k, n: CAT[k].n, ico: CAT[k].ico, breve: fx(CAT[k].breve) }; }),
     qt: pubQt() /* Quiz per tutti (giocatore.html) */
   };
 }
@@ -1200,7 +1207,7 @@ function vSceltaFinale() {
   var tit = sorte ? "Quale sarà la finale? Si tira a sorte!" : (q ? nomeC(q) + " è in svantaggio: sceglie la finale!" : "Parità! Scegliete insieme la finale");
   var sotto = sorte ? "Il conduttore preme «Tira a sorte»." : (q ? (RETE.online ? "Il caposquadra sceglie sul telefono (o lo dice al conduttore)." : "Il caposquadra lo dice al conduttore.") : "Mettetevi d’accordo, oppure tirate a sorte.");
   var carte = FINALI.map(function (k) {
-    var c = CAT[k], dentro = '<span class="fi">' + c.ico + "</span><b>" + c.n + "</b><small>" + c.breve + "</small>";
+    var c = CAT[k], dentro = '<span class="fi">' + c.ico + "</span><b>" + c.n + "</b><small>" + fx(c.breve) + "</small>";
     return TV || sorte ? '<div class="fincard">' + dentro + "</div>" : '<button class="fincard" data-a="sceltaFin" data-x="' + k + '">' + dentro + "</button>";
   }).join("");
   if (!sorte) soloTel(FINALI.map(function (k) { return btn("sceltaFin", k, CAT[k].ico + " " + CAT[k].n); }).join(""));
@@ -1240,8 +1247,8 @@ var INIZIA = {
   dueparole: function () { S.dueparole = { ord: giroTurni(), k: 0, fase: "pronti", fine: 0, q: null, n: 0, tot: perSq(0), ultimo: null }; },
   mimo: function () { S.mimo = { ord: giroTurni(), k: 0, fase: "prepara", q: null, p: 1, fine: 0, esito: null, tot: perSq(0) }; mimoPesca(); },
   lampo: function () { S.lampo = { fin: false, val: 20, dur: 60, fase: "pronti", q: null, fine: 0, ult: null, cont: perSq(0), err: [], morte: false, pari: null }; },
-  lampoF: function () { S.lampo = { fin: true, val: 30, dur: 90, fase: "pronti", q: null, fine: 0, ult: null, cont: perSq(0), err: [], morte: false, pari: null }; },
-  filo: function () { var ix = prendi("filo", 1); S.filo = { fi: ix.length ? ix[0] : null, c: 0, riv: false, fase: "coppie", ass: {}, err: [], vinta: null }; S.attesa = ix.length > 0; },
+  lampoF: function () { S.lampo = { fin: true, val: valFin("lampoF"), dur: 90, fase: "pronti", q: null, fine: 0, ult: null, cont: perSq(0), err: [], morte: false, pari: null }; },
+  filo: function () { var ix = prendi("filo", 1); S.filo = { val: valFin("filo"), fi: ix.length ? ix[0] : null, c: 0, riv: false, fase: "coppie", ass: {}, err: [], vinta: null }; S.attesa = ix.length > 0; },
   tutto: function () {
     var ix = prendi("tutto", 1);
     S.tutto = { qi: ix.length ? ix[0] : null, fase: "punta", punt: perSq(0), giu: perSq(null) };
@@ -1984,6 +1991,7 @@ AZ.lampoKo = function () {
 AZ.lampoSalta = function () { var s = S.lampo, d = pool("lampo")[s.q]; s.ult = { ok: false, r: d.r }; lampoDopo(); };
 
 /* ---------- FINALE: IL FILO D'ORO ---------- */
+function valFilo() { return S.filo.val || 20; } /* fissato all'inizio della finale */
 function apriSegFilo() {
   var s = S.filo, f = pool("filo")[s.fi], c = f.coppie[s.c];
   S.seg = { id: nuovoId(), tipo: "scelta", opzioni: SB.mescolaFisso([c.giusta, c.altra], f.parola + s.c), ris: perSq(null) };
@@ -2003,7 +2011,7 @@ function vFilo() {
       return '<div class="' + cl + '">' + (!s.riv && mostra() && w === c.giusta ? '<span class="tag">giusta</span>' : "") + esc(w) + (chi ? '<span class="chi">' + chi + "</span>" : "") + "</div>";
     }).join("");
     var cc = !s.riv ? btn("filoRiv", null, "Rivela la parola giusta", "pri") + btn("timer", 10, "⏱ 10 s") :
-      SQ().map(function (q) { return btn("filoPt", q, "+20 a " + nome(q) + " (foglio)", "b" + q, s.ass[s.c + q]); }).join("") +
+      SQ().map(function (q) { return btn("filoPt", q, "+" + valFilo() + " a " + nome(q) + " (foglio)", "b" + q, s.ass[s.c + q]); }).join("") +
       btn("filoNext", null, s.c < 4 ? "Coppia successiva →" : "Vai alla parola misteriosa →", "pri");
     return '<main class="centro"><div class="mhead" style="justify-content:center">' + origPill(f) + '<span class="pill oro">Coppia ' + (s.c + 1) + " di 5</span></div>" +
       '<div class="chips">' + raccolti + "</div>" +
@@ -2012,31 +2020,35 @@ function vFilo() {
   }
   var chips = '<div class="chips">' + giuste.map(function (w) { return '<span class="chip">' + esc(w) + "</span>"; }).join("") + "</div>";
   if (s.fase === "parola") {
-    var cp = S.buzz.primo ? giudica(btn("filoOk", null, "✔ Esatta (+100)", "ok") + (S.senza ? altriMeta("filoAltra", S.buzz.primo, 50) : "") + btn("filoKo", null, S.senza ? "✗ Nessuno" : "✗ Sbagliata", "ko")) : btn("timer", 60, "⏱ 60 secondi") + btn("filoRivela", null, "Nessuno la sa: rivela");
+    var cp = S.buzz.primo ? giudica(btn("filoOk", null, "✔ Esatta (+" + valFilo() * 5 + ")", "ok") + (S.senza ? altriMeta("filoAltra", S.buzz.primo, valFilo() * 5 / 2) : "") + btn("filoKo", null, S.senza ? "✗ Nessuno" : "✗ Sbagliata", "ko")) : btn("timer", 60, "⏱ 60 secondi") + btn("filoRivela", null, "Nessuno la sa: rivela");
     return '<main class="centro"><h1 class="domanda">Qual è la parola che le collega tutte?</h1>' + chips + buzzBox() + (S.buzz.primo ? notaSenza(S.buzz.primo) : "") + sol("<b>" + esc(f.parola) + "</b>") + ctrl(cp) + "</main>";
   }
-  return '<main class="centro">' + chips + '<div class="mistero">' + esc(f.parola) + '</div><p class="invito">' + (s.vinta ? nomeC(s.vinta) + " +" + (s.vale || 100) + "!" : "Nessuno l’ha indovinata") + "</p>" +
+  return '<main class="centro">' + chips + '<div class="mistero">' + esc(f.parola) + '</div><p class="invito">' + (s.vinta ? nomeC(s.vinta) + " +" + (s.vale || valFilo() * 5) + "!" : "Nessuno l’ha indovinata") + "</p>" +
     ctrl(btn("aVincitore", null, "🏆 Classifica finale", "pri big")) + "</main>";
 }
 AZ.filoRiv = function () {
   var s = S.filo, f = pool("filo")[s.fi], c = f.coppie[s.c];
   s.riv = true; fermaTimer(); suono("tic");
-  if (S.seg) { S.seg.chiuso = true; SQ().forEach(function (q) { if (S.seg.ris[q] === c.giusta && !s.ass[s.c + q]) { s.ass[s.c + q] = 1; dai(q, 20, "Filo d’Oro"); } }); }
+  if (S.seg) { S.seg.chiuso = true; SQ().forEach(function (q) { if (S.seg.ris[q] === c.giusta && !s.ass[s.c + q]) { s.ass[s.c + q] = 1; dai(q, valFilo(), "Filo d’Oro"); } }); }
 };
-AZ.filoPt = function (q) { var s = S.filo, k = s.c + q; if (!s.ass[k]) { s.ass[k] = 1; dai(q, 20, "Filo d’Oro"); suono("ok"); } };
+AZ.filoPt = function (q) { var s = S.filo, k = s.c + q; if (!s.ass[k]) { s.ass[k] = 1; dai(q, valFilo(), "Filo d’Oro"); suono("ok"); } };
 AZ.filoNext = function () {
   var s = S.filo; fermaTimer();
   if (s.c < 4) { s.c++; s.riv = false; S.seg = null; }
   else { s.fase = "parola"; S.seg = null; s.err = []; }
   S.attesa = true;
 };
-AZ.filoOk = function () { var s = S.filo, q = S.buzz.primo; if (!q) return; dai(q, 100, "Filo d’Oro"); s.vinta = q; s.fase = "rivelata"; chiudiBuzz(); fermaTimer(); suono("fine"); };
-AZ.filoAltra = function (q) { var s = S.filo; if (!scoperta() || q === S.buzz.primo || SQ().indexOf(q) < 0) return; dai(q, 50, "Filo d’Oro"); s.vinta = q; s.vale = 50; s.fase = "rivelata"; chiudiBuzz(); fermaTimer(); suono("fine"); };
+AZ.filoOk = function () { var s = S.filo, q = S.buzz.primo; if (!q) return; dai(q, valFilo() * 5, "Filo d’Oro"); s.vinta = q; s.fase = "rivelata"; chiudiBuzz(); fermaTimer(); suono("fine"); };
+AZ.filoAltra = function (q) { var s = S.filo; if (!scoperta() || q === S.buzz.primo || SQ().indexOf(q) < 0) return; s.vale = valFilo() * 5 / 2; dai(q, s.vale, "Filo d’Oro"); s.vinta = q; s.fase = "rivelata"; chiudiBuzz(); fermaTimer(); suono("fine"); };
 AZ.filoKo = function () { var s = S.filo, q = S.buzz.primo; if (!q) return; suono("ko"); if (S.senza) { s.fase = "rivelata"; chiudiBuzz(); return; } s.err.push(q); if (s.err.length < S.nsq) apriBuzz(s.err.slice()); else { s.fase = "rivelata"; chiudiBuzz(); } };
 AZ.filoRivela = function () { S.filo.fase = "rivelata"; chiudiBuzz(); fermaTimer(); suono("fine"); };
 
 /* ---------- FINALE: TUTTO O NIENTE ---------- */
-function maxP(q) { return Math.max(S.punti[q], 50); }
+/* si punta fino a tutti i propri punti (almeno 50); la seconda in classifica può sempre arrivare a 10 più della prima */
+function maxP(q) {
+  var p = SQ().map(function (x) { return S.punti[x]; }).sort(function (a, b) { return b - a; });
+  return Math.max(S.punti[q], 50, S.punti[q] === p[1] ? p[0] - p[1] + 10 : 0);
+}
 function vTutto() {
   var s = S.tutto, t = s && s.qi != null ? pool("tutto")[s.qi] : null;
   if (!t) return fineManche("Non ci sono domande “Tutto o Niente” per questa serata.");
@@ -2062,7 +2074,7 @@ function vTutto() {
         ctrl(btn("tuttoRiv", null, S.senza ? "Assegna i punti" : "Rivela la risposta", "pri big", !tuttiGiudicati()))) + "</main>";
   }
   var esiti = SQ().map(function (q) {
-    return '<div class="pan"><h3>' + nomeC(q) + '</h3><div class="grande" style="color:' + (s.giu[q] ? "var(--ok)" : "var(--ko)") + '">' + (s.giu[q] ? "+" : "−") + s.punt[q] + '</div><p class="nota">' + (s.giu[q] ? "Risposta giusta" : "Risposta sbagliata") + " · ora " + S.punti[q] + " punti</p></div>";
+    return '<div class="pan"><h3>' + nomeC(q) + '</h3><div class="grande" style="color:' + (s.giu[q] ? "var(--ok)" : "var(--ko)") + '">' + (s.giu[q] ? "+" + s.punt[q] : "−" + (s.perse ? s.perse[q] : s.punt[q])) + '</div><p class="nota">' + (s.giu[q] ? "Risposta giusta" : "Risposta sbagliata") + " · ora " + S.punti[q] + " punti</p></div>";
   }).join("");
   return '<main class="centro"><div class="risposta">' + esc(t.r) + "</div>" + rif(t.rif) + '<div class="punta">' + esiti + "</div>" + ctrl(btn("aVincitore", null, "🏆 Classifica finale", "pri big")) + "</main>";
 }
@@ -2071,7 +2083,8 @@ AZ.tuttoDom = function () { var s = S.tutto; if (s.fase !== "punta" || !S.seg) r
 AZ.tuttoGiu = function (x) { var p = x.split(":"); S.tutto.giu[p[0]] = p[1] === "1"; };
 AZ.tuttoRiv = function () {
   var s = S.tutto; if (s.fase !== "domanda" || !tuttiGiudicati()) return; fermaTimer();
-  SQ().forEach(function (q) { dai(q, s.giu[q] ? s.punt[q] : -s.punt[q], "Tutto o Niente"); });
+  s.perse = perSq(function (q) { return s.giu[q] ? 0 : Math.min(s.punt[q], Math.max(0, S.punti[q])); }); /* mai sotto zero */
+  SQ().forEach(function (q) { dai(q, s.giu[q] ? s.punt[q] : -s.perse[q], "Tutto o Niente"); });
   s.fase = "rivelata"; suono("fine");
 };
 

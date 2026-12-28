@@ -1,0 +1,1038 @@
+{
+ "errore": [
+  {
+   "livello": "facile",
+   "testo": "Chi dorme non piglia funghi.",
+   "sbagliata": "funghi",
+   "giusta": "pesci",
+   "altre": [
+    "Chi",
+    "dorme",
+    "piglia"
+   ],
+   "rif": "Proverbio"
+  },
+  {
+   "livello": "facile",
+   "testo": "Tra il dire e il fare c’è di mezzo il fiume.",
+   "sbagliata": "fiume",
+   "giusta": "mare",
+   "altre": [
+    "dire",
+    "fare",
+    "mezzo"
+   ],
+   "rif": "Proverbio"
+  },
+  {
+   "livello": "facile",
+   "testo": "Non è tutto argento quello che luccica.",
+   "sbagliata": "argento",
+   "giusta": "oro",
+   "altre": [
+    "tutto",
+    "quello",
+    "luccica"
+   ],
+   "rif": "Proverbio"
+  },
+  {
+   "livello": "facile",
+   "testo": "Rosso di mattina, bel tempo si spera.",
+   "sbagliata": "mattina",
+   "giusta": "sera",
+   "altre": [
+    "Rosso",
+    "tempo",
+    "spera"
+   ],
+   "rif": "Proverbio"
+  },
+  {
+   "livello": "facile",
+   "testo": "Il lupo perde il dente ma non il vizio.",
+   "sbagliata": "dente",
+   "giusta": "pelo",
+   "altre": [
+    "lupo",
+    "perde",
+    "vizio"
+   ],
+   "rif": "Proverbio"
+  },
+  {
+   "livello": "facile",
+   "testo": "Tanto va la gatta al latte che ci lascia lo zampino.",
+   "sbagliata": "latte",
+   "giusta": "lardo",
+   "altre": [
+    "gatta",
+    "lascia",
+    "zampino"
+   ],
+   "rif": "Proverbio"
+  },
+  {
+   "livello": "facile",
+   "testo": "Al livello del mare l’acqua pura bolle a 90 gradi.",
+   "sbagliata": "90",
+   "giusta": "100",
+   "altre": [
+    "mare",
+    "pura",
+    "gradi"
+   ],
+   "rif": "Fisica"
+  },
+  {
+   "livello": "facile",
+   "testo": "Sulla pizza Margherita ci sono pomodoro, mozzarella e origano, i colori della bandiera italiana.",
+   "sbagliata": "origano",
+   "giusta": "basilico",
+   "altre": [
+    "pomodoro",
+    "mozzarella",
+    "bandiera"
+   ],
+   "rif": "Cucina italiana"
+  },
+  {
+   "livello": "facile",
+   "testo": "Topolino ha un cane di nome Fido, una fidanzata di nome Minni e un amico di nome Pippo.",
+   "sbagliata": "Fido",
+   "giusta": "Pluto",
+   "altre": [
+    "Topolino",
+    "Minni",
+    "Pippo"
+   ],
+   "rif": "Fumetti Disney"
+  },
+  {
+   "livello": "media",
+   "testo": "A caval donato non si guarda in faccia.",
+   "sbagliata": "faccia",
+   "giusta": "bocca",
+   "altre": [
+    "caval",
+    "donato",
+    "guarda"
+   ],
+   "rif": "Proverbio"
+  },
+  {
+   "livello": "media",
+   "testo": "Chi semina vento raccoglie pioggia.",
+   "sbagliata": "pioggia",
+   "giusta": "tempesta",
+   "altre": [
+    "semina",
+    "vento",
+    "raccoglie"
+   ],
+   "rif": "Proverbio"
+  },
+  {
+   "livello": "media",
+   "testo": "La gatta frettolosa ha fatto i gattini zoppi.",
+   "sbagliata": "zoppi",
+   "giusta": "ciechi",
+   "altre": [
+    "gatta",
+    "frettolosa",
+    "gattini"
+   ],
+   "rif": "Proverbio"
+  },
+  {
+   "livello": "media",
+   "testo": "L’Italia è una Repubblica democratica, fondata sul popolo.",
+   "sbagliata": "popolo",
+   "giusta": "lavoro",
+   "altre": [
+    "Italia",
+    "Repubblica",
+    "democratica"
+   ],
+   "rif": "Costituzione italiana, art. 1"
+  },
+  {
+   "livello": "media",
+   "testo": "Nel mezzo del cammin di nostra vita mi ritrovai per una selva oscura, ché la vecchia via era smarrita.",
+   "sbagliata": "vecchia",
+   "giusta": "diritta",
+   "altre": [
+    "mezzo",
+    "selva",
+    "smarrita"
+   ],
+   "rif": "Dante, Inferno, canto I"
+  },
+  {
+   "livello": "media",
+   "testo": "In un triangolo rettangolo, il quadrato costruito sull’ipotenusa è uguale alla differenza dei quadrati costruiti sui cateti.",
+   "sbagliata": "differenza",
+   "giusta": "somma",
+   "altre": [
+    "rettangolo",
+    "ipotenusa",
+    "cateti"
+   ],
+   "rif": "Teorema di Pitagora"
+  },
+  {
+   "livello": "media",
+   "testo": "A ogni azione corrisponde una reazione uguale e parallela.",
+   "sbagliata": "parallela",
+   "giusta": "contraria",
+   "altre": [
+    "azione",
+    "corrisponde",
+    "uguale"
+   ],
+   "rif": "Terza legge di Newton"
+  },
+  {
+   "livello": "media",
+   "testo": "Il cuore umano ha quattro cavità: due atri e due bronchi.",
+   "sbagliata": "bronchi",
+   "giusta": "ventricoli",
+   "altre": [
+    "cuore",
+    "quattro",
+    "atri"
+   ],
+   "rif": "Corpo umano"
+  },
+  {
+   "livello": "media",
+   "testo": "Nel 1861 fu proclamato il Regno d’Italia, con capitale Firenze e re Vittorio Emanuele II.",
+   "sbagliata": "Firenze",
+   "giusta": "Torino",
+   "altre": [
+    "1861",
+    "Regno",
+    "Vittorio"
+   ],
+   "rif": "Storia d’Italia"
+  },
+  {
+   "livello": "media",
+   "testo": "Il fiume più lungo d’Italia è il Po: nasce dal Monviso e sfocia nel mare Tirreno.",
+   "sbagliata": "Tirreno",
+   "giusta": "Adriatico",
+   "altre": [
+    "lungo",
+    "Po",
+    "Monviso"
+   ],
+   "rif": "Geografia d’Italia"
+  },
+  {
+   "livello": "media",
+   "testo": "Nel pesto alla genovese ci sono basilico, pistacchi, aglio, formaggio e olio.",
+   "sbagliata": "pistacchi",
+   "giusta": "pinoli",
+   "altre": [
+    "basilico",
+    "aglio",
+    "formaggio"
+   ],
+   "rif": "Cucina italiana"
+  },
+  {
+   "livello": "media",
+   "testo": "Nella pallavolo ogni squadra ha in campo sette persone, e di solito si vince un set a venticinque punti.",
+   "sbagliata": "sette",
+   "giusta": "sei",
+   "altre": [
+    "squadra",
+    "set",
+    "venticinque"
+   ],
+   "rif": "Regole della pallavolo"
+  },
+  {
+   "livello": "media",
+   "testo": "Una partita di calcio dura novanta minuti, divisi in due tempi, e il rigore si tira da nove metri.",
+   "sbagliata": "nove",
+   "giusta": "undici",
+   "altre": [
+    "novanta",
+    "minuti",
+    "due"
+   ],
+   "rif": "Regole del calcio"
+  },
+  {
+   "livello": "media",
+   "testo": "Romeo Montecchi e Giulietta Capuleti si amano a Venezia, nella tragedia di Shakespeare.",
+   "sbagliata": "Venezia",
+   "giusta": "Verona",
+   "altre": [
+    "Romeo",
+    "Giulietta",
+    "Shakespeare"
+   ],
+   "rif": "Shakespeare, Romeo e Giulietta"
+  },
+  {
+   "livello": "media",
+   "testo": "Sherlock Holmes abita a Londra, al 221B di Oxford Street, e il suo amico è il dottor Watson.",
+   "sbagliata": "Oxford",
+   "giusta": "Baker",
+   "altre": [
+    "Londra",
+    "dottor",
+    "Watson"
+   ],
+   "rif": "Arthur Conan Doyle"
+  },
+  {
+   "livello": "media",
+   "testo": "Il ragno ha otto zampe, la formica ne ha quattro e l’ape ha due paia di ali.",
+   "sbagliata": "quattro",
+   "giusta": "sei",
+   "altre": [
+    "otto",
+    "due",
+    "ali"
+   ],
+   "rif": "Scienze naturali"
+  },
+  {
+   "livello": "media",
+   "testo": "Le piante assorbono anidride carbonica, usano la luce del sole e liberano azoto.",
+   "sbagliata": "azoto",
+   "giusta": "ossigeno",
+   "altre": [
+    "assorbono",
+    "carbonica",
+    "luce"
+   ],
+   "rif": "Fotosintesi"
+  },
+  {
+   "livello": "media",
+   "testo": "La molecola dell’acqua è formata da due atomi di carbonio e uno di ossigeno.",
+   "sbagliata": "carbonio",
+   "giusta": "idrogeno",
+   "altre": [
+    "molecola",
+    "due",
+    "ossigeno"
+   ],
+   "rif": "Chimica"
+  },
+  {
+   "livello": "media",
+   "testo": "Il numero unico europeo per le emergenze è il 118.",
+   "sbagliata": "118",
+   "giusta": "112",
+   "altre": [
+    "numero",
+    "unico",
+    "europeo"
+   ],
+   "rif": "Numero unico di emergenza 112"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Quel ramo del lago di Como, che volge a settentrione, tra due catene non interrotte di monti…",
+   "sbagliata": "settentrione",
+   "giusta": "mezzogiorno",
+   "altre": [
+    "ramo",
+    "lago",
+    "catene"
+   ],
+   "rif": "Manzoni, I promessi sposi, cap. I"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Ei fu. Siccome immobile, dato il mortal respiro, stette la spoglia immemore orba di tanto spiro…",
+   "sbagliata": "respiro",
+   "giusta": "sospiro",
+   "altre": [
+    "immobile",
+    "spoglia",
+    "immemore"
+   ],
+   "rif": "Manzoni, Il cinque maggio"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Sempre caro mi fu quest’ermo colle, e questa valle, che da tanta parte dell’ultimo orizzonte il guardo esclude.",
+   "sbagliata": "valle",
+   "giusta": "siepe",
+   "altre": [
+    "colle",
+    "orizzonte",
+    "guardo"
+   ],
+   "rif": "Leopardi, L’infinito"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Un corpo immerso in un fluido riceve una spinta dal basso verso l’alto pari al volume del fluido spostato.",
+   "sbagliata": "volume",
+   "giusta": "peso",
+   "altre": [
+    "corpo",
+    "spinta",
+    "alto"
+   ],
+   "rif": "Principio di Archimede"
+  },
+  {
+   "livello": "difficile",
+   "testo": "La Luna gira intorno alla Terra in circa dodici giorni e riflette la luce del Sole.",
+   "sbagliata": "dodici",
+   "giusta": "ventisette",
+   "altre": [
+    "Luna",
+    "riflette",
+    "Sole"
+   ],
+   "rif": "Astronomia"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Cristoforo Colombo partì da Lisbona nel 1492 con tre navi: la Niña, la Pinta e la Santa Maria.",
+   "sbagliata": "Lisbona",
+   "giusta": "Palos",
+   "altre": [
+    "1492",
+    "tre",
+    "Pinta"
+   ],
+   "rif": "Storia: la scoperta dell’America"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Leonardo da Vinci dipinse l’Ultima Cena a Firenze e la Gioconda, che oggi si trova al Louvre di Parigi.",
+   "sbagliata": "Firenze",
+   "giusta": "Milano",
+   "altre": [
+    "Leonardo",
+    "Gioconda",
+    "Louvre"
+   ],
+   "rif": "Storia dell’arte"
+  },
+  {
+   "livello": "difficile",
+   "testo": "I tre moschettieri si chiamano Athos, Porthos e Richelieu, e il loro amico è d’Artagnan.",
+   "sbagliata": "Richelieu",
+   "giusta": "Aramis",
+   "altre": [
+    "tre",
+    "Athos",
+    "Porthos"
+   ],
+   "rif": "Dumas, I tre moschettieri"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Un byte è formato da dieci bit e serve a misurare la memoria di computer e telefoni.",
+   "sbagliata": "dieci",
+   "giusta": "otto",
+   "altre": [
+    "byte",
+    "memoria",
+    "telefoni"
+   ],
+   "rif": "Informatica"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Il Colosseo fu costruito dagli imperatori della dinastia Giulia e poteva ospitare decine di migliaia di spettatori.",
+   "sbagliata": "Giulia",
+   "giusta": "Flavia",
+   "altre": [
+    "Colosseo",
+    "imperatori",
+    "spettatori"
+   ],
+   "rif": "Storia romana"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Il monte Everest si trova al confine tra India e Cina ed è la montagna più alta del mondo sul livello del mare.",
+   "sbagliata": "India",
+   "giusta": "Nepal",
+   "altre": [
+    "Everest",
+    "Cina",
+    "alta"
+   ],
+   "rif": "Geografia"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Mozart nacque a Vienna, Beethoven a Bonn e Verdi vicino a Busseto.",
+   "sbagliata": "Vienna",
+   "giusta": "Salisburgo",
+   "altre": [
+    "Beethoven",
+    "Bonn",
+    "Busseto"
+   ],
+   "rif": "Storia della musica"
+  },
+  {
+   "livello": "difficile",
+   "testo": "I cinque anelli olimpici sono blu, arancione, nero, verde e rosso su fondo bianco.",
+   "sbagliata": "arancione",
+   "giusta": "giallo",
+   "altre": [
+    "cinque",
+    "nero",
+    "verde"
+   ],
+   "rif": "Simboli olimpici"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Con il suo cannocchiale, nel 1610, Galileo scoprì quattro satelliti di Saturno.",
+   "sbagliata": "Saturno",
+   "giusta": "Giove",
+   "altre": [
+    "cannocchiale",
+    "quattro",
+    "satelliti"
+   ],
+   "rif": "Astronomia: i satelliti medicei"
+  }
+ ],
+ "nonDirla": [
+  {
+   "livello": "facile",
+   "d": "Qual è il pianeta più vicino al Sole?",
+   "vera": "Mercurio",
+   "salve": [
+    "Venere",
+    "Terra",
+    "Marte",
+    "Giove",
+    "Saturno",
+    "Urano",
+    "Nettuno",
+    "Plutone"
+   ],
+   "rif": "Sistema solare"
+  },
+  {
+   "livello": "facile",
+   "d": "Quanti giocatori ha in campo una squadra di pallacanestro?",
+   "vera": "5",
+   "salve": [
+    "2",
+    "4",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11"
+   ],
+   "rif": "Regole della pallacanestro"
+  },
+  {
+   "livello": "facile",
+   "d": "Quante sono le regioni d’Italia?",
+   "vera": "20",
+   "salve": [
+    "15",
+    "16",
+    "18",
+    "19",
+    "21",
+    "22",
+    "24",
+    "25"
+   ],
+   "rif": "Costituzione italiana, art. 131"
+  },
+  {
+   "livello": "facile",
+   "d": "In quale città si trova la Sagrada Família?",
+   "vera": "Barcellona",
+   "salve": [
+    "Madrid",
+    "Siviglia",
+    "Valencia",
+    "Lisbona",
+    "Granada",
+    "Bilbao",
+    "Toledo",
+    "Porto"
+   ],
+   "rif": "Arte: Antoni Gaudí"
+  },
+  {
+   "livello": "facile",
+   "d": "Qual è l’animale più veloce a correre?",
+   "vera": "Ghepardo",
+   "salve": [
+    "Leone",
+    "Cavallo",
+    "Struzzo",
+    "Levriero",
+    "Tigre",
+    "Lepre",
+    "Canguro",
+    "Lupo"
+   ],
+   "rif": "Scienze naturali"
+  },
+  {
+   "livello": "facile",
+   "d": "Qual è la capitale del Brasile?",
+   "vera": "Brasilia",
+   "salve": [
+    "Rio de Janeiro",
+    "San Paolo",
+    "Salvador",
+    "Recife",
+    "Fortaleza",
+    "Manaus",
+    "Porto Alegre",
+    "Curitiba"
+   ],
+   "rif": "Geografia"
+  },
+  {
+   "livello": "media",
+   "d": "Qual è la capitale dell’Australia?",
+   "vera": "Canberra",
+   "salve": [
+    "Sydney",
+    "Melbourne",
+    "Perth",
+    "Brisbane",
+    "Adelaide",
+    "Auckland",
+    "Wellington",
+    "Darwin"
+   ],
+   "rif": "Geografia"
+  },
+  {
+   "livello": "media",
+   "d": "Quanti denti ha un adulto, contando anche quelli del giudizio?",
+   "vera": "32",
+   "salve": [
+    "20",
+    "24",
+    "26",
+    "28",
+    "30",
+    "34",
+    "36",
+    "40"
+   ],
+   "rif": "Corpo umano"
+  },
+  {
+   "livello": "media",
+   "d": "Qual è il simbolo chimico dell’oro?",
+   "vera": "Au",
+   "salve": [
+    "Or",
+    "Ag",
+    "Fe",
+    "Go",
+    "O",
+    "Pb",
+    "Cu",
+    "Al"
+   ],
+   "rif": "Tavola periodica"
+  },
+  {
+   "livello": "media",
+   "d": "In che anno cadde il Muro di Berlino?",
+   "vera": "1989",
+   "salve": [
+    "1961",
+    "1968",
+    "1975",
+    "1980",
+    "1985",
+    "1991",
+    "1994",
+    "2001"
+   ],
+   "rif": "Storia contemporanea"
+  },
+  {
+   "livello": "media",
+   "d": "In che anno un uomo camminò per la prima volta sulla Luna?",
+   "vera": "1969",
+   "salve": [
+    "1957",
+    "1961",
+    "1965",
+    "1967",
+    "1971",
+    "1975",
+    "1981",
+    "1989"
+   ],
+   "rif": "NASA: Apollo 11"
+  },
+  {
+   "livello": "media",
+   "d": "Chi dipinse “Notte stellata”, con il cielo a vortici?",
+   "vera": "Van Gogh",
+   "salve": [
+    "Monet",
+    "Picasso",
+    "Cézanne",
+    "Gauguin",
+    "Dalí",
+    "Klimt",
+    "Renoir",
+    "Degas"
+   ],
+   "rif": "Storia dell’arte"
+  },
+  {
+   "livello": "media",
+   "d": "Chi dipinse la “Nascita di Venere”, conservata agli Uffizi?",
+   "vera": "Botticelli",
+   "salve": [
+    "Leonardo",
+    "Raffaello",
+    "Michelangelo",
+    "Tiziano",
+    "Caravaggio",
+    "Giotto",
+    "Mantegna",
+    "Tintoretto"
+   ],
+   "rif": "Galleria degli Uffizi"
+  },
+  {
+   "livello": "media",
+   "d": "Chi scrisse “Il fu Mattia Pascal”?",
+   "vera": "Pirandello",
+   "salve": [
+    "Svevo",
+    "Verga",
+    "D’Annunzio",
+    "Calvino",
+    "Manzoni",
+    "Pascoli",
+    "Moravia",
+    "Deledda"
+   ],
+   "rif": "Letteratura italiana"
+  },
+  {
+   "livello": "media",
+   "d": "Chi compose i concerti “Le quattro stagioni”?",
+   "vera": "Vivaldi",
+   "salve": [
+    "Bach",
+    "Mozart",
+    "Beethoven",
+    "Händel",
+    "Rossini",
+    "Puccini",
+    "Chopin",
+    "Haydn"
+   ],
+   "rif": "Storia della musica"
+  },
+  {
+   "livello": "media",
+   "d": "Quanti chilometri è lunga, circa, una maratona?",
+   "vera": "42",
+   "salve": [
+    "10",
+    "21",
+    "30",
+    "35",
+    "38",
+    "45",
+    "50",
+    "100"
+   ],
+   "rif": "Atletica leggera"
+  },
+  {
+   "livello": "media",
+   "d": "Qual è la regione più grande d’Italia?",
+   "vera": "Sicilia",
+   "salve": [
+    "Piemonte",
+    "Sardegna",
+    "Lombardia",
+    "Toscana",
+    "Puglia",
+    "Lazio",
+    "Veneto",
+    "Calabria"
+   ],
+   "rif": "Geografia d’Italia"
+  },
+  {
+   "livello": "media",
+   "d": "Qual è il lago più grande d’Italia?",
+   "vera": "Garda",
+   "salve": [
+    "Maggiore",
+    "Como",
+    "Trasimeno",
+    "Bolsena",
+    "Iseo",
+    "Bracciano",
+    "Lugano",
+    "Orta"
+   ],
+   "rif": "Geografia d’Italia"
+  },
+  {
+   "livello": "media",
+   "d": "Di quale paese è la moneta chiamata yen?",
+   "vera": "Giappone",
+   "salve": [
+    "Cina",
+    "Corea del Sud",
+    "Thailandia",
+    "India",
+    "Vietnam",
+    "Indonesia",
+    "Filippine",
+    "Malesia"
+   ],
+   "rif": "Geografia"
+  },
+  {
+   "livello": "media",
+   "d": "Chi fu il primo imperatore romano?",
+   "vera": "Augusto",
+   "salve": [
+    "Giulio Cesare",
+    "Nerone",
+    "Traiano",
+    "Tiberio",
+    "Costantino",
+    "Adriano",
+    "Caligola",
+    "Marco Aurelio"
+   ],
+   "rif": "Storia romana"
+  },
+  {
+   "livello": "media",
+   "d": "Chi inventò la pila elettrica?",
+   "vera": "Volta",
+   "salve": [
+    "Galvani",
+    "Marconi",
+    "Edison",
+    "Tesla",
+    "Meucci",
+    "Galileo",
+    "Torricelli",
+    "Fermi"
+   ],
+   "rif": "Storia della scienza"
+  },
+  {
+   "livello": "media",
+   "d": "Qual è l’ingrediente principale dell’hummus?",
+   "vera": "Ceci",
+   "salve": [
+    "Lenticchie",
+    "Fagioli",
+    "Fave",
+    "Piselli",
+    "Soia",
+    "Mais",
+    "Patate",
+    "Melanzane"
+   ],
+   "rif": "Cucina"
+  },
+  {
+   "livello": "media",
+   "d": "Quale metallo è liquido a temperatura ambiente?",
+   "vera": "Mercurio",
+   "salve": [
+    "Ferro",
+    "Piombo",
+    "Stagno",
+    "Alluminio",
+    "Zinco",
+    "Rame",
+    "Argento",
+    "Nichel"
+   ],
+   "rif": "Chimica"
+  },
+  {
+   "livello": "difficile",
+   "d": "Qual è la capitale del Canada?",
+   "vera": "Ottawa",
+   "salve": [
+    "Toronto",
+    "Montréal",
+    "Vancouver",
+    "Québec",
+    "Calgary",
+    "Winnipeg",
+    "Edmonton",
+    "Halifax"
+   ],
+   "rif": "Geografia"
+  },
+  {
+   "livello": "difficile",
+   "d": "Qual è la capitale della Turchia?",
+   "vera": "Ankara",
+   "salve": [
+    "Istanbul",
+    "Smirne",
+    "Antalya",
+    "Bursa",
+    "Adana",
+    "Konya",
+    "Bodrum",
+    "Trebisonda"
+   ],
+   "rif": "Geografia"
+  },
+  {
+   "livello": "difficile",
+   "d": "Quante ossa ha, di solito, lo scheletro di un adulto?",
+   "vera": "206",
+   "salve": [
+    "96",
+    "124",
+    "150",
+    "180",
+    "226",
+    "250",
+    "300",
+    "412"
+   ],
+   "rif": "Corpo umano"
+  },
+  {
+   "livello": "difficile",
+   "d": "Qual è il simbolo chimico del potassio?",
+   "vera": "K",
+   "salve": [
+    "P",
+    "Po",
+    "Pt",
+    "Ca",
+    "Na",
+    "S",
+    "Mg",
+    "Kr"
+   ],
+   "rif": "Tavola periodica"
+  },
+  {
+   "livello": "difficile",
+   "d": "Chi scrisse “La coscienza di Zeno”?",
+   "vera": "Svevo",
+   "salve": [
+    "Pirandello",
+    "Verga",
+    "Calvino",
+    "Pavese",
+    "Primo Levi",
+    "Moravia",
+    "Ungaretti",
+    "Saba"
+   ],
+   "rif": "Letteratura italiana"
+  },
+  {
+   "livello": "difficile",
+   "d": "Chi compose l’opera “Il barbiere di Siviglia” del 1816?",
+   "vera": "Rossini",
+   "salve": [
+    "Verdi",
+    "Puccini",
+    "Mozart",
+    "Bellini",
+    "Donizetti",
+    "Vivaldi",
+    "Mascagni",
+    "Bizet"
+   ],
+   "rif": "Storia della musica"
+  },
+  {
+   "livello": "difficile",
+   "d": "Quanti cuori ha un polpo?",
+   "vera": "3",
+   "salve": [
+    "1",
+    "2",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "rif": "Scienze naturali"
+  },
+  {
+   "livello": "difficile",
+   "d": "Quale gas è il più abbondante nell’aria che respiriamo?",
+   "vera": "Azoto",
+   "salve": [
+    "Ossigeno",
+    "Anidride carbonica",
+    "Idrogeno",
+    "Elio",
+    "Argon",
+    "Ozono",
+    "Neon",
+    "Metano"
+   ],
+   "rif": "Scienze: l’atmosfera"
+  },
+  {
+   "livello": "difficile",
+   "d": "In che anno affondò il Titanic?",
+   "vera": "1912",
+   "salve": [
+    "1898",
+    "1905",
+    "1908",
+    "1914",
+    "1918",
+    "1923",
+    "1929",
+    "1939"
+   ],
+   "rif": "Storia contemporanea"
+  },
+  {
+   "livello": "difficile",
+   "d": "In quale paese si trova il Kilimangiaro?",
+   "vera": "Tanzania",
+   "salve": [
+    "Kenya",
+    "Etiopia",
+    "Uganda",
+    "Sudafrica",
+    "Nigeria",
+    "Marocco",
+    "Ruanda",
+    "Egitto"
+   ],
+   "rif": "Geografia"
+  }
+ ]
+}

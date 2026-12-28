@@ -14,6 +14,7 @@ CAMPI = {
     "veroFalso": ["livello", "a", "v", "perche", "rif"], "ordine": ["livello", "tema", "e", "date", "rif"],
     "lampo": ["livello", "d", "r", "rif"], "tuttoONiente": ["d", "r", "rif"], "finale": ["parola", "coppie"],
     "intruso": ["livello", "testo", "intruso", "altre", "perche", "rif"], "legame": ["livello", "nome", "indizi", "perche", "rif"],
+    "errore": ["livello", "testo", "sbagliata", "giusta", "altre", "rif"], "nonDirla": ["livello", "d", "vera", "salve", "rif"],
 }
 SOTTO = {"scala": ["d", "giusta", "altre", "rif"], "contrario": ["livello", "d", "giusta", "sbagliata", "rif"], "finale": ["giusta", "altra", "spiegazione", "rif"]}
 QUANTE = {"chiSono": ("indizi", 5), "doveSiamo": ("indizi", 5), "legame": ("indizi", 4), "scala": ("domande", 6), "contrario": ("domande", 12),

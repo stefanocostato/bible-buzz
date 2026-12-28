@@ -30,6 +30,9 @@
         dove: { righe: { 0: "Compare un indizio alla volta su un luogo del mondo: dal più difficile al più facile." },
           es: "Indizio 1: «Qui ci si sposta in vaporetto». Blu preme: «Venezia!» → +50." },
         intruso: { es: "Violino · Tromba · Chitarra · Arpa → l’intruso è la tromba: gli altri hanno le corde!" },
+        errore: { righe: { 0: "Compare una frase famosa o un fatto noto, ma una parola è stata cambiata! Qual è la parola sbagliata?" },
+          es: "«Chi va piano va sano e va lentano» → la parola sbagliata è «lentano»: si va lontano!" },
+        nondirla: { es: "«Qual è la capitale della Francia?» Blu: «Lione» +10. Arancio: «Nizza» +10. Blu: «Parigi»… ZAP! −30." },
         legame: { es: "«Lievito» … «Mozzarella» … «Forno a legna» … Blu preme: «La pizza!» → +30." },
         lampo: { es: "«Quante zampe ha un ragno?» Blu preme: «Otto!» → +20." }
       },
@@ -47,6 +50,7 @@
         mimo: { righe: { 1: "Il primo legge una scena, della Bibbia o famosa, e la mima al secondo, che la mima al terzo… senza parole e senza suoni!",
           2: "L’ultimo della fila dice che scena è. Il pubblico vede la scena sullo schermo… e si diverte!" } },
         verofalso: { righe: { 0: "Sullo schermo compare un’affermazione, sulla Bibbia o di cultura generale: è vera o falsa?" } },
+        errore: { righe: { 0: "Compare un versetto, una frase famosa o un fatto noto, ma una parola è stata cambiata! Qual è la parola sbagliata?" } },
         ordine: { righe: { 0: "Sullo schermo compaiono 4 avvenimenti, della Bibbia o della storia, mescolati e con le lettere A, B, C, D." } },
         dove: { righe: { 0: "Compare un indizio alla volta su un luogo, della Bibbia o del mondo: dal più difficile al più facile." } }
       },

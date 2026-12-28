@@ -173,6 +173,13 @@ main{padding:1.4rem clamp(.8rem,3vw,2.5rem) 3rem;max-width:1200px;margin:0 auto}
 .vopz{grid-template-columns:1fr 1fr;margin-bottom:1rem}
 @media(max-width:700px){.vopz{grid-template-columns:1fr}}
 .vopz .opz{border-radius:14px;font-weight:700;flex-wrap:wrap}
+.nove{grid-template-columns:repeat(3,1fr);margin-bottom:1rem}
+@media(max-width:700px){.nove{grid-template-columns:1fr}}
+.nove .opz{border-radius:14px;font-weight:700;flex-wrap:wrap}
+.opz.zap{background:#ffe14d;color:#222;border-color:#fff;opacity:1}
+.scossa .opz.zap{animation:zap .5s linear 2}
+@keyframes zap{0%,100%{transform:none}20%{transform:translate(-6px,3px) rotate(-1deg)}40%{transform:translate(6px,-3px) rotate(1deg)}60%{transform:translate(-5px,-2px)}80%{transform:translate(5px,2px)}}
+@media(prefers-reduced-motion:reduce){.scossa .opz.zap{animation:none}}
 .vchi{display:flex;gap:.3em;flex-wrap:wrap;margin-left:auto;font-size:.6em}
 /* contrario / lampo / finali */
 .cont{text-align:center}
@@ -250,8 +257,8 @@ main{padding:1.4rem clamp(.8rem,3vw,2.5rem) 3rem;max-width:1200px;margin:0 auto}
 @keyframes batt{from{transform:translateY(40%) scale(.6);opacity:0}}
 @media (prefers-reduced-motion:reduce){#battuta{animation:none}}
 </style>
-<link rel="stylesheet" id="st-bibbia" href="css/fumetto.css?v=20261227a">
-<link rel="stylesheet" id="st-cultura" href="css/studio.css?v=20261227a" media="not all">
+<link rel="stylesheet" id="st-bibbia" href="css/fumetto.css?v=20261229a">
+<link rel="stylesheet" id="st-cultura" href="css/studio.css?v=20261229a" media="not all">
 </head>
 <body>
 <div id="app"></div>
@@ -266,17 +273,17 @@ window.onerror = function (msg, src, riga) {
   }
 };
 </script>
-<script src="dati/domande.js?v=20261227a"></script>
-<script src="dati/domande-cultura.js?v=20261227a"></script>
-<script src="dati/penitenze.js?v=20261227a"></script>
-<script src="dati/battute.js?v=20261227a"></script>
-<script src="js/edizioni.js?v=20261227a"></script>
-<script src="js/comune.js?v=20261227a"></script>
-<script src="js/firebase-config.js?v=20261227a"></script>
-<script src="js/rete.js?v=20261227a"></script>
-<script src="js/musica.js?v=20261227a"></script>
-<script src="js/registra.js?v=20261227a"></script>
-<script src="js/qr.js?v=20261227a"></script>
+<script src="dati/domande.js?v=20261229a"></script>
+<script src="dati/domande-cultura.js?v=20261229a"></script>
+<script src="dati/penitenze.js?v=20261229a"></script>
+<script src="dati/battute.js?v=20261229a"></script>
+<script src="js/edizioni.js?v=20261229a"></script>
+<script src="js/comune.js?v=20261229a"></script>
+<script src="js/firebase-config.js?v=20261229a"></script>
+<script src="js/rete.js?v=20261229a"></script>
+<script src="js/musica.js?v=20261229a"></script>
+<script src="js/registra.js?v=20261229a"></script>
+<script src="js/qr.js?v=20261229a"></script>
 <script>
 (function () {
 if (window.ERRORE_DATI || !window.GIOCO) {
@@ -310,7 +317,7 @@ var SETTORI = [
 ];
 var PROFILI = { facile: "🟢 Facile: prima le domande semplici", misto: "🟡 Misto: un po’ di tutto", difficile: "🔴 Difficile: prima le domande difficili" };
 var FONTI = { chi:"chiSono", ruota: "ruota", scala: "scala", contrario: "contrario", lampo: "lampo", filo: "finale", tutto: "tuttoONiente", versetto: "versetti", chidetto: "chiLhaDetto", dueparole: "dueParole", mimo: "mimi",
-  verofalso: "veroFalso", ordine: "ordine", dove: "doveSiamo", intruso: "intruso", legame: "legame" };
+  verofalso: "veroFalso", ordine: "ordine", dove: "doveSiamo", intruso: "intruso", legame: "legame", errore: "errore", nondirla: "nonDirla" };
 /* Vero o Falso lampo: affermazioni per manche, secondi, punti, bonus. Metti in ordine: serie per manche, secondi, punti, bonus */
 var N_VF = 10, SEC_VF = 10, VAL_VF = 10, BONUS_VF = 5, N_ORD = 5, SEC_ORD = 40, VAL_ORD = 30, BONUS_ORD = 10;
 /* Indovina il versetto: domande per manche, secondi per rispondere, punti e bonus al più veloce */
@@ -318,17 +325,20 @@ var N_VERS = 6, SEC_VERS = 20, VAL_VERS = 20, BONUS_VERS = 10;
 /* A SQUADRE (deciso con l'utente il 26/12/2026): la velocità non conta, per far consultare la squadra. Quindi niente bonus,
    e un tempo unico (SQ_*) per leggere, consultarsi e rispondere; negli ultimi SEC_TIC secondi il tic-toc.
    I bonus BONUS_* e i secondi SEC_* qui sopra valgono solo per il Quiz per tutti. */
-var SQ_VERS = 10, SQ_INTR = 15, SQ_VF = 10, SQ_ORD = 30;
+var SQ_VERS = 10, SQ_INTR = 15, SQ_ERR = 15, SQ_VF = 10, SQ_ORD = 30;
 var SEC_TIC = 10; /* in tutti i giochi a tempo il tic-toc parte quando mancano questi secondi */
 var SEC_RISP = 5; /* secondi per rispondere a voce dopo il BUZZ, in tutti i giochi */
 function tempoTxt(n, lungo) { return n + " secondi" + (lungo ? " (di più se il testo è lungo)" : "") + " per leggere, consultarvi e rispondere. "; }
 /* il tempo di una domanda a squadre: i testi oltre 12 parole hanno 1 secondo in più ogni 3 parole (al massimo 10 in più) */
 function secSq(k, v) {
-  var c = qp(k, "secSq"); if (k !== "versetto" && k !== "chidetto") return c;
+  var c = qp(k, "secSq"); if (["versetto", "chidetto", "errore"].indexOf(k) < 0) return c;
   var p = QUIZ[k].testo(v).trim().split(/\s+/).length; return c + Math.min(10, Math.ceil(Math.max(0, p - 12) / 3));
 }
 /* Due parole: secondi per turno e punti per 1-2, 3-4, 5-6 parole. Mimo a catena: secondi per ogni mimo e punti */
 var SEC_DP = 60, DP_PUNTI = [30, 20, 10], SEC_MIMO = 30, VAL_MIMO = 50, MEZZO_MIMO = 25;
+/* Non dirla!: domande per manche (con 3 squadre una in meno), secondi per la prima scelta e per le altre, punti delle risposte salve
+   (1ª-3ª, 4ª-6ª, 7ª-8ª) e punti persi con la scossa o se scade il tempo */
+var N_NON = 4, SEC_NON1 = 20, SEC_NON = 15, NON_PUNTI = [10, 10, 10, 20, 20, 20, 30, 30], NON_SCOSSA = 30, NON_TEMPO = 10;
 var CHIAVE_MAN = PRE + "manche";
 
 /* ---------- catalogo delle manche, con la loro spiegazione ---------- */
@@ -411,8 +421,20 @@ var CAT = {
       "Se sbaglia, compare un nuovo indizio e possono prenotarsi solo gli avversari."],
     es: "«Un corvo» … «Una colomba» … «40 giorni di pioggia» … Blu preme: «Il Diluvio!» → +30.",
     punti: "1° indizio 50 · 2° 40 · 3° 30 · 4° 20" },
+  errore: { n: "Trova l’errore", ico: "✏️", tipo: "manche",
+    righe: ["Compare un versetto famoso, ma una parola è stata cambiata! Qual è la parola sbagliata?",
+      function () { return RETE.online ? "Tutte le squadre rispondono insieme e in segreto sul telefono del caposquadra: " + tempoTxt(SQ_ERR, true) + "La prima scelta è quella che conta." : "Tutte le squadre rispondono insieme: scrivete la lettera su un foglio prima che scada il tempo."; },
+      "Parola trovata: +" + VAL_VERS + " (le difficili +" + difV(VAL_VERS) + "). Subito dopo compare il testo giusto."],
+    es: "«In principio Dio creò i mari e la terra» → la parola sbagliata è «mari»: erano i cieli!",
+    punti: "+" + VAL_VERS + " per la parola sbagliata (difficile +" + difV(VAL_VERS) + ") · la velocità non conta" },
+  nondirla: { n: "Non dirla!", ico: "🤐", tipo: "manche",
+    righe: ["Una domanda e 9 risposte. Una sola è quella vera… e NON bisogna dirla!",
+      function () { return "A turno ogni squadra si consulta e sceglie una risposta che sia sbagliata" + (RETE.online ? ", dal telefono del caposquadra" : "") + ". Ogni risposta salva vale 10 punti, poi 20, poi 30."; },
+      "Chi sceglie quella vera prende la scossa: −" + NON_SCOSSA + "! Meno risposte restano, più è pericoloso."],
+    es: "«Chi costruì l’arca?» Blu: «Mosè» +10. Arancio: «Davide» +10. Blu: «Noè»… ZAP! −30.",
+    punti: "Risposte salve: 1ª-3ª +10 · 4ª-6ª +20 · 7ª-8ª +30 · scossa −" + NON_SCOSSA },
   mix: { n: "Mischione", ico: "🌀", tipo: "manche",
-    righe: ["Domande di tipo sempre diverso, una dopo l’altra: scegliere la risposta, trovare chi l’ha detto o l’intruso, vero o falso, mettere in ordine.",
+    righe: ["Domande di tipo sempre diverso, una dopo l’altra: scegliere la risposta, trovare chi l’ha detto, l’intruso o l’errore, vero o falso, mettere in ordine.",
       function () { return RETE.online ? "Prima di ogni domanda lo schermo dice che cosa arriva. Tutte le squadre rispondono insieme e in segreto sul telefono del caposquadra." : "Prima di ogni domanda lo schermo dice che cosa arriva. Tutte le squadre rispondono insieme, su un foglio."; },
       "Attenti al tempo: cambia da una domanda all’altra! La prima scelta è quella che conta."],
     es: "Prima «Chi l’ha detto?», poi un Vero o Falso, poi 4 avvenimenti da mettere in ordine…",
@@ -443,13 +465,13 @@ var CAT = {
     punti: function () { return "+" + valFin("lampoF") + " per ogni risposta esatta"; } },
   finale: { n: "Finale a scelta", ico: "🏆", tipo: "scelta" }
 };
-var MANCHE = ["chi", "ruota", "scala", "contrario", "versetto", "chidetto", "dueparole", "mimo", "verofalso", "ordine", "dove", "intruso", "legame", "mix"];
+var MANCHE = ["chi", "ruota", "scala", "contrario", "versetto", "chidetto", "dueparole", "mimo", "verofalso", "ordine", "dove", "intruso", "legame", "errore", "nondirla", "mix"];
 /* tutte le chiavi di stato delle manche (per azzerare) */
-var STATI = ["chi", "ruota", "scala", "contrario", "versetto", "chidetto", "dueparole", "mimo", "verofalso", "ordine", "dove", "intruso", "legame", "mix", "lampo", "filo", "tutto"];
+var STATI = ["chi", "ruota", "scala", "contrario", "versetto", "chidetto", "dueparole", "mimo", "verofalso", "ordine", "dove", "intruso", "legame", "errore", "nondirla", "mix", "lampo", "filo", "tutto"];
 var FINALI = ["filo", "tutto", "lampoF"];
 /* QUIZ PER TUTTI: manche a risposta multipla giocabili con un telefono per ogni giocatore.
    Punti: quelli della manche (qp "val") + un bonus ai 3 più veloci tra chi indovina (100%, 60%, 30% del bonus della manche) */
-var MIX_TIPI = ["versetto", "chidetto", "verofalso", "ordine", "intruso"], N_MIX = 10; /* Mischione: tipi di domanda e quante domande */
+var MIX_TIPI = ["versetto", "chidetto", "verofalso", "ordine", "intruso", "errore"], N_MIX = 10; /* Mischione: tipi di domanda e quante domande */
 var QT_MANCHE = MIX_TIPI.concat("mix"), QT_BONUS = [1, .6, .3];
 var QT_REGOLE = {
   versetto: "Leggete il versetto sullo schermo e scegliete il riferimento giusto tra 4.",
@@ -457,6 +479,7 @@ var QT_REGOLE = {
   verofalso: "L’affermazione è vera o falsa? Bisogna essere velocissimi!",
   ordine: "Toccate i 4 avvenimenti dal primo all’ultimo, poi premete Invia. Vale solo l’ordine perfetto.",
   intruso: "3 hanno qualcosa in comune, una non c’entra: scegliete l’intruso.",
+  errore: "Una parola del testo è stata cambiata: scegliete quella sbagliata.",
   mix: "Domande di tipo sempre diverso: ogni volta guardate sullo schermo che cosa bisogna fare."
 };
 function scalettaBase() { return ["chi", "ruota", "lampo", "scala", "contrario", "lampo", "finale"].map(function (k) { return { k: k, fatto: false }; }); }
@@ -486,7 +509,7 @@ function nuovoStato() {
     buzz: { id: 0, aperto: false, escluse: [], primo: null }, seg: null, sceglie: null,
     singolo: false, scalettaSalvata: null, /* modalità "solo un gioco": la scaletta della serata resta da parte */
     attesa: false, /* true = la prossima domanda è pronta ma i partecipanti non la vedono finché il presentatore non preme "Mostra" */
-    chi: null, ruota: null, scala: null, contrario: null, versetto: null, chidetto: null, dueparole: null, mimo: null, verofalso: null, ordine: null, dove: null, intruso: null, legame: null, mix: null, lampo: null, filo: null, tutto: null,
+    chi: null, ruota: null, scala: null, contrario: null, versetto: null, chidetto: null, dueparole: null, mimo: null, verofalso: null, ordine: null, dove: null, intruso: null, legame: null, errore: null, nondirla: null, mix: null, lampo: null, filo: null, tutto: null,
     qtSel: MIX_TIPI.slice(), qt: null /* Quiz per tutti: manche scelte e stato (giocatori, punti, domanda) */ };
 }
 function carica() {
@@ -528,6 +551,7 @@ function tempoOra() {
     if (s.fase === "ruba") return S.nsq > 2 ? [k + s.i + "r" + b.id + pren, pren ? SEC_RISP : 10] : [k + s.i + "r", 10];
   }
   if (k === "scala" && s.ok && s.fase === "domanda") return [k + s.sq + s.g[s.sq], s.g[s.sq] < 3 ? 20 : 30]; /* i primi 3 gradini sono facili */
+  if (k === "nondirla" && s.fase === "domanda") return [k + s.i + "|" + s.prese.length + "|" + s.pass, s.prese.length + s.pass ? SEC_NON : SEC_NON1];
   if (k === "lampo") return s.fase === "gioco" && pren ? [k + b.id + pren, SEC_RISP] : null;
   if (k === "tutto" && s.fase === "domanda") return [k + s.qi, 30];
   if (k === "filo" && s.fi != null) {
@@ -631,7 +655,7 @@ function pub() {
 /* SENZA CONDUTTORE: i pulsanti per andare avanti ("Mostra la domanda", "Via!", "Prossima domanda", "Continua"…) stanno anche
    sul telefono dei capisquadra; con il conduttore li preme solo lui (schermo o telecomando). Nei giochi a turno li vede solo la
    squadra di turno. { v: stato a cui si riferiscono, sq: squadra o null = tutte, b: [{ a, x, t }] }. Mai pulsanti che danno punti o risposte. */
-var AVANTI = ["mostra", "via", "prossima", "aVincitore", "chiNext", "passaOk", "ruotaNext", "scalaAvanti", "conStart", "conDopo", "versNext",
+var AVANTI = ["mostra", "via", "prossima", "aVincitore", "chiNext", "passaOk", "ruotaNext", "scalaAvanti", "conStart", "conDopo", "versNext", "nonNext",
   "dpVia", "dpDopo", "mimoVia", "mimoDopo", "lampoVia", "filoNext", "tuttoDom", "sorteFin"];
 function avantiTel() {
   if (!S.senza || TV || ["home", "qt", "vincitore"].indexOf(S.schermo) >= 0 || (S.schermo === "sceltaFinale" && S.nsq === 2)) return null;
@@ -644,6 +668,7 @@ function avantiTel() {
    az = che cosa può premere: aiuto (50/50), fermati (punti da incassare), sali (gradino dopo). Con la risposta svelata opz è vuoto. */
 function scalaId() { var s = S.scala; return s.sq + s.set[s.sq] + "-" + s.g[s.sq]; }
 function scalaTel() {
+  if (S.schermo === "nondirla") return nonTel();
   var s = S.scala; if (S.schermo !== "scala" || S.attesa || !s || !s.ok) return null;
   var g = s.g[s.sq];
   if (s.fase === "rivelata" && s.esatta && g < (s.ng || 6) - 1) return { sq: s.sq, id: scalaId() + "r", opz: [], az: { fermati: VAL_SCALA[g], sali: g + 2 } };
@@ -682,7 +707,7 @@ function voceOra() {
   var k = S.schermo, s = S[k]; if (!s) return null;
   if (k === "qt") return qtAtt();
   if (isQuiz(k)) return quizAtt(k);
-  if (INDIZI[k] || k === "ruota") return pool(k)[s.lst[s.i]];
+  if (INDIZI[k] || k === "ruota" || k === "nondirla") return pool(k)[s.lst[s.i]];
   if (k === "scala") return s.ok && s.fase !== "fine" ? pool(k)[s.set[s.sq]].domande[s.g[s.sq]] : null;
   if (k === "contrario") return s.ok && s.fase === "gioco" ? domContr(s, s.ord[s.k], s.i) : null;
   if (k === "filo") return s.fi != null ? pool(k)[s.fi] : null;
@@ -700,6 +725,8 @@ function domTelBase() {
     case "scala": s = S.scala; if (!s || !s.ok || s.fase !== "domanda") return null;
       d = pool("scala")[s.set[s.sq]].domande[s.g[s.sq]];
       return { d: d.d, l: SB.mescolaFisso([0, 1, 2], d.d).map(function (o, n) { return s.nasc === o ? "" : "ABC"[n] + ") " + d.opzioni[o]; }).filter(Boolean) };
+    case "nondirla": s = S.nondirla; if (!s || s.i >= s.lst.length || s.fase !== "domanda") return null; d = nonVoce();
+      return { d: d.d, sopra: "🤐 NON dite la risposta vera!", l: opzNon(d).map(function (o, n) { return nonPresa(n) ? "" : "ABCDEFGHI"[n] + ") " + o; }).filter(Boolean) };
     case "contrario": s = S.contrario; if (!s || !s.ok || s.fase !== "gioco") return null; d = domContr(s, s.ord[s.k], s.i); if (!d) return null;
       return { d: d.d, l: SB.mescolaFisso([d.giusta, d.sbagliata], d.d) };
     case "lampo": s = S.lampo; if (!s || s.fase !== "gioco" || s.q == null) return null;
@@ -975,6 +1002,7 @@ function turnoOra() {
   switch (S.schermo) {
     case "ruota": var r = S.ruota; return !r || r.fase === "esito" ? null : (r.fase === "ruba" ? (S.nsq > 2 ? null : altra(r.turno)) : r.turno);
     case "scala": return S.scala && S.scala.fase !== "fine" ? S.scala.sq : null;
+    case "nondirla": var nd = S.nondirla; return nd && nd.i < nd.lst.length && nd.fase === "domanda" ? nd.turno : null;
     case "contrario": var c = S.contrario; return c && c.fase !== "finito" ? c.ord[c.k] : null;
     case "sceltaFinale": return S.sceglie;
     case "dueparole": var dp = S.dueparole; return dp && dp.fase !== "finito" ? dp.ord[dp.k] : null;
@@ -1131,7 +1159,7 @@ function vHome() {
     (ED === "mix" ? [] : SB.serate(G)).map(function (s) { return '<option value="' + s + '"' + (String(s) === String(S.serata) ? " selected" : "") + ">Serata " + s + " (domande fisse)</option>"; }).join("");
   /* archivio: quante voci per gioco e quante mai uscite nelle serate passate */
   var NOMI_ARC = { chi: "Chi sono", ruota: "Ruota", scala: "Scale", contrario: "Al Contrario", versetto: "Indovina il versetto", chidetto: "Chi l’ha detto?", dueparole: "Due parole", mimo: "Mimo a catena",
-    verofalso: "Vero o Falso", ordine: "Metti in ordine", dove: "Dove siamo?", intruso: "L’intruso", legame: "Il legame", lampo: "Lampo", tutto: "Tutto o Niente", filo: "Filo d’Oro" };
+    verofalso: "Vero o Falso", ordine: "Metti in ordine", dove: "Dove siamo?", intruso: "L’intruso", legame: "Il legame", errore: "Trova l’errore", nondirla: "Non dirla!", lampo: "Lampo", tutto: "Tutto o Niente", filo: "Filo d’Oro" };
   var ea = EDIZIONI.di(ED).arc; for (var ka in ea || {}) NOMI_ARC[ka] = ea[ka];
   var arch = Object.keys(NOMI_ARC).map(function (k) {
     var tot = (G[FONTI[k]] || []).length, nuove = maiGiocate(k);
@@ -1224,6 +1252,8 @@ var INIZIA = {
   ordine: function () { nuovoQuiz("ordine"); },
   intruso: function () { nuovoQuiz("intruso"); },
   legame: function () { S.legame = { lst: prendi("legame", N_LEG), i: 0, ind: 0, esito: null, punti: 0, err: [] }; S.attesa = S.legame.lst.length > 0; },
+  errore: function () { nuovoQuiz("errore"); },
+  nondirla: function () { var q = chiComincia(); S.nondirla = { lst: prendi("nondirla", S.nsq === 3 ? N_NON - 1 : N_NON), i: 0, prima: q, turno: q, prese: [], pass: 0, fase: "domanda", chi: null, perde: 0, tot: perSq(0) }; S.attesa = S.nondirla.lst.length > 0; },
   mix: function () { nuovoQuiz("mix"); },
   /* con 3 squadre 9 domande (3 a testa), altrimenti 8 */
   ruota: function () { S.ruota = { lst: prendi("ruota", S.nsq === 3 ? 9 : N_RUOTA, 0, S.nsq), i: 0, turno: chiComincia(), fase: "gira", settore: null, giro: null, esito: null, err: [] }; },
@@ -1527,6 +1557,64 @@ AZ.fermati = function () {
 };
 AZ.scalaAvanti = function () { scalaPassa(); };
 
+/* ---------- NON DIRLA! (a turno: 9 risposte, chi sceglie quella vera prende la scossa) ----------
+   S.nondirla = { lst/i: domande, prima: chi ha cominciato, turno, prese: [{ o: posizione della risposta, q: squadra }], pass: turni persi,
+   fase: domanda → scossa (qualcuno ha scelto la vera) | salvi (è rimasta solo lei) | svelata, chi, perde, tot }.
+   Sul telefono usa lo stesso meccanismo della Scala (pub.scala, CMD.scala): x = posizione sullo schermo, mai quale è la vera. */
+function nonVoce() { var s = S.nondirla; return s && s.i < s.lst.length ? pool("nondirla")[s.lst[s.i]] : null; }
+/* i numeri in ordine crescente, le altre risposte mescolate */
+function opzNon(d) {
+  var o = [d.vera].concat(d.salve);
+  return o.every(function (x) { return /^\d+$/.test(x); }) ? o.sort(function (a, b) { return a - b; }) : SB.mescolaFisso(o, d.d);
+}
+function nonPresa(n) { return S.nondirla.prese.filter(function (p) { return p.o === n; })[0]; }
+function nonVale() { return NON_PUNTI[S.nondirla.prese.length] || 30; }
+function nonTel() {
+  var s = S.nondirla, d = nonVoce(); if (S.attesa || !d || s.fase !== "domanda") return null;
+  return { sq: s.turno, id: "n" + s.lst[s.i] + "-" + s.prese.length + "-" + s.pass, az: {}, opz: opzNon(d).map(function (o, n) { return { x: n, l: "ABCDEFGHI"[n], t: o }; }).filter(function (o) { return !nonPresa(o.x); }) };
+}
+function vNonDirla() {
+  var s = S.nondirla, d = nonVoce();
+  if (!d) return fineManche(s && s.lst.length ? "Non dirla!: " + SQ().map(function (x) { return nomeC(x) + " " + (s.tot[x] < 0 ? "−" + -s.tot[x] : "+" + s.tot[x]); }).join(" · ") : "Non ci sono altre domande.", rimaste("nondirla") ? btn("nonAltri", null, "+1 domanda") : "");
+  var pills = '<span class="pill">Domanda ' + (s.i + 1) + " di " + s.lst.length + "</span>" + livPill(d.livello, d);
+  if (S.attesa) return vAttesa(pills, "🤐 Non dirla!", "Comincia " + nomeC(s.turno) + ": scegliete una risposta <b>sbagliata</b>!", sol(esc(d.d) + "<br>Da evitare: <b>" + esc(d.vera) + "</b>"));
+  var riv = s.fase !== "domanda", O = opzNon(d);
+  if (!riv) soloTel(O.map(function (o, n) { return nonPresa(n) ? "" : btn("nonRisp", n, "ABCDEFGHI"[n] + ") " + esc(o) + (o === d.vera && !S.senza ? " ⚡" : "")); }).join(""));
+  var opz = O.map(function (o, n) {
+    var p = nonPresa(n), vera = o === d.vera, c = "opz";
+    if (riv && vera) c += " zap"; else if (p) c += " giusta"; else if (riv) c += " spenta";
+    if (!riv && mostra() && vera) c += " hint";
+    return '<button class="' + c + '" data-a="nonRisp" data-x="' + n + '"' + (TV || riv || p ? " disabled" : "") + '><span class="let">' + (riv && vera ? "⚡" : "ABCDEFGHI"[n]) + "</span><span>" + esc(o) + "</span>" +
+      (p ? '<span class="vchi"><span class="pill sq' + p.q + '">' + nome(p.q) + "</span></span>" : "") + "</button>";
+  }).join("");
+  var sotto, cc;
+  if (!riv) {
+    sotto = '<p class="lead">Tocca a ' + nomeC(s.turno) + ": scegliete una risposta <b>sbagliata</b>. Se è salva <b>+" + nonVale() + "</b>, se è quella vera <b>−" + NON_SCOSSA + "</b>!</p>";
+    cc = btn("timer", SEC_NON, "⏱ " + SEC_NON + " s") + btn("nonPassa", null, "⌛ Tempo scaduto: −" + NON_TEMPO + " e passa il turno") + (S.senza ? "" : btn("nonSvela", null, "Svela la risposta vera"));
+  } else {
+    sotto = '<div class="esito">' + (s.fase === "scossa" ? "⚡ ZAP! " + nomeC(s.chi) + " prende la scossa" + (s.perde ? ": −" + s.perde : "!") : s.fase === "salvi" ? "👏 Bravissimi! Avete evitato la scossa fino alla fine" : "La risposta vera era questa") + "</div>" +
+      '<p class="lead">Risposta vera: <b>' + esc(d.vera) + "</b></p><p>" + rif(d.rif) + "</p>";
+    cc = btn("nonNext", null, s.i + 1 < s.lst.length ? "Prossima domanda →" : "Fine manche →", "pri");
+  }
+  return '<main class="vers' + (s.fase === "scossa" ? " scossa" : "") + '"><div class="mhead">' + pills + '<span class="pill sq' + (riv && s.chi || s.turno) + '">' + nome(riv && s.chi || s.turno) + "</span>" + "</div>" +
+    '<h1 class="domanda">' + esc(d.d) + '</h1><div class="opz-lista nove">' + opz + "</div>" + sotto + (riv ? "" : mostra() ? sol("Da evitare: <b>" + esc(d.vera) + "</b>") : "") + ctrl(cc) + "</main>";
+}
+/* punti della manche; si può perdere, ma mai sotto zero. Restituisce quanto ha preso o perso davvero */
+function nonPunti(q, n) { var v = n < 0 ? -Math.min(-n, Math.max(0, S.punti[q])) : n; dai(q, v, "Non dirla!"); S.nondirla.tot[q] += v; return v; }
+AZ.nonRisp = function (x) {
+  var s = S.nondirla, d = nonVoce(), n = +x, q; if (!d || S.attesa || s.fase !== "domanda" || nonPresa(n)) return;
+  q = s.turno; var o = opzNon(d)[n]; if (o == null) return;
+  if (o === d.vera) { s.fase = "scossa"; s.chi = q; s.perde = -nonPunti(q, -NON_SCOSSA); fermaTimer(); suono("scossa"); return; }
+  nonPunti(q, nonVale()); s.prese.push({ o: n, q: q }); suono("ok");
+  if (s.prese.length >= 8) { s.fase = "salvi"; fermaTimer(); return; }
+  s.turno = dopo(q);
+};
+AZ.nonPassa = function () { var s = S.nondirla; if (!nonVoce() || S.attesa || s.fase !== "domanda") return; nonPunti(s.turno, -NON_TEMPO); s.pass++; s.turno = dopo(s.turno); suono("ko"); };
+AZ.nonSvela = function () { var s = S.nondirla; if (!nonVoce() || S.attesa || s.fase !== "domanda") return; s.fase = "svelata"; fermaTimer(); };
+/* ogni domanda la comincia la squadra dopo */
+AZ.nonNext = function () { var s = S.nondirla; if (s.fase === "domanda") return; s.i++; s.prima = dopo(s.prima); s.turno = s.prima; s.prese = []; s.pass = 0; s.chi = null; s.perde = 0; s.fase = "domanda"; S.attesa = s.i < s.lst.length; };
+AZ.nonAltri = function () { var s = S.nondirla; s.lst = s.lst.concat(prendi("nondirla", 1)); S.attesa = s.i < s.lst.length; };
+
 /* ---------- 4. AL CONTRARIO ---------- */
 function vContrario() {
   var s = S.contrario, P = pool("contrario");
@@ -1575,6 +1663,10 @@ var QUIZ = {
   /* L'intruso: 4 parole, una non c'entra; alla rivelazione si mostra il perché */
   intruso: { giusta: function (v) { return v.intruso; }, altre: function (v) { return v.altre; }, testo: function (v) { return v.testo || "Tre hanno qualcosa in comune, uno no: qual è l\u2019intruso?"; },
     rif: function (v) { return v.rif; }, perche: function (v) { return v.perche; }, secSq: SQ_INTR, dom: "🔎 Qual è l’intruso?", tit: "🔎 L’intruso", voce: "Gruppo", plur: "gruppi", pross: "Prossimo gruppo →" },
+  /* Trova l'errore: le opzioni sono 4 parole del testo, nell'ordine in cui compaiono; alla rivelazione si mostra il testo giusto */
+  errore: { giusta: function (v) { return v.sbagliata; }, opz: function (v) { var p = paroleDi(v.testo); return [v.sbagliata].concat(v.altre).sort(function (a, b) { return p.indexOf(a) - p.indexOf(b); }); },
+    testo: function (v) { return v.testo; }, rif: function (v) { return v.rif; }, perche: function (v) { return "Testo giusto: " + testoGiusto(v); }, secSq: SQ_ERR,
+    dom: "✏️ Qual è la parola sbagliata?", tit: "✏️ Trova l’errore", voce: "Testo", plur: "testi", pross: "Prossimo testo →" },
   /* Vero o Falso lampo: due opzioni fisse, tempi e punti più brevi; alla rivelazione si mostra il perché */
   verofalso: { giusta: function (v) { return v.v ? "Vero" : "Falso"; }, opz: function () { return ["Vero", "Falso"]; }, testo: function (v) { return v.a; },
     rif: function (v) { return v.rif; }, perche: function (v) { return v.perche; }, dom: "✅ Vero o falso?", tit: "✅ Vero o Falso", voce: "Affermazione", plur: "affermazioni", pross: "Prossima →",
@@ -1585,6 +1677,11 @@ var QUIZ = {
     dom: "🔢 Mettete in ordine, dal primo all’ultimo", tit: "🔢 Metti in ordine", voce: "Serie", plur: "serie", pross: "Prossima serie →",
     n: N_ORD, sec: SEC_ORD, secSq: SQ_ORD, val: VAL_ORD, bonus: BONUS_ORD }
 };
+/* le parole di un testo, senza punteggiatura e apostrofi */
+function paroleDi(t) { return t.split(/[^0-9A-Za-zÀ-ÿ]+/).filter(Boolean); }
+function testoGiusto(v) {
+  return v.testo.split(/([0-9A-Za-zÀ-ÿ]+)/).map(function (p) { return p === v.sbagliata ? v.giusta.toUpperCase() : p; }).join("");
+}
 function opzOrdine(v) {
   var t = v.e.map(function (x) { return x.t; }), o = SB.mescolaFisso(t, v.tema + t.join(""));
   if (o.join("|") === t.join("|")) o.push(o.shift()); /* mai già in ordine */
@@ -2100,8 +2197,10 @@ function suggerisci() {
       return { d: esc(d.d), r: esc(d.opzioni[d.giusta]), rif: d.rif, note: "Risponde " + nome(s.sq) };
     case "contrario": s = S.contrario; if (!s || !s.ok || s.fase !== "gioco") return null; d = domContr(s, s.ord[s.k], s.i); if (!d) return null;
       return { d: esc(d.d), r: "Da dire: " + esc(d.sbagliata), note: "Quella vera è: " + esc(d.giusta), rif: d.rif };
-    case "versetto": case "chidetto": case "verofalso": case "ordine": case "intruso": case "mix": d = quizAtt(S.schermo); if (!d) return null; var Qz = QUIZ[tipoQ(S.schermo, S[S.schermo])];
+    case "versetto": case "chidetto": case "verofalso": case "ordine": case "intruso": case "errore": case "mix": d = quizAtt(S.schermo); if (!d) return null; var Qz = QUIZ[tipoQ(S.schermo, S[S.schermo])];
       return { d: esc(Qz.testo(d)), r: Qz.sugg ? Qz.sugg(d) : esc(Qz.giusta(d)), rif: Qz.rif(d), note: S.seg && S.seg.blocca ? "Risposte: " + SQ().map(function (q) { return nome(q) + " " + (S.seg.ris[q] == null ? "…" : esc(S.seg.ris[q])); }).join(" · ") : "" };
+    case "nondirla": s = S.nondirla; d = nonVoce(); if (!d) return null;
+      return { d: esc(d.d), r: "⚡ Da evitare: " + esc(d.vera), rif: d.rif, note: S.attesa ? "Comincia " + nome(s.turno) : s.fase === "domanda" ? "Risponde " + nome(s.turno) + ": se è salva +" + nonVale() : "" };
     case "dueparole": s = S.dueparole; if (!s || s.q == null || s.fase !== "gioco") return null; d = pool("dueparole")[s.q];
       return { d: "Frase da far indovinare a " + nome(s.ord[s.k]), r: esc(d.f), rif: d.rif, note: "Punti: 1-2 parole +" + DP_PUNTI[0] + " · 3-4 +" + DP_PUNTI[1] + " · 5-6 +" + DP_PUNTI[2] };
     case "mimo": s = S.mimo; if (!s || s.q == null || s.fase === "finito") return null; d = pool("mimo")[s.q];
@@ -2250,7 +2349,7 @@ AZ.via = function () {
   var k = S.spiega; S.attesa = false; INIZIA[k](); S.schermo = SCHERMO_DI[k] || k; suono("tic");
 };
 /* "Mostra la domanda": toglie l'attesa e solo ora apre i pulsanti delle squadre (o le scelte sul telefono) */
-var DOPO_START = { chi: function () { apriBuzz([]); }, dove: function () { apriBuzz([]); }, legame: function () { apriBuzz([]); }, intruso: apriSegQuiz, versetto: apriSegQuiz, chidetto: apriSegQuiz, verofalso: apriSegQuiz, ordine: apriSegQuiz, mix: apriSegQuiz, filo: function () { if (S.filo.fase === "coppie") apriSegFilo(); else apriBuzz([]); } };
+var DOPO_START = { chi: function () { apriBuzz([]); }, dove: function () { apriBuzz([]); }, legame: function () { apriBuzz([]); }, intruso: apriSegQuiz, errore: apriSegQuiz, versetto: apriSegQuiz, chidetto: apriSegQuiz, verofalso: apriSegQuiz, ordine: apriSegQuiz, mix: apriSegQuiz, filo: function () { if (S.filo.fase === "coppie") apriSegFilo(); else apriBuzz([]); } };
 AZ.mostra = function () {
   if (!S.attesa) return;
   S.attesa = false; var f = DOPO_START[S.schermo]; if (f) f();
@@ -2340,7 +2439,7 @@ var CMD = {
   gira: function (c) { if (S.schermo === "ruota" && S.ruota && S.ruota.fase === "gira" && S.ruota.turno === c.sq) { AZ.gira(); return true; } },
   scala: function (c) {
     var t = scalaTel(); if (!t || t.sq !== c.sq || t.id !== c.id || !t.opz.some(function (o) { return o.x === c.valore; })) return;
-    AZ.scalaRisp(c.valore); return true;
+    if (S.schermo === "nondirla") AZ.nonRisp(c.valore); else AZ.scalaRisp(c.valore); return true;
   },
   avanti: function (c) {
     var t = avantiTel(); if (!t || c.v !== t.v || SQ().indexOf(c.sq) < 0 || (t.sq && t.sq !== c.sq)) return;
@@ -2409,7 +2508,7 @@ var CMD = {
 };
 var TELECOMANDO = ["mostra", "scopri", "chiAltra", "ruotaAltra", "filoAltra", "conParola", "chiOk", "chiKo", "chiInd", "chiNext", "chiAltri", "gira", "passaOk", "ruotaOk", "ruotaKo", "rubaOk", "rubaKo", "rubaNo", "rubaChi", "ruotaNext", "ruotaAltri",
   "scalaRisp", "aiuto", "sali", "fermati", "scalaAvanti", "conStart", "conOk", "conKo", "conPass", "conDopo", "lampoVia", "lampoOk", "lampoKo", "lampoSalta",
-  "versRiv", "versPt", "versNext", "versAltri","dpVia", "dpOk", "dpPassa", "dpDopo", "mimoVia", "mimoPassa", "mimoRisp", "mimoEs", "mimoDopo", "salta","filoRiv", "filoPt", "filoNext", "filoOk", "filoKo", "filoRivela", "tuttoDom", "tuttoGiu", "tuttoRiv",
+  "versRiv", "versPt", "versNext", "versAltri", "nonRisp", "nonPassa", "nonSvela", "nonNext", "nonAltri","dpVia", "dpOk", "dpPassa", "dpDopo", "mimoVia", "mimoPassa", "mimoRisp", "mimoEs", "mimoDopo", "salta","filoRiv", "filoPt", "filoNext", "filoOk", "filoKo", "filoRivela", "tuttoDom", "tuttoGiu", "tuttoRiv",
   "via", "avvia", "riprendi", "prossima", "tornaSerata", "aVincitore", "sorpresa", "spareggio", "sceltaFin", "sorteFin", "pren", "pt", "annulla", "timer", "tstop",
   "qtInizia", "qtVia", "qtRiv", "qtNext", "qtFineManche", "qtProssima", "qtFine", "penApri", "penGira", "penAltra", "penIdea", "penOk", "penNo"];
 
@@ -2471,7 +2570,7 @@ function avvisoAltroDispositivo() {
 var AVVIA_COND = null;
 window.NASCONDI_AVVISO_OFF = function () { NASCONDI_AVVISO = true; render(); if (AVVIA_COND) AVVIA_COND(); };
 var VISTE = { home: vHome, spiega: vSpiega, sceltaFinale: vSceltaFinale, chi: vChi, ruota: vRuota, scala: vScala, contrario: vContrario, versetto: vQuiz, chidetto: vQuiz, dueparole: vDueParole, mimo: vMimo,
-  verofalso: vQuiz, ordine: vQuiz, mix: vQuiz, intruso: vQuiz, legame: vChi, dove: vChi, lampo: vLampo, filo: vFilo, tutto: vTutto, vincitore: vVinc, qt: vQt };
+  verofalso: vQuiz, ordine: vQuiz, mix: vQuiz, intruso: vQuiz, errore: vQuiz, nondirla: vNonDirla, legame: vChi, dove: vChi, lampo: vLampo, filo: vFilo, tutto: vTutto, vincitore: vVinc, qt: vQt };
 function render() {
   EDIZIONI.vesti(ED);
   musica();

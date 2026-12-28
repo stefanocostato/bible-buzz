@@ -164,6 +164,12 @@ var EFFETTI = {
     });
   },
   campanello: function (d, t) { campana(d, 76, t, 1, .34); campana(d, 72, t + .38, 1.5, .34); },
+  /* la scossa di "Non dirla!": scariche secche e un ronzio che scende */
+  scossa: function (d, t) {
+    for (var i = 0; i < 9; i++) fruscio(d, t + i * .06, "bandpass", i % 2 ? 4200 : 2600, .002, .05, .9, .1);
+    osc("sawtooth", 110, 0, t, t + .7, filtro("lowpass", 1800, 1, busta(d, t, .005, .5, .15, .3, .15))).frequency.linearRampToValueAtTime(55, t + .65);
+    cassa(d, t, 1);
+  },
   /* trombone triste: quattro note che scendono, l'ultima trema */
   trombone: function (d, t) {
     [[58, 0, .3], [57, .36, .3], [56, .72, .3], [55, 1.08, 1.1]].forEach(function (n, i) {

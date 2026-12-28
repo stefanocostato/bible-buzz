@@ -58,7 +58,9 @@ $giochi = @(
   @("12 Metti in ordine", "ordine",   ""),
   @("13 Dove siamo",  "doveSiamo",    ""),
   @("14 L'intruso",   "intruso",      ""),
-  @("15 Il legame",   "legame",       "")
+  @("15 Il legame",   "legame",       ""),
+  @("16 Trova l'errore", "errore",    ""),
+  @("17 Non dirla",   "nonDirla",     "")
 )
 $serate = @(@("1","Serata 1"), @("2","Serata 2"), @("R","Riserva"))
 

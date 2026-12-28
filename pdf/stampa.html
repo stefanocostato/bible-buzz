@@ -72,7 +72,9 @@
     ordine:       { t: "Metti in ordine", r: "Si leggono i 4 avvenimenti con le lettere A-D, nell’ordine scritto qui. Le squadre scrivono le lettere dal primo all’ultimo entro 40 secondi: +30 solo se l’ordine è perfetto, +10 alla più veloce." },
     doveSiamo:    { t: "Dove siamo?", r: "Si legge un indizio alla volta sul luogo, dal più difficile al più facile. Risponde chi si prenota per primo: 50 – 40 – 30 – 20 – 10 punti." },
     intruso:      { t: "L’intruso", r: "Si leggono i 4 nomi (A-D): 3 hanno qualcosa in comune, uno no. Tutte le squadre scrivono la lettera su un foglio entro 20 secondi: +20 se giusta, +10 alla più veloce." },
-    legame:       { t: "Il legame", r: "Si legge un indizio alla volta: che cosa li unisce? Risponde chi si prenota per primo: 50 – 40 – 30 – 20 punti." }
+    legame:       { t: "Il legame", r: "Si legge un indizio alla volta: che cosa li unisce? Risponde chi si prenota per primo: 50 – 40 – 30 – 20 punti." },
+    errore:       { t: "Trova l’errore", r: "Si legge il testo, in cui una parola è stata cambiata, e poi le 4 parole (A-D). Tutte le squadre scrivono la lettera di quella sbagliata su un foglio entro 15 secondi: +20 se giusta. Poi si legge il testo giusto." },
+    nonDirla:     { t: "Non dirla!", r: "Si leggono la domanda e le 9 risposte. A turno ogni squadra ne dice una SBAGLIATA: le prime tre valgono +10, le tre dopo +20, le ultime due +30. Chi dice quella vera (⚡) prende la scossa: −30." }
   };
   if (CU) {
     T.ruota.t = "La Ruota";
@@ -154,6 +156,18 @@
         h += '<div class="box"><b>' + (i + 1) + ".</b> " + (g === "intruso" || x.r || /^[«“]/.test(testo) ? esc(testo) : "«" + esc(testo) + "»") + lv(x) + "<ul>" +
           op.map(function (o, k) { return "<li" + (o === giusta ? ' class="giusta"' : "") + "><b>" + LT[k] + ")</b> " + esc(o) + "</li>"; }).join("") +
           "</ul>" + (x.perche ? '<div class="r">' + esc(x.perche) + rif(x.rif) + "</div>" : g === "chiLhaDetto" || x.r ? '<div class="rif">' + esc(x.rif) + "</div>" : "") + "</div>";
+      });
+    } else if (g === "errore") {
+      lista.forEach(function (x, i) {
+        var P = x.testo.split(/[^0-9A-Za-zÀ-ÿ]+/), op = [x.sbagliata].concat(x.altre).sort(function (a, b) { return P.indexOf(a) - P.indexOf(b); });
+        h += '<div class="box"><b>' + (i + 1) + ".</b> " + esc(x.testo) + lv(x) + "<ul>" +
+          op.map(function (o, k) { return "<li" + (o === x.sbagliata ? ' class="giusta"' : "") + "><b>" + LT[k] + ")</b> " + esc(o) + "</li>"; }).join("") +
+          '</ul><div class="r">Parola giusta: <span class="risp">' + esc(x.giusta) + "</span>" + rif(x.rif) + "</div></div>";
+      });
+    } else if (g === "nonDirla") {
+      lista.forEach(function (x, i) {
+        var o = [x.vera].concat(x.salve); o = o.every(function (z) { return /^\d+$/.test(z); }) ? o.sort(function (a, b) { return a - b; }) : SB.mescolaFisso(o, x.d);
+        h += '<div class="box"><b>' + (i + 1) + ".</b> " + esc(x.d) + lv(x) + "<p>" + o.map(esc).join(" · ") + '</p><div class="r">⚡ Da non dire: <span class="risp">' + esc(x.vera) + "</span>" + rif(x.rif) + "</div></div>";
       });
     } else if (g === "dueParole") {
       lista.forEach(function (x, i) { h += '<div class="box"><b>' + (i + 1) + '.</b> <span class="risp">' + esc(x.f) + "</span>" + lv(x) + rif(x.rif) + "</div>"; });

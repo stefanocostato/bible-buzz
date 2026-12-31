@@ -27,6 +27,12 @@ h1{margin:0;font-size:1.6rem}
 .cd{font-size:1.8rem;font-weight:900;color:var(--oro)}
 .opz{display:grid;gap:.7rem;width:100%;max-width:480px}
 .opz button{font-size:1.25rem;padding:.75em .8em;display:flex;align-items:center;gap:.6em;text-align:left;border:3px solid transparent}
+.ind{margin:0;padding:0;list-style:none;display:grid;gap:.4rem;width:100%;max-width:520px;text-align:left}
+.ind li{background:rgba(255,255,255,.08);border-left:4px solid var(--oro);border-radius:8px;padding:.35em .6em}
+.sopra{font-weight:800;color:var(--oro)}
+.opz.nov button{font-size:1.05rem;padding:.55em .8em}
+.o4{background:#0f8f8a}.o5{background:#b8469a}.o6{background:#5b6b8c}.o7{background:#a06a12}.o8{background:#c23b4a}
+.opz.due button{font-size:1.5rem;justify-content:center;text-align:center;padding:1em}
 .opz.vf button{font-size:1.9rem;justify-content:center;padding:1em}
 .o0{background:#2f6fd6}.o1{background:#e0612a}.o2{background:#8a4fe0}.o3{background:#1f9c50}
 .vf .o0{background:#1f9c50}.vf .o1{background:#d6334a}
@@ -47,18 +53,18 @@ input{font:800 1.6rem system-ui,sans-serif;width:100%;text-align:center;border-r
 footer{padding:.5rem;text-align:center}
 footer button{background:none;color:var(--mut);font-weight:400;font-size:.9rem;text-decoration:underline}
 </style>
-<link rel="stylesheet" id="st-bibbia" href="css/fumetto.css?v=20270101a">
-<link rel="stylesheet" id="st-cultura" href="css/studio.css?v=20270101a" media="not all">
+<link rel="stylesheet" id="st-bibbia" href="css/fumetto.css?v=20270101b">
+<link rel="stylesheet" id="st-cultura" href="css/studio.css?v=20270101b" media="not all">
 </head>
 <body>
 <header><span><span class="dot" id="dot"></span><span id="nm">Quiz per tutti</span></span><span class="p" id="pt"></span></header>
 <main id="m"><h1>Collegamento…</h1></main>
 <footer><button id="micro" style="display:none">🎵 Il mio suono</button><button id="cambia" style="display:none">Cambia nome</button></footer>
-<script src="js/edizioni.js?v=20270101a"></script>
-<script src="js/firebase-config.js?v=20270101a"></script>
-<script src="js/rete.js?v=20270101a"></script>
-<script src="js/musica.js?v=20270101a"></script>
-<script src="js/registra.js?v=20270101a"></script>
+<script src="js/edizioni.js?v=20270101b"></script>
+<script src="js/firebase-config.js?v=20270101b"></script>
+<script src="js/rete.js?v=20270101b"></script>
+<script src="js/musica.js?v=20270101b"></script>
+<script src="js/registra.js?v=20270101b"></script>
 <script>
 (function () {
 /* QUIZ PER TUTTI: ogni giocatore risponde dal suo telefono e ha il suo punteggio.
@@ -152,12 +158,14 @@ function render() {
     M.innerHTML = "<div class='tit'>Prossima manche</div><div class='big'>" + esc(q.ico) + "</div><h1>" + esc(q.nm) + "</h1><div class='msg'>Preparati!<small>Rispondi su questo telefono: la prima scelta è quella che conta.</small></div>" + posHtml(p);
     return;
   }
+  if (q.fase === "giro") { M.innerHTML = "<div class='big'>🎡</div><h1>Gira la ruota…</h1><div class='msg'>Guarda lo schermo: decide quanto vale la domanda!<small>Tra poco si risponde qui.</small></div>" + posHtml(p); return; }
   if (q.fase === "domanda") return domanda(q, me);
   if (q.fase === "rivelata") {
-    var mia = rispMia(q), giusta = q.giusta, ok = mia != null && mia === giusta;
-    var es = mia == null ? "<div class='esito ko'>⏱ Non hai risposto</div>" : (ok ? "<div class='esito ok'>✔ Giusto! +" + me[1] + "</div>" : "<div class='esito ko'>✗ Sbagliato</div>");
+    var mia = rispMia(q), giusta = q.giusta, ok = mia != null && (q.buone ? q.buone.indexOf(mia) >= 0 : mia === giusta), perso = me[1] < 0 ? " −" + -me[1] : "";
+    if (q.neutro) { M.innerHTML = "<div class='big'>🎯</div><h1>Hai puntato " + (q.punt && q.punt[io.pid] || 0) + " punti</h1><div class='msg'>Ora arriva la domanda!</div>" + posHtml(p); return; }
+    var es = mia == null ? "<div class='esito ko'>⏱ Non hai risposto" + perso + "</div>" : (ok ? "<div class='esito ok'>✔ Giusto! +" + me[1] + "</div>" : "<div class='esito ko'>" + (q.buone ? "⚡ ZAP!" : "✗ Sbagliato") + perso + "</div>");
     M.innerHTML = "<div class='tit'>" + esc(q.ico + " " + q.nm) + " · " + (q.i + 1) + " di " + q.n + "</div>" + es +
-      (ok ? "" : "<div class='msg'><small>La risposta giusta era</small>" + esc(giusta) + "</div>") + posHtml(p);
+      (ok ? "" : "<div class='msg'><small>" + (q.era ? esc(q.era) : "La risposta giusta era") + "</small>" + esc(giusta) + "</div>") + gradino(q, true) + posHtml(p);
     return;
   }
   if (q.fase === "fineManche" && q.pen && q.pen.p === io.pid) { /* ruota delle penitenze */
@@ -172,6 +180,11 @@ function render() {
   }
   M.innerHTML = "<h1>Guarda lo schermo!</h1>";
 }
+/* La Scala: il mio gradino */
+function gradino(q, dopo) {
+  if (!q.sc) return ""; var n = q.sc[io.pid] || 0;
+  return "<div class='sopra'>🪜 " + (n ? "Sei sul " + n + "° gradino" : "Sei ancora a terra") + (dopo ? "" : " · se indovini +" + (n + 1) * 10) + "</div>";
+}
 function posHtml(p) { return p ? "<div class='pos'>Sei <b>" + p.pos + "°</b> su " + p.tot + " · " + p.punti + " punti</div>" : ""; }
 /* la risposta di questo telefono alla domanda attuale (testo dell'opzione, o lettere per Metti in ordine) */
 function rispMia(q) {
@@ -185,7 +198,10 @@ function domanda(q, me) {
   if (mia != null && !fatto && !scad && Date.now() - (ultInvio[q.id] || 0) > 2500) invia(q.id, mia);
   var testa = "<div class='tit'>" + esc(q.ico + " " + q.nm) + " · " + (q.i + 1) + " di " + q.n + "</div>" +
     "<div class='cd'>⏱ <b data-cd='" + q.fine + "'>" + resta(q.fine) + "</b></div>" +
-    (q.testo ? "<div class='testo'>" + esc(q.testo) + "</div>" : "");
+    (q.sopra ? "<div class='sopra'>" + esc(q.sopra) + (q.punt ? " Hai puntato " + (q.punt[io.pid] || 0) : "") + "</div>" : "") + gradino(q) +
+    (q.testo ? "<div class='testo'>" + esc(q.testo) + (q.chips && q.chips.length ? "<br><b>" + q.chips.map(esc).join(" · ") + "</b>" : "") + "</div>" : "");
+  /* gli indizi stanno sotto le risposte: così i pulsanti non si spostano quando ne esce uno nuovo */
+  var ind = q.indizi ? "<ol class='ind'>" + q.indizi.slice().reverse().map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ol>" : "";
   if (fatto || mia != null) {
     M.innerHTML = testa + "<div class='big'>✔</div><div class='msg'>Risposta inviata" + (mia ? ": " + esc(mia) : "") + "<small>" + (fatto ? "Aspetta la risposta giusta sullo schermo." : "Invio in corso…") + "</small></div>";
     return;
@@ -202,10 +218,10 @@ function domanda(q, me) {
       }).join("") + "</div>";
     return;
   }
-  var vf = q.opzioni.length === 2;
-  M.innerHTML = testa + "<div class='opz" + (vf ? " vf" : "") + "'>" + q.opzioni.map(function (o, i) {
-    return "<button data-scelta='" + i + "' class='o" + i + "'>" + (vf ? "" : "<span class='let'>" + "ABCD"[i] + "</span>") + esc(o) + "</button>";
-  }).join("") + "</div><div class='msg'><small>Attento: la prima scelta è quella che conta!</small></div>";
+  var due = q.opzioni.length === 2, vf = due && q.opzioni[0] === "Vero";
+  M.innerHTML = testa + "<div class='opz" + (vf ? " vf" : due ? " due" : q.opzioni.length > 4 ? " nov" : "") + "'>" + q.opzioni.map(function (o, i) {
+    return "<button data-scelta='" + i + "' class='o" + i + "'>" + (due ? "" : "<span class='let'>" + "ABCDEFGHI"[i] + "</span>") + esc(o) + "</button>";
+  }).join("") + "</div>" + ind + "<div class='msg'><small>" + (q.indizi ? "Prima rispondi, più punti prendi. Hai un solo tentativo!" : "Attento: la prima scelta è quella che conta!") + "</small></div>";
 }
 
 document.addEventListener("submit", function (e) {

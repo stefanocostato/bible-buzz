@@ -50,6 +50,7 @@ h1{margin:0;font-size:1.6rem}
 .scaz{display:grid;gap:.8rem;width:100%;max-width:460px}
 .scaz button{font-size:1.15rem;border:2px solid var(--oro)}
 .scaz .su{background:var(--ok) !important;color:#06210f !important}
+.scrivi{font:inherit;font-size:1.5rem;font-weight:800;width:100%;box-sizing:border-box;text-align:center;border-radius:14px;border:2px solid var(--c);background:#0c1640;color:#fff;padding:.6em}
 .conf{background:var(--ok);color:#06210f;font-size:1.4rem;padding:.9em 2em}
 .fin{display:grid;gap:.8rem;width:100%;max-width:460px}
 .fin button{text-align:left;background:var(--pan);border:2px solid var(--oro);font-size:1.2rem}
@@ -162,6 +163,15 @@ function disegna() {
         var L = "ABCD"[i], p = seq.indexOf(L);
         return "<button data-ord='" + L + "' class='" + (p >= 0 ? "sel" : "") + "'" + (inv || p >= 0 ? " disabled" : "") + "><span class='let'>" + (p >= 0 ? p + 1 : L) + "</span>" + esc(o) + "</button>";
       }).join("") + "</div>";
+    return;
+  }
+  // Tutto o Niente: la risposta scritta
+  if (g && g.tipo === "testo") {
+    var tx = mieScelte[g.id] || "", ok = g.fatto[sq] && ultTesto === g.id + tx;
+    M.innerHTML = tit + domHtml() + "<h1>" + esc(g.titolo) + "</h1>" + (g.fine ? "<div class='cd'>⏱ <b data-cd='" + g.fine + "'>" + resta(g.fine) + "</b></div>" : "") +
+      "<input class='scrivi' id='ts' type='text' maxlength='60' autocomplete='off' autocorrect='off' spellcheck='false' enterkeyhint='send' placeholder='La vostra risposta…' value='" + esc(tx).replace(/'/g, "&#39;") + "'>" +
+      "<button class='conf' data-testo='1'>" + (g.fatto[sq] ? "Invia di nuovo" : "Invia la risposta") + "</button>" +
+      "<div class='msg'>" + (g.fatto[sq] ? "✔ Risposta inviata<small>" + (ok || !tx ? "Potete cambiarla finché non hanno risposto tutte le squadre." : "Se l’avete cambiata, inviatela di nuovo.") + "</small>" : "<small>Consultatevi a voce bassa: gli avversari ascoltano!</small>") + "</div>";
     return;
   }
   // puntata segreta
@@ -277,6 +287,7 @@ document.addEventListener("click", function (e) {
     else if (t.getAttribute("data-ordok") && st.seq.length === g.opzioni.length) { st.inviato = true; vibra(60); RETE.post("/api/cmd", { sq: sq, tipo: "seg", id: g.id, valore: st.seq.join(" ") }); }
     salvaScelte(); render(); return;
   }
+  if (t.getAttribute("data-testo")) { inviaTesto(); return; }
   if (t.getAttribute("data-piu") && g) {
     var inp = document.getElementById("pv"), n = Math.max(0, Math.min(g.max[sq], (+inp.value || 0) + (+t.getAttribute("data-piu"))));
     inp.value = n; mieScelte[g.id] = n; salvaScelte(); return;
@@ -285,11 +296,32 @@ document.addEventListener("click", function (e) {
     var n2 = Math.max(0, Math.min(g.max[sq], Math.round(+document.getElementById("pv").value || 0)));
     mieScelte[g.id] = n2; salvaScelte(); vibra(60);
     RETE.post("/api/cmd", { sq: sq, tipo: "seg", id: g.id, valore: n2 });
+    document.getElementById("pv").blur();
   }
 });
-document.addEventListener("input", function (e) { if (e.target.id === "pv" && pub && pub.seg) { mieScelte[pub.seg.id] = +e.target.value || 0; salvaScelte(); } });
+/* Tutto o Niente: invia ciò che è scritto; allo scadere del tempo parte da solo (ultTesto = ultimo testo mandato) */
+var ultTesto = "";
+function inviaTesto() {
+  var g = pub && pub.seg, i = document.getElementById("ts"); if (!g || g.tipo !== "testo" || !i) return;
+  var v = i.value.replace(/\s+/g, " ").trim(); if (!v || !sq) return;
+  mieScelte[g.id] = v; salvaScelte(); ultTesto = g.id + v; vibra(60);
+  RETE.post("/api/cmd", { sq: sq, tipo: "seg", id: g.id, valore: v });
+  i.blur();
+}
+setInterval(function () {
+  var g = pub && pub.seg, i = document.getElementById("ts");
+  if (g && g.tipo === "testo" && g.fine && i && RETE.ora() >= g.fine && RETE.ora() < g.fine + 1400 && i.value.trim() && ultTesto !== g.id + i.value.replace(/\s+/g, " ").trim()) inviaTesto();
+}, 200);
+document.addEventListener("keydown", function (e) { if (e.target.id === "ts" && e.key === "Enter") { e.preventDefault(); inviaTesto(); } });
+document.addEventListener("input", function (e) { if (e.target.id === "ts" && pub && pub.seg) { mieScelte[pub.seg.id] = e.target.value; salvaScelte(); return; } if (e.target.id === "pv" && pub && pub.seg) { mieScelte[pub.seg.id] = +e.target.value || 0; salvaScelte(); } });
 
-function puoiRidisegnare() { var a = document.activeElement; return !(a && a.id === "pv"); }
+/* non si ridisegna mentre qualcuno scrive, ma solo se si sta ancora chiedendo la stessa cosa */
+function puoiRidisegnare() {
+  var a = document.activeElement, g = pub && pub.seg; if (!a || !g) return true;
+  var fermo = (a.id === "pv" && g.tipo === "puntata") || (a.id === "ts" && g.tipo === "testo" && !(g.fine && RETE.ora() > g.fine + 1400));
+  if (fermo && a.id === "ts") { var c = document.querySelector("[data-cd]"); if (c && g.fine) c.setAttribute("data-cd", g.fine); }
+  return !fermo;
+}
 RETE.on.pub = function (p) { pub = p; if (p && p.rec) REG.arrivato(p.rec[sq]); if (p && (p.seg || p.gira === sq || (p.scala && p.scala.sq === sq))) REG.chiudi(); /* tocca a voi: via il riquadro */ if (puoiRidisegnare()) render(); else { document.getElementById("pt").textContent = puntiTesta(); } chiediSuono(); };
 RETE.on.buzz = function (b) { var prima = buzz.primo; buzz = b; if (b.aperto) REG.chiudi(); if (b.primo === sq && prima !== sq) vibra([80, 60, 160]); if (puoiRidisegnare()) render(); };
 RETE.on.conn = function (on) { document.getElementById("dot").className = "dot" + (on ? " on" : ""); };

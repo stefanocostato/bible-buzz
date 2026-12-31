@@ -67,7 +67,7 @@
     versetti:     { t: "Indovina il versetto", r: "Si legge il testo e le 4 opzioni (A-D). Tutte le squadre scrivono la lettera su un foglio entro 20 secondi: +20 se giusta, +10 alla più veloce." },
     chiLhaDetto:  { t: "Chi l’ha detto?", r: "Si legge la frase e i 4 personaggi (A-D). Tutte le squadre scrivono la lettera su un foglio entro 20 secondi: +20 se giusta, +10 alla più veloce." },
     dueParole:    { t: "Due parole", r: "A turno, 60 secondi: due suggeritori leggono la frase e dicono una parola a testa; uno indovina. 1-2 parole +30, 3-4 +20, 5-6 +10." },
-    mimi:         { t: "Mimo a catena", r: "A turno: il primo della fila legge l’episodio e lo mima al secondo, e così via (40 secondi a mimo). L’ultimo indovina: giusta +50, quasi +25." },
+    mimi:         { t: "Mimo a catena", r: "A turno: il primo della fila legge l’episodio e lo mima al secondo, e così via (30 secondi a mimo). L’ultimo indovina: personaggio ed episodio +50, solo uno dei due +25." },
     veroFalso:    { t: "Vero o Falso lampo", r: "Si legge l’affermazione: tutte le squadre alzano un foglio con V o F entro 10 secondi. +10 se giusta, +5 alla più veloce." },
     ordine:       { t: "Metti in ordine", r: "Si leggono i 4 avvenimenti con le lettere A-D, nell’ordine scritto qui. Le squadre scrivono le lettere dal primo all’ultimo entro 40 secondi: +30 solo se l’ordine è perfetto, +10 alla più veloce." },
     doveSiamo:    { t: "Dove siamo?", r: "Si legge un indizio alla volta sul luogo, dal più difficile al più facile. Risponde chi si prenota per primo: 50 – 40 – 30 – 20 – 10 punti." },
@@ -80,7 +80,7 @@
     T.ruota.t = "La Ruota";
     T.versetti = { t: "A, B, C o D?", r: "Si legge la domanda con le 4 risposte (A-D). Tutte le squadre scrivono la lettera su un foglio entro 20 secondi: +20 se giusta, +10 alla più veloce." };
     T.chiLhaDetto.r = T.chiLhaDetto.r.replace("i 4 personaggi", "i 4 nomi");
-    T.mimi.r = T.mimi.r.replace("legge l’episodio e lo mima", "legge la scena e la mima");
+    T.mimi.r = T.mimi.r.replace("legge l’episodio e lo mima", "legge la scena e la mima").replace("personaggio ed episodio +50, solo uno dei due +25", "giusta +50, quasi +25");
   }
   var LT = "ABCD";
   /* stesso mescolamento del gioco (Metti in ordine): mai già in ordine */
@@ -173,7 +173,7 @@
       lista.forEach(function (x, i) { h += '<div class="box"><b>' + (i + 1) + '.</b> <span class="risp">' + esc(x.f) + "</span>" + lv(x) + rif(x.rif) + "</div>"; });
     } else if (g === "mimi") {
       lista.forEach(function (x, i) {
-        h += '<div class="box"><b>' + (i + 1) + ".</b> " + esc(x.scena) + lv(x) + '<div class="r">Risposta: <span class="risp">' + esc(x.r) + "</span>" + rif(x.rif) + "</div></div>";
+        h += '<div class="box"><b>' + (i + 1) + ".</b> " + (x.chi ? "<b>" + esc(x.chi) + ":</b> " : "") + esc(x.scena) + lv(x) + '<div class="r">Risposta: <span class="risp">' + esc(x.r) + "</span>" + rif(x.rif) + "</div></div>";
       });
     } else if (g === "veroFalso") {
       lista.forEach(function (x, i) {

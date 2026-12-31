@@ -21,7 +21,8 @@
           es: "«Essere o non essere» → A) Romeo · B) Amleto · C) Otello · D) Macbeth → è Amleto!" },
         dueparole: { es: "Frase: «Torre di Pisa». «Pendente!» … «Toscana!» → «Torre di Pisa!» con 2 parole → +30." },
         mimo: { righe: { 1: "Il primo legge una scena famosa e la mima al secondo, che la mima al terzo… senza parole e senza suoni!",
-            2: "L’ultimo della fila dice che scena è. Il pubblico vede la scena sullo schermo… e si diverte!" },
+            2: "L’ultimo della fila, che non guarda lo schermo, dice che scena è. Il pubblico la vede… e si diverte!" },
+          punti: "Giusta +50 · quasi giusta +25 · 30 secondi per ogni mimo",
           es: "Scena: Cappuccetto Rosso incontra il lupo. Dopo 4 mimi l’ultimo dice: «Cappuccetto Rosso!» → +50." },
         verofalso: { righe: { 0: "Sullo schermo compare un’affermazione: è vera o falsa?" },
           es: "«Il ragno è un insetto» → FALSO: è un aracnide, ha 8 zampe!" },
@@ -47,8 +48,6 @@
         versetto: { n: "A, B, C o D?", ico: "🔠", righe: { 0: "Compare una domanda, oppure un versetto di cui trovare il riferimento: 4 risposte, solo una è quella giusta." },
           es: "«Dio è amore» → A) Giovanni 3:16 · B) 1 Giovanni 4:8 · C) Romani 5:8 · D) Giovanni 15:13 → è la B!" },
         chidetto: { righe: { 0: "Compare una frase, della Bibbia o famosa, e 4 nomi: chi l’ha detta o scritta?" } },
-        mimo: { righe: { 1: "Il primo legge una scena, della Bibbia o famosa, e la mima al secondo, che la mima al terzo… senza parole e senza suoni!",
-          2: "L’ultimo della fila dice che scena è. Il pubblico vede la scena sullo schermo… e si diverte!" } },
         verofalso: { righe: { 0: "Sullo schermo compare un’affermazione, sulla Bibbia o di cultura generale: è vera o falsa?" } },
         errore: { righe: { 0: "Compare un versetto, una frase famosa o un fatto noto, ma una parola è stata cambiata! Qual è la parola sbagliata?" } },
         ordine: { righe: { 0: "Sullo schermo compaiono 4 avvenimenti, della Bibbia o della storia, mescolati e con le lettere A, B, C, D." } },
@@ -77,6 +76,7 @@
     function segna(l, o) { l.forEach(function (x) { nascosta(x, "_o", o); (x.domande || []).forEach(function (d) { nascosta(d, "_o", o); }); }); }
     for (k in B) if (Array.isArray(B[k])) {
       var b = B[k], c = C[k] || []; segna(b, "bibbia"); segna(c, "cultura");
+      if (k === "mimi") { MIX[k] = b.slice(); continue; } /* Mimo a catena: nel Mix solo episodi biblici (deciso dall'utente) */
       if (k !== "scala" && k !== "contrario") { MIX[k] = b.concat(c); continue; }
       MIX[k] = [];
       for (var i = 0; i < Math.min(b.length, c.length); i++) [0, 1].forEach(function (r) {

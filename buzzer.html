@@ -44,6 +44,9 @@ h1{margin:0;font-size:1.6rem}
 .let{flex:none;width:1.8em;height:1.8em;border-radius:50%;background:var(--oro);color:#222;display:grid;place-items:center;font-size:.8em}
 .cd{font-size:1.6rem;font-weight:900;color:var(--oro)}
 .segreto{font-size:clamp(1.8rem,8vw,3rem);font-weight:900;line-height:1.2;color:#fff;background:var(--pan);border:3px solid var(--c);border-radius:18px;padding:.6em .7em;width:100%;max-width:520px}
+.segreto.mimo{font-size:clamp(1.25rem,5.4vw,2rem);font-weight:700}
+.segreto .schi{font-size:1.5em;font-weight:900}
+.segreto .sep{font-size:.85em;opacity:.85;margin-bottom:.6em}
 .num{display:flex;align-items:center;gap:.6rem;justify-content:center}
 .num button{font-size:1.6rem;width:3em}
 .num input{font:inherit;font-size:2.2rem;font-weight:900;width:5em;text-align:center;border-radius:14px;border:2px solid var(--c);background:#0c1640;color:#fff;padding:.3em}
@@ -65,18 +68,18 @@ footer{padding:.5rem;text-align:center}
 footer button{background:none;color:var(--mut);font-weight:400;font-size:.9rem;text-decoration:underline;box-shadow:none}
 @keyframes pulsa{50%{transform:scale(1.04)}}
 </style>
-<link rel="stylesheet" id="st-bibbia" href="css/fumetto.css?v=20261229a">
-<link rel="stylesheet" id="st-cultura" href="css/studio.css?v=20261229a" media="not all">
+<link rel="stylesheet" id="st-bibbia" href="css/fumetto.css?v=20270101a">
+<link rel="stylesheet" id="st-cultura" href="css/studio.css?v=20270101a" media="not all">
 </head>
 <body>
 <header><span><span class="dot" id="dot"></span><span id="sq">Bible Buzz</span></span><span class="p" id="pt"></span></header>
 <main id="m"><h1>Collegamento…</h1></main>
 <footer><button id="micro" style="display:none">🎵 Il suono del tuo pulsante</button><button id="cambia" style="display:none">Cambia squadra</button></footer>
-<script src="js/edizioni.js?v=20261229a"></script>
-<script src="js/firebase-config.js?v=20261229a"></script>
-<script src="js/rete.js?v=20261229a"></script>
-<script src="js/musica.js?v=20261229a"></script>
-<script src="js/registra.js?v=20261229a"></script>
+<script src="js/edizioni.js?v=20270101a"></script>
+<script src="js/firebase-config.js?v=20270101a"></script>
+<script src="js/rete.js?v=20270101a"></script>
+<script src="js/musica.js?v=20270101a"></script>
+<script src="js/registra.js?v=20270101a"></script>
 <script>
 (function () {
 var pub = null, buzz = { aperto: false, escluse: [], primo: null, id: 0 }, sq = null, premuto = 0;
@@ -133,7 +136,7 @@ function disegna() {
   // testo segreto per una sola squadra (Due parole: la frase; Mimo a catena: l'episodio)
   var sg = pub && pub.segreto;
   if (sg && sg.sq === sq) {
-    M.innerHTML = tit + "<h1>" + esc(sg.tit) + "</h1><div class='segreto'>" + esc(sg.testo) + "</div><div class='msg'><small>" + esc(sg.nota || "") + "</small></div>";
+    M.innerHTML = tit + "<h1>" + esc(sg.tit) + "</h1><div class='segreto" + (sg.chi ? " mimo" : "") + "'>" + (sg.chi ? "<div class='schi'>🎭 " + esc(sg.chi) + "</div><div class='sep'>📖 " + esc(sg.ep) + "</div>" : "") + esc(sg.testo) + "</div><div class='msg'><small>" + esc(sg.nota || "") + "</small></div>";
     return;
   }
   if (sg) { M.innerHTML = tit + "<h1>Ora gioca:<br>" + nome(sg.sq) + "</h1><div class='msg'>Guardate lo schermo!</div>"; return; }

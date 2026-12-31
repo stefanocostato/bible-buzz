@@ -257,8 +257,8 @@ main{padding:1.4rem clamp(.8rem,3vw,2.5rem) 3rem;max-width:1200px;margin:0 auto}
 @keyframes batt{from{transform:translateY(40%) scale(.6);opacity:0}}
 @media (prefers-reduced-motion:reduce){#battuta{animation:none}}
 </style>
-<link rel="stylesheet" id="st-bibbia" href="css/fumetto.css?v=20261229a">
-<link rel="stylesheet" id="st-cultura" href="css/studio.css?v=20261229a" media="not all">
+<link rel="stylesheet" id="st-bibbia" href="css/fumetto.css?v=20270101a">
+<link rel="stylesheet" id="st-cultura" href="css/studio.css?v=20270101a" media="not all">
 </head>
 <body>
 <div id="app"></div>
@@ -273,17 +273,17 @@ window.onerror = function (msg, src, riga) {
   }
 };
 </script>
-<script src="dati/domande.js?v=20261229a"></script>
-<script src="dati/domande-cultura.js?v=20261229a"></script>
-<script src="dati/penitenze.js?v=20261229a"></script>
-<script src="dati/battute.js?v=20261229a"></script>
-<script src="js/edizioni.js?v=20261229a"></script>
-<script src="js/comune.js?v=20261229a"></script>
-<script src="js/firebase-config.js?v=20261229a"></script>
-<script src="js/rete.js?v=20261229a"></script>
-<script src="js/musica.js?v=20261229a"></script>
-<script src="js/registra.js?v=20261229a"></script>
-<script src="js/qr.js?v=20261229a"></script>
+<script src="dati/domande.js?v=20270101a"></script>
+<script src="dati/domande-cultura.js?v=20270101a"></script>
+<script src="dati/penitenze.js?v=20270101a"></script>
+<script src="dati/battute.js?v=20270101a"></script>
+<script src="js/edizioni.js?v=20270101a"></script>
+<script src="js/comune.js?v=20270101a"></script>
+<script src="js/firebase-config.js?v=20270101a"></script>
+<script src="js/rete.js?v=20270101a"></script>
+<script src="js/musica.js?v=20270101a"></script>
+<script src="js/registra.js?v=20270101a"></script>
+<script src="js/qr.js?v=20270101a"></script>
 <script>
 (function () {
 if (window.ERRORE_DATI || !window.GIOCO) {
@@ -388,9 +388,9 @@ var CAT = {
   mimo: { n: "Mimo a catena", ico: "🤫", tipo: "manche",
     righe: ["Una squadra alla volta mette 4 o 5 giocatori in fila, tutti di spalle.",
       "Il primo legge un episodio biblico e lo mima al secondo, che lo mima al terzo… senza parole e senza suoni!",
-      "L’ultimo della fila dice che episodio è. Il pubblico vede l’episodio sullo schermo… e si diverte!"],
-    es: "Episodio: Giona inghiottito dal pesce. Dopo 4 mimi l’ultimo dice: «Giona!» → +" + VAL_MIMO + ".",
-    punti: "Giusta +" + VAL_MIMO + " · quasi giusta +" + MEZZO_MIMO + " · " + SEC_MIMO + " secondi per ogni mimo" },
+      "L’ultimo della fila, che non guarda lo schermo, dice personaggio ed episodio. Il pubblico vede tutto… e si diverte!"],
+    es: "Personaggio: Giona. Episodio: un grosso pesce lo inghiotte. Dopo 4 mimi l’ultimo dice: «Giona nel pesce!» → +" + VAL_MIMO + ".",
+    punti: "Personaggio ed episodio +" + VAL_MIMO + " · solo uno dei due +" + MEZZO_MIMO + " · " + SEC_MIMO + " secondi per ogni mimo" },
   verofalso: { n: "Vero o Falso lampo", ico: "✅", tipo: "manche",
     righe: ["Sullo schermo compare un’affermazione sulla Bibbia: è vera o falsa?",
       function () { return RETE.online ? "Tutte le squadre rispondono insieme e in segreto sul telefono del caposquadra: " + tempoTxt(SQ_VF) + "La prima scelta è quella che conta." : "Tutte le squadre rispondono insieme: alzate un foglio con V o F entro " + SQ_VF + " secondi."; },
@@ -686,7 +686,7 @@ function segreto() {
     return { sq: s.ord[s.k], tit: conOrig(pool("dueparole")[s.q]) + "💬 Mostrate la frase ai due suggeritori", testo: pool("dueparole")[s.q].f, nota: "Una parola a testa! Chi indovina non deve guardare." };
   var m = S.mimo;
   if (S.schermo === "mimo" && m && m.q != null && (m.fase === "prepara" || (m.fase === "mima" && m.p === 1)))
-    return { sq: m.ord[m.k], tit: conOrig(pool("mimo")[m.q]) + "🤫 Episodio da mimare (solo per il primo della fila)", testo: pool("mimo")[m.q].scena, nota: "Niente parole, niente suoni!" };
+    return { sq: m.ord[m.k], tit: conOrig(pool("mimo")[m.q]) + "🤫 Episodio da mimare (solo per il primo della fila)", chi: pool("mimo")[m.q].chi || "", ep: pool("mimo")[m.q].r, testo: pool("mimo")[m.q].scena, nota: "Niente parole, niente suoni!" };
   return null;
 }
 /* DOMANDA SUL TELEFONO dei capisquadra, per chi è lontano dallo schermo (manche a pulsante e a turno).
@@ -2009,6 +2009,8 @@ AZ.dpDopo = function () { var s = S.dueparole; if (!s || s.fase !== "fine") retu
    La squadra mette 4-5 giocatori in fila, di spalle. Il primo legge l'episodio sul telefono del caposquadra
    e lo mima al secondo, e così via; l'ultimo dice la risposta. Il pubblico vede l'episodio sullo schermo. */
 function mimoPesca() { var s = S.mimo, q = s.ord[s.k], ix = prendi("mimo", 1, s.ord.slice(0, s.k).filter(function (x) { return x === q; }).length, 1); s.q = ix.length ? ix[0] : null; if (s.q == null) s.fase = "finito"; }
+/* l'episodio da mimare: nelle scene bibliche anche il personaggio e il titolo (in Lo So Io! solo la scena) */
+function mimoTxt(d) { return (d.chi ? "🎭 <b>" + esc(d.chi) + "</b> · 📖 " + esc(d.r) + "<br>" : "") + esc(d.scena); }
 function vMimo() {
   var s = S.mimo;
   if (!s) return fineManche("Mimo a catena");
@@ -2016,17 +2018,18 @@ function vMimo() {
   var q = s.ord[s.k], d = pool("mimo")[s.q], giro = s.ord.length > S.nsq ? " (giro " + (s.k < S.nsq ? 1 : 2) + ")" : "";
   var head = '<div class="mhead" style="justify-content:center"><span class="pill sq' + q + '">' + nome(q) + giro + "</span>" + livPill(d.livello, d) + "</div>";
   if (s.fase === "prepara") return '<main class="centro">' + head + '<div class="sp-ico">🤫</div><h1 class="domanda">Tocca a ' + nomeC(q) + "!</h1>" +
-    '<p class="invito">Mettete <b>4 o 5 giocatori in fila</b>, tutti di spalle. Il primo della fila legge l’episodio ' + (RETE.online ? "sul telefono del caposquadra" : "dal conduttore") + ". Niente parole, niente suoni!</p>" +
-    sol("<b>" + esc(d.r) + "</b><br>" + esc(d.scena)) + ctrl(btn("mimoVia", null, "▶ Via! Primo mimo", "pri big")) + "</main>";
+    '<p class="invito">Mettete <b>4 o 5 giocatori in fila</b>, tutti di spalle anche allo schermo. Il primo della fila legge l’episodio ' + (RETE.online ? "sul telefono del caposquadra" : "dal conduttore") + ". Niente parole, niente suoni!</p>" +
+    sol(d.chi ? mimoTxt(d) : "<b>" + esc(d.r) + "</b><br>" + esc(d.scena)) + ctrl(btn("mimoVia", null, "▶ Via! Primo mimo", "pri big")) + "</main>";
   if (s.fase === "mima") return '<main class="centro">' + head + '<div class="count" data-cd="' + s.fine + '">' + resto(s.fine) + "</div>" +
-    '<p class="lead">🤫 Pubblico, zitti! L’episodio è:</p><blockquote class="vtesto" style="text-align:left">' + esc(d.scena) + "</blockquote>" +
+    '<p class="lead">🤫 Pubblico, zitti! L’episodio è:</p><blockquote class="vtesto" style="text-align:left">' + mimoTxt(d) + "</blockquote>" +
     '<h2 class="invito">Mimo n° ' + s.p + ": il " + s.p + "° della fila si gira e mima al " + (s.p + 1) + "°</h2>" +
     ctrl(btn("mimoPassa", null, "▶ Passa al " + (s.p + 1) + "° mimo", "pri") + btn("mimoRisp", null, "🗣 L’ultimo dà la risposta")) + "</main>";
-  if (s.fase === "risposta") return '<main class="centro">' + head + '<h1 class="domanda">🗣 Che episodio è?</h1><p class="invito">L’ultimo della fila dice la sua risposta…</p>' +
-    '<blockquote class="vtesto" style="text-align:left">' + esc(d.scena) + "</blockquote>" + sol("<b>" + esc(d.r) + "</b>") +
-    ctrl(btn("mimoEs", VAL_MIMO, "✔ Giusta (+" + VAL_MIMO + ")", "ok") + btn("mimoEs", MEZZO_MIMO, "½ Quasi (+" + MEZZO_MIMO + ")") + btn("mimoEs", 0, "✗ Sbagliata", "ko")) + "</main>";
+  if (s.fase === "risposta") return '<main class="centro">' + head + '<h1 class="domanda">🗣 ' + (d.chi ? "Chi è, e che cosa succede?" : "Che scena è?") + '</h1><p class="invito">L’ultimo della fila dice la sua risposta…</p>' +
+    /* la scena non resta sullo schermo: chi risponde potrebbe leggerla */
+    sol(d.chi ? mimoTxt(d) : "<b>" + esc(d.r) + "</b>") +
+    ctrl(btn("mimoEs", VAL_MIMO, (d.chi ? "✔ Personaggio ed episodio (+" : "✔ Giusta (+") + VAL_MIMO + ")", "ok") + btn("mimoEs", MEZZO_MIMO, (d.chi ? "½ Solo uno dei due (+" : "½ Quasi (+") + MEZZO_MIMO + ")") + btn("mimoEs", 0, "✗ Sbagliata", "ko")) + "</main>";
   var poi = s.k < s.ord.length - 1 ? btn("mimoDopo", null, "Tocca a " + nome(s.ord[s.k + 1]) + " →", "pri") : btn("mimoDopo", null, "Fine manche →", "pri");
-  return '<main class="centro">' + head + '<div class="reveal"><div class="risposta">' + esc(d.r) + "</div>" + rif(d.rif) +
+  return '<main class="centro">' + head + '<div class="reveal"><div class="risposta">' + esc(d.r) + "</div>" + (d.chi ? '<p class="lead">🎭 ' + esc(d.chi) + "</p><p>" + esc(d.scena) + "</p>" : "") + rif(d.rif) +
     '<div class="esito">' + nomeC(q) + (s.esito ? " +" + s.esito : ": nessun punto") + "</div></div>" + ctrl(poi) + "</main>";
 }
 AZ.mimoVia = function () { var s = S.mimo; if (!s || s.fase !== "prepara") return; s.fase = "mima"; s.p = 1; s.fine = ora() + SEC_MIMO * 1000; suono("tic"); };
@@ -2216,7 +2219,7 @@ function suggerisci() {
     case "dueparole": s = S.dueparole; if (!s || s.q == null || s.fase !== "gioco") return null; d = pool("dueparole")[s.q];
       return { d: "Frase da far indovinare a " + nome(s.ord[s.k]), r: esc(d.f), rif: d.rif, note: "Punti: 1-2 parole +" + DP_PUNTI[0] + " · 3-4 +" + DP_PUNTI[1] + " · 5-6 +" + DP_PUNTI[2] };
     case "mimo": s = S.mimo; if (!s || s.q == null || s.fase === "finito") return null; d = pool("mimo")[s.q];
-      return { d: esc(d.scena), r: esc(d.r), rif: d.rif, note: "Mima " + nome(s.ord[s.k]) + (s.fase === "mima" ? " · mimo n° " + s.p : "") };
+      return { d: esc(d.scena), r: (d.chi ? "🎭 " + esc(d.chi) + "<br>" : "") + esc(d.r), rif: d.rif, note: "Mima " + nome(s.ord[s.k]) + (s.fase === "mima" ? " · mimo n° " + s.p : "") };
     case "lampo": s = S.lampo; if (!s || s.fase !== "gioco" || s.q == null) return null; d = pool("lampo")[s.q];
       return { d: esc(d.d), r: esc(d.r), rif: d.rif };
     case "filo": s = S.filo; d = s && s.fi != null ? pool("filo")[s.fi] : null; if (!d) return null;

@@ -1,0 +1,2238 @@
+{
+ "ruota": [
+  {
+   "livello": "facile",
+   "tipo": "Cibo e cucina",
+   "domanda": "Quale attrezzo a forma di cilindro si usa per stendere la pasta?",
+   "risposta": "Il mattarello",
+   "rif": "Wikipedia: Mattarello",
+   "opz": [
+    "Il mattarello",
+    "Il mestolo",
+    "La frusta",
+    "La spatola"
+   ]
+  },
+  {
+   "livello": "media",
+   "tipo": "Geografia",
+   "domanda": "Quale fiume attraversa Firenze e Pisa?",
+   "risposta": "L’Arno",
+   "rif": "Wikipedia: Arno",
+   "opz": [
+    "L’Arno",
+    "Il Tevere",
+    "L’Adige",
+    "L’Ombrone"
+   ]
+  },
+  {
+   "livello": "media",
+   "tipo": "Geografia",
+   "domanda": "In quale Stato si trova l’antica città maya di Chichén Itzá?",
+   "risposta": "Messico",
+   "rif": "Wikipedia: Chichén Itzá",
+   "opz": [
+    "Messico",
+    "Perù",
+    "Guatemala",
+    "Colombia"
+   ]
+  },
+  {
+   "livello": "media",
+   "tipo": "Storia",
+   "domanda": "Come si chiamano i segni della scrittura sacra degli antichi Egizi?",
+   "risposta": "Geroglifici",
+   "rif": "Wikipedia: Geroglifici egizi",
+   "opz": [
+    "Geroglifici",
+    "Ideogrammi",
+    "Rune",
+    "Caratteri cuneiformi"
+   ]
+  },
+  {
+   "livello": "media",
+   "tipo": "Scienze e natura",
+   "domanda": "Come si chiama il passaggio dallo stato solido a quello liquido?",
+   "risposta": "Fusione",
+   "rif": "Wikipedia: Fusione",
+   "opz": [
+    "Fusione",
+    "Evaporazione",
+    "Condensazione",
+    "Solidificazione"
+   ]
+  },
+  {
+   "livello": "media",
+   "tipo": "Italiano e arte",
+   "domanda": "Chi scrisse il romanzo “I Malavoglia”?",
+   "risposta": "Giovanni Verga",
+   "rif": "Wikipedia: I Malavoglia",
+   "opz": [
+    "Giovanni Verga",
+    "Italo Svevo",
+    "Grazia Deledda",
+    "Federico De Roberto"
+   ]
+  },
+  {
+   "livello": "media",
+   "tipo": "Italiano e arte",
+   "domanda": "Quale pittore dipinse “Notte stellata”?",
+   "risposta": "Vincent van Gogh",
+   "rif": "Wikipedia: Notte stellata",
+   "opz": [
+    "Vincent van Gogh",
+    "Paul Gauguin",
+    "Paul Cézanne",
+    "Georges Seurat"
+   ]
+  },
+  {
+   "livello": "media",
+   "tipo": "Film e cartoni",
+   "domanda": "In quale film Pixar un piccolo robot raccoglie i rifiuti su una Terra abbandonata?",
+   "risposta": "WALL•E",
+   "rif": "Wikipedia: WALL•E",
+   "opz": [
+    "WALL•E",
+    "Big Hero 6",
+    "Robots",
+    "Elio"
+   ]
+  },
+  {
+   "livello": "facile",
+   "tipo": "TV e serie",
+   "domanda": "Nei Simpson, come si chiama il padrone della centrale nucleare dove lavora Homer?",
+   "risposta": "Il signor Burns",
+   "rif": "Wikipedia: Charles Montgomery Burns",
+   "opz": [
+    "Il signor Burns",
+    "Ned Flanders",
+    "Boe Szyslak",
+    "Il preside Skinner"
+   ]
+  },
+  {
+   "livello": "media",
+   "tipo": "Fumetti e personaggi",
+   "domanda": "Quale fumetto italiano ha per protagonista un ranger del Texas amico di Kit Carson?",
+   "risposta": "Tex",
+   "rif": "Wikipedia: Tex (fumetto)",
+   "opz": [
+    "Tex",
+    "Zagor",
+    "Mister No",
+    "Il grande Blek"
+   ]
+  },
+  {
+   "livello": "media",
+   "tipo": "Calcio",
+   "domanda": "Quale città italiana ha come squadre di calcio il Genoa e la Sampdoria?",
+   "risposta": "Genova",
+   "rif": "Wikipedia: Genoa Cricket and Football Club",
+   "opz": [
+    "Genova",
+    "Bologna",
+    "Verona",
+    "Parma"
+   ]
+  },
+  {
+   "livello": "media",
+   "tipo": "Tecnologia",
+   "domanda": "Come si chiama il programma che si usa per visitare le pagine web?",
+   "risposta": "Il browser",
+   "rif": "Wikipedia: Browser",
+   "opz": [
+    "Il browser",
+    "Il server",
+    "Il driver",
+    "Il firewall"
+   ]
+  },
+  {
+   "livello": "media",
+   "tipo": "Italiano e arte",
+   "domanda": "Quale scrittore tedesco scrisse il romanzo “Momo”?",
+   "risposta": "Michael Ende",
+   "rif": "Wikipedia: Momo (romanzo)",
+   "opz": [
+    "Michael Ende",
+    "Erich Kästner",
+    "Hermann Hesse",
+    "Günter Grass"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Geografia",
+   "domanda": "Quale lago italiano ospita Monte Isola, una grande isola abitata?",
+   "risposta": "Il lago d’Iseo",
+   "rif": "Wikipedia: Monte Isola",
+   "opz": [
+    "Il lago d’Iseo",
+    "Il lago di Como",
+    "Il lago d’Orta",
+    "Il lago Maggiore"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Storia",
+   "domanda": "In quale città Gutenberg stampò la sua celebre Bibbia?",
+   "risposta": "Magonza",
+   "rif": "Wikipedia: Bibbia di Gutenberg",
+   "opz": [
+    "Magonza",
+    "Colonia",
+    "Strasburgo",
+    "Norimberga"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Storia",
+   "domanda": "Quale esploratore norvegese raggiunse per primo il Polo Sud nel 1911?",
+   "risposta": "Roald Amundsen",
+   "rif": "Wikipedia: Roald Amundsen",
+   "opz": [
+    "Roald Amundsen",
+    "Robert Scott",
+    "Ernest Shackleton",
+    "Fridtjof Nansen"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Scienze e natura",
+   "domanda": "Quale scienziato russo è famoso per gli esperimenti sui riflessi condizionati dei cani?",
+   "risposta": "Ivan Pavlov",
+   "rif": "Wikipedia: Ivan Petrovič Pavlov",
+   "opz": [
+    "Ivan Pavlov",
+    "Dmitrij Mendeleev",
+    "Lev Landau",
+    "Andrej Sacharov"
+   ]
+  },
+  {
+   "livello": "media",
+   "tipo": "Scienze e natura",
+   "domanda": "Qual è il minerale più duro della scala di Mohs?",
+   "risposta": "Il diamante",
+   "rif": "Wikipedia: Scala di Mohs",
+   "opz": [
+    "Il diamante",
+    "Il corindone",
+    "Il topazio",
+    "Il quarzo"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Italiano e arte",
+   "domanda": "Quale architetto progettò la Sagrada Família di Barcellona?",
+   "risposta": "Antoni Gaudí",
+   "rif": "Wikipedia: Sagrada Família",
+   "opz": [
+    "Antoni Gaudí",
+    "Santiago Calatrava",
+    "Lluís Domènech",
+    "Ricardo Bofill"
+   ]
+  },
+  {
+   "livello": "media",
+   "tipo": "Italiano e arte",
+   "domanda": "Chi affrescò la Cappella degli Scrovegni a Padova?",
+   "risposta": "Giotto",
+   "rif": "Wikipedia: Cappella degli Scrovegni",
+   "opz": [
+    "Giotto",
+    "Cimabue",
+    "Masaccio",
+    "Mantegna"
+   ]
+  },
+  {
+   "livello": "facile",
+   "tipo": "Film e cartoni",
+   "domanda": "Quale personaggio dei cartoni è un orso goloso di miele e amico di Pimpi?",
+   "risposta": "Winnie the Pooh",
+   "rif": "Wikipedia: Winnie the Pooh",
+   "opz": [
+    "Winnie the Pooh",
+    "Baloo",
+    "Yoghi",
+    "Paddington"
+   ]
+  },
+  {
+   "livello": "facile",
+   "tipo": "Salute e sicurezza",
+   "domanda": "Che cosa conviene spalmare sulla pelle per proteggerla dai raggi del sole?",
+   "risposta": "La crema solare",
+   "rif": "Wikipedia: Crema solare",
+   "opz": [
+    "La crema solare",
+    "Il dentifricio",
+    "Il borotalco",
+    "La vaselina"
+   ]
+  },
+  {
+   "livello": "facile",
+   "tipo": "Italiano e arte",
+   "domanda": "Come si chiama la parola che indica un’azione, come “correre” o “leggere”?",
+   "risposta": "Il verbo",
+   "rif": "Wikipedia: Verbo",
+   "opz": [
+    "Il verbo",
+    "Il nome",
+    "L’aggettivo",
+    "L’articolo"
+   ]
+  },
+  {
+   "livello": "facile",
+   "tipo": "Tecnologia",
+   "domanda": "Quale apparecchio di casa serve a conservare i cibi al freddo?",
+   "risposta": "Il frigorifero",
+   "rif": "Wikipedia: Frigorifero",
+   "opz": [
+    "Il frigorifero",
+    "La lavastoviglie",
+    "Il forno",
+    "La lavatrice"
+   ]
+  },
+  {
+   "livello": "media",
+   "tipo": "Geografia",
+   "domanda": "Quale oceano bagna la costa orientale degli Stati Uniti?",
+   "risposta": "L’Atlantico",
+   "rif": "Wikipedia: Oceano Atlantico",
+   "opz": [
+    "L’Atlantico",
+    "Il Pacifico",
+    "L’Indiano",
+    "L’Artico"
+   ]
+  },
+  {
+   "livello": "media",
+   "tipo": "Scienze e natura",
+   "domanda": "Quale struttura ossea della testa protegge il cervello?",
+   "risposta": "Il cranio",
+   "rif": "Wikipedia: Cranio",
+   "opz": [
+    "Il cranio",
+    "Lo sterno",
+    "Il bacino",
+    "La scapola"
+   ]
+  },
+  {
+   "livello": "facile",
+   "tipo": "Film e cartoni",
+   "domanda": "Nel film “Il re leone”, come si chiama il padre di Simba?",
+   "risposta": "Mufasa",
+   "rif": "Wikipedia: Il re leone",
+   "opz": [
+    "Mufasa",
+    "Rafiki",
+    "Zazu",
+    "Pumbaa"
+   ]
+  },
+  {
+   "livello": "media",
+   "tipo": "Geografia",
+   "domanda": "Quale mare separa la Puglia dall’Albania?",
+   "risposta": "L’Adriatico",
+   "rif": "Wikipedia: Mare Adriatico",
+   "opz": [
+    "L’Adriatico",
+    "Il Tirreno",
+    "Il Ligure",
+    "L’Egeo"
+   ]
+  },
+  {
+   "livello": "media",
+   "tipo": "Geografia",
+   "domanda": "In quale mare sfocia il Danubio?",
+   "risposta": "Il Mar Nero",
+   "rif": "Wikipedia: Delta del Danubio",
+   "opz": [
+    "Il Mar Nero",
+    "Il Mar Caspio",
+    "Il Mar Baltico",
+    "Il Mar Egeo"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Storia",
+   "domanda": "In quale anno cadde l’Impero Romano d’Occidente, con la deposizione di Romolo Augustolo?",
+   "risposta": "476",
+   "rif": "Wikipedia: Romolo Augusto",
+   "opz": [
+    "476",
+    "410",
+    "395",
+    "527"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Storia",
+   "domanda": "Come si chiama la pietra che permise a Champollion di decifrare i geroglifici?",
+   "risposta": "La stele di Rosetta",
+   "rif": "Wikipedia: Stele di Rosetta",
+   "opz": [
+    "La stele di Rosetta",
+    "La stele di Mesha",
+    "Il codice di Hammurabi",
+    "La pietra di Palermo"
+   ]
+  },
+  {
+   "livello": "media",
+   "tipo": "Scienze e natura",
+   "domanda": "Quale scienziato scoprì la penicillina nel 1928?",
+   "risposta": "Alexander Fleming",
+   "rif": "Wikipedia: Alexander Fleming",
+   "opz": [
+    "Alexander Fleming",
+    "Louis Pasteur",
+    "Robert Koch",
+    "Joseph Lister"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Italiano e arte",
+   "domanda": "In quale regione si trova Recanati, la città di Giacomo Leopardi?",
+   "risposta": "Marche",
+   "rif": "Wikipedia: Recanati",
+   "opz": [
+    "Marche",
+    "Umbria",
+    "Abruzzo",
+    "Lazio"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Italiano e arte",
+   "domanda": "Quale pittore olandese dipinse “La ragazza con l’orecchino di perla”?",
+   "risposta": "Jan Vermeer",
+   "rif": "Wikipedia: Ragazza col turbante",
+   "opz": [
+    "Jan Vermeer",
+    "Frans Hals",
+    "Pieter de Hooch",
+    "Jan Steen"
+   ]
+  },
+  {
+   "livello": "media",
+   "tipo": "Film e cartoni",
+   "domanda": "Chi diresse il film “E.T. l’extra-terrestre”?",
+   "risposta": "Steven Spielberg",
+   "rif": "Wikipedia: E.T. l'extra-terrestre",
+   "opz": [
+    "Steven Spielberg",
+    "George Lucas",
+    "Robert Zemeckis",
+    "Ridley Scott"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Musica",
+   "domanda": "Quale compositore polacco è celebre per notturni, mazurche e polacche per pianoforte?",
+   "risposta": "Fryderyk Chopin",
+   "rif": "Wikipedia: Fryderyk Chopin",
+   "opz": [
+    "Fryderyk Chopin",
+    "Franz Liszt",
+    "Robert Schumann",
+    "Edvard Grieg"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Tecnologia",
+   "domanda": "Chi inventò il telefono e lo battezzò “telettrofono”?",
+   "risposta": "Antonio Meucci",
+   "rif": "Wikipedia: Antonio Meucci",
+   "opz": [
+    "Antonio Meucci",
+    "Guglielmo Marconi",
+    "Alessandro Cruto",
+    "Galileo Ferraris"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Geografia",
+   "domanda": "Qual è il più grande lago dell’Italia centrale?",
+   "risposta": "Il lago Trasimeno",
+   "rif": "Wikipedia: Lago Trasimeno",
+   "opz": [
+    "Il lago Trasimeno",
+    "Il lago di Bolsena",
+    "Il lago di Bracciano",
+    "Il lago di Vico"
+   ]
+  },
+  {
+   "livello": "facile",
+   "tipo": "Fumetti e personaggi",
+   "domanda": "Quale gatto dei cartoni passa il tempo a inseguire il topo Jerry?",
+   "risposta": "Tom",
+   "rif": "Wikipedia: Tom & Jerry",
+   "opz": [
+    "Tom",
+    "Silvestro",
+    "Felix",
+    "Garfield"
+   ]
+  },
+  {
+   "livello": "facile",
+   "tipo": "Film e cartoni",
+   "domanda": "Nel film “Dumbo”, come si chiama il topolino amico dell’elefantino?",
+   "risposta": "Timoteo",
+   "rif": "Wikipedia: Dumbo - L'elefante volante",
+   "opz": [
+    "Timoteo",
+    "Bernie",
+    "Geronimo",
+    "Fievel"
+   ]
+  },
+  {
+   "livello": "facile",
+   "tipo": "Scienze e natura",
+   "domanda": "Come si chiama il cucciolo della mucca?",
+   "risposta": "Il vitello",
+   "rif": "Wikipedia: Bos taurus",
+   "opz": [
+    "Il vitello",
+    "L’agnello",
+    "Il puledro",
+    "Il capretto"
+   ]
+  },
+  {
+   "livello": "facile",
+   "tipo": "Salute e sicurezza",
+   "domanda": "Quale oggetto bisogna allacciare appena si sale in automobile?",
+   "risposta": "La cintura di sicurezza",
+   "rif": "Wikipedia: Cintura di sicurezza",
+   "opz": [
+    "La cintura di sicurezza",
+    "Il paraurti",
+    "Il poggiatesta",
+    "Il parasole"
+   ]
+  },
+  {
+   "livello": "facile",
+   "tipo": "Italiano e arte",
+   "domanda": "Come si chiama il racconto breve con animali parlanti che finisce con una morale?",
+   "risposta": "La favola",
+   "rif": "Wikipedia: Favola",
+   "opz": [
+    "La favola",
+    "La leggenda",
+    "La cronaca",
+    "La poesia"
+   ]
+  },
+  {
+   "livello": "media",
+   "tipo": "Geografia",
+   "domanda": "Quale catena montuosa separa la Francia dalla Spagna?",
+   "risposta": "I Pirenei",
+   "rif": "Wikipedia: Pirenei",
+   "opz": [
+    "I Pirenei",
+    "Le Alpi",
+    "I Carpazi",
+    "I Balcani"
+   ]
+  },
+  {
+   "livello": "facile",
+   "tipo": "Tecnologia",
+   "domanda": "Come si chiama il codice quadrato che si inquadra con la fotocamera del telefono?",
+   "risposta": "Il codice QR",
+   "rif": "Wikipedia: Codice QR",
+   "opz": [
+    "Il codice QR",
+    "Il codice a barre",
+    "Il PIN",
+    "Il codice fiscale"
+   ]
+  },
+  {
+   "livello": "facile",
+   "tipo": "Calcio",
+   "domanda": "Quale portiere italiano è soprannominato “Gigi” e vinse il Mondiale 2006?",
+   "risposta": "Buffon",
+   "rif": "Wikipedia: Gianluigi Buffon",
+   "opz": [
+    "Buffon",
+    "Peruzzi",
+    "Toldo",
+    "Amelia"
+   ]
+  },
+  {
+   "livello": "media",
+   "tipo": "Altri sport",
+   "domanda": "In quale sport si usa il puck, un disco, sul ghiaccio?",
+   "risposta": "L’hockey su ghiaccio",
+   "rif": "Wikipedia: Hockey su ghiaccio",
+   "opz": [
+    "L’hockey su ghiaccio",
+    "Il curling",
+    "Il polo",
+    "Il lacrosse"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Italiano e arte",
+   "domanda": "Quale poeta scrisse “La pioggia nel pineto”?",
+   "risposta": "Gabriele D’Annunzio",
+   "rif": "Wikipedia: La pioggia nel pineto",
+   "opz": [
+    "Gabriele D’Annunzio",
+    "Giovanni Pascoli",
+    "Giosuè Carducci",
+    "Eugenio Montale"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Italiano e arte",
+   "domanda": "Quale artista italiano realizzò il “Perseo” con la testa di Medusa a Firenze?",
+   "risposta": "Benvenuto Cellini",
+   "rif": "Wikipedia: Perseo con la testa di Medusa",
+   "opz": [
+    "Benvenuto Cellini",
+    "Giambologna",
+    "Donatello",
+    "Verrocchio"
+   ]
+  },
+  {
+   "livello": "facile",
+   "tipo": "Fumetti e personaggi",
+   "domanda": "Quale gatto arancione dei fumetti adora le lasagne?",
+   "risposta": "Garfield",
+   "rif": "Wikipedia: Garfield",
+   "opz": [
+    "Garfield",
+    "Felix",
+    "Silvestro",
+    "Isidoro"
+   ]
+  },
+  {
+   "livello": "media",
+   "tipo": "Geografia",
+   "domanda": "Nell’area di quale città pugliese si trova Alberobello, il paese dei trulli?",
+   "risposta": "Bari",
+   "rif": "Wikipedia: Alberobello",
+   "opz": [
+    "Bari",
+    "Lecce",
+    "Taranto",
+    "Foggia"
+   ]
+  },
+  {
+   "livello": "media",
+   "tipo": "Storia",
+   "domanda": "Come si chiamavano le navi allungate usate dai Vichinghi?",
+   "risposta": "Drakkar",
+   "rif": "Wikipedia: Drakkar",
+   "opz": [
+    "Drakkar",
+    "Triremi",
+    "Galeoni",
+    "Giunche"
+   ]
+  },
+  {
+   "livello": "media",
+   "tipo": "Storia",
+   "domanda": "Quale regina d’Inghilterra regnò per oltre sessant’anni nell’Ottocento?",
+   "risposta": "Vittoria",
+   "rif": "Wikipedia: Vittoria del Regno Unito",
+   "opz": [
+    "Vittoria",
+    "Elisabetta I",
+    "Anna",
+    "Maria Stuarda"
+   ]
+  },
+  {
+   "livello": "facile",
+   "tipo": "Scienze e natura",
+   "domanda": "Quale uccello depone le uova più grandi di tutti?",
+   "risposta": "Lo struzzo",
+   "rif": "Wikipedia: Struthio camelus",
+   "opz": [
+    "Lo struzzo",
+    "L’aquila",
+    "Il cigno",
+    "Il pellicano"
+   ]
+  },
+  {
+   "livello": "media",
+   "tipo": "Scienze e natura",
+   "domanda": "Quale mammifero è l’unico capace di volare davvero?",
+   "risposta": "Il pipistrello",
+   "rif": "Wikipedia: Chiroptera",
+   "opz": [
+    "Il pipistrello",
+    "Lo scoiattolo volante",
+    "Il petauro",
+    "Il colugo"
+   ]
+  },
+  {
+   "livello": "media",
+   "tipo": "Musica",
+   "domanda": "Quale strumento a fiato suonava soprattutto Louis Armstrong?",
+   "risposta": "La tromba",
+   "rif": "Wikipedia: Louis Armstrong",
+   "opz": [
+    "La tromba",
+    "Il sassofono",
+    "Il clarinetto",
+    "Il trombone"
+   ]
+  },
+  {
+   "livello": "facile",
+   "tipo": "Film e cartoni",
+   "domanda": "In quale film Disney una ragazza si taglia i capelli e si arruola al posto del padre?",
+   "risposta": "Mulan",
+   "rif": "Wikipedia: Mulan (film 1998)",
+   "opz": [
+    "Mulan",
+    "Merida",
+    "Pocahontas",
+    "Raya"
+   ]
+  },
+  {
+   "livello": "media",
+   "tipo": "Film e cartoni",
+   "domanda": "Quale attore italiano interpretò Fantozzi?",
+   "risposta": "Paolo Villaggio",
+   "rif": "Wikipedia: Ugo Fantozzi",
+   "opz": [
+    "Paolo Villaggio",
+    "Lino Banfi",
+    "Renato Pozzetto",
+    "Alberto Sordi"
+   ]
+  },
+  {
+   "livello": "media",
+   "tipo": "TV e serie",
+   "domanda": "Quale serie televisiva austriaca ha per protagonista un cane poliziotto, un pastore tedesco?",
+   "risposta": "Rex",
+   "rif": "Wikipedia: Il commissario Rex",
+   "opz": [
+    "Rex",
+    "Rin Tin Tin",
+    "Lassie",
+    "Beethoven"
+   ]
+  },
+  {
+   "livello": "media",
+   "tipo": "Calcio",
+   "domanda": "Quale portiere italiano alzò da capitano la Coppa del Mondo del 1982?",
+   "risposta": "Dino Zoff",
+   "rif": "Wikipedia: Dino Zoff",
+   "opz": [
+    "Dino Zoff",
+    "Giovanni Galli",
+    "Walter Zenga",
+    "Ivano Bordon"
+   ]
+  },
+  {
+   "livello": "media",
+   "tipo": "Altri sport",
+   "domanda": "Quale ciclista italiano era soprannominato “il Pirata”?",
+   "risposta": "Marco Pantani",
+   "rif": "Wikipedia: Marco Pantani",
+   "opz": [
+    "Marco Pantani",
+    "Mario Cipollini",
+    "Claudio Chiappucci",
+    "Gianni Bugno"
+   ]
+  },
+  {
+   "livello": "media",
+   "tipo": "Cibo e cucina",
+   "domanda": "In quale regione sono nati i pizzoccheri, la pasta di grano saraceno?",
+   "risposta": "In Lombardia",
+   "rif": "Wikipedia: Pizzoccheri",
+   "opz": [
+    "In Lombardia",
+    "In Veneto",
+    "In Liguria",
+    "In Piemonte"
+   ]
+  },
+  {
+   "livello": "media",
+   "tipo": "Tecnologia",
+   "domanda": "Quale azienda fondata da Bill Gates produce Windows?",
+   "risposta": "Microsoft",
+   "rif": "Wikipedia: Microsoft",
+   "opz": [
+    "Microsoft",
+    "Apple",
+    "IBM",
+    "Google"
+   ]
+  },
+  {
+   "livello": "media",
+   "tipo": "Salute e sicurezza",
+   "domanda": "Quale minerale, abbondante nel latte, è importante per le ossa?",
+   "risposta": "Il calcio",
+   "rif": "Wikipedia: Calcio (elemento chimico)",
+   "opz": [
+    "Il calcio",
+    "Il ferro",
+    "Lo iodio",
+    "Il sodio"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Geografia",
+   "domanda": "Quale città italiana è detta “la città dei due mari”?",
+   "risposta": "Taranto",
+   "rif": "Wikipedia: Taranto",
+   "opz": [
+    "Taranto",
+    "Brindisi",
+    "Messina",
+    "Ancona"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Geografia",
+   "domanda": "In quale Paese si trovano i fiordi di Milford Sound?",
+   "risposta": "In Nuova Zelanda",
+   "rif": "Wikipedia: Milford Sound",
+   "opz": [
+    "In Nuova Zelanda",
+    "In Norvegia",
+    "In Cile",
+    "In Islanda"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Storia",
+   "domanda": "Quale imperatore romano fece costruire un celebre vallo in Britannia?",
+   "risposta": "Adriano",
+   "rif": "Wikipedia: Vallo di Adriano",
+   "opz": [
+    "Adriano",
+    "Traiano",
+    "Claudio",
+    "Costantino"
+   ]
+  },
+  {
+   "livello": "media",
+   "tipo": "Storia",
+   "domanda": "Quale imperatore fu sconfitto dalla Lega Lombarda nella battaglia di Legnano?",
+   "risposta": "Federico Barbarossa",
+   "rif": "Wikipedia: Battaglia di Legnano",
+   "opz": [
+    "Federico Barbarossa",
+    "Carlo Magno",
+    "Ottone I",
+    "Federico II"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Scienze e natura",
+   "domanda": "Come si chiama la scienza che studia i funghi?",
+   "risposta": "La micologia",
+   "rif": "Wikipedia: Micologia",
+   "opz": [
+    "La micologia",
+    "La botanica",
+    "L’entomologia",
+    "La virologia"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Scienze e natura",
+   "domanda": "Come si chiama la scienza che studia gli uccelli?",
+   "risposta": "L’ornitologia",
+   "rif": "Wikipedia: Ornitologia",
+   "opz": [
+    "L’ornitologia",
+    "L’ittiologia",
+    "L’erpetologia",
+    "L’entomologia"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Italiano e arte",
+   "domanda": "Quale artista italiano è noto per le tele tagliate?",
+   "risposta": "Lucio Fontana",
+   "rif": "Wikipedia: Lucio Fontana",
+   "opz": [
+    "Lucio Fontana",
+    "Alberto Burri",
+    "Piero Manzoni",
+    "Giorgio Morandi"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Italiano e arte",
+   "domanda": "Quale pittore italiano è celebre per nature morte con bottiglie?",
+   "risposta": "Giorgio Morandi",
+   "rif": "Wikipedia: Giorgio Morandi",
+   "opz": [
+    "Giorgio Morandi",
+    "Carlo Carrà",
+    "Mario Sironi",
+    "Giorgio de Chirico"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Fumetti e personaggi",
+   "domanda": "Quale disegnatore italiano creò la cagnolina Pimpa?",
+   "risposta": "Altan",
+   "rif": "Wikipedia: Pimpa",
+   "opz": [
+    "Altan",
+    "Silver",
+    "Quino",
+    "Bruno Bozzetto"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Film e cartoni",
+   "domanda": "Quale regista giapponese diresse “I sette samurai”?",
+   "risposta": "Akira Kurosawa",
+   "rif": "Wikipedia: I sette samurai",
+   "opz": [
+    "Akira Kurosawa",
+    "Yasujirō Ozu",
+    "Kenji Mizoguchi",
+    "Takeshi Kitano"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Musica",
+   "domanda": "In quale città marchigiana nacque Gioachino Rossini?",
+   "risposta": "Pesaro",
+   "rif": "Wikipedia: Gioachino Rossini",
+   "opz": [
+    "Pesaro",
+    "Parma",
+    "Bergamo",
+    "Lucca"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "tipo": "Tecnologia",
+   "domanda": "Quale azienda italiana produsse il Programma 101, uno dei primi computer da scrivania?",
+   "risposta": "Olivetti",
+   "rif": "Wikipedia: Programma 101",
+   "opz": [
+    "Olivetti",
+    "IBM",
+    "Honeywell",
+    "Zanussi"
+   ]
+  }
+ ],
+ "lampo": [
+  {
+   "livello": "facile",
+   "d": "Come si chiama la principessa di “Frozen” che ha il potere del ghiaccio?",
+   "r": "Elsa",
+   "rif": "Wikipedia: Frozen - Il regno di ghiaccio",
+   "opz": [
+    "Elsa",
+    "Anna",
+    "Merida",
+    "Ariel"
+   ]
+  },
+  {
+   "livello": "facile",
+   "d": "Come si chiama l’animale che porta la casa sulla schiena e cammina lentissimo?",
+   "r": "La tartaruga",
+   "rif": "Wikipedia: Testudines",
+   "opz": [
+    "La tartaruga",
+    "Il riccio",
+    "La lucertola",
+    "La rana"
+   ]
+  },
+  {
+   "livello": "facile",
+   "d": "Quale frutto giallo e curvo mangiano spesso le scimmie nei cartoni?",
+   "r": "La banana",
+   "rif": "Wikipedia: Banana",
+   "opz": [
+    "La banana",
+    "L’ananas",
+    "La pera",
+    "Il limone"
+   ]
+  },
+  {
+   "livello": "media",
+   "d": "Quale organo filtra il sangue producendo l’urina?",
+   "r": "Il rene",
+   "rif": "Wikipedia: Rene",
+   "opz": [
+    "Il rene",
+    "Il fegato",
+    "La milza",
+    "Il polmone"
+   ]
+  },
+  {
+   "livello": "media",
+   "d": "Quale squadra di calcio di Torino è soprannominata “Vecchia Signora”?",
+   "r": "La Juventus",
+   "rif": "Wikipedia: Juventus Football Club",
+   "opz": [
+    "La Juventus",
+    "Il Torino",
+    "La Pro Vercelli",
+    "Il Novara"
+   ]
+  },
+  {
+   "livello": "media",
+   "d": "Quale dolce milanese con uvetta e canditi si taglia a fette alte?",
+   "r": "Il panettone",
+   "rif": "Wikipedia: Panettone",
+   "opz": [
+    "Il panettone",
+    "Il pandoro",
+    "La colomba",
+    "Il torrone"
+   ]
+  },
+  {
+   "livello": "media",
+   "d": "In quale città è nato Giuseppe Garibaldi?",
+   "r": "Nizza",
+   "rif": "Wikipedia: Giuseppe Garibaldi",
+   "opz": [
+    "Nizza",
+    "Genova",
+    "Caprera",
+    "Livorno"
+   ]
+  },
+  {
+   "livello": "facile",
+   "d": "Quale eroe dei fumetti è Peter Parker?",
+   "r": "Spider-Man",
+   "rif": "Wikipedia: Uomo Ragno",
+   "opz": [
+    "Spider-Man",
+    "Batman",
+    "Flash",
+    "Daredevil"
+   ]
+  },
+  {
+   "livello": "facile",
+   "d": "Quale animale fa “chicchirichì”?",
+   "r": "Il gallo",
+   "rif": "Wikipedia: Gallus gallus domesticus",
+   "opz": [
+    "Il gallo",
+    "L’oca",
+    "Il tacchino",
+    "La quaglia"
+   ]
+  },
+  {
+   "livello": "facile",
+   "d": "Quale verdura arancione piace tanto ai conigli nei cartoni?",
+   "r": "La carota",
+   "rif": "Wikipedia: Daucus carota",
+   "opz": [
+    "La carota",
+    "La zucca",
+    "Il peperone",
+    "La rapa"
+   ]
+  },
+  {
+   "livello": "facile",
+   "d": "Come si chiama la moglie di Fred Flintstone?",
+   "r": "Wilma",
+   "rif": "Wikipedia: Gli antenati",
+   "opz": [
+    "Wilma",
+    "Betty",
+    "Marge",
+    "Jane"
+   ]
+  },
+  {
+   "livello": "facile",
+   "d": "Quale sport di Valentino Rossi si corre su due ruote col motore?",
+   "r": "Il motociclismo",
+   "rif": "Wikipedia: Valentino Rossi",
+   "opz": [
+    "Il motociclismo",
+    "Il ciclismo",
+    "Il rally",
+    "Il karting"
+   ]
+  },
+  {
+   "livello": "media",
+   "d": "Quale unità di misura si usa per la corrente elettrica?",
+   "r": "L’ampere",
+   "rif": "Wikipedia: Ampere",
+   "opz": [
+    "L’ampere",
+    "Il volt",
+    "Il watt",
+    "L’ohm"
+   ]
+  },
+  {
+   "livello": "media",
+   "d": "Quale vitamina si trova molto nelle carote sotto forma di betacarotene?",
+   "r": "La vitamina A",
+   "rif": "Wikipedia: Betacarotene",
+   "opz": [
+    "La vitamina A",
+    "La vitamina K",
+    "La vitamina B",
+    "La vitamina E"
+   ]
+  },
+  {
+   "livello": "media",
+   "d": "Chi scrisse “Cuore”, il libro di Enrico e Garrone?",
+   "r": "Edmondo De Amicis",
+   "rif": "Wikipedia: Cuore (romanzo)",
+   "opz": [
+    "Edmondo De Amicis",
+    "Emilio Salgari",
+    "Luigi Capuana",
+    "Vamba"
+   ]
+  },
+  {
+   "livello": "media",
+   "d": "Quale piatto giapponese unisce riso all’aceto e pesce?",
+   "r": "Il sushi",
+   "rif": "Wikipedia: Sushi",
+   "opz": [
+    "Il sushi",
+    "Il ramen",
+    "Il tempura",
+    "Il miso"
+   ]
+  },
+  {
+   "livello": "media",
+   "d": "Quale spezia rende giallo il curry?",
+   "r": "La curcuma",
+   "rif": "Wikipedia: Curcuma longa",
+   "opz": [
+    "La curcuma",
+    "La paprika",
+    "La cannella",
+    "Il pepe"
+   ]
+  },
+  {
+   "livello": "media",
+   "d": "Quale nota squadra di calcio gioca le partite in casa al Camp Nou?",
+   "r": "Il Barcellona",
+   "rif": "Wikipedia: Camp Nou",
+   "opz": [
+    "Il Barcellona",
+    "Il Real Madrid",
+    "Il Valencia",
+    "Il Siviglia"
+   ]
+  },
+  {
+   "livello": "media",
+   "d": "Quale cantante italiano è detto “il Molleggiato”?",
+   "r": "Adriano Celentano",
+   "rif": "Wikipedia: Adriano Celentano",
+   "opz": [
+    "Adriano Celentano",
+    "Gianni Morandi",
+    "Lucio Dalla",
+    "Domenico Modugno"
+   ]
+  },
+  {
+   "livello": "media",
+   "d": "Quale disciplina di Federica Pellegrini?",
+   "r": "Il nuoto",
+   "rif": "Wikipedia: Federica Pellegrini",
+   "opz": [
+    "Il nuoto",
+    "La scherma",
+    "Lo sci",
+    "La ginnastica"
+   ]
+  },
+  {
+   "livello": "media",
+   "d": "Quale sport invernale praticava Alberto Tomba?",
+   "r": "Lo sci alpino",
+   "rif": "Wikipedia: Alberto Tomba",
+   "opz": [
+    "Lo sci alpino",
+    "Il bob",
+    "Lo sci di fondo",
+    "Lo slittino"
+   ]
+  },
+  {
+   "livello": "media",
+   "d": "Quale numero romano è la lettera C?",
+   "r": "100",
+   "rif": "Wikipedia: Sistema di numerazione romano",
+   "opz": [
+    "100",
+    "50",
+    "500",
+    "1000"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "d": "Chi inventò il parafulmine?",
+   "r": "Benjamin Franklin",
+   "rif": "Wikipedia: Parafulmine",
+   "opz": [
+    "Benjamin Franklin",
+    "Thomas Edison",
+    "James Watt",
+    "Alessandro Volta"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "d": "Qual è il fiume più lungo interamente in Francia?",
+   "r": "La Loira",
+   "rif": "Wikipedia: Loira",
+   "opz": [
+    "La Loira",
+    "La Senna",
+    "La Garonna",
+    "Il Rodano"
+   ]
+  },
+  {
+   "livello": "media",
+   "d": "Quale numero si ottiene moltiplicando 7 per 8?",
+   "r": "56",
+   "rif": "Wikipedia: 56 (numero)",
+   "opz": [
+    "56",
+    "54",
+    "48",
+    "64"
+   ]
+  },
+  {
+   "livello": "media",
+   "d": "Quale sport si pratica con la tavola sulle onde?",
+   "r": "Il surf",
+   "rif": "Wikipedia: Surf",
+   "opz": [
+    "Il surf",
+    "Il windsurf",
+    "Il canottaggio",
+    "Il wakeboard"
+   ]
+  },
+  {
+   "livello": "media",
+   "d": "Quale pasta ripiena emiliana si serve in brodo?",
+   "r": "I tortellini",
+   "rif": "Wikipedia: Tortellino",
+   "opz": [
+    "I tortellini",
+    "Gli gnocchi",
+    "Le orecchiette",
+    "I bucatini"
+   ]
+  },
+  {
+   "livello": "media",
+   "d": "Quale animale è il simbolo della Lacoste?",
+   "r": "Il coccodrillo",
+   "rif": "Wikipedia: Lacoste",
+   "opz": [
+    "Il coccodrillo",
+    "Il leone",
+    "Il cavallo",
+    "L’aquila"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "d": "Quale scrittore inglese creò Robinson Crusoe?",
+   "r": "Daniel Defoe",
+   "rif": "Wikipedia: Robinson Crusoe",
+   "opz": [
+    "Daniel Defoe",
+    "Jonathan Swift",
+    "Charles Dickens",
+    "Rudyard Kipling"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "d": "Quale “mare” salatissimo e senza sbocchi si trova tra Israele e la Giordania?",
+   "r": "Il Mar Morto",
+   "rif": "Wikipedia: Mar Morto",
+   "opz": [
+    "Il Mar Morto",
+    "Il Mar Rosso",
+    "Il Mar Nero",
+    "Il Mar Caspio"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "d": "Quale regista italiano diresse “La dolce vita”?",
+   "r": "Federico Fellini",
+   "rif": "Wikipedia: La dolce vita",
+   "opz": [
+    "Federico Fellini",
+    "Vittorio De Sica",
+    "Luchino Visconti",
+    "Sergio Leone"
+   ]
+  },
+  {
+   "livello": "facile",
+   "d": "Come si chiama la femmina del cavallo?",
+   "r": "La giumenta",
+   "rif": "Wikipedia: Equus ferus caballus",
+   "opz": [
+    "La giumenta",
+    "La scrofa",
+    "La capretta",
+    "La mucca"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "d": "Qual è la capitale della Lituania?",
+   "r": "Vilnius",
+   "rif": "Wikipedia: Vilnius",
+   "opz": [
+    "Vilnius",
+    "Riga",
+    "Tallinn",
+    "Minsk"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "d": "Quale scrittore russo scrisse “Guerra e pace”?",
+   "r": "Lev Tolstoj",
+   "rif": "Wikipedia: Guerra e pace",
+   "opz": [
+    "Lev Tolstoj",
+    "Fëdor Dostoevskij",
+    "Anton Čechov",
+    "Ivan Turgenev"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "d": "Come si chiama la linea immaginaria che divide la Terra in due emisferi?",
+   "r": "L’equatore",
+   "rif": "Wikipedia: Equatore",
+   "opz": [
+    "L’equatore",
+    "Il tropico",
+    "Il meridiano",
+    "L’orizzonte"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "d": "In quale città olandese ha sede la Corte internazionale di giustizia?",
+   "r": "All’Aia",
+   "rif": "Wikipedia: Corte internazionale di giustizia",
+   "opz": [
+    "All’Aia",
+    "Ad Amsterdam",
+    "A Rotterdam",
+    "A Utrecht"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "d": "Quale pittore italiano è famoso per i ritratti composti con frutta e verdura?",
+   "r": "Arcimboldo",
+   "rif": "Wikipedia: Giuseppe Arcimboldi",
+   "opz": [
+    "Arcimboldo",
+    "Caravaggio",
+    "Canaletto",
+    "Modigliani"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "d": "Quale isola greca è la più grande, con il palazzo di Cnosso?",
+   "r": "Creta",
+   "rif": "Wikipedia: Cnosso",
+   "opz": [
+    "Creta",
+    "Rodi",
+    "Lesbo",
+    "Corfù"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "d": "Quale scienziato inglese diede il nome a una famosa cometa?",
+   "r": "Edmond Halley",
+   "rif": "Wikipedia: Cometa di Halley",
+   "opz": [
+    "Edmond Halley",
+    "Isaac Newton",
+    "William Herschel",
+    "John Flamsteed"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "d": "Quale ghiandola a forma di farfalla si trova nel collo?",
+   "r": "La tiroide",
+   "rif": "Wikipedia: Tiroide",
+   "opz": [
+    "La tiroide",
+    "Il timo",
+    "L’ipofisi",
+    "Il pancreas"
+   ]
+  },
+  {
+   "livello": "facile",
+   "d": "Quale animale si appallottola coprendosi di aculei?",
+   "r": "Il riccio",
+   "rif": "Wikipedia: Erinaceus europaeus",
+   "opz": [
+    "Il riccio",
+    "La talpa",
+    "Lo scoiattolo",
+    "Il ghiro"
+   ]
+  },
+  {
+   "livello": "facile",
+   "d": "Come si chiama l’abitazione delle api costruita dall’uomo?",
+   "r": "L’arnia",
+   "rif": "Wikipedia: Arnia",
+   "opz": [
+    "L’arnia",
+    "La tana",
+    "Il nido",
+    "La stalla"
+   ]
+  },
+  {
+   "livello": "facile",
+   "d": "Quale insetto rosso ha spesso sette puntini neri?",
+   "r": "La coccinella",
+   "rif": "Wikipedia: Coccinella septempunctata",
+   "opz": [
+    "La coccinella",
+    "La cimice",
+    "La formica",
+    "La libellula"
+   ]
+  },
+  {
+   "livello": "facile",
+   "d": "Di quale metallo prezioso è fatta la medaglia del secondo classificato?",
+   "r": "D’argento",
+   "rif": "Wikipedia: Medaglia olimpica",
+   "opz": [
+    "D’argento",
+    "D’oro",
+    "Di bronzo",
+    "Di platino"
+   ]
+  },
+  {
+   "livello": "facile",
+   "d": "Come si chiama l’orso dei cartoni che ruba i cestini da picnic insieme a Bubu?",
+   "r": "Yoghi",
+   "rif": "Wikipedia: Orso Yoghi",
+   "opz": [
+    "Yoghi",
+    "Baloo",
+    "Winnie",
+    "Paddington"
+   ]
+  },
+  {
+   "livello": "media",
+   "d": "Quanti lati ha un esagono?",
+   "r": "6",
+   "rif": "Wikipedia: Esagono",
+   "opz": [
+    "6",
+    "5",
+    "7",
+    "8"
+   ]
+  },
+  {
+   "livello": "media",
+   "d": "Quale città italiana è famosa per il prosciutto crudo e il Parmigiano?",
+   "r": "Parma",
+   "rif": "Wikipedia: Prosciutto di Parma",
+   "opz": [
+    "Parma",
+    "Udine",
+    "Cremona",
+    "Ferrara"
+   ]
+  },
+  {
+   "livello": "media",
+   "d": "Quale città umbra è legata a san Francesco e alla basilica affrescata?",
+   "r": "Assisi",
+   "rif": "Wikipedia: Assisi",
+   "opz": [
+    "Assisi",
+    "Gubbio",
+    "Spoleto",
+    "Orvieto"
+   ]
+  },
+  {
+   "livello": "media",
+   "d": "Come si chiama il celebre cane collie protagonista di film e telefilm?",
+   "r": "Lassie",
+   "rif": "Wikipedia: Lassie",
+   "opz": [
+    "Lassie",
+    "Rex",
+    "Balto",
+    "Beethoven"
+   ]
+  },
+  {
+   "livello": "media",
+   "d": "Quale cattiva Disney vuole farsi una pelliccia con i cuccioli dalmata?",
+   "r": "Crudelia De Mon",
+   "rif": "Wikipedia: Crudelia De Mon",
+   "opz": [
+    "Crudelia De Mon",
+    "Ursula",
+    "Malefica",
+    "Madre Gothel"
+   ]
+  },
+  {
+   "livello": "media",
+   "d": "In “Peter Pan”, da quale animale scappa sempre Capitan Uncino?",
+   "r": "Dal coccodrillo",
+   "rif": "Wikipedia: Capitan Uncino",
+   "opz": [
+    "Dal coccodrillo",
+    "Dallo squalo",
+    "Dalla balena",
+    "Dalla piovra"
+   ]
+  },
+  {
+   "livello": "media",
+   "d": "Quale ragazzo dei libri di Kipling cresce con i lupi?",
+   "r": "Mowgli",
+   "rif": "Wikipedia: Mowgli",
+   "opz": [
+    "Mowgli",
+    "Tarzan",
+    "Kim",
+    "Oliver"
+   ]
+  },
+  {
+   "livello": "media",
+   "d": "Il gazpacho, zuppa spagnola di pomodoro, si serve calda o…?",
+   "r": "Fredda",
+   "rif": "Wikipedia: Gazpacho",
+   "opz": [
+    "Fredda",
+    "Calda",
+    "Dolce",
+    "Fritta"
+   ]
+  },
+  {
+   "livello": "media",
+   "d": "Quale strumento si usa in cucina per scolare la pasta?",
+   "r": "Lo scolapasta",
+   "rif": "Wikipedia: Scolapasta",
+   "opz": [
+    "Lo scolapasta",
+    "Il mestolo",
+    "La grattugia",
+    "Il mattarello"
+   ]
+  },
+  {
+   "livello": "media",
+   "d": "Quale parte dell’occhio è colorata?",
+   "r": "L’iride",
+   "rif": "Wikipedia: Iride (anatomia)",
+   "opz": [
+    "L’iride",
+    "La pupilla",
+    "La retina",
+    "La cornea"
+   ]
+  },
+  {
+   "livello": "media",
+   "d": "Quale statua gigantesca dava il benvenuto nel porto di Rodi?",
+   "r": "Il Colosso",
+   "rif": "Wikipedia: Colosso di Rodi",
+   "opz": [
+    "Il Colosso",
+    "La Sfinge",
+    "Il Faro",
+    "La Vittoria alata"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "d": "Qual è la capitale del Venezuela?",
+   "r": "Caracas",
+   "rif": "Wikipedia: Caracas",
+   "opz": [
+    "Caracas",
+    "Maracaibo",
+    "Bogotà",
+    "Quito"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "d": "Qual è la capitale della Thailandia?",
+   "r": "Bangkok",
+   "rif": "Wikipedia: Bangkok",
+   "opz": [
+    "Bangkok",
+    "Hanoi",
+    "Phnom Penh",
+    "Vientiane"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "d": "Qual è il capoluogo della Basilicata?",
+   "r": "Potenza",
+   "rif": "Wikipedia: Potenza (Italia)",
+   "opz": [
+    "Potenza",
+    "Campobasso",
+    "Melfi",
+    "Isernia"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "d": "Quale fiume attraversa Varsavia?",
+   "r": "La Vistola",
+   "rif": "Wikipedia: Vistola",
+   "opz": [
+    "La Vistola",
+    "L’Oder",
+    "La Moldava",
+    "Il Dnepr"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "d": "Quale scrittore danese scrisse “La sirenetta”?",
+   "r": "Hans Christian Andersen",
+   "rif": "Wikipedia: La sirenetta (fiaba)",
+   "opz": [
+    "Hans Christian Andersen",
+    "Charles Perrault",
+    "Jacob Grimm",
+    "Carl Barks"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "d": "Quale scrittore americano creò Tom Sawyer?",
+   "r": "Mark Twain",
+   "rif": "Wikipedia: Le avventure di Tom Sawyer",
+   "opz": [
+    "Mark Twain",
+    "Jack London",
+    "Louisa May Alcott",
+    "Herman Melville"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "d": "Quale scrittore americano scrisse “Il richiamo della foresta”?",
+   "r": "Jack London",
+   "rif": "Wikipedia: Il richiamo della foresta",
+   "opz": [
+    "Jack London",
+    "Mark Twain",
+    "John Steinbeck",
+    "James Curwood"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "d": "Quale scrittrice svedese creò Pippi Calzelunghe?",
+   "r": "Astrid Lindgren",
+   "rif": "Wikipedia: Pippi Calzelunghe",
+   "opz": [
+    "Astrid Lindgren",
+    "Tove Jansson",
+    "Selma Lagerlöf",
+    "Bianca Pitzorno"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "d": "Come si chiama la paura degli spazi chiusi?",
+   "r": "Claustrofobia",
+   "rif": "Wikipedia: Claustrofobia",
+   "opz": [
+    "Claustrofobia",
+    "Agorafobia",
+    "Aracnofobia",
+    "Acrofobia"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "d": "Quale pietra vulcanica porosa galleggia sull’acqua?",
+   "r": "La pomice",
+   "rif": "Wikipedia: Pomice",
+   "opz": [
+    "La pomice",
+    "Il basalto",
+    "L’ossidiana",
+    "Il granito"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "d": "Come si chiama il vetro naturale nero di origine vulcanica?",
+   "r": "L’ossidiana",
+   "rif": "Wikipedia: Ossidiana",
+   "opz": [
+    "L’ossidiana",
+    "La pomice",
+    "L’ambra",
+    "Il quarzo"
+   ]
+  },
+  {
+   "livello": "facile",
+   "d": "Quale roditore domestico corre spesso dentro una ruota?",
+   "r": "Il criceto",
+   "rif": "Wikipedia: Cricetinae",
+   "opz": [
+    "Il criceto",
+    "La cavia",
+    "Il furetto",
+    "Il coniglio"
+   ]
+  },
+  {
+   "livello": "facile",
+   "d": "Quale animale ha le strisce bianche e nere e somiglia a un cavallo?",
+   "r": "La zebra",
+   "rif": "Wikipedia: Equus quagga",
+   "opz": [
+    "La zebra",
+    "Lo gnu",
+    "L’asino",
+    "Il tapiro"
+   ]
+  },
+  {
+   "livello": "facile",
+   "d": "Quale animale è famoso per sputare, vive sulle Ande ed è parente del cammello?",
+   "r": "Il lama",
+   "rif": "Wikipedia: Lama glama",
+   "opz": [
+    "Il lama",
+    "Il bisonte",
+    "Il tapiro",
+    "La renna"
+   ]
+  },
+  {
+   "livello": "media",
+   "d": "In quale regione è nata la piadina?",
+   "r": "In Emilia-Romagna",
+   "rif": "Wikipedia: Piadina",
+   "opz": [
+    "In Emilia-Romagna",
+    "In Toscana",
+    "In Umbria",
+    "Nelle Marche"
+   ]
+  },
+  {
+   "livello": "media",
+   "d": "Quale dolce siciliano è un guscio fritto ripieno di ricotta?",
+   "r": "Il cannolo",
+   "rif": "Wikipedia: Cannolo siciliano",
+   "opz": [
+    "Il cannolo",
+    "La cassata",
+    "Lo sfincione",
+    "La brioche"
+   ]
+  },
+  {
+   "livello": "media",
+   "d": "Quale cioccolatino piemontese alle nocciole ha la forma di una barchetta rovesciata?",
+   "r": "Il gianduiotto",
+   "rif": "Wikipedia: Gianduiotto",
+   "opz": [
+    "Il gianduiotto",
+    "Il boero",
+    "Il cremino",
+    "Il marron glacé"
+   ]
+  },
+  {
+   "livello": "media",
+   "d": "Quale città emiliana è famosa per l’aceto balsamico tradizionale?",
+   "r": "Modena",
+   "rif": "Wikipedia: Aceto balsamico tradizionale di Modena",
+   "opz": [
+    "Modena",
+    "Piacenza",
+    "Ferrara",
+    "Rimini"
+   ]
+  },
+  {
+   "livello": "media",
+   "d": "Quale frutto con la buccia pelosa è detto anche “uva spina cinese”?",
+   "r": "Il kiwi",
+   "rif": "Wikipedia: Actinidia chinensis",
+   "opz": [
+    "Il kiwi",
+    "Il fico",
+    "Il lime",
+    "L’avocado"
+   ]
+  },
+  {
+   "livello": "media",
+   "d": "Quale sport si gioca a cavallo colpendo una palla con una mazza?",
+   "r": "Il polo",
+   "rif": "Wikipedia: Polo (sport)",
+   "opz": [
+    "Il polo",
+    "Il cricket",
+    "Il croquet",
+    "Il lacrosse"
+   ]
+  },
+  {
+   "livello": "media",
+   "d": "Quanti birilli si abbattono in una pista di bowling?",
+   "r": "10",
+   "rif": "Wikipedia: Bowling",
+   "opz": [
+    "10",
+    "9",
+    "12",
+    "15"
+   ]
+  },
+  {
+   "livello": "media",
+   "d": "Negli scacchi, quale pezzo si muove a “L”?",
+   "r": "Il cavallo",
+   "rif": "Wikipedia: Cavallo (scacchi)",
+   "opz": [
+    "Il cavallo",
+    "L’alfiere",
+    "La torre",
+    "La regina"
+   ]
+  },
+  {
+   "livello": "facile",
+   "d": "Quale gioco da tavolo ha case, alberghi e la “prigione”?",
+   "r": "Monopoly",
+   "rif": "Wikipedia: Monopoly",
+   "opz": [
+    "Monopoly",
+    "Risiko",
+    "Cluedo",
+    "Scarabeo"
+   ]
+  },
+  {
+   "livello": "media",
+   "d": "In quale gioco da tavolo si conquistano territori con i carri armati?",
+   "r": "Risiko",
+   "rif": "Wikipedia: RisiKo!",
+   "opz": [
+    "Risiko",
+    "Monopoly",
+    "Cluedo",
+    "Trivial Pursuit"
+   ]
+  },
+  {
+   "livello": "media",
+   "d": "Quale cubo colorato da ricomporre inventò un professore ungherese?",
+   "r": "Cubo di Rubik",
+   "rif": "Wikipedia: Cubo di Rubik",
+   "opz": [
+    "Cubo di Rubik",
+    "Cubo Soma",
+    "Torre di Hanoi",
+    "Cubo di Necker"
+   ]
+  },
+  {
+   "livello": "facile",
+   "d": "Quale azienda danese produce i famosi mattoncini da costruzione?",
+   "r": "LEGO",
+   "rif": "Wikipedia: LEGO",
+   "opz": [
+    "LEGO",
+    "Mattel",
+    "Playmobil",
+    "Hasbro"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "d": "Qual è la capitale della Bulgaria?",
+   "r": "Sofia",
+   "rif": "Wikipedia: Sofia",
+   "opz": [
+    "Sofia",
+    "Bucarest",
+    "Plovdiv",
+    "Skopje"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "d": "Qual è la capitale dell’Albania?",
+   "r": "Tirana",
+   "rif": "Wikipedia: Tirana",
+   "opz": [
+    "Tirana",
+    "Durazzo",
+    "Skopje",
+    "Podgorica"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "d": "Qual è la capitale di Cuba?",
+   "r": "L’Avana",
+   "rif": "Wikipedia: L'Avana",
+   "opz": [
+    "L’Avana",
+    "Santiago de Cuba",
+    "Santo Domingo",
+    "San Juan"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "d": "Quale scienziato svedese diede il nome alla scala dei gradi centigradi?",
+   "r": "Anders Celsius",
+   "rif": "Wikipedia: Anders Celsius",
+   "opz": [
+    "Anders Celsius",
+    "Daniel Fahrenheit",
+    "Lord Kelvin",
+    "Carlo Linneo"
+   ]
+  },
+  {
+   "livello": "difficile",
+   "d": "Quale naturalista svedese inventò i nomi latini doppi per piante e animali?",
+   "r": "Linneo",
+   "rif": "Wikipedia: Linneo",
+   "opz": [
+    "Linneo",
+    "Lamarck",
+    "Buffon",
+    "Cuvier"
+   ]
+  }
+ ],
+ "tuttoONiente": [
+  {
+   "d": "Quale architetto italiano progettò con Richard Rogers il Centre Pompidou di Parigi?",
+   "r": "Renzo Piano",
+   "rif": "Wikipedia: Centre Pompidou",
+   "opz": [
+    "Renzo Piano",
+    "Massimiliano Fuksas",
+    "Gae Aulenti",
+    "Aldo Rossi"
+   ]
+  },
+  {
+   "d": "Quale geografo fiammingo inventò la famosa proiezione cilindrica per le carte nautiche?",
+   "r": "Gerardo Mercatore",
+   "rif": "Wikipedia: Proiezione di Mercatore",
+   "opz": [
+    "Gerardo Mercatore",
+    "Abramo Ortelio",
+    "Martin Waldseemüller",
+    "Claudio Tolomeo"
+   ]
+  },
+  {
+   "d": "Quale vulcano indonesiano esplose nel 1883 con un boato udito a migliaia di chilometri?",
+   "r": "Il Krakatoa",
+   "rif": "Wikipedia: Krakatoa",
+   "opz": [
+    "Il Krakatoa",
+    "Il Tambora",
+    "Il Pinatubo",
+    "Il Merapi"
+   ]
+  },
+  {
+   "d": "Quale medico ungherese capì che lavarsi le mani riduceva le morti delle puerpere?",
+   "r": "Ignác Semmelweis",
+   "rif": "Wikipedia: Ignác Semmelweis",
+   "opz": [
+    "Ignác Semmelweis",
+    "Joseph Lister",
+    "Robert Koch",
+    "Albert Sabin"
+   ]
+  },
+  {
+   "d": "Quale scrittore toscano raccontò le avventure di Gian Burrasca?",
+   "r": "Vamba",
+   "rif": "Wikipedia: Il giornalino di Gian Burrasca",
+   "opz": [
+    "Vamba",
+    "Renato Fucini",
+    "Carlo Lorenzini",
+    "Yambo"
+   ]
+  },
+  {
+   "d": "Chi fu il secondo uomo a camminare sulla Luna?",
+   "r": "Buzz Aldrin",
+   "rif": "Wikipedia: Buzz Aldrin",
+   "opz": [
+    "Buzz Aldrin",
+    "Michael Collins",
+    "John Glenn",
+    "Alan Shepard"
+   ]
+  },
+  {
+   "d": "Quale navigatore fiorentino dà il nome al ponte di New York all’ingresso del porto?",
+   "r": "Giovanni da Verrazzano",
+   "rif": "Wikipedia: Giovanni da Verrazzano",
+   "opz": [
+    "Giovanni da Verrazzano",
+    "Amerigo Vespucci",
+    "Giovanni Caboto",
+    "Antonio Pigafetta"
+   ]
+  },
+  {
+   "d": "Quale vicentino tenne il diario del viaggio di Magellano intorno al mondo?",
+   "r": "Antonio Pigafetta",
+   "rif": "Wikipedia: Antonio Pigafetta",
+   "opz": [
+    "Antonio Pigafetta",
+    "Alvise da Mosto",
+    "Niccolò de’ Conti",
+    "Giovanni Caboto"
+   ]
+  },
+  {
+   "d": "Quale matematica milanese del Settecento scrisse le “Instituzioni analitiche”?",
+   "r": "Maria Gaetana Agnesi",
+   "rif": "Wikipedia: Maria Gaetana Agnesi",
+   "opz": [
+    "Maria Gaetana Agnesi",
+    "Laura Bassi",
+    "Elena Cornaro",
+    "Sophie Germain"
+   ]
+  },
+  {
+   "d": "Quale passo segna il confine tra Italia e Austria sulla strada per Innsbruck?",
+   "r": "Il Brennero",
+   "rif": "Wikipedia: Passo del Brennero",
+   "opz": [
+    "Il Brennero",
+    "Lo Stelvio",
+    "Il Tarvisio",
+    "Il Resia"
+   ]
+  },
+  {
+   "d": "In quale paese veneto nacque lo scultore Antonio Canova?",
+   "r": "Possagno",
+   "rif": "Wikipedia: Antonio Canova",
+   "opz": [
+    "Possagno",
+    "Asolo",
+    "Bassano",
+    "Marostica"
+   ]
+  },
+  {
+   "d": "Quale ingegnere italiano progettò il grattacielo Pirelli di Milano insieme a Gio Ponti?",
+   "r": "Pier Luigi Nervi",
+   "rif": "Wikipedia: Grattacielo Pirelli",
+   "opz": [
+    "Pier Luigi Nervi",
+    "Riccardo Morandi",
+    "Renzo Piano",
+    "Marcello Piacentini"
+   ]
+  },
+  {
+   "d": "Quale fisico tedesco diede il nome all’unità di misura della frequenza?",
+   "r": "Heinrich Hertz",
+   "rif": "Wikipedia: Heinrich Rudolf Hertz",
+   "opz": [
+    "Heinrich Hertz",
+    "Georg Ohm",
+    "Max Planck",
+    "Wilhelm Weber"
+   ]
+  },
+  {
+   "d": "Qual è il punto più profondo degli oceani?",
+   "r": "La fossa delle Marianne",
+   "rif": "Wikipedia: Fossa delle Marianne",
+   "opz": [
+    "La fossa delle Marianne",
+    "La fossa di Tonga",
+    "La fossa di Giava",
+    "La fossa di Porto Rico"
+   ]
+  },
+  {
+   "d": "Quale fisico italiano inventò il barometro a mercurio nel Seicento?",
+   "r": "Evangelista Torricelli",
+   "rif": "Wikipedia: Evangelista Torricelli",
+   "opz": [
+    "Evangelista Torricelli",
+    "Vincenzo Viviani",
+    "Alessandro Volta",
+    "Galileo Galilei"
+   ]
+  },
+  {
+   "d": "Quale fisico italiano guidò a Chicago il primo reattore nucleare, nel 1942?",
+   "r": "Enrico Fermi",
+   "rif": "Wikipedia: Chicago Pile-1",
+   "opz": [
+    "Enrico Fermi",
+    "Emilio Segrè",
+    "Ettore Majorana",
+    "Bruno Pontecorvo"
+   ]
+  },
+  {
+   "d": "Quale passo alpino collega l’Italia alla Svizzera e dà nome a una razza di cani da soccorso?",
+   "r": "Il Gran San Bernardo",
+   "rif": "Wikipedia: Colle del Gran San Bernardo",
+   "opz": [
+    "Il Gran San Bernardo",
+    "Il Sempione",
+    "Lo Spluga",
+    "Il San Gottardo"
+   ]
+  },
+  {
+   "d": "Qual è la cascata africana che i locali chiamano “il fumo che tuona”?",
+   "r": "Le cascate Vittoria",
+   "rif": "Wikipedia: Cascate Vittoria",
+   "opz": [
+    "Le cascate Vittoria",
+    "Le cascate Murchison",
+    "Le cascate Tugela",
+    "Le cascate Kalambo"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,884 @@
+{
+ "chiSono": [
+  {
+   "livello": "media",
+   "nome": "Coco Chanel",
+   "genere": "f",
+   "indizi": [
+    "Imparai a cucire nell’orfanotrofio di un convento, ad Aubazine.",
+    "Da ragazza cantavo nei caffè-concerto, ed è lì che nacque il mio soprannome.",
+    "La mia carriera nella moda cominciò confezionando cappelli.",
+    "Sono la stilista francese che rese celebre il tubino nero.",
+    "Un famosissimo profumo, il “N° 5”, porta il mio cognome."
+   ],
+   "rif": "Il Post: Coco Chanel"
+  },
+  {
+   "livello": "media",
+   "nome": "Samantha Cristoforetti",
+   "genere": "f",
+   "indizi": [
+    "Sono nata a Milano nel 1977.",
+    "Ho pilotato aerei militari dell’Aeronautica italiana.",
+    "Nel 2015 assaggiai il primo caffè espresso preparato in orbita.",
+    "La mia prima missione si chiamava “Futura” e durò circa duecento giorni.",
+    "Sono la prima donna italiana andata nello spazio: mi chiamano anche AstroSamantha."
+   ],
+   "rif": "ESA: Samantha Cristoforetti"
+  },
+  {
+   "livello": "media",
+   "nome": "Jane Goodall",
+   "genere": "f",
+   "indizi": [
+    "Arrivai in Africa nel 1960, sulle rive del lago Tanganica.",
+    "Invece di dare numeri agli animali che studiavo, davo loro dei nomi, come David Greybeard.",
+    "Vidi un animale ripulire un rametto e usarlo per “pescare” le termiti.",
+    "Sono una studiosa inglese diventata famosa per le mie ricerche in Tanzania.",
+    "Ho passato la vita a osservare e difendere gli scimpanzé."
+   ],
+   "rif": "History.com: Jane Goodall, Gombe"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Rosalind Franklin",
+   "genere": "f",
+   "indizi": [
+    "Prima di diventare famosa studiai la struttura del carbone.",
+    "Più tardi mi dedicai allo studio dei virus.",
+    "Ero un’esperta di immagini ottenute con i raggi X.",
+    "La mia immagine più celebre è chiamata “Foto 51”.",
+    "Quella foto fu decisiva per scoprire la doppia elica del DNA."
+   ],
+   "rif": "King’s College London: Rosalind Franklin"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Agatha Christie",
+   "genere": "f",
+   "indizi": [
+    "In vacanza alle Hawaii, nel 1922, imparai a fare surf in piedi sulla tavola.",
+    "Lavorando in una farmacia d’ospedale imparai molte cose sui veleni.",
+    "Ho scritto anche romanzi sotto il nome di Mary Westmacott.",
+    "Sono una scrittrice inglese, regina del romanzo giallo.",
+    "Ho inventato Hercule Poirot e Miss Marple."
+   ],
+   "rif": "Mental Floss: Agatha Christie surfista"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Jane Austen",
+   "genere": "f",
+   "indizi": [
+    "Avevo sei fratelli e una sorella maggiore, Cassandra.",
+    "Il mio primo romanzo uscì senza il mio nome: c’era scritto solo “By a Lady”, cioè “di una signora”.",
+    "Sono una scrittrice inglese nata nel Settecento.",
+    "Ho scritto “Emma” e “Ragione e sentimento”.",
+    "Il mio romanzo più famoso è “Orgoglio e pregiudizio”."
+   ],
+   "rif": "Gutenberg: Jane Austen, Life and Letters"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Valentina Tereshkova",
+   "genere": "f",
+   "indizi": [
+    "Mio padre guidava il trattore e mia madre lavorava in una fabbrica tessile.",
+    "Per il mio viaggio più famoso avevo un nome in codice che vuol dire “gabbiano”.",
+    "Alla fine del viaggio mi lanciai fuori dalla capsula e scesi con il paracadute.",
+    "Nel 1963 volai da sola a bordo della Vostok 6.",
+    "Sono la cosmonauta russa che fu la prima donna nello spazio."
+   ],
+   "rif": "ESA: Valentina, la prima donna nello spazio"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Nadia Comăneci",
+   "genere": "f",
+   "indizi": [
+    "Nel 1996 mi sposai a Bucarest con il ginnasta statunitense Bart Conner.",
+    "Nel 1989 lasciai di nascosto il mio Paese, la Romania.",
+    "A 14 anni fui protagonista delle Olimpiadi di Montréal.",
+    "Il tabellone mostrò “1.00” perché non era stato previsto il mio punteggio.",
+    "Sono la ginnasta che ottenne il primo “10 perfetto” alle Olimpiadi."
+   ],
+   "rif": "Olympics.com: Nadia Comăneci"
+  },
+  {
+   "livello": "media",
+   "nome": "Bebe Vio",
+   "genere": "f",
+   "indizi": [
+    "Dalla mia storia è nata l’associazione art4sport, per i ragazzi che portano protesi.",
+    "A 11 anni una gravissima meningite cambiò la mia vita.",
+    "Alle Paralimpiadi di Rio 2016 vinsi una medaglia d’oro individuale.",
+    "Tiro di scherma in carrozzina, con il fioretto.",
+    "Sono la campionessa veneta che esulta urlando: il mio vero nome è Beatrice."
+   ],
+   "rif": "Il Post: Beatrice Vio"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Helen Keller",
+   "genere": "f",
+   "indizi": [
+    "Nel 1904 mi laureai, prima persona sordocieca a riuscirci negli Stati Uniti.",
+    "Ho raccontato la mia infanzia nel libro “La storia della mia vita”.",
+    "La mia insegnante, Anne Sullivan, mi faceva segni sul palmo della mano.",
+    "Capii che cos’era una parola quando l’acqua di una pompa mi scorse sulla mano.",
+    "Sono la scrittrice americana che da piccolissima perse la vista e l’udito."
+   ],
+   "rif": "American Foundation for the Blind: Keller"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Wilma Rudolph",
+   "genere": "f",
+   "indizi": [
+    "Da bambina ebbi la poliomielite e per anni portai un apparecchio a una gamba.",
+    "Sono nata negli Stati Uniti nel 1940.",
+    "Alle Olimpiadi di Roma del 1960 vinsi tre medaglie d’oro.",
+    "Vinsi i 100 metri, i 200 metri e la staffetta.",
+    "I giornali europei mi soprannominarono “la Gazzella Nera”."
+   ],
+   "rif": "World Athletics: Wilma Rudolph"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Beatrix Potter",
+   "genere": "f",
+   "indizi": [
+    "Disegnavo con grande precisione funghi di ogni tipo.",
+    "Allevavo pecore della razza Herdwick nel Lake District.",
+    "Lasciai le mie fattorie e molte terre al National Trust inglese.",
+    "Sono una scrittrice e illustratrice che metteva giacchette agli animali.",
+    "Ho creato Peter Coniglio."
+   ],
+   "rif": "National Trust: Beatrix Potter"
+  },
+  {
+   "livello": "facile",
+   "nome": "Minnie",
+   "genere": "f",
+   "indizi": [
+    "Nella mia famiglia c’è un gattino di nome Figaro.",
+    "La mia migliore amica è Paperina.",
+    "Debuttai nel 1928 in un cartone in cui salgo su un battello a vapore.",
+    "Ho due grandi orecchie tonde e porto un fiocco in testa.",
+    "Sono la fidanzata di Topolino."
+   ],
+   "rif": "D23: Minnie Mouse"
+  },
+  {
+   "livello": "facile",
+   "nome": "Lisa Simpson",
+   "genere": "f",
+   "indizi": [
+    "Nella versione originale la mia voce è di Yeardley Smith.",
+    "Sono diventata vegetariana.",
+    "Ammiravo un musicista jazz soprannominato “Gengive Sanguinanti”.",
+    "Suono il sassofono e a scuola sono bravissima.",
+    "La mia famiglia è gialla: mio papà è Homer e mio fratello è Bart."
+   ],
+   "rif": "Wikipedia: Lisa Simpson"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Jo March",
+   "genere": "f",
+   "indizi": [
+    "Il mio manoscritto fu bruciato per ripicca dalla mia sorella più piccola.",
+    "Per aiutare la famiglia mi tagliai e vendetti i lunghi capelli.",
+    "Amo scrivere e mi comporto da maschiaccio.",
+    "Le mie sorelle si chiamano Meg, Beth e Amy.",
+    "Sono una delle protagoniste di “Piccole donne”, la più ribelle."
+   ],
+   "rif": "Gutenberg: L. M. Alcott, Little Women"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Anna dai capelli rossi",
+   "genere": "f",
+   "indizi": [
+    "Volevo avere i capelli neri come un corvo, ma la tintura li fece diventare verdi.",
+    "Ruppi una lavagnetta in testa a un compagno che mi chiamava “Carota”.",
+    "I fratelli che mi accolsero si aspettavano un ragazzo per aiutarli nei campi.",
+    "Sono un’orfana che va a vivere alla fattoria del Tetto Verde, ad Avonlea.",
+    "Sono la ragazzina lentigginosa, dalle trecce color carota, dei romanzi di Lucy Maud Montgomery."
+   ],
+   "rif": "Gutenberg: Anne of Green Gables, cap. 27"
+  },
+  {
+   "livello": "facile",
+   "nome": "Masha",
+   "genere": "f",
+   "indizi": [
+    "Sono nata in uno studio di animazione russo, ispirata a una fiaba popolare.",
+    "Il mio migliore amico lavorava in un circo, ma ora si gode la pensione nel bosco.",
+    "Sono una bambina piccola, bionda e piena di energia.",
+    "Combino guai in continuazione e il mio amico deve rimediare.",
+    "Il mio cartone porta il mio nome insieme a quello di Orso."
+   ],
+   "rif": "IMDb: Masha and the Bear"
+  },
+  {
+   "livello": "facile",
+   "nome": "Peppa Pig",
+   "genere": "f",
+   "indizi": [
+    "Il primo episodio del mio cartone andò in onda in Inghilterra nel 2004.",
+    "La mia migliore amica è una pecora di nome Suzy.",
+    "Il mio fratellino George non si separa dal suo dinosauro.",
+    "Adoro saltare nelle pozzanghere di fango.",
+    "Sono una maialina rosa dei cartoni animati."
+   ],
+   "rif": "Wikipedia: List of Peppa Pig episodes"
+  },
+  {
+   "livello": "facile",
+   "nome": "Michelangelo",
+   "genere": "m",
+   "indizi": [
+    "La mia balia era moglie di uno scalpellino: scherzavo di aver preso da lì l’amore per il marmo.",
+    "Nacqui a Caprese, in Toscana, nel 1475.",
+    "Scolpii la Pietà quando ero ancora giovanissimo.",
+    "Il mio David è diventato un simbolo di Firenze.",
+    "Ho dipinto la volta della Cappella Sistina."
+   ],
+   "rif": "Musei Capitolini; Focus: Michelangelo"
+  },
+  {
+   "livello": "media",
+   "nome": "Isaac Newton",
+   "genere": "m",
+   "indizi": [
+    "Per quasi trent’anni ebbi un incarico alla Zecca reale inglese.",
+    "Costruii un nuovo tipo di telescopio, che usa uno specchio.",
+    "Con un prisma studiai i colori che formano la luce bianca.",
+    "Nel 1687 pubblicai i “Principia”, con le tre leggi del moto.",
+    "Si racconta che una mela caduta mi fece pensare alla gravità."
+   ],
+   "rif": "Wikipedia: Isaac Newton"
+  },
+  {
+   "livello": "media",
+   "nome": "Archimede",
+   "genere": "m",
+   "indizi": [
+    "Sulla mia tomba volli una sfera racchiusa in un cilindro.",
+    "Fu Cicerone, molto tempo dopo, a ritrovare il mio sepolcro.",
+    "A me si attribuisce una vite che serve a sollevare l’acqua.",
+    "Sono uno scienziato greco vissuto a Siracusa.",
+    "Si racconta che corsi per strada gridando “Eureka!”."
+   ],
+   "rif": "Wikisource (Favaro): Archimede"
+  },
+  {
+   "livello": "media",
+   "nome": "Guglielmo Marconi",
+   "genere": "m",
+   "indizi": [
+    "Feci i primi esperimenti nella soffitta di Villa Griffone, la casa di mio padre.",
+    "Nel 1909 vinsi il premio Nobel per la fisica insieme a Karl Braun.",
+    "Avevo una nave laboratorio chiamata “Elettra”.",
+    "Riuscii a mandare segnali senza fili da una parte all’altra dell’oceano Atlantico.",
+    "Sono l’inventore bolognese della radio."
+   ],
+   "rif": "NobelPrize.org: Guglielmo Marconi"
+  },
+  {
+   "livello": "facile",
+   "nome": "Neil Armstrong",
+   "genere": "m",
+   "indizi": [
+    "Presi il brevetto di pilota a 16 anni, prima ancora della patente per l’auto.",
+    "Nel 1966 comandai la missione Gemini 8.",
+    "Sono un astronauta statunitense nato in Ohio.",
+    "Nel 1969 comandai la missione Apollo 11.",
+    "Sono stato il primo uomo a camminare sulla Luna."
+   ],
+   "rif": "Dayton Daily News: Neil Armstrong"
+  },
+  {
+   "livello": "media",
+   "nome": "Giuseppe Verdi",
+   "genere": "m",
+   "indizi": [
+    "Il Conservatorio di Milano, che oggi porta il mio nome, non mi ammise.",
+    "A Milano fondai una casa di riposo per musicisti.",
+    "Sono un compositore nato nell’Ottocento vicino a Busseto.",
+    "Il coro “Va, pensiero” è una mia composizione.",
+    "Ho scritto “La traviata”, “Rigoletto” e “Aida”."
+   ],
+   "rif": "Avvenire: i 200 anni di Verdi"
+  },
+  {
+   "livello": "facile",
+   "nome": "Usain Bolt",
+   "genere": "m",
+   "indizi": [
+    "Da bambino il mio primo sport era il cricket.",
+    "Ho corso per tutta la carriera pur avendo la scoliosi.",
+    "A Berlino, nel 2009, stabilii il primato dei 100 metri con 9 secondi e 58.",
+    "Sono un velocista giamaicano che esulta con la posa “del fulmine”.",
+    "Sono il giamaicano che vinse i 100 metri in tre Olimpiadi di fila: mi chiamano “il Fulmine”."
+   ],
+   "rif": "Olympedia: Usain Bolt"
+  },
+  {
+   "livello": "media",
+   "nome": "Michael Jordan",
+   "genere": "m",
+   "indizi": [
+    "Nel 1994 giocai una stagione a baseball, con la maglia numero 45.",
+    "Al liceo, da ragazzo, non fui scelto per la prima squadra.",
+    "Sono stato protagonista del film “Space Jam” insieme a Bugs Bunny.",
+    "Con i Chicago Bulls vinsi sei campionati NBA.",
+    "Sono il leggendario cestista con la maglia numero 23."
+   ],
+   "rif": "MiLB.com: Michael Jordan"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Gianni Rodari",
+   "genere": "m",
+   "indizi": [
+    "Sono nato a Omegna, sul lago d’Orta, e mio padre faceva il fornaio.",
+    "Prima di diventare scrittore feci il maestro.",
+    "Nel 1970 vinsi il premio Andersen, primo italiano a riuscirci.",
+    "Ho raccontato le avventure di Cipollino.",
+    "Ho scritto le “Favole al telefono”."
+   ],
+   "rif": "Wikipedia: Gianni Rodari"
+  },
+  {
+   "livello": "media",
+   "nome": "Alessandro Manzoni",
+   "genere": "m",
+   "indizi": [
+    "Mia madre si chiamava Giulia Beccaria.",
+    "Nel 1827 partii per Firenze per migliorare la lingua del mio libro.",
+    "Dissi di aver voluto “risciacquare i panni in Arno”.",
+    "Ho scritto la poesia “Il cinque maggio”.",
+    "Sono l’autore della storia di Renzo e Lucia."
+   ],
+   "rif": "SoloLibri: Manzoni e l’Arno"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Reinhold Messner",
+   "genere": "m",
+   "indizi": [
+    "Sono nato nel 1944 in Alto Adige e sono legato alla Val di Funes.",
+    "Nel 1978 salii sull’Everest con Peter Habeler senza bombole di ossigeno.",
+    "Ho creato una rete di musei dedicati alla montagna.",
+    "Sono un alpinista altoatesino con barba e capelli folti.",
+    "Sono stato il primo a scalare tutte le quattordici vette oltre gli ottomila metri."
+   ],
+   "rif": "RSI: Messner sull’Everest"
+  },
+  {
+   "livello": "media",
+   "nome": "Louis Pasteur",
+   "genere": "m",
+   "indizi": [
+    "Da ragazzo amavo disegnare e dipingere.",
+    "Studiai le malattie dei bachi da seta.",
+    "Nel 1885 salvai un bambino di nove anni morso da un cane.",
+    "Sono uno scienziato francese che ideò il vaccino contro la rabbia.",
+    "Dal mio cognome prende il nome il trattamento che rende il latte più sicuro con il calore."
+   ],
+   "rif": "Science History Institute: Pasteur"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Pietro Mennea",
+   "genere": "m",
+   "indizi": [
+    "Da adulto presi diverse lauree e fui anche parlamentare europeo.",
+    "Sono nato a Barletta nel 1952.",
+    "Nel 1979, a Città del Messico, corsi i 200 metri in 19 secondi e 72.",
+    "Alle Olimpiadi di Mosca 1980 vinsi l’oro nei 200 metri.",
+    "Mi chiamavano “la Freccia del Sud”."
+   ],
+   "rif": "Focus: il record di Pietro Mennea"
+  },
+  {
+   "livello": "media",
+   "nome": "Sherlock Holmes",
+   "genere": "m",
+   "indizi": [
+    "Quando andai in pensione mi ritirai in campagna ad allevare api.",
+    "Suono il violino, soprattutto quando devo pensare.",
+    "La mia prima avventura si intitola “Uno studio in rosso”.",
+    "Abito a Londra, al 221B di Baker Street.",
+    "Sono l’investigatore che ha per amico il dottor Watson."
+   ],
+   "rif": "Wikipedia: Sherlock Holmes"
+  },
+  {
+   "livello": "facile",
+   "nome": "Paperon de’ Paperoni",
+   "genere": "m",
+   "indizi": [
+    "Il mio debutto fu nel 1947, in una storia disegnata da Carl Barks.",
+    "Il mio nome inglese viene dall’avaro di un romanzo di Dickens.",
+    "Ho cominciato a fare fortuna cercando oro nel Klondike.",
+    "Conservo con cura la mia prima monetina, il primo decino.",
+    "Faccio il bagno nelle monete del mio enorme deposito."
+   ],
+   "rif": "Wikipedia: Scrooge McDuck"
+  },
+  {
+   "livello": "facile",
+   "nome": "Super Mario",
+   "genere": "m",
+   "indizi": [
+    "La prima volta che apparvi mi chiamavano “Jumpman” e facevo il carpentiere.",
+    "Il mio nome viene dal padrone di un magazzino affittato da Nintendo in America.",
+    "Ho i baffi, la salopette e un berretto.",
+    "Faccio l’idraulico e ho un fratello di nome Luigi.",
+    "Salvo spesso la principessa Peach da Bowser."
+   ],
+   "rif": "Wikipedia: Mario (personaggio)"
+  },
+  {
+   "livello": "media",
+   "nome": "Tintin",
+   "genere": "m",
+   "indizi": [
+    "Nacqui nel 1929 in un giornalino per ragazzi di Bruxelles.",
+    "Il mio autore firmava con il nome d’arte Hergé.",
+    "Tra i miei amici c’è il brontolone capitano Haddock.",
+    "Il mio cagnolino bianco si chiama Milù.",
+    "Sono un giovane reporter dei fumetti con un ciuffo all’insù."
+   ],
+   "rif": "Larousse: Tintin"
+  },
+  {
+   "livello": "media",
+   "nome": "Don Chisciotte",
+   "genere": "m",
+   "indizi": [
+    "Il mio vero nome, Alonso Quijano, si scopre solo alla fine.",
+    "Persi il senno a forza di leggere romanzi di cavalleria.",
+    "La dama dei miei sogni è Dulcinea del Toboso.",
+    "Cavalco un ronzino magro chiamato Ronzinante.",
+    "Ho un fedele scudiero, Sancio Panza, e combatto contro i mulini a vento."
+   ],
+   "rif": "Studenti.it: Don Chisciotte della Mancia"
+  },
+  {
+   "livello": "media",
+   "nome": "Il Piccolo Principe",
+   "genere": "m",
+   "indizi": [
+    "Vengo da un asteroide che ha un numero: B-612.",
+    "A casa mia devo strappare subito i germogli dei baobab.",
+    "Chiedo a un aviatore nel deserto di disegnarmi una pecora.",
+    "Sulla mia minuscola casa ho lasciato una rosa un po’ vanitosa.",
+    "Sono il bambino biondo inventato da Antoine de Saint-Exupéry."
+   ],
+   "rif": "Wikipedia: Il piccolo principe"
+  },
+  {
+   "livello": "media",
+   "nome": "Charlie Brown",
+   "genere": "m",
+   "indizi": [
+    "Sono innamorato di una ragazzina dai capelli rossi.",
+    "C’è un albero che si “mangia” sempre i miei aquiloni.",
+    "La mia sorellina si chiama Sally.",
+    "Sulla mia maglietta c’è una riga a zig zag.",
+    "Il mio cane è Snoopy."
+   ],
+   "rif": "Wikipedia: Kite-Eating Tree; Peanuts"
+  }
+ ],
+ "doveSiamo": [
+  {
+   "livello": "facile",
+   "nome": "Roma",
+   "indizi": [
+    "Da me c’è una piramide di oltre duemila anni, la tomba di un certo Gaio Cestio.",
+    "Dentro il mio territorio c’è un intero Stato indipendente, piccolissimo.",
+    "Si dice che chi getta una moneta in una mia fontana tornerà a trovarmi.",
+    "Il mio fiume è il Tevere.",
+    "Sono la capitale d’Italia, con il Colosseo."
+   ],
+   "rif": "Wikipedia: Piramide Cestia"
+  },
+  {
+   "livello": "media",
+   "nome": "Torino",
+   "indizi": [
+    "Nel mio centro si cammina per circa 18 chilometri sotto i portici.",
+    "Ho un museo egizio famoso in tutto il mondo.",
+    "Il gianduiotto è nato qui.",
+    "Il mio simbolo è la Mole Antonelliana.",
+    "Sono il capoluogo del Piemonte."
+   ],
+   "rif": "Italia.it e guide turistiche: Torino"
+  },
+  {
+   "livello": "facile",
+   "nome": "Pisa",
+   "indizi": [
+    "Sul muro di un mio convento c’è “Tuttomondo”, un grande murale di Keith Haring.",
+    "Sono attraversata dall’Arno, ma non sono Firenze.",
+    "Ho un’università antica e la celebre Scuola Normale Superiore.",
+    "La mia piazza più famosa si chiama Piazza dei Miracoli.",
+    "La mia torre è famosa perché pende."
+   ],
+   "rif": "VisitTuscany: Tuttomondo, Keith Haring"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Siena",
+   "indizi": [
+    "La torre accanto al mio municipio prende il nome dal suo primo campanaro.",
+    "Sono famosa per il panforte e i ricciarelli.",
+    "La mia piazza principale ha la forma di una conchiglia.",
+    "Sono una città toscana divisa in 17 contrade.",
+    "Due volte l’anno in Piazza del Campo si corre il Palio."
+   ],
+   "rif": "Italia.it: Siena centro storico"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Lecce",
+   "indizi": [
+    "Sotto la mia piazza principale, all’inizio del Novecento, si scoprì per caso un anfiteatro romano.",
+    "A colazione da me si mangia il pasticciotto.",
+    "La mia pietra, tenera e color miele, si scolpisce con facilità.",
+    "Mi chiamano la “Firenze del Sud” per il mio barocco.",
+    "Sono la principale città del Salento, in Puglia."
+   ],
+   "rif": "Italia.it: Lecce"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Trieste",
+   "indizi": [
+    "Ho un molo che prende il nome da una nave, il cacciatorpediniere Audace.",
+    "Lo scrittore irlandese James Joyce visse a lungo da me.",
+    "Vicino a me, su un piccolo promontorio, sorge il bianco castello di Miramare.",
+    "Da me soffia fortissima la bora.",
+    "Sono il capoluogo del Friuli-Venezia Giulia."
+   ],
+   "rif": "Discover Trieste: Molo Audace"
+  },
+  {
+   "livello": "media",
+   "nome": "Cinque Terre",
+   "indizi": [
+    "Nel 1997 sono entrate nel Patrimonio UNESCO come “paesaggio culturale”.",
+    "I miei vigneti crescono su terrazze sostenute da muretti a secco.",
+    "Un sentiero panoramico famoso è la Via dell’Amore.",
+    "Siamo borghi di case colorate sul mare, in provincia della Spezia.",
+    "Siamo Monterosso, Vernazza, Corniglia, Manarola e Riomaggiore."
+   ],
+   "rif": "Parco Nazionale delle Cinque Terre: UNESCO"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Agrigento",
+   "indizi": [
+    "Da me si può visitare un antico giardino di agrumi chiamato Kolymbethra.",
+    "Gli antichi Greci mi chiamavano Akragas.",
+    "Qui nacque lo scrittore Luigi Pirandello.",
+    "Mi trovo sulla costa meridionale della Sicilia.",
+    "Sono famosa per la Valle dei Templi."
+   ],
+   "rif": "FAI: Giardino della Kolymbethra"
+  },
+  {
+   "livello": "facile",
+   "nome": "Vesuvio",
+   "indizi": [
+    "Sulle mie pendici nel 1841 nacque il più antico osservatorio vulcanologico del mondo.",
+    "Il poeta Leopardi mi ricordò nella poesia “La ginestra”.",
+    "La mia ultima eruzione risale al 1944.",
+    "Nell’anno 79 seppellii Pompei.",
+    "Sono il vulcano che si vede dal golfo di Napoli."
+   ],
+   "rif": "Protezione Civile: Osservatorio Vesuviano"
+  },
+  {
+   "livello": "media",
+   "nome": "Lago di Garda",
+   "indizi": [
+    "Sulla mia parte settentrionale soffia un vento regolare chiamato Ora.",
+    "Bagno tre regioni: Lombardia, Veneto e Trentino.",
+    "Su una mia lunga penisola ci sono Sirmione e le Grotte di Catullo.",
+    "Vicino alle mie rive c’è il parco divertimenti di Gardaland.",
+    "Sono il lago più grande d’Italia."
+   ],
+   "rif": "Garda Trentino: venti; Wikipedia"
+  },
+  {
+   "livello": "media",
+   "nome": "Atene",
+   "indizi": [
+    "Ho uno stadio tutto di marmo bianco che ospitò le Olimpiadi del 1896.",
+    "Il mio porto si chiama Pireo.",
+    "Il mio quartiere più antico, la Plaka, è ai piedi di una celebre collina.",
+    "Su quella collina, l’Acropoli, sorge il Partenone.",
+    "Sono la capitale della Grecia."
+   ],
+   "rif": "National Geographic: Stadio Panatenaico"
+  },
+  {
+   "livello": "media",
+   "nome": "Berlino",
+   "indizi": [
+    "I miei abitanti protestarono per salvare un omino con il cappello che compare sui semafori.",
+    "Ho più ponti di Venezia.",
+    "Il mio simbolo è un orso.",
+    "Ho la Porta di Brandeburgo.",
+    "Un muro mi divise in due fino al 1989, e oggi sono la capitale della Germania."
+   ],
+   "rif": "visitBerlin: curiosità"
+  },
+  {
+   "livello": "media",
+   "nome": "Lisbona",
+   "indizi": [
+    "Da me il tram numero 28 si arrampica tra vicoli ripidi.",
+    "Nel quartiere di Belém si mangiano famosi pasticcini alla crema.",
+    "Un mio grande ponte sospeso si chiama “25 de Abril”.",
+    "Sono bagnata dal fiume Tago.",
+    "Sono la capitale del Portogallo."
+   ],
+   "rif": "VisitPortugal e guide: Lisbona"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Praga",
+   "indizi": [
+    "Il mio orologio più famoso risale al 1410.",
+    "Lo scrittore Franz Kafka nacque da me.",
+    "Su un mio ponte di pietra ci sono trenta statue di santi.",
+    "Sono attraversata dalla Moldava.",
+    "Sono la capitale della Repubblica Ceca."
+   ],
+   "rif": "Wikipedia: Orologio astronomico di Praga"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Budapest",
+   "indizi": [
+    "La mia metropolitana del 1896 fu la prima elettrica dell’Europa continentale.",
+    "Sono famosa per i miei bagni termali.",
+    "Sono nata dall’unione di più città, tra cui Óbuda.",
+    "Il Danubio mi divide in due parti, una collinare e una pianeggiante.",
+    "Sono la capitale dell’Ungheria."
+   ],
+   "rif": "Wikipedia: Budapest Metro, linea M1"
+  },
+  {
+   "livello": "media",
+   "nome": "Istanbul",
+   "indizi": [
+    "Ho una linea sotterranea corta e antichissima, il Tünel, del 1875.",
+    "La mia Torre di Galata fu costruita dai genovesi.",
+    "In passato mi chiamavo Bisanzio e poi Costantinopoli.",
+    "Mi trovo in due continenti, divisi dal Bosforo.",
+    "Sono la città più grande della Turchia, ma non la capitale."
+   ],
+   "rif": "Wikivoyage: Istanbul"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Edimburgo",
+   "indizi": [
+    "Dal mio castello quasi ogni giorno si spara un colpo di cannone all’una.",
+    "Ricordo con affetto Bobby, un cagnolino rimasto fedele alla tomba del padrone.",
+    "La mia via più famosa si chiama Royal Mile.",
+    "Ogni estate ospito un grandissimo festival di spettacoli.",
+    "Sono la capitale della Scozia."
+   ],
+   "rif": "Edinburgh Castle: One O’Clock Gun"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Copenaghen",
+   "indizi": [
+    "Ho un antico parco divertimenti in pieno centro, il Tivoli.",
+    "Da me tantissime persone si spostano in bicicletta.",
+    "Lo scrittore di fiabe Hans Christian Andersen visse a lungo qui.",
+    "Nel mio porto c’è la statua della Sirenetta.",
+    "Sono la capitale della Danimarca."
+   ],
+   "rif": "VisitCopenhagen: Sirenetta"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Stoccolma",
+   "indizi": [
+    "Ho il museo di una nave da guerra affondata nel 1628 durante il suo primo viaggio.",
+    "Sono costruita su quattordici isole.",
+    "Ho un museo dedicato al gruppo pop degli ABBA.",
+    "Ogni anno qui si consegna la maggior parte dei premi Nobel.",
+    "Sono la capitale della Svezia."
+   ],
+   "rif": "Visit Sweden: Stockholm; Vasa Museum"
+  },
+  {
+   "livello": "media",
+   "nome": "Mont-Saint-Michel",
+   "indizi": [
+    "Nel 2014 fu aperto un nuovo ponte per raggiungermi senza fermare l’acqua.",
+    "Attorno a me le maree sono tra le più forti d’Europa.",
+    "In cima ho un’antica abbazia.",
+    "Con l’alta marea posso diventare un’isola.",
+    "Sono il famoso monte con il borgo sulla costa della Normandia."
+   ],
+   "rif": "UNESCO: Mont-Saint-Michel"
+  },
+  {
+   "livello": "media",
+   "nome": "Stonehenge",
+   "indizi": [
+    "Alcune mie pietre più piccole arrivano dalle colline di Preseli, in Galles.",
+    "Mi trovo nella pianura di Salisbury.",
+    "Al solstizio d’estate molte persone vengono da me a vedere il sorgere del sole.",
+    "Sono un cerchio di enormi massi eretto nella preistoria.",
+    "Sono il più famoso monumento di pietre dell’Inghilterra."
+   ],
+   "rif": "English Heritage: Building Stonehenge"
+  },
+  {
+   "livello": "media",
+   "nome": "San Francisco",
+   "indizi": [
+    "Dopo il terremoto del 1989 i leoni marini cominciarono a radunarsi su un mio molo.",
+    "Da me girano tram trainati da un cavo, su e giù per ripide colline.",
+    "Nella mia baia c’è l’isola di Alcatraz.",
+    "Il mio ponte rosso-arancio si chiama Golden Gate.",
+    "Sono una grande città della California, spesso avvolta dalla nebbia."
+   ],
+   "rif": "Guide: San Francisco, Golden Gate, Pier 39"
+  },
+  {
+   "livello": "facile",
+   "nome": "Rio de Janeiro",
+   "indizi": [
+    "Il mio nome vuol dire “fiume di gennaio”.",
+    "Fui la capitale del mio Paese prima di Brasilia.",
+    "Ho un monte chiamato Pan di Zucchero, che si raggiunge in funivia.",
+    "La mia spiaggia più famosa è Copacabana.",
+    "Dall’alto del Corcovado mi veglia il Cristo Redentore."
+   ],
+   "rif": "Etymonline: Rio de Janeiro"
+  },
+  {
+   "livello": "facile",
+   "nome": "Sydney",
+   "indizi": [
+    "Il mio edificio più famoso fu disegnato dal danese Jørn Utzon.",
+    "I miei abitanti chiamano il grande ponte ad arco “l’attaccapanni”.",
+    "La mia spiaggia più nota è Bondi Beach.",
+    "Ho ospitato le Olimpiadi del 2000.",
+    "Il mio teatro dell’opera ha tetti a forma di vele, ma non sono la capitale dell’Australia."
+   ],
+   "rif": "Sydney Opera House: Jørn Utzon"
+  },
+  {
+   "livello": "media",
+   "nome": "Grand Canyon",
+   "indizi": [
+    "Sono diventato parco nazionale nel 1919.",
+    "Nel punto più profondo supero il chilometro e mezzo.",
+    "Sono lungo più di 400 chilometri.",
+    "Mi ha scavato il fiume Colorado.",
+    "Sono l’immensa gola di roccia rossa dell’Arizona."
+   ],
+   "rif": "National Park Service: Grand Canyon"
+  },
+  {
+   "livello": "media",
+   "nome": "Everest",
+   "indizi": [
+    "Prima di ricevere il nome attuale gli inglesi mi chiamavano “Picco XV”.",
+    "In Nepal mi chiamano Sagarmatha.",
+    "Porto il cognome di un geografo britannico, capo dei rilievi in India.",
+    "Hillary e Tenzing furono i primi a raggiungere la mia cima.",
+    "Sono la montagna più alta del mondo."
+   ],
+   "rif": "History.com: Who is Mount Everest named after"
+  },
+  {
+   "livello": "facile",
+   "nome": "Sahara",
+   "indizi": [
+    "Il mio nome viene da una parola araba che significa semplicemente “deserto”.",
+    "Migliaia di anni fa dove sto io c’era una savana piena di animali.",
+    "Da me vivono i Tuareg e il piccolo volpino del deserto, il fennec.",
+    "Mi trovo nell’Africa del Nord.",
+    "Sono il più grande deserto caldo del mondo."
+   ],
+   "rif": "Wikipedia; Enciclopedie: Sahara"
+  },
+  {
+   "livello": "media",
+   "nome": "Groenlandia",
+   "indizi": [
+    "La mia capitale è Nuuk.",
+    "Il vichingo Erik il Rosso mi diede un nome invitante per attirare coloni.",
+    "Faccio parte del Regno di Danimarca.",
+    "Circa quattro quinti di me sono coperti di ghiaccio.",
+    "Sono l’isola più grande del mondo, e il mio nome vuol dire “terra verde”."
+   ],
+   "rif": "Wikipedia: Greenland"
+  },
+  {
+   "livello": "media",
+   "nome": "Nuova Zelanda",
+   "indizi": [
+    "Nel 1893 fui il primo Paese a concedere alle donne il voto per il parlamento.",
+    "I Maori mi chiamano Aotearoa.",
+    "Il mio uccello simbolo non sa volare e si chiama kiwi.",
+    "La mia nazionale di rugby, gli All Blacks, prima di giocare fa la haka.",
+    "Sono formata da due isole principali, a sud-est dell’Australia."
+   ],
+   "rif": "NZHistory: suffragio femminile 1893"
+  },
+  {
+   "livello": "facile",
+   "nome": "Grande Muraglia cinese",
+   "indizi": [
+    "In alcuni miei tratti la malta fu preparata anche con riso glutinoso.",
+    "Dal 1987 faccio parte del Patrimonio UNESCO.",
+    "Ho migliaia di torri di guardia.",
+    "Sono lunga migliaia di chilometri.",
+    "Fui costruita per difendere la Cina dalle invasioni da nord."
+   ],
+   "rif": "UNESCO; Smithsonian: sticky rice mortar"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Angkor",
+   "indizi": [
+    "Il mio tempio più famoso fu voluto dal re Suryavarman II nel XII secolo.",
+    "Fui il cuore dell’antico impero Khmer.",
+    "In alcuni miei templi le radici di alberi giganti avvolgono le pietre.",
+    "Il mio tempio principale compare sulla bandiera del mio Paese.",
+    "Sono il grande sito archeologico della Cambogia, vicino a Siem Reap."
+   ],
+   "rif": "Wikipedia: Angkor Wat"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Marrakech",
+   "indizi": [
+    "Ho un giardino dai muri blu intenso, restaurato dallo stilista Yves Saint Laurent.",
+    "Il minareto della Koutoubia domina i miei tetti.",
+    "Di sera la mia piazza Jemaa el-Fna si riempie di bancarelle e cantastorie.",
+    "Mi chiamano “la città rossa”.",
+    "Sono una famosa città del Marocco, ai piedi dell’Atlante, con un enorme suk."
+   ],
+   "rif": "Barceló, guida: Marrakech"
+  }
+ ]
+}

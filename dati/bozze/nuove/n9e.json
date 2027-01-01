@@ -1,0 +1,811 @@
+{
+ "dueParole": [
+  {
+   "livello": "facile",
+   "f": "Bicchiere d’acqua",
+   "rif": ""
+  },
+  {
+   "livello": "facile",
+   "f": "Cane e gatto",
+   "rif": ""
+  },
+  {
+   "livello": "facile",
+   "f": "Pallone bucato",
+   "rif": ""
+  },
+  {
+   "livello": "facile",
+   "f": "Chiavi di casa",
+   "rif": ""
+  },
+  {
+   "livello": "facile",
+   "f": "Torta al cioccolato",
+   "rif": ""
+  },
+  {
+   "livello": "facile",
+   "f": "Latte caldo",
+   "rif": ""
+  },
+  {
+   "livello": "facile",
+   "f": "Albero in fiore",
+   "rif": ""
+  },
+  {
+   "livello": "facile",
+   "f": "Mare mosso",
+   "rif": ""
+  },
+  {
+   "livello": "facile",
+   "f": "Scarpe nuove",
+   "rif": ""
+  },
+  {
+   "livello": "facile",
+   "f": "Letto a castello",
+   "rif": ""
+  },
+  {
+   "livello": "facile",
+   "f": "Libro di storia",
+   "rif": ""
+  },
+  {
+   "livello": "facile",
+   "f": "Gioco dell’oca",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Nodo alla gola",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Pelle d’oca",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Colpo di fulmine",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Fumo negli occhi",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Gatto delle nevi",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Cassetta degli attrezzi",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Rompere il ghiaccio",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Avere il pollice verde",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Filo di voce",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Pagella scolastica",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Carta d’identità",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Parco giochi",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Disco volante",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Salvagente a ciambella",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Cambio dell’ora",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "f": "Senso unico alternato",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "f": "Legge del taglione",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "f": "Pomo della discordia",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "f": "Filo di Arianna",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "f": "Spada di Damocle",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "f": "Canto del cigno",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "f": "Vittoria di Pirro",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "f": "Prova del nove",
+   "rif": ""
+  },
+  {
+   "livello": "facile",
+   "f": "Borraccia piena",
+   "rif": ""
+  },
+  {
+   "livello": "facile",
+   "f": "Gita scolastica",
+   "rif": ""
+  },
+  {
+   "livello": "facile",
+   "f": "Campo da calcio",
+   "rif": ""
+  },
+  {
+   "livello": "facile",
+   "f": "Pane e marmellata",
+   "rif": ""
+  },
+  {
+   "livello": "facile",
+   "f": "Cappello di paglia",
+   "rif": ""
+  },
+  {
+   "livello": "facile",
+   "f": "Coniglio bianco",
+   "rif": ""
+  },
+  {
+   "livello": "facile",
+   "f": "Pista di pattinaggio",
+   "rif": ""
+  },
+  {
+   "livello": "facile",
+   "f": "Sedia a dondolo",
+   "rif": ""
+  },
+  {
+   "livello": "facile",
+   "f": "Spremuta d’arancia",
+   "rif": ""
+  },
+  {
+   "livello": "facile",
+   "f": "Pesce palla",
+   "rif": ""
+  },
+  {
+   "livello": "facile",
+   "f": "Valigia pesante",
+   "rif": ""
+  },
+  {
+   "livello": "facile",
+   "f": "Finestra aperta",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Dente del giudizio",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Anno bisestile",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Bandiera a scacchi",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Cartellino giallo",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Fermata dell’autobus",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Nido d’ape",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Stella cadente",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Conto alla rovescia",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Pietra miliare",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Zampe di gallina",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Testa o croce",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Occhio di bue",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Lampadina fulminata",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Buco della serratura",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Salto con l’asta",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Ruota di scorta",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "f": "Circolo vizioso",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "f": "Punto di ebollizione",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "f": "Effetto domino",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "f": "Rosa dei venti",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "f": "Nodo di Gordio",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "f": "Uovo di Colombo",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "f": "Battaglia navale",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "f": "Anello mancante",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Chiave inglese",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Sala operatoria",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Bussare alla porta",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Tiro alla fune",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Gioco di squadra",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Segnale debole",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Caccia al tesoro",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Prima colazione",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Fila alla cassa",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Corrente d’aria",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Ciliegina sulla torta",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Giro di boa",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Polvere di stelle",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Cerniera lampo",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Carta vetrata",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "f": "Dietro le quinte",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "f": "Legge di Murphy",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "f": "Banco di prova",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "f": "Capro espiatorio",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "f": "Fiore all’occhiello",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "f": "Tempesta in un bicchiere",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "f": "Ironia della sorte",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "f": "Cavallo di battaglia",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "f": "Specchio per le allodole",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "f": "Punto di fuga",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "f": "Zona d’ombra",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "f": "Doppio senso",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "f": "Cartina di tornasole",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "f": "Quadratura del cerchio",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "f": "Avvocato delle cause perse",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "f": "Deformazione professionale",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "f": "Memoria fotografica",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "f": "Colpo di scena",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "f": "Margine di errore",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "f": "Botta e risposta",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "f": "Passo del gambero",
+   "rif": ""
+  }
+ ],
+ "mimi": [
+  {
+   "livello": "facile",
+   "r": "La tartaruga e la lepre",
+   "scena": "La lepre corre velocissima, si vanta e si addormenta sotto un albero, mentre la tartaruga la supera piano piano.",
+   "rif": ""
+  },
+  {
+   "livello": "facile",
+   "r": "Il brutto anatroccolo",
+   "scena": "Il brutto anatroccolo si specchia nell’acqua e scopre di essere diventato un bellissimo cigno: apre le ali felice.",
+   "rif": ""
+  },
+  {
+   "livello": "facile",
+   "r": "La principessa sul pisello",
+   "scena": "La principessa si gira e rigira nel letto altissimo, tutta dolorante per un piccolo pisello sotto i materassi.",
+   "rif": ""
+  },
+  {
+   "livello": "facile",
+   "r": "La zanzara di notte",
+   "scena": "Stai per addormentarti, senti una zanzara, accendi la luce e la insegui per la stanza con una ciabatta.",
+   "rif": ""
+  },
+  {
+   "livello": "facile",
+   "r": "La sveglia che suona",
+   "scena": "La sveglia suona, la spegni tre volte, poi guardi l’ora, salti giù dal letto e ti vesti di corsa.",
+   "rif": ""
+  },
+  {
+   "livello": "facile",
+   "r": "L’ombrello e il vento",
+   "scena": "Cammini sotto la pioggia, una raffica di vento rovescia l’ombrello e tu lotti per rimetterlo a posto.",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "r": "Pollicino e i sassolini",
+   "scena": "Pollicino cammina nel bosco lasciando cadere di nascosto i sassolini, poi li segue per ritrovare la strada di casa.",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "r": "Il pifferaio di Hamelin",
+   "scena": "Il pifferaio suona camminando per le strade della città e una lunga fila di topi lo segue saltellando.",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "r": "Robin Hood e la gara con l’arco",
+   "scena": "Robin Hood, travestito, tende l’arco, prende la mira e centra il bersaglio tra lo stupore di tutti.",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "r": "Rocky sulla scalinata",
+   "scena": "Rocky corre in allenamento, sale di slancio la lunga scalinata e in cima alza le braccia e saltella.",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "r": "Il bacio di Lilli e il Vagabondo",
+   "scena": "Due cagnolini al ristorante mangiano lo stesso spaghetto, finché si ritrovano muso a muso e si vergognano.",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "r": "Il Re Leone presenta il cucciolo",
+   "scena": "Il vecchio babbuino solleva il leoncino in cima alla roccia e tutti gli animali della savana si inchinano.",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "r": "Il portiere imbattibile",
+   "scena": "Il portiere si tuffa a destra, a sinistra, in alto, para tre tiri di fila e si pavoneggia.",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "r": "La fila alla posta",
+   "scena": "Prendi il numero alla posta, aspetti sbuffando, ti addormenti in piedi e perdi il tuo turno.",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "r": "Il telefono senza campo",
+   "scena": "Cerchi il segnale alzando il telefono in aria, salendo su una sedia e sporgendoti dalla finestra.",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "r": "Il selfie venuto male",
+   "scena": "Ti fai un selfie, provi mille facce e pose, guardi la foto, fai una smorfia e ricominci.",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "r": "La valigia che non si chiude",
+   "scena": "Riempi troppo la valigia, ti ci siedi sopra, saltelli e tiri la cerniera con tutta la forza.",
+   "rif": ""
+  },
+  {
+   "livello": "facile",
+   "r": "La buccia di banana",
+   "scena": "Un signore cammina tutto elegante, scivola su una buccia di banana, sventola le braccia e finge che sia niente.",
+   "rif": ""
+  },
+  {
+   "livello": "facile",
+   "r": "Il bambino e il gelato",
+   "scena": "Un bambino lecca felice il suo gelato, la pallina cade per terra e lui resta a fissarla col cono vuoto.",
+   "rif": ""
+  },
+  {
+   "livello": "facile",
+   "r": "La corsa per l’autobus",
+   "scena": "Corri dietro l’autobus sbracciandoti, quello riparte, tu ti pieghi senza fiato e ti siedi ad aspettare il prossimo.",
+   "rif": ""
+  },
+  {
+   "livello": "facile",
+   "r": "Il puzzle",
+   "scena": "Fai un puzzle, provi un pezzo in tutti i versi, lo forzi con il pugno e scopri che ne manca uno.",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "r": "A caval donato non si guarda in bocca",
+   "scena": "Ricevi in regalo un cavallo e, invece di ringraziare, gli apri la bocca per controllargli i denti uno a uno.",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "r": "L’unione fa la forza",
+   "scena": "Uno solo non riesce a spostare un grande armadio, poi arrivano gli amici e insieme ce la fanno ridendo.",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "r": "Rosso di sera bel tempo si spera",
+   "scena": "Un contadino guarda il cielo rosso al tramonto, sorride, si frega le mani e prepara gli attrezzi per domani.",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "r": "Fare orecchie da mercante",
+   "scena": "La mamma chiede di sparecchiare e il figlio fischietta, guarda altrove e fa finta di non sentire nulla.",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "r": "Arrampicarsi sugli specchi",
+   "scena": "Lo studente interrogato non sa la risposta, inventa, gesticola, suda e intanto scivola giù da uno specchio immaginario.",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "r": "Il pesce fuor d’acqua",
+   "scena": "Alla festa elegante uno arriva in costume e pinne, si guarda intorno imbarazzato e non sa dove mettersi.",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "r": "Chi lascia la strada vecchia per la nuova",
+   "scena": "Un viaggiatore abbandona il solito sentiero per una scorciatoia, finisce nel fango, si perde e torna indietro pentito.",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "r": "Avere le mani bucate",
+   "scena": "Appena ricevuta la paghetta, compri di tutto in ogni negozio, poi rovesci le tasche e le trovi vuote.",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "r": "Salvare capra e cavoli",
+   "scena": "Un contadino deve attraversare il fiume con lupo, capra e cavolo sulla barca piccola e fa avanti e indietro.",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "r": "Cadere dalla padella nella brace",
+   "scena": "Scappi da un cane che abbaia, ti arrampichi su un albero e lassù trovi un nido di vespe.",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "r": "Fare i conti senza l’oste",
+   "scena": "Un cliente calcola felice quanto spenderà, poi arriva l’oste con un conto lunghissimo e lui sviene sulla sedia.",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "r": "La volpe e l’uva",
+   "scena": "La volpe salta più volte per prendere l’uva troppo alta, rinuncia e se ne va col naso all’insù.",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "r": "Il corvo e la volpe",
+   "scena": "Il corvo col formaggio nel becco, lusingato dalla volpe, si mette a cantare e il formaggio cade giù.",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "r": "La cicala e la formica",
+   "scena": "La cicala suona e balla tutta l’estate, poi trema di freddo e bussa alla porta della formica indaffarata.",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "r": "La lattaia e il secchio",
+   "scena": "La lattaia cammina sognando ricchezze con il secchio in testa, fa un saltello di gioia e rovescia tutto il latte.",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "r": "Michelangelo e la Cappella Sistina",
+   "scena": "Michelangelo, in piedi sull’impalcatura con la testa all’indietro, dipinge il soffitto, si asciuga la vernice dalla faccia e si massaggia il collo.",
+   "rif": ""
+  },
+  {
+   "livello": "media",
+   "r": "La ola allo stadio",
+   "scena": "Seduto allo stadio ti alzi con le braccia al cielo a ritmo con gli altri, ma parti sempre nel momento sbagliato.",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "r": "Marconi e il primo segnale",
+   "scena": "Marconi armeggia con fili e antenna, si mette le cuffie, sente tre colpetti lontani e salta di gioia.",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "r": "Romeo sotto il balcone",
+   "scena": "Romeo, nascosto nel giardino, sospira con la mano sul cuore mentre Giulietta dal balcone parla alle stelle.",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "r": "La staffetta con il testimone caduto",
+   "scena": "Il corridore passa il testimone al compagno, questo lo fa cadere, si urtano per raccoglierlo e ripartono disperati.",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "r": "Il mimo di strada",
+   "scena": "Un mimo di strada tocca un muro invisibile, cerca l’uscita, tira una corda che non c’è e saluta.",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "r": "Fare buon viso a cattivo gioco",
+   "scena": "Scarti un regalo orribile, trattieni la delusione, sorridi a trentadue denti e ringrazi tantissimo.",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "r": "Gettare la spugna",
+   "scena": "Il pugile stanchissimo barcolla sul ring, l’allenatore sospira e lancia la spugna in mezzo.",
+   "rif": ""
+  },
+  {
+   "livello": "difficile",
+   "r": "Avere gli occhi più grandi della pancia",
+   "scena": "Riempi il piatto fino a farne una montagna, mangi tre bocconi e ti arrendi tenendoti lo stomaco.",
+   "rif": ""
+  }
+ ]
+}

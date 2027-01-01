@@ -1,0 +1,795 @@
+{
+ "chiSono": [
+  {
+   "livello": "facile",
+   "nome": "Sara",
+   "indizi": [
+    "Vissi 127 anni e fui sepolta in una caverna vicino a Èbron.",
+    "Dio cambiò il mio nome quando ero già molto anziana.",
+    "Mio marito mi chiese di preparare in fretta delle pagnotte per alcuni ospiti.",
+    "Sentendo che avrei avuto un figlio, risi dentro di me.",
+    "Fui la moglie di Abraamo e la madre di Isacco."
+   ],
+   "rif": "Genesi 17:15; 18:6, 12; 21:6; 23:1",
+   "genere": "f"
+  },
+  {
+   "livello": "media",
+   "nome": "Rebecca",
+   "indizi": [
+    "Ero nipote di Nàhor, il fratello di un grande patriarca.",
+    "Mi chiesero se volevo partire con uno sconosciuto, e risposi di sì.",
+    "Misi delle pelli di capretto sulle mani del mio figlio minore.",
+    "Attinsi acqua al pozzo anche per tutti i cammelli di uno straniero.",
+    "Diventai la moglie di Isacco e la madre di Giacobbe ed Esaù."
+   ],
+   "rif": "Genesi 24:15-20, 58; 27:15, 16",
+   "genere": "f"
+  },
+  {
+   "livello": "media",
+   "nome": "Rachele",
+   "indizi": [
+    "Fui sepolta lungo la via per Èfrat, cioè Betlemme.",
+    "Ero una pastora e portavo al pascolo le pecore di mio padre.",
+    "Nascosi le statue di famiglia nella sella di un cammello e mi ci sedetti sopra.",
+    "Mia sorella maggiore si chiamava Lea.",
+    "Giacobbe lavorò anni per avermi, e fui madre di Giuseppe e Beniamino."
+   ],
+   "rif": "Genesi 29:9, 17; 31:34; 35:18, 19",
+   "genere": "f"
+  },
+  {
+   "livello": "media",
+   "nome": "Miriam",
+   "indizi": [
+    "Morii e fui sepolta a Càdes.",
+    "Per un certo tempo fui colpita dalla lebbra dopo aver criticato mio fratello.",
+    "Dopo il passaggio del mare guidai le donne con il tamburello.",
+    "Da ragazza proposi alla figlia del faraone di chiamare una balia.",
+    "Ero la sorella di Aronne e di Mosè."
+   ],
+   "rif": "Esodo 2:4, 7; 15:20; Numeri 12:10; 20:1",
+   "genere": "f"
+  },
+  {
+   "livello": "media",
+   "nome": "Ràab",
+   "indizi": [
+    "Nella genealogia di Gesù compaio come madre di Bòaz.",
+    "Sul mio tetto avevo steso degli steli di lino.",
+    "Lì sotto nascosi due uomini mandati a ispezionare il paese.",
+    "Legai alla finestra una corda scarlatta per salvare la mia famiglia.",
+    "Vivevo a Gèrico e fui risparmiata quando la città fu distrutta."
+   ],
+   "rif": "Giosuè 2:1, 6, 18; 6:25; Matteo 1:5",
+   "genere": "f"
+  },
+  {
+   "livello": "media",
+   "nome": "Naomi",
+   "indizi": [
+    "Mio marito si chiamava Elimèlec.",
+    "Per una carestia lasciai Betlemme e andai a vivere in un paese straniero.",
+    "Chiesi di essere chiamata Mara, per l’amarezza che provavo.",
+    "Mi presi cura del piccolo Òbed come di un figlio.",
+    "Tornai a casa insieme a mia nuora Rut."
+   ],
+   "rif": "Rut 1:1-5, 20; 2:20; 4:16",
+   "genere": "f"
+  },
+  {
+   "livello": "facile",
+   "nome": "Anna",
+   "indizi": [
+    "Dopo il mio primo figlio ebbi altri tre figli e due figlie.",
+    "Ogni anno cucivo un piccolo manto senza maniche.",
+    "Pregavo muovendo solo le labbra, e un sacerdote pensò che avessi bevuto.",
+    "Promisi di dare a Geova il bambino che gli chiedevo.",
+    "Fui la madre del profeta Samuele."
+   ],
+   "rif": "1 Samuele 1:13, 27, 28; 2:19, 21",
+   "genere": "f"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Ulda",
+   "indizi": [
+    "Mio marito si chiamava Sallùm.",
+    "Lui era responsabile del guardaroba.",
+    "Abitavo nel Secondo Quartiere di Gerusalemme.",
+    "Il sacerdote Ilchìa e altri uomini del re vennero a consultarmi.",
+    "Ero una profetessa al tempo del re Giosìa."
+   ],
+   "rif": "2 Re 22:14-16",
+   "genere": "f"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Atalìa",
+   "indizi": [
+    "Di me si ricorda che i miei figli fecero irruzione nella casa del vero Dio.",
+    "Quando morì mio figlio Acazìa cercai di eliminare tutta la discendenza reale.",
+    "Regnai sul paese per sei anni.",
+    "Il piccolo Iòas fu tenuto nascosto perché io non lo trovassi.",
+    "Vedendo il nuovo re presso la colonna, mi strappai le vesti e gridai alla cospirazione."
+   ],
+   "rif": "2 Re 11:1, 3, 14; 2 Cronache 24:7",
+   "genere": "f"
+  },
+  {
+   "livello": "facile",
+   "nome": "Elisabetta",
+   "indizi": [
+    "Discendevo da Aronne.",
+    "Quando scoprii di essere incinta mi tenni nascosta per cinque mesi.",
+    "Insistetti che mio figlio si chiamasse Giovanni.",
+    "Al saluto di una mia parente il bambino che aspettavo sobbalzò.",
+    "Ero la moglie del sacerdote Zaccarìa."
+   ],
+   "rif": "Luca 1:5, 24, 41, 60",
+   "genere": "f"
+  },
+  {
+   "livello": "facile",
+   "nome": "Maria (madre di Gesù)",
+   "indizi": [
+    "Dopo l’ascensione pregavo insieme ai discepoli a Gerusalemme.",
+    "Custodivo nel cuore le cose che sentivo e ci riflettevo.",
+    "Un discepolo molto amato mi accolse in casa sua.",
+    "Ricevetti la visita dell’angelo Gabriele a Nazaret.",
+    "Deposi il mio primogenito in una mangiatoia."
+   ],
+   "rif": "Luca 1:26-31; 2:7, 19; Giovanni 19:26; Atti 1:14",
+   "genere": "f"
+  },
+  {
+   "livello": "media",
+   "nome": "Maria Maddalena",
+   "indizi": [
+    "Gesù mi liberò da sette demòni.",
+    "Andai a una tomba la mattina presto, quando era ancora buio.",
+    "Scambiai una persona per il custode di un giardino.",
+    "Quando mi sentii chiamare per nome, risposi “Rabbunì!”.",
+    "Corsi dai discepoli ad annunciare: “Ho visto il Signore!”."
+   ],
+   "rif": "Luca 8:2; Giovanni 20:1, 15-18",
+   "genere": "f"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Priscilla",
+   "indizi": [
+    "Dovetti lasciare Roma per un ordine dell’imperatore Claudio.",
+    "Insieme a mio marito fabbricavo tende.",
+    "Ospitammo un apostolo che faceva il nostro stesso mestiere.",
+    "Con mio marito spiegai ad Apòllo in modo più accurato la via di Dio.",
+    "Mio marito si chiamava Aquila."
+   ],
+   "rif": "Atti 18:2, 3, 26; Romani 16:3, 4",
+   "genere": "f"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Ieosèba",
+   "indizi": [
+    "Nel libro delle Cronache il mio nome ha una forma un po’ diversa.",
+    "Ero figlia di un re e moglie di un sacerdote.",
+    "Tenni al sicuro un bambino insieme alla sua nutrice in una camera da letto.",
+    "Lo nascosi per sei anni nella casa di Geova.",
+    "Salvai il piccolo Iòas, figlio di mio fratello Acazìa."
+   ],
+   "rif": "2 Re 11:2, 3; 2 Cronache 22:11",
+   "genere": "f"
+  },
+  {
+   "livello": "media",
+   "nome": "Nicodèmo",
+   "indizi": [
+    "Facevo parte dei farisei ed ero un capo dei giudei.",
+    "Chiesi se un uomo può entrare di nuovo nel grembo di sua madre.",
+    "Feci notare che la Legge non permette di giudicare un uomo senza averlo ascoltato.",
+    "Portai circa 100 libbre di mirra e aloe.",
+    "La prima volta andai da Gesù di notte."
+   ],
+   "rif": "Giovanni 3:1-4; 7:50, 51; 19:39",
+   "genere": "m"
+  },
+  {
+   "livello": "media",
+   "nome": "Cornelio",
+   "indizi": [
+    "Appartenevo alla coorte chiamata Italica.",
+    "Facevo molti doni ai poveri e supplicavo Dio di continuo.",
+    "Abitavo a Cesarèa.",
+    "Mentre i miei uomini si avvicinavano, un apostolo ebbe la visione di un grande telo.",
+    "Ero un centurione, e Pietro venne a casa mia."
+   ],
+   "rif": "Atti 10:1, 2, 9-11, 48",
+   "genere": "m"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Apòllo",
+   "indizi": [
+    "Ero nativo di Alessandria.",
+    "All’inizio conoscevo solo il battesimo di Giovanni.",
+    "Ero eloquente e ferrato nelle Scritture.",
+    "Priscilla e Aquila mi spiegarono meglio la via di Dio.",
+    "Di me Paolo scrisse che avevo innaffiato quello che lui aveva piantato."
+   ],
+   "rif": "Atti 18:24-26; 19:1; 1 Corinti 3:6",
+   "genere": "m"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Iefte",
+   "indizi": [
+    "I miei fratelli mi cacciarono per non darmi l’eredità.",
+    "Vissi per un periodo nel paese di Tob.",
+    "Ero un galaadita e un potente guerriero.",
+    "Sconfissi gli ammoniti con l’aiuto di Geova.",
+    "Al mio ritorno la mia unica figlia mi venne incontro suonando il tamburello."
+   ],
+   "rif": "Giudici 11:1-3, 32, 34",
+   "genere": "m"
+  },
+  {
+   "livello": "media",
+   "nome": "Bòaz",
+   "indizi": [
+    "Salutavo i miei mietitori dicendo: “Geova sia con voi”.",
+    "Ero un parente molto ricco di Elimèlec.",
+    "Dissi ai miei servitori di lasciar spigolare una straniera anche fra le spighe tagliate.",
+    "Versai sei misure d’orzo nel mantello di quella donna.",
+    "Sposai Rut e diventai il padre di Òbed."
+   ],
+   "rif": "Rut 2:1, 4, 9, 15; 3:15; 4:13, 17",
+   "genere": "m"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Uzzìa",
+   "indizi": [
+    "Diventai re a 16 anni.",
+    "Amavo l’agricoltura e scavai molte cisterne.",
+    "Sulle torri di Gerusalemme feci porre macchine da guerra progettate da ingegneri.",
+    "Regnai per 52 anni, ma quando diventai forte mi insuperbii.",
+    "Volli bruciare incenso nel tempio e mi comparve la lebbra sulla fronte."
+   ],
+   "rif": "2 Cronache 26:3, 10, 15, 16, 19",
+   "genere": "m"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Ènoc",
+   "indizi": [
+    "Sono il settimo uomo nella discendenza di Adamo.",
+    "Profetizzai che Geova sarebbe venuto con le sue sante miriadi.",
+    "La mia vita durò 365 anni, poco per la mia epoca.",
+    "Fui il padre di Matusalemme.",
+    "Camminai con il vero Dio, e lui mi prese perché non vedessi la morte."
+   ],
+   "rif": "Genesi 5:21-24; Giuda 14; Ebrei 11:5",
+   "genere": "m"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Bàruc",
+   "indizi": [
+    "Mio padre si chiamava Nerìa.",
+    "Mi fu detto di smettere di cercare grandi cose per me stesso.",
+    "Lessi ad alta voce un rotolo nel tempio davanti al popolo.",
+    "Quando un re bruciò il rotolo, ne scrissi un altro.",
+    "Ero il segretario del profeta Geremia e scrivevo ciò che mi dettava."
+   ],
+   "rif": "Geremia 36:4, 10, 18, 32; 45:1, 5",
+   "genere": "m"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Èbed-Mèlec",
+   "indizi": [
+    "Servivo nella casa del re, ma ero uno straniero.",
+    "Geova promise di salvarmi la vita perché avevo confidato in lui.",
+    "Presi degli stracci e dei panni vecchi da sotto la sala del tesoro.",
+    "Li calai con delle funi perché un uomo se li mettesse sotto le ascelle.",
+    "Ero un etiope e tirai fuori Geremia dalla cisterna."
+   ],
+   "rif": "Geremia 38:7, 11-13; 39:16-18",
+   "genere": "m"
+  },
+  {
+   "livello": "facile",
+   "nome": "Giosuè",
+   "indizi": [
+    "Il mio nome era Osèa, ma Mosè me lo cambiò.",
+    "Restavo spesso presso la tenda dove Mosè parlava con Dio, senza allontanarmi.",
+    "Chiesi che il sole restasse fermo, e fu così.",
+    "Guidai il popolo quando crollarono le mura di Gèrico.",
+    "Presi il posto di Mosè e dissi che io e la mia casa avremmo servito Geova."
+   ],
+   "rif": "Numeri 13:16; Esodo 33:11; Giosuè 6:20; 10:12; 24:15",
+   "genere": "m"
+  },
+  {
+   "livello": "facile",
+   "nome": "Aronne",
+   "indizi": [
+    "Un giorno il mio bastone germogliò e produsse mandorle.",
+    "Insieme a Hur sostenni le braccia di un uomo stanco durante una battaglia.",
+    "Con gli orecchini d’oro del popolo feci la statua di un vitello.",
+    "Davanti al faraone parlavo al posto di mio fratello.",
+    "Fui il primo sommo sacerdote d’Israele ed ero il fratello di Mosè."
+   ],
+   "rif": "Numeri 17:8; Esodo 17:12; 32:2-4; 7:1, 2; 28:1",
+   "genere": "m"
+  },
+  {
+   "livello": "media",
+   "nome": "Gionatan",
+   "indizi": [
+    "Attaccai un avamposto nemico arrampicandomi con mani e piedi, seguito dal mio scudiero.",
+    "Assaggiai un po’ di miele senza sapere del giuramento imposto da mio padre.",
+    "Tirai delle frecce per avvertire di nascosto un amico in pericolo.",
+    "Ero figlio del primo re d’Israele, ma non salii mai sul trono.",
+    "Diedi il mio manto, la spada e l’arco a Davide, mio grande amico."
+   ],
+   "rif": "1 Samuele 14:13, 27; 18:4; 20:36, 37",
+   "genere": "m"
+  },
+  {
+   "livello": "facile",
+   "nome": "Salomone",
+   "indizi": [
+    "Alla nascita ricevetti anche il nome di Iedidìa.",
+    "Composi 3.000 proverbi e parlavo di alberi, uccelli e pesci.",
+    "Quando Dio mi disse di chiedere ciò che volevo, chiesi un cuore ubbidiente.",
+    "La regina di Saba venne a mettermi alla prova con domande difficili.",
+    "Ero figlio di Davide e costruii il tempio a Gerusalemme."
+   ],
+   "rif": "2 Samuele 12:25; 1 Re 4:32, 33; 3:5-9; 10:1; 6:1",
+   "genere": "m"
+  },
+  {
+   "livello": "media",
+   "nome": "Eliseo",
+   "indizi": [
+    "Quando ricevetti il mio incarico stavo arando con 12 paia di tori.",
+    "Gettando un po’ di farina in una pentola resi buona una minestra pericolosa.",
+    "Feci venire a galla il ferro di una scure caduta in acqua.",
+    "Dissi a un comandante siro lebbroso di bagnarsi sette volte nel Giordano.",
+    "Raccolsi la veste caduta a Elìa e diventai profeta al suo posto."
+   ],
+   "rif": "1 Re 19:19; 2 Re 4:41; 6:6; 5:10; 2:13",
+   "genere": "m"
+  },
+  {
+   "livello": "media",
+   "nome": "Geremia",
+   "indizi": [
+    "Quando fui chiamato, risposi che non sapevo parlare perché ero solo un ragazzo.",
+    "Scesi nella bottega di un vasaio per imparare una lezione sull’argilla.",
+    "Mi misi un giogo sul collo per trasmettere un messaggio.",
+    "Un re gettò nel fuoco, pezzo dopo pezzo, il rotolo con le parole che avevo dettato.",
+    "Per avere profetizzato fui calato in una cisterna piena di fango."
+   ],
+   "rif": "Geremia 1:6; 18:2-6; 27:2; 36:23; 38:6",
+   "genere": "m"
+  },
+  {
+   "livello": "media",
+   "nome": "Mardochèo",
+   "indizi": [
+    "Ero un beniaminita e vivevo nella fortezza di Susa.",
+    "Scoprii che due funzionari volevano eliminare il re e lo feci sapere.",
+    "Mi rifiutai di inginocchiarmi davanti a un uomo potente e superbo.",
+    "Il mio nemico dovette farmi girare a cavallo in piazza con la veste del re.",
+    "Feci da padre a mia cugina, che diventò la regina Ester."
+   ],
+   "rif": "Ester 2:5-7, 21, 22; 3:2; 6:11",
+   "genere": "m"
+  },
+  {
+   "livello": "facile",
+   "nome": "Giovanni il Battezzatore",
+   "indizi": [
+    "Ancora prima di nascere sobbalzai al saluto di una parente di mia madre.",
+    "A dei soldati dissi di non maltrattare nessuno e di accontentarsi della paga.",
+    "Mio padre, che non poteva parlare, scrisse su una tavoletta il mio nome.",
+    "Indossavo pelo di cammello e mangiavo locuste e miele selvatico.",
+    "Immersi Gesù nelle acque del Giordano."
+   ],
+   "rif": "Luca 1:41, 63; 3:14; Matteo 3:4, 13",
+   "genere": "m"
+  },
+  {
+   "livello": "media",
+   "nome": "Matteo",
+   "indizi": [
+    "Mio padre si chiamava Alfeo.",
+    "Organizzai in casa mia un grande banchetto per Gesù.",
+    "Sono conosciuto anche con il nome di Levi.",
+    "Ero seduto all’ufficio delle tasse quando Gesù mi disse di seguirlo.",
+    "Da esattore di tasse diventai apostolo, e scrissi il primo Vangelo."
+   ],
+   "rif": "Marco 2:14; Luca 5:27-29; Matteo 9:9; 10:3",
+   "genere": "m"
+  },
+  {
+   "livello": "media",
+   "nome": "Timòteo",
+   "indizi": [
+    "I fratelli di Listra e di Icònio parlavano bene di me.",
+    "Mia nonna si chiamava Lòide.",
+    "Mio padre era greco e mia madre una credente giudea.",
+    "Mi fu scritto che nessuno doveva disprezzare la mia giovane età.",
+    "Viaggiai con Paolo, che mi indirizzò due lettere."
+   ],
+   "rif": "Atti 16:1, 2; 2 Timoteo 1:5; 3:15; 1 Timoteo 4:12",
+   "genere": "m"
+  }
+ ],
+ "doveSiamo": [
+  {
+   "livello": "facile",
+   "nome": "Monte degli Ulivi",
+   "indizi": [
+    "Davide salì di qui piangendo, a piedi scalzi e con la testa coperta.",
+    "Zaccaria profetizzò che si sarebbe spaccato a metà, da est a ovest.",
+    "Dista da Gerusalemme solo il cammino di un Sabato.",
+    "Qui seduto, Gesù spiegò ai discepoli il segno della sua presenza.",
+    "Il suo nome viene dagli alberi che danno le olive."
+   ],
+   "rif": "2 Samuele 15:30; Zaccaria 14:4; Luca 22:39; Matteo 24:3; Atti 1:12"
+  },
+  {
+   "livello": "media",
+   "nome": "Monte Nebo",
+   "indizi": [
+    "Gli israeliti si accamparono sui monti di Abarìm, davanti a questa cima.",
+    "Si trova nel paese di Mòab.",
+    "Si sale dalle pianure desertiche e si è di fronte a Gèrico.",
+    "Da qui un uomo vide tutto il paese, da Gàlaad a Dan.",
+    "Dopo avere guardato da qui la Terra Promessa, Mosè morì."
+   ],
+   "rif": "Deuteronomio 34:1, 5, 6; Numeri 33:47"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Monte Tàbor",
+   "indizi": [
+    "Osea parlò di una rete stesa su questa altura.",
+    "Un salmo dice che loda il nome di Dio insieme all’Èrmon.",
+    "Qui Gedeone seppe che erano stati uccisi alcuni uomini simili a lui.",
+    "Su questo monte si radunarono 10.000 uomini di Nèftali e Zàbulon.",
+    "Da qui Bàrac scese per combattere contro Sìsera."
+   ],
+   "rif": "Giudici 4:6, 12, 14; 8:18; Salmo 89:12; Osea 5:1"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Monte Gherizìm",
+   "indizi": [
+    "Dalla sua cima Iòtam gridò ai signori di Sìchem.",
+    "Sei tribù dovevano stare qui, tra cui Levi e Giuda.",
+    "Si trova di fronte al monte Èbal.",
+    "Una samaritana disse a Gesù che i suoi antenati avevano adorato qui.",
+    "Da questo monte si doveva pronunciare la benedizione."
+   ],
+   "rif": "Deuteronomio 11:29; 27:12; Giosuè 8:33; Giudici 9:7; Giovanni 4:20"
+  },
+  {
+   "livello": "media",
+   "nome": "Bètel",
+   "indizi": [
+    "All’inizio la città si chiamava Luz.",
+    "Un sacerdote di questo posto ordinò ad Àmos di non profetizzare più qui.",
+    "Geroboàmo vi mise uno dei suoi due vitelli d’oro.",
+    "Qui Giacobbe sognò una scalinata che arrivava fino al cielo.",
+    "Il suo nome significa “casa di Dio”."
+   ],
+   "rif": "Genesi 28:12, 19; 35:6, 7; 1 Re 12:28, 29; Amos 7:10-13"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Gàbaon",
+   "indizi": [
+    "I suoi abitanti diventarono raccoglitori di legna e attingitori d’acqua.",
+    "Nella sua piscina si incontrarono due gruppi di soldati, uno per ogni lato.",
+    "I suoi uomini si presentarono con sandali rattoppati e pane secco.",
+    "Qui Salomone ebbe il sogno in cui chiese un cuore ubbidiente.",
+    "Giosuè disse al sole di restare fermo sopra questa città."
+   ],
+   "rif": "Giosuè 9:3-6; 10:12; 2 Samuele 2:13; 1 Re 3:4, 5"
+  },
+  {
+   "livello": "media",
+   "nome": "Piscina di Sìloam",
+   "indizi": [
+    "Il suo nome si traduce “inviato”.",
+    "È un posto pieno d’acqua a Gerusalemme.",
+    "Un uomo vi fu mandato con un miscuglio sugli occhi.",
+    "Lì andò un uomo cieco dalla nascita e tornò che ci vedeva.",
+    "Gesù gli disse: “Va’ a lavarti” in questa vasca."
+   ],
+   "rif": "Giovanni 9:6, 7, 11"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Beèr-Seba",
+   "indizi": [
+    "Àgar vagò nel deserto vicino a questo posto.",
+    "Elìa vi lasciò il suo servitore prima di inoltrarsi nel deserto.",
+    "Qui Giacobbe offrì sacrifici mentre era in viaggio verso l’Egitto.",
+    "Abraamo la chiamò così perché lì fu fatto un giuramento.",
+    "Per indicare tutto Israele si diceva: “da Dan a...” questa città."
+   ],
+   "rif": "Genesi 21:14, 31; 26:23; 46:1; 1 Re 19:3; Giudici 20:1"
+  },
+  {
+   "livello": "media",
+   "nome": "Màdian",
+   "indizi": [
+    "Per sette anni questo popolo oppresse Israele, che si nascondeva nelle caverne.",
+    "I suoi principi Òreb e Zeèb furono catturati.",
+    "Ietro era sacerdote in questo paese.",
+    "Mosè vi si rifugiò quando fuggì dal faraone.",
+    "Gedeone sconfisse gli uomini di questo paese con soli 300 soldati."
+   ],
+   "rif": "Esodo 2:15, 16; 3:1; Giudici 6:1, 2; 7:25"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Tessalonica",
+   "indizi": [
+    "Ci si arrivò passando per Anfìpoli e Apollònia.",
+    "Qui l’ospite Giasóne fu trascinato davanti ai capi della città.",
+    "Paolo ragionò con i giudei nella loro sinagoga per tre Sabati.",
+    "Gli abitanti di Berèa furono definiti d’animo più nobile di quelli di qui.",
+    "Alla sua congregazione Paolo scrisse due lettere."
+   ],
+   "rif": "Atti 17:1-7, 10, 11; 1 Tessalonicesi 1:1"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Berèa",
+   "indizi": [
+    "Un compagno di viaggio di Paolo, Sòpatro, veniva da questa città.",
+    "Paolo e Sila vi furono mandati di notte.",
+    "Quando arrivarono dei giudei ad agitare la folla, Paolo dovette ripartire verso il mare.",
+    "I suoi abitanti esaminavano attentamente le Scritture ogni giorno.",
+    "Furono lodati come d’animo più nobile di quelli di Tessalonica."
+   ],
+   "rif": "Atti 17:10-14; 20:4"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Listra",
+   "indizi": [
+    "Qui parlarono la lingua della Licaònia.",
+    "Il sacerdote di Zèus portò tori e ghirlande alle porte della città.",
+    "Bàrnaba fu chiamato Zèus e Paolo Hèrmes.",
+    "Qui Paolo fu preso a sassate e trascinato fuori come morto.",
+    "Era la città in cui Paolo incontrò Timòteo, insieme a Derbe."
+   ],
+   "rif": "Atti 14:6, 8-13, 19, 20; 16:1, 2"
+  },
+  {
+   "livello": "media",
+   "nome": "Cesarèa",
+   "indizi": [
+    "Qui viveva Filippo l’evangelizzatore con quattro figlie.",
+    "Agli ufficiali fu ordinato di scortare qui un prigioniero, di notte.",
+    "Qui Fèsto disse che Paolo sarebbe rimasto in custodia.",
+    "Il centurione Cornelio vi aspettava Pietro con parenti e amici.",
+    "Il suo nome ricorda il titolo degli imperatori romani."
+   ],
+   "rif": "Atti 10:1, 24; 21:8; 23:23, 33; 25:4; 27:1"
+  },
+  {
+   "livello": "media",
+   "nome": "Ioppe",
+   "indizi": [
+    "Qui arrivavano via mare, in zattere, i tronchi per costruire il tempio.",
+    "Un profeta vi trovò una nave per fuggire a Tàrsis.",
+    "Pietro vi rimase parecchi giorni in casa di un conciatore di nome Simone.",
+    "Qui viveva Tabìta, nota per le sue buone opere.",
+    "Pietro pregava sulla terrazza quando ebbe la visione del telo, in questo porto."
+   ],
+   "rif": "2 Cronache 2:16; Giona 1:3; Atti 9:36-43; 10:5, 6, 9"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Sìchem",
+   "indizi": [
+    "Qui furono sepolte le ossa di Giuseppe.",
+    "Abimèlec vi fu proclamato re.",
+    "Roboàmo vi andò perché tutto Israele era venuto a farlo re.",
+    "Giosuè vi radunò le tribù e concluse un patto con il popolo.",
+    "Il suo nome è anche quello del figlio di Èmor."
+   ],
+   "rif": "Genesi 12:6; Giosuè 24:1, 25, 32; Giudici 9:1-6; 1 Re 12:1"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Dòtan",
+   "indizi": [
+    "Un uomo disse a un giovane che i suoi fratelli erano andati qui.",
+    "Di qui passavano mercanti diretti in Egitto.",
+    "Il re di Siria mandò qui di notte cavalli e carri da guerra.",
+    "Il servitore di Eliseo vide il monte pieno di cavalli e carri di fuoco.",
+    "Qui i fratelli di Giuseppe lo gettarono in un pozzo."
+   ],
+   "rif": "Genesi 37:17, 24; 2 Re 6:13-17"
+  },
+  {
+   "livello": "media",
+   "nome": "Gaza",
+   "indizi": [
+    "Un angelo disse a Filippo di andare sulla strada che scende da Gerusalemme verso questa città.",
+    "Quella strada era nel deserto.",
+    "Era una delle città dei filistei.",
+    "Sansone ne sradicò la porta e la portò su un monte.",
+    "Qui Sansone, accecato, fu costretto a girare la macina in prigione."
+   ],
+   "rif": "Giudici 16:1, 3, 21; Atti 8:26"
+  },
+  {
+   "livello": "facile",
+   "nome": "Èmmaus",
+   "indizi": [
+    "Un uomo di nome Clèopa era in viaggio verso questo villaggio.",
+    "Distava da Gerusalemme circa 11 chilometri.",
+    "Due discepoli vi camminavano discutendo dei fatti accaduti.",
+    "Un viandante li accompagnò e loro non lo riconobbero subito.",
+    "Lungo la strada per questo villaggio, Gesù risuscitato spiegò le Scritture."
+   ],
+   "rif": "Luca 24:13-18, 29-33"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Tròas",
+   "indizi": [
+    "Qui un apostolo aveva lasciato un mantello e dei rotoli.",
+    "In questa città Paolo ebbe la visione di un uomo macèdone.",
+    "Qui un discorso andò avanti fino a mezzanotte.",
+    "Nella stanza di sopra c’erano parecchie lampade.",
+    "Il giovane Èutico cadde dal terzo piano e Paolo lo riportò in vita."
+   ],
+   "rif": "Atti 16:8-10; 20:5-10; 2 Timoteo 4:13"
+  },
+  {
+   "livello": "media",
+   "nome": "Valle di Ela",
+   "indizi": [
+    "Gli uomini d’Israele si schierarono qui, vicino a un campo di battaglia.",
+    "Lì accanto scorreva un torrente con sassi lisci.",
+    "Per 40 giorni un guerriero venne avanti a sfidare un intero esercito.",
+    "Un ragazzo vi scelse cinque pietre e le mise nella sua borsa da pastore.",
+    "Qui Davide abbatté Golia con una fionda."
+   ],
+   "rif": "1 Samuele 17:2-4, 19, 40, 49; 21:9"
+  },
+  {
+   "livello": "facile",
+   "nome": "Giardino di Èden",
+   "indizi": [
+    "Da un fiume di questo luogo se ne formavano altri quattro.",
+    "Due di quei fiumi erano il Tigri e l’Eufrate.",
+    "Qui verso l’ora della brezza si sentì la voce di Geova.",
+    "A oriente furono posti dei cherubini e una spada fiammeggiante.",
+    "Da questo giardino furono cacciati Adamo ed Eva."
+   ],
+   "rif": "Genesi 2:8, 10, 14; 3:8, 23, 24"
+  },
+  {
+   "livello": "facile",
+   "nome": "Monti di Araràt",
+   "indizi": [
+    "Qui qualcosa si fermò il 17º giorno del 7º mese.",
+    "Da qui furono fatti uscire un corvo e poi una colomba.",
+    "Una sera la colomba tornò con una foglia fresca d’olivo.",
+    "Su queste alture si posò un’enorme costruzione di legno piena di animali.",
+    "Su questi monti si fermò l’arca di Noè."
+   ],
+   "rif": "Genesi 8:4, 11"
+  },
+  {
+   "livello": "media",
+   "nome": "Susa",
+   "indizi": [
+    "Qui un profeta ebbe una visione presso il corso d’acqua Ulài.",
+    "Si trovava nella provincia di Èlam.",
+    "Neemìa era qui quando ricevette notizie su Gerusalemme.",
+    "Il re Assuèro sedeva sul trono in questa fortezza.",
+    "Qui Ester diventò regina di Persia."
+   ],
+   "rif": "Daniele 8:2; Neemia 1:1; Ester 1:2; 2:8"
+  },
+  {
+   "livello": "facile",
+   "nome": "Roma",
+   "indizi": [
+    "A Pentecoste c’erano visitatori venuti da questa città.",
+    "Claudio ordinò a tutti i giudei di lasciarla.",
+    "Qui Onesìforo cercò con premura un apostolo e lo trovò.",
+    "Paolo rimase due anni in una casa presa in affitto, sorvegliato da un soldato.",
+    "Era la capitale dell’impero e i suoi cristiani ricevettero una famosa lettera."
+   ],
+   "rif": "Atti 2:10; 18:2; 28:16, 30; 2 Timoteo 1:17"
+  },
+  {
+   "livello": "media",
+   "nome": "Tarso",
+   "indizi": [
+    "I fratelli mandarono qui un uomo che era in pericolo, facendolo partire da Cesarèa.",
+    "Bàrnaba venne qui a cercare un collaboratore per portarlo con sé.",
+    "Si trova in Cilìcia.",
+    "Chi vi era nato disse che non era certo una città sconosciuta.",
+    "È la città in cui nacque l’apostolo Paolo."
+   ],
+   "rif": "Atti 9:11, 30; 11:25; 21:39; 22:3"
+  },
+  {
+   "livello": "facile",
+   "nome": "Malta",
+   "indizi": [
+    "Gli abitanti di questo posto mostrarono una straordinaria bontà.",
+    "Qui accesero un fuoco perché pioveva e faceva freddo.",
+    "Ci si arrivò a nuoto o su pezzi della nave, dopo un naufragio.",
+    "Una vipera si attaccò alla mano di Paolo.",
+    "È un’isola del Mediterraneo a sud della Sicilia."
+   ],
+   "rif": "Atti 28:1-5"
+  },
+  {
+   "livello": "media",
+   "nome": "Cipro",
+   "indizi": [
+    "Un levita nativo di questo posto vendette un campo e portò il denaro agli apostoli.",
+    "Qui si trovano le città di Salamìna e Pafo.",
+    "Si raggiunse salpando da Selèucia, all’inizio del primo viaggio missionario.",
+    "Bàrnaba vi tornò in nave portando con sé Marco.",
+    "È una grande isola del Mediterraneo orientale, patria di Bàrnaba."
+   ],
+   "rif": "Atti 4:36; 13:4-6; 15:39"
+  },
+  {
+   "livello": "media",
+   "nome": "Tiro",
+   "indizi": [
+    "Isaia parlò di questa città che concedeva corone e aveva mercanti onorati come principi.",
+    "Ezechiele la descrisse infine ridotta al silenzio in mezzo al mare.",
+    "Gesù la nominò parlando ai cittadini di Corazìn e Betsàida.",
+    "Il suo re Hìram era amico di Davide.",
+    "Era un porto fenicio, spesso nominato insieme a Sidóne."
+   ],
+   "rif": "1 Re 5:1, 6; Isaia 23:1, 8; Ezechiele 27:32; Matteo 11:21"
+  },
+  {
+   "livello": "media",
+   "nome": "Samarìa",
+   "indizi": [
+    "Il monte su cui sorge fu comprato per due talenti d’argento.",
+    "Il suo nome deriva da quello di Sèmer, il proprietario del monte.",
+    "Durante un assedio qui ci fu una carestia terribile.",
+    "Il re Omri la costruì e diventò la capitale del regno d’Israele.",
+    "Filippo vi andò a predicare il Cristo, e la sua regione si chiama allo stesso modo."
+   ],
+   "rif": "1 Re 16:24; 2 Re 6:24, 25; 7:1; Atti 8:5, 14"
+  },
+  {
+   "livello": "facile",
+   "nome": "Capèrnaum",
+   "indizi": [
+    "Gli anziani dissero che un centurione aveva costruito la sinagoga di questo posto.",
+    "Qui chiesero a Pietro se il suo maestro pagava le due dramme di tassa.",
+    "Nella sua sinagoga Gesù parlò del pane della vita.",
+    "Si trova sulle rive del Mar di Galilea.",
+    "Dopo aver lasciato Nazaret, Gesù andò a stabilirsi qui."
+   ],
+   "rif": "Matteo 4:13; 8:5; 17:24, 27; Luca 7:5; Giovanni 6:59"
+  }
+ ]
+}

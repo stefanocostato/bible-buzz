@@ -1,0 +1,1874 @@
+{
+ "scala": [
+  {
+   "domande": [
+    {
+     "d": "Quante lettere ha l’alfabeto italiano tradizionale?",
+     "giusta": "21",
+     "altre": [
+      "26",
+      "24"
+     ],
+     "rif": "Wikipedia: Alfabeto italiano"
+    },
+    {
+     "d": "Quale mezzo si muove sott’acqua?",
+     "giusta": "Il sottomarino",
+     "altre": [
+      "Il traghetto",
+      "L’idrovolante"
+     ],
+     "rif": "Wikipedia: Sottomarino"
+    },
+    {
+     "d": "Quante lune ha il pianeta Marte?",
+     "giusta": "2",
+     "altre": [
+      "1",
+      "4"
+     ],
+     "rif": "Wikipedia: Marte (astronomia)"
+    },
+    {
+     "d": "Quale pigmento colora la pelle?",
+     "giusta": "La melanina",
+     "altre": [
+      "La clorofilla",
+      "La cheratina"
+     ],
+     "rif": "Wikipedia: Melanina"
+    },
+    {
+     "d": "Chi scrisse l’“Orlando furioso”?",
+     "giusta": "Ludovico Ariosto",
+     "altre": [
+      "Torquato Tasso",
+      "Matteo Maria Boiardo"
+     ],
+     "rif": "Wikipedia: Orlando furioso"
+    },
+    {
+     "d": "Chi scrisse “Zanna Bianca”?",
+     "giusta": "Jack London",
+     "altre": [
+      "Mark Twain",
+      "Rudyard Kipling"
+     ],
+     "rif": "Wikipedia: Zanna Bianca"
+    }
+   ]
+  },
+  {
+   "domande": [
+    {
+     "d": "Quale animale costruisce dighe nei fiumi?",
+     "giusta": "Il castoro",
+     "altre": [
+      "La lontra",
+      "La marmotta"
+     ],
+     "rif": "Wikipedia: Castoro"
+    },
+    {
+     "d": "Come si chiama il museo dove si vedono quadri?",
+     "giusta": "La pinacoteca",
+     "altre": [
+      "La biblioteca",
+      "L’emeroteca"
+     ],
+     "rif": "Wikipedia: Pinacoteca"
+    },
+    {
+     "d": "Quale di queste NON è un’arma della scherma?",
+     "giusta": "Il pugnale",
+     "altre": [
+      "La sciabola",
+      "Il fioretto"
+     ],
+     "rif": "Wikipedia: Scherma"
+    },
+    {
+     "d": "Qual è il cognome di Renzo ne “I promessi sposi”?",
+     "giusta": "Tramaglino",
+     "altre": [
+      "Mondella",
+      "Rodrigo"
+     ],
+     "rif": "Wikipedia: Renzo Tramaglino"
+    },
+    {
+     "d": "Qual è la capitale dell’Estonia?",
+     "giusta": "Tallinn",
+     "altre": [
+      "Riga",
+      "Vilnius"
+     ],
+     "rif": "Wikipedia: Tallinn"
+    },
+    {
+     "d": "Chi scrisse “Cime tempestose”?",
+     "giusta": "Emily Brontë",
+     "altre": [
+      "Charlotte Brontë",
+      "Mary Shelley"
+     ],
+     "rif": "Wikipedia: Cime tempestose"
+    }
+   ]
+  },
+  {
+   "domande": [
+    {
+     "d": "Quale di questi animali ha le chele?",
+     "giusta": "Il granchio",
+     "altre": [
+      "La stella marina",
+      "La medusa"
+     ],
+     "rif": "Wikipedia: Brachyura"
+    },
+    {
+     "d": "Quale animale ha un corno sul muso ed è molto pesante?",
+     "giusta": "Il rinoceronte",
+     "altre": [
+      "Il tapiro",
+      "Il cinghiale"
+     ],
+     "rif": "Wikipedia: Rhinocerotidae"
+    },
+    {
+     "d": "Quale scrittore francese creò il ladro gentiluomo Arsenio Lupin?",
+     "giusta": "Maurice Leblanc",
+     "altre": [
+      "Jules Verne",
+      "Gaston Leroux"
+     ],
+     "rif": "Wikipedia: Arsenio Lupin"
+    },
+    {
+     "d": "Di quale regione è tipico il pane carasau?",
+     "giusta": "Della Sardegna",
+     "altre": [
+      "Della Sicilia",
+      "Della Puglia"
+     ],
+     "rif": "Wikipedia: Pane carasau"
+    },
+    {
+     "d": "Chi scrisse il racconto “La metamorfosi”?",
+     "giusta": "Franz Kafka",
+     "altre": [
+      "Thomas Mann",
+      "Hermann Hesse"
+     ],
+     "rif": "Wikipedia: La metamorfosi"
+    },
+    {
+     "d": "Chi scrisse “Ivanhoe”?",
+     "giusta": "Walter Scott",
+     "altre": [
+      "Charles Dickens",
+      "Robert Stevenson"
+     ],
+     "rif": "Wikipedia: Ivanhoe"
+    }
+   ]
+  },
+  {
+   "domande": [
+    {
+     "d": "Qual è il capoluogo della Lombardia?",
+     "giusta": "Milano",
+     "altre": [
+      "Bergamo",
+      "Brescia"
+     ],
+     "rif": "Wikipedia: Lombardia"
+    },
+    {
+     "d": "Quale frutto cresce a grappoli sulla palma e si mangia secco?",
+     "giusta": "Il dattero",
+     "altre": [
+      "Il fico",
+      "La noce"
+     ],
+     "rif": "Wikipedia: Dattero"
+    },
+    {
+     "d": "In che anno fu presentato il primo iPhone?",
+     "giusta": "2007",
+     "altre": [
+      "2005",
+      "2009"
+     ],
+     "rif": "Wikipedia: IPhone (prima generazione)"
+    },
+    {
+     "d": "Chi scrisse il “Decameron”?",
+     "giusta": "Boccaccio",
+     "altre": [
+      "Petrarca",
+      "Sacchetti"
+     ],
+     "rif": "Wikipedia: Decameron"
+    },
+    {
+     "d": "Quale fisico francese scoprì la radioattività?",
+     "giusta": "Henri Becquerel",
+     "altre": [
+      "André-Marie Ampère",
+      "Léon Foucault"
+     ],
+     "rif": "Wikipedia: Antoine Henri Becquerel"
+    },
+    {
+     "d": "Chi scrisse “Il mastino dei Baskerville”?",
+     "giusta": "Conan Doyle",
+     "altre": [
+      "Agatha Christie",
+      "G. K. Chesterton"
+     ],
+     "rif": "Wikipedia: Il mastino dei Baskerville"
+    }
+   ]
+  },
+  {
+   "domande": [
+    {
+     "d": "Quale città è attraversata dal Canal Grande?",
+     "giusta": "Venezia",
+     "altre": [
+      "Amsterdam",
+      "Napoli"
+     ],
+     "rif": "Wikipedia: Canal Grande"
+    },
+    {
+     "d": "In quale continente scorre il Rio delle Amazzoni?",
+     "giusta": "America del Sud",
+     "altre": [
+      "Africa",
+      "Asia"
+     ],
+     "rif": "Wikipedia: Rio delle Amazzoni"
+    },
+    {
+     "d": "Quale scrittore creò il pirata Sandokan?",
+     "giusta": "Emilio Salgari",
+     "altre": [
+      "Jules Verne",
+      "Rudyard Kipling"
+     ],
+     "rif": "Wikipedia: Sandokan"
+    },
+    {
+     "d": "Quale unità misura la potenza?",
+     "giusta": "Il watt",
+     "altre": [
+      "Il joule",
+      "Il coulomb"
+     ],
+     "rif": "Wikipedia: Watt"
+    },
+    {
+     "d": "Chi scrisse “La storia infinita”?",
+     "giusta": "Michael Ende",
+     "altre": [
+      "Roald Dahl",
+      "J. R. R. Tolkien"
+     ],
+     "rif": "Wikipedia: La storia infinita"
+    },
+    {
+     "d": "Chi scrisse la “Gerusalemme liberata”?",
+     "giusta": "Torquato Tasso",
+     "altre": [
+      "Ariosto",
+      "Marino"
+     ],
+     "rif": "Wikipedia: Gerusalemme liberata"
+    }
+   ]
+  },
+  {
+   "domande": [
+    {
+     "d": "Quale mare bagna Genova?",
+     "giusta": "Il Mar Ligure",
+     "altre": [
+      "Il Mar Tirreno",
+      "Il Mare Adriatico"
+     ],
+     "rif": "Wikipedia: Genova"
+    },
+    {
+     "d": "Come si chiama il passaggio dell’acqua da liquido a vapore?",
+     "giusta": "Evaporazione",
+     "altre": [
+      "Condensazione",
+      "Fusione"
+     ],
+     "rif": "Wikipedia: Evaporazione"
+    },
+    {
+     "d": "Qual è il capoluogo dell’Umbria?",
+     "giusta": "Perugia",
+     "altre": [
+      "Terni",
+      "Assisi"
+     ],
+     "rif": "Wikipedia: Umbria"
+    },
+    {
+     "d": "Quale scrittore americano creò l’investigatore Nero Wolfe?",
+     "giusta": "Rex Stout",
+     "altre": [
+      "Raymond Chandler",
+      "Dashiell Hammett"
+     ],
+     "rif": "Wikipedia: Nero Wolfe"
+    },
+    {
+     "d": "Chi diresse il film “Nuovo Cinema Paradiso”?",
+     "giusta": "Giuseppe Tornatore",
+     "altre": [
+      "Federico Fellini",
+      "Gabriele Salvatores"
+     ],
+     "rif": "Wikipedia: Nuovo Cinema Paradiso"
+    },
+    {
+     "d": "Quale antico matematico scrisse gli “Elementi” di geometria?",
+     "giusta": "Euclide",
+     "altre": [
+      "Talete",
+      "Erone"
+     ],
+     "rif": "Wikipedia: Euclide"
+    }
+   ]
+  },
+  {
+   "domande": [
+    {
+     "d": "Quale supereroe si arrampica sui muri e lancia ragnatele?",
+     "giusta": "Spider-Man",
+     "altre": [
+      "Superman",
+      "Iron Man"
+     ],
+     "rif": "Wikipedia: Uomo Ragno"
+    },
+    {
+     "d": "Quale strumento musicale a mantice suonano i musicisti di liscio?",
+     "giusta": "La fisarmonica",
+     "altre": [
+      "L’arpa",
+      "L’oboe"
+     ],
+     "rif": "Wikipedia: Fisarmonica"
+    },
+    {
+     "d": "Qual è la capitale dell’Iran?",
+     "giusta": "Teheran",
+     "altre": [
+      "Baghdad",
+      "Kabul"
+     ],
+     "rif": "Wikipedia: Teheran"
+    },
+    {
+     "d": "Qual è il capoluogo del Trentino-Alto Adige?",
+     "giusta": "Trento",
+     "altre": [
+      "Bolzano",
+      "Rovereto"
+     ],
+     "rif": "Wikipedia: Trento"
+    },
+    {
+     "d": "Chi compose il valzer “Sul bel Danubio blu”?",
+     "giusta": "Johann Strauss figlio",
+     "altre": [
+      "Franz Lehár",
+      "Franz Schubert"
+     ],
+     "rif": "Wikipedia: Sul bel Danubio blu"
+    },
+    {
+     "d": "Chi formulò le leggi del moto dei pianeti con orbite ellittiche?",
+     "giusta": "Keplero",
+     "altre": [
+      "Copernico",
+      "Tycho Brahe"
+     ],
+     "rif": "Wikipedia: Leggi di Keplero"
+    }
+   ]
+  },
+  {
+   "domande": [
+    {
+     "d": "Che cosa si augura con “In bocca al lupo”?",
+     "giusta": "Buona fortuna",
+     "altre": [
+      "Buon appetito",
+      "Buon viaggio"
+     ],
+     "rif": "Wikipedia: In bocca al lupo"
+    },
+    {
+     "d": "Quale animale porta il pungiglione nella coda e ha le chele?",
+     "giusta": "Lo scorpione",
+     "altre": [
+      "Il ragno",
+      "La vespa"
+     ],
+     "rif": "Wikipedia: Scorpiones"
+    },
+    {
+     "d": "Chi scrisse la storia di “Michele Strogoff”?",
+     "giusta": "Jules Verne",
+     "altre": [
+      "Alexandre Dumas",
+      "Emilio Salgari"
+     ],
+     "rif": "Wikipedia: Michele Strogoff"
+    },
+    {
+     "d": "Quale piccolo stato si trova dentro l’Italia vicino a Rimini?",
+     "giusta": "San Marino",
+     "altre": [
+      "Monaco",
+      "Andorra"
+     ],
+     "rif": "Wikipedia: San Marino"
+    },
+    {
+     "d": "Qual è la capitale del Kazakistan?",
+     "giusta": "Astana",
+     "altre": [
+      "Almaty",
+      "Tashkent"
+     ],
+     "rif": "Wikipedia: Astana"
+    },
+    {
+     "d": "Quale unità misura l’energia nel Sistema internazionale?",
+     "giusta": "Il joule",
+     "altre": [
+      "Il watt",
+      "Il pascal"
+     ],
+     "rif": "Wikipedia: Joule"
+    }
+   ]
+  },
+  {
+   "domande": [
+    {
+     "d": "Quale ortaggio fa lacrimare quando lo si taglia?",
+     "giusta": "La cipolla",
+     "altre": [
+      "La carota",
+      "La zucchina"
+     ],
+     "rif": "Wikipedia: Allium cepa"
+    },
+    {
+     "d": "Quale animale gracida negli stagni?",
+     "giusta": "La rana",
+     "altre": [
+      "La trota",
+      "La lontra"
+     ],
+     "rif": "Wikipedia: Rana (zoologia)"
+    },
+    {
+     "d": "Quale matematico greco dà il nome al teorema sul triangolo rettangolo?",
+     "giusta": "Pitagora",
+     "altre": [
+      "Talete",
+      "Euclide"
+     ],
+     "rif": "Wikipedia: Teorema di Pitagora"
+    },
+    {
+     "d": "In quale regione si trovano le Cinque Terre?",
+     "giusta": "Liguria",
+     "altre": [
+      "Toscana",
+      "Campania"
+     ],
+     "rif": "Wikipedia: Cinque Terre"
+    },
+    {
+     "d": "Qual è la capitale della Slovenia?",
+     "giusta": "Lubiana",
+     "altre": [
+      "Maribor",
+      "Zagabria"
+     ],
+     "rif": "Wikipedia: Lubiana"
+    },
+    {
+     "d": "Chi dipinse la “Vocazione di san Matteo”, famosa per il raggio di luce?",
+     "giusta": "Caravaggio",
+     "altre": [
+      "Tintoretto",
+      "Guido Reni"
+     ],
+     "rif": "Wikipedia: Caravaggio"
+    }
+   ]
+  },
+  {
+   "domande": [
+    {
+     "d": "Qual è la moneta degli Stati Uniti?",
+     "giusta": "Il dollaro",
+     "altre": [
+      "La sterlina",
+      "Il franco"
+     ],
+     "rif": "Wikipedia: Dollaro statunitense"
+    },
+    {
+     "d": "Dove si comprano le medicine?",
+     "giusta": "In farmacia",
+     "altre": [
+      "In cartoleria",
+      "In ferramenta"
+     ],
+     "rif": "Wikipedia: Farmacia"
+    },
+    {
+     "d": "Chi scrisse “Il conte di Montecristo”?",
+     "giusta": "Alexandre Dumas",
+     "altre": [
+      "Victor Hugo",
+      "Honoré de Balzac"
+     ],
+     "rif": "Wikipedia: Il conte di Montecristo"
+    },
+    {
+     "d": "Con quale pasta ligure si accompagna spesso il pesto?",
+     "giusta": "Le trofie",
+     "altre": [
+      "Le orecchiette",
+      "I bigoli"
+     ],
+     "rif": "Wikipedia: Trofie"
+    },
+    {
+     "d": "Qual è la capitale della Lettonia?",
+     "giusta": "Riga",
+     "altre": [
+      "Vilnius",
+      "Tallinn"
+     ],
+     "rif": "Wikipedia: Riga"
+    },
+    {
+     "d": "Chi progettò il Colonnato di piazza San Pietro?",
+     "giusta": "Bernini",
+     "altre": [
+      "Borromini",
+      "Bramante"
+     ],
+     "rif": "Wikipedia: Colonnato di San Pietro"
+    }
+   ]
+  },
+  {
+   "domande": [
+    {
+     "d": "Di quale nazionalità era il pittore Pablo Picasso?",
+     "giusta": "Spagnola",
+     "altre": [
+      "Francese",
+      "Italiana"
+     ],
+     "rif": "Wikipedia: Pablo Picasso"
+    },
+    {
+     "d": "Chi spegne gli incendi?",
+     "giusta": "I vigili del fuoco",
+     "altre": [
+      "I vigili urbani",
+      "Le guardie forestali"
+     ],
+     "rif": "Wikipedia: Vigile del fuoco"
+    },
+    {
+     "d": "Chi scrisse “Lessico famigliare”?",
+     "giusta": "Natalia Ginzburg",
+     "altre": [
+      "Elsa Morante",
+      "Dacia Maraini"
+     ],
+     "rif": "Wikipedia: Lessico famigliare"
+    },
+    {
+     "d": "Chi scrisse “Il sabato del villaggio”?",
+     "giusta": "Leopardi",
+     "altre": [
+      "Manzoni",
+      "Carducci"
+     ],
+     "rif": "Wikipedia: Il sabato del villaggio"
+    },
+    {
+     "d": "Chi scrisse “Il giovane Holden”?",
+     "giusta": "J. D. Salinger",
+     "altre": [
+      "Jack Kerouac",
+      "Mark Twain"
+     ],
+     "rif": "Wikipedia: Il giovane Holden"
+    },
+    {
+     "d": "Quale scienziato italiano dà il nome al numero di molecole in una mole?",
+     "giusta": "Avogadro",
+     "altre": [
+      "Torricelli",
+      "Galvani"
+     ],
+     "rif": "Wikipedia: Numero di Avogadro"
+    }
+   ]
+  },
+  {
+   "domande": [
+    {
+     "d": "Che cosa studia la botanica?",
+     "giusta": "Le piante",
+     "altre": [
+      "Gli insetti",
+      "Le rocce"
+     ],
+     "rif": "Wikipedia: Botanica"
+    },
+    {
+     "d": "Quale oggetto indica i giorni e i mesi appeso al muro?",
+     "giusta": "Il calendario",
+     "altre": [
+      "Il termometro",
+      "Il barometro"
+     ],
+     "rif": "Wikipedia: Calendario"
+    },
+    {
+     "d": "Qual è la capitale di Cipro?",
+     "giusta": "Nicosia",
+     "altre": [
+      "Limassol",
+      "La Valletta"
+     ],
+     "rif": "Wikipedia: Nicosia"
+    },
+    {
+     "d": "Quale casa automobilistica ha come simbolo il Cavallino rampante?",
+     "giusta": "Ferrari",
+     "altre": [
+      "Porsche",
+      "Maserati"
+     ],
+     "rif": "Wikipedia: Cavallino rampante"
+    },
+    {
+     "d": "Qual è la capitale del Nepal?",
+     "giusta": "Katmandu",
+     "altre": [
+      "Pokhara",
+      "Dacca"
+     ],
+     "rif": "Wikipedia: Katmandu"
+    },
+    {
+     "d": "Quale casa italiana produsse lo scooter Lambretta?",
+     "giusta": "Innocenti",
+     "altre": [
+      "Piaggio",
+      "Benelli"
+     ],
+     "rif": "Wikipedia: Lambretta"
+    }
+   ]
+  },
+  {
+   "domande": [
+    {
+     "d": "Quale strumento si usa per osservare le stelle lontane?",
+     "giusta": "Il telescopio",
+     "altre": [
+      "Il microscopio",
+      "Lo stetoscopio"
+     ],
+     "rif": "Wikipedia: Telescopio"
+    },
+    {
+     "d": "Quale salume tipico di Bologna ha cubetti bianchi di grasso?",
+     "giusta": "La mortadella",
+     "altre": [
+      "Lo speck",
+      "La bresaola"
+     ],
+     "rif": "Wikipedia: Mortadella"
+    },
+    {
+     "d": "Chi scrisse “Frankenstein”?",
+     "giusta": "Mary Shelley",
+     "altre": [
+      "Jane Austen",
+      "Emily Dickinson"
+     ],
+     "rif": "Wikipedia: Frankenstein"
+    },
+    {
+     "d": "Quale casa automobilistica ha come simbolo un toro?",
+     "giusta": "Lamborghini",
+     "altre": [
+      "Ferrari",
+      "Lancia"
+     ],
+     "rif": "Wikipedia: Lamborghini"
+    },
+    {
+     "d": "Chi compose “Pierino e il lupo”?",
+     "giusta": "Sergej Prokof’ev",
+     "altre": [
+      "Igor Stravinskij",
+      "Modest Musorgskij"
+     ],
+     "rif": "Wikipedia: Pierino e il lupo"
+    },
+    {
+     "d": "Quale casa automobilistica ha come simbolo il tridente?",
+     "giusta": "Maserati",
+     "altre": [
+      "Lamborghini",
+      "Alfa Romeo"
+     ],
+     "rif": "Wikipedia: Maserati"
+    }
+   ]
+  },
+  {
+   "domande": [
+    {
+     "d": "Che cosa si infila nel dito per cucire senza pungersi?",
+     "giusta": "Il ditale",
+     "altre": [
+      "L’anello",
+      "Il bottone"
+     ],
+     "rif": "Wikipedia: Ditale"
+    },
+    {
+     "d": "Quale pasta pugliese ha la forma di piccole orecchie?",
+     "giusta": "Le orecchiette",
+     "altre": [
+      "I pizzoccheri",
+      "Le trofie"
+     ],
+     "rif": "Wikipedia: Orecchiette"
+    },
+    {
+     "d": "Chi scrisse “I miserabili”?",
+     "giusta": "Victor Hugo",
+     "altre": [
+      "Émile Zola",
+      "Gustave Flaubert"
+     ],
+     "rif": "Wikipedia: I miserabili"
+    },
+    {
+     "d": "Quale pilota tedesco vinse sette Mondiali di Formula 1 fino al 2004?",
+     "giusta": "Michael Schumacher",
+     "altre": [
+      "Sebastian Vettel",
+      "Niki Lauda"
+     ],
+     "rif": "Wikipedia: Michael Schumacher"
+    },
+    {
+     "d": "Quale scrittore creò il personaggio di Zorro?",
+     "giusta": "Johnston McCulley",
+     "altre": [
+      "Zane Grey",
+      "Jack London"
+     ],
+     "rif": "Wikipedia: Zorro"
+    },
+    {
+     "d": "Quale saltatrice italiana vinse l’oro nell’alto a Mosca 1980?",
+     "giusta": "Sara Simeoni",
+     "altre": [
+      "Antonietta Di Martino",
+      "Ondina Valla"
+     ],
+     "rif": "Wikipedia: Sara Simeoni"
+    }
+   ]
+  }
+ ],
+ "contrario": [
+  {
+   "domande": [
+    {
+     "livello": "facile",
+     "d": "Quale animale fa le uova?",
+     "giusta": "La gallina",
+     "sbagliata": "La mucca",
+     "rif": "Wikipedia: Gallus gallus domesticus"
+    },
+    {
+     "livello": "media",
+     "d": "Chi incise l’album “Thriller”?",
+     "giusta": "Michael Jackson",
+     "sbagliata": "Prince",
+     "rif": "Wikipedia: Thriller (album)"
+    },
+    {
+     "livello": "facile",
+     "d": "Qual è la capitale della Cina?",
+     "giusta": "Pechino",
+     "sbagliata": "Shanghai",
+     "rif": "Wikipedia: Pechino"
+    },
+    {
+     "livello": "media",
+     "d": "Qual è la capitale di Malta?",
+     "giusta": "La Valletta",
+     "sbagliata": "Sliema",
+     "rif": "Wikipedia: La Valletta"
+    },
+    {
+     "livello": "difficile",
+     "d": "Qual è la capitale della Croazia?",
+     "giusta": "Zagabria",
+     "sbagliata": "Spalato",
+     "rif": "Wikipedia: Zagabria"
+    },
+    {
+     "livello": "media",
+     "d": "Chi creò il detective dei fumetti “Dylan Dog”?",
+     "giusta": "Sclavi",
+     "sbagliata": "Galleppini",
+     "rif": "Wikipedia: Dylan Dog"
+    },
+    {
+     "livello": "facile",
+     "d": "Quale parte della pianta sta sotto terra?",
+     "giusta": "La radice",
+     "sbagliata": "La foglia",
+     "rif": "Wikipedia: Radice (botanica)"
+    },
+    {
+     "livello": "media",
+     "d": "Quale fiore, da giovane, si gira seguendo il sole?",
+     "giusta": "Il girasole",
+     "sbagliata": "La margherita",
+     "rif": "Wikipedia: Helianthus annuus"
+    },
+    {
+     "livello": "difficile",
+     "d": "Qual è la capitale dell’Indonesia?",
+     "giusta": "Giacarta",
+     "sbagliata": "Bali",
+     "rif": "Wikipedia: Giacarta"
+    },
+    {
+     "livello": "facile",
+     "d": "Quale animale scava gallerie e ci vede pochissimo?",
+     "giusta": "La talpa",
+     "sbagliata": "Lo scoiattolo",
+     "rif": "Wikipedia: Talpidae"
+    },
+    {
+     "livello": "media",
+     "d": "In quale film Pixar un topo diventa cuoco a Parigi?",
+     "giusta": "Ratatouille",
+     "sbagliata": "Coco",
+     "rif": "Wikipedia: Ratatouille (film)"
+    },
+    {
+     "livello": "difficile",
+     "d": "Chi scrisse “Il giardino dei Finzi-Contini”?",
+     "giusta": "Bassani",
+     "sbagliata": "Moravia",
+     "rif": "Wikipedia: Il giardino dei Finzi-Contini"
+    }
+   ]
+  },
+  {
+   "domande": [
+    {
+     "livello": "facile",
+     "d": "Quale animale miagola?",
+     "giusta": "Il gatto",
+     "sbagliata": "Il cane",
+     "rif": "Wikipedia: Felis silvestris catus"
+    },
+    {
+     "livello": "media",
+     "d": "Il prosciutto di San Daniele viene dal…",
+     "giusta": "Friuli",
+     "sbagliata": "Veneto",
+     "rif": "Wikipedia: Prosciutto di San Daniele"
+    },
+    {
+     "livello": "facile",
+     "d": "Mescolando rosso e bianco si ottiene il…",
+     "giusta": "Rosa",
+     "sbagliata": "Viola",
+     "rif": "Wikipedia: Rosa (colore)"
+    },
+    {
+     "livello": "media",
+     "d": "Il risotto alla milanese è giallo grazie allo…",
+     "giusta": "Zafferano",
+     "sbagliata": "Zenzero",
+     "rif": "Wikipedia: Risotto alla milanese"
+    },
+    {
+     "livello": "difficile",
+     "d": "Chi scrisse il romanzo “1984”?",
+     "giusta": "Orwell",
+     "sbagliata": "Huxley",
+     "rif": "Wikipedia: 1984 (romanzo)"
+    },
+    {
+     "livello": "media",
+     "d": "In quale città inglese nacquero i Beatles?",
+     "giusta": "Liverpool",
+     "sbagliata": "Manchester",
+     "rif": "Wikipedia: The Beatles"
+    },
+    {
+     "livello": "facile",
+     "d": "Quale uccello è famoso per ripetere le parole?",
+     "giusta": "Il pappagallo",
+     "sbagliata": "Il piccione",
+     "rif": "Wikipedia: Psittaciformes"
+    },
+    {
+     "livello": "media",
+     "d": "Quale albero produce le ghiande?",
+     "giusta": "La quercia",
+     "sbagliata": "Il pino",
+     "rif": "Wikipedia: Quercus"
+    },
+    {
+     "livello": "difficile",
+     "d": "Qual è la capitale dell’Etiopia?",
+     "giusta": "Addis Abeba",
+     "sbagliata": "Asmara",
+     "rif": "Wikipedia: Addis Abeba"
+    },
+    {
+     "livello": "facile",
+     "d": "Quale animale ha una grande coda folta e raccoglie noci?",
+     "giusta": "Lo scoiattolo",
+     "sbagliata": "La talpa",
+     "rif": "Wikipedia: Sciurus vulgaris"
+    },
+    {
+     "livello": "media",
+     "d": "Come si chiama l’astronauta giocattolo di “Toy Story”?",
+     "giusta": "Buzz Lightyear",
+     "sbagliata": "Rex",
+     "rif": "Wikipedia: Buzz Lightyear"
+    },
+    {
+     "livello": "difficile",
+     "d": "Chi scrisse “Il vecchio che leggeva romanzi d’amore”?",
+     "giusta": "Sepúlveda",
+     "sbagliata": "García Márquez",
+     "rif": "Wikipedia: Il vecchio che leggeva romanzi d'amore"
+    }
+   ]
+  },
+  {
+   "domande": [
+    {
+     "livello": "facile",
+     "d": "Qual è la capitale del Regno Unito?",
+     "giusta": "Londra",
+     "sbagliata": "Dublino",
+     "rif": "Wikipedia: Londra"
+    },
+    {
+     "livello": "media",
+     "d": "Il gorgonzola è un formaggio…",
+     "giusta": "Erborinato",
+     "sbagliata": "A pasta filata",
+     "rif": "Wikipedia: Gorgonzola (formaggio)"
+    },
+    {
+     "livello": "facile",
+     "d": "In quale sport si gareggia pedalando?",
+     "giusta": "Ciclismo",
+     "sbagliata": "Canottaggio",
+     "rif": "Wikipedia: Ciclismo"
+    },
+    {
+     "livello": "media",
+     "d": "Quante buche ha di regola un percorso da golf?",
+     "giusta": "Diciotto",
+     "sbagliata": "Dodici",
+     "rif": "Wikipedia: Golf"
+    },
+    {
+     "livello": "difficile",
+     "d": "Chi scrisse “Cent’anni di solitudine”?",
+     "giusta": "García Márquez",
+     "sbagliata": "Borges",
+     "rif": "Wikipedia: Cent'anni di solitudine"
+    },
+    {
+     "livello": "media",
+     "d": "Quale band cantava “Bohemian Rhapsody”?",
+     "giusta": "I Queen",
+     "sbagliata": "I Genesis",
+     "rif": "Wikipedia: Bohemian Rhapsody"
+    },
+    {
+     "livello": "facile",
+     "d": "Il riso cresce soprattutto in campi…",
+     "giusta": "Allagati",
+     "sbagliata": "Ghiacciati",
+     "rif": "Wikipedia: Risaia"
+    },
+    {
+     "livello": "media",
+     "d": "Quale albero produce le pigne?",
+     "giusta": "Il pino",
+     "sbagliata": "Il salice",
+     "rif": "Wikipedia: Pinus"
+    },
+    {
+     "livello": "difficile",
+     "d": "Qual è la capitale dell’Arabia Saudita?",
+     "giusta": "Riad",
+     "sbagliata": "Gedda",
+     "rif": "Wikipedia: Riad"
+    },
+    {
+     "livello": "facile",
+     "d": "Quale uccello notturno gira la testa quasi all’indietro?",
+     "giusta": "Il gufo",
+     "sbagliata": "La rondine",
+     "rif": "Wikipedia: Strigiformes"
+    },
+    {
+     "livello": "media",
+     "d": "In quale film Pixar le emozioni hanno un nome?",
+     "giusta": "Inside Out",
+     "sbagliata": "Soul",
+     "rif": "Wikipedia: Inside Out (film 2015)"
+    },
+    {
+     "livello": "difficile",
+     "d": "Chi scrisse il romanzo “Heidi”?",
+     "giusta": "Johanna Spyri",
+     "sbagliata": "Frances Burnett",
+     "rif": "Wikipedia: Heidi"
+    }
+   ]
+  },
+  {
+   "domande": [
+    {
+     "livello": "facile",
+     "d": "Quante ore ha un giorno?",
+     "giusta": "Ventiquattro",
+     "sbagliata": "Dodici",
+     "rif": "Wikipedia: Giorno"
+    },
+    {
+     "livello": "media",
+     "d": "Chi scrisse “Delitto e castigo”?",
+     "giusta": "Dostoevskij",
+     "sbagliata": "Tolstoj",
+     "rif": "Wikipedia: Delitto e castigo"
+    },
+    {
+     "livello": "facile",
+     "d": "Chi è il compagno di avventure di Cip?",
+     "giusta": "Ciop",
+     "sbagliata": "Pippo",
+     "rif": "Wikipedia: Cip e Ciop"
+    },
+    {
+     "livello": "media",
+     "d": "Quale frutto ha la buccia con le spine ed è tropicale?",
+     "giusta": "Il durian",
+     "sbagliata": "Il mango",
+     "rif": "Wikipedia: Durian"
+    },
+    {
+     "livello": "difficile",
+     "d": "Qual è la capitale della Nigeria?",
+     "giusta": "Abuja",
+     "sbagliata": "Lagos",
+     "rif": "Wikipedia: Abuja"
+    },
+    {
+     "livello": "media",
+     "d": "La fibra ottica trasporta…",
+     "giusta": "Luce",
+     "sbagliata": "Acqua",
+     "rif": "Wikipedia: Fibra ottica"
+    },
+    {
+     "livello": "facile",
+     "d": "Chi lavora con la farina e il forno di notte?",
+     "giusta": "Il fornaio",
+     "sbagliata": "Il falegname",
+     "rif": "Wikipedia: Fornaio"
+    },
+    {
+     "livello": "media",
+     "d": "Quale legno usato per i tappi viene da una quercia?",
+     "giusta": "Il sughero",
+     "sbagliata": "Il balsa",
+     "rif": "Wikipedia: Sughero"
+    },
+    {
+     "livello": "difficile",
+     "d": "Qual è la capitale della Giordania?",
+     "giusta": "Amman",
+     "sbagliata": "Petra",
+     "rif": "Wikipedia: Amman"
+    },
+    {
+     "livello": "facile",
+     "d": "Quale animale rosa sta spesso su una zampa sola?",
+     "giusta": "Il fenicottero",
+     "sbagliata": "Il pellicano",
+     "rif": "Wikipedia: Phoenicopteridae"
+    },
+    {
+     "livello": "media",
+     "d": "In quale città lavora Superman?",
+     "giusta": "Metropolis",
+     "sbagliata": "Gotham City",
+     "rif": "Wikipedia: Metropolis (DC Comics)"
+    },
+    {
+     "livello": "difficile",
+     "d": "Qual è la capitale della Bielorussia?",
+     "giusta": "Minsk",
+     "sbagliata": "Brest",
+     "rif": "Wikipedia: Minsk"
+    }
+   ]
+  },
+  {
+   "domande": [
+    {
+     "livello": "facile",
+     "d": "Quale principessa ha i capelli lunghissimi?",
+     "giusta": "Rapunzel",
+     "sbagliata": "Aurora",
+     "rif": "Wikipedia: Rapunzel - L'intreccio della torre"
+    },
+    {
+     "livello": "media",
+     "d": "Un triangolo con tre lati uguali è…",
+     "giusta": "Equilatero",
+     "sbagliata": "Isoscele",
+     "rif": "Wikipedia: Triangolo equilatero"
+    },
+    {
+     "livello": "facile",
+     "d": "Quante facce ha un cubo?",
+     "giusta": "Sei",
+     "sbagliata": "Otto",
+     "rif": "Wikipedia: Cubo"
+    },
+    {
+     "livello": "media",
+     "d": "Quale strumento musicale ha la coulisse?",
+     "giusta": "Il trombone",
+     "sbagliata": "La tuba",
+     "rif": "Wikipedia: Trombone"
+    },
+    {
+     "livello": "difficile",
+     "d": "Chi scrisse “La luna e i falò”?",
+     "giusta": "Cesare Pavese",
+     "sbagliata": "Beppe Fenoglio",
+     "rif": "Wikipedia: La luna e i falò"
+    },
+    {
+     "livello": "media",
+     "d": "La sigla Wi-Fi indica una rete…",
+     "giusta": "Senza fili",
+     "sbagliata": "Via cavo",
+     "rif": "Wikipedia: Wi-Fi"
+    },
+    {
+     "livello": "facile",
+     "d": "Con quale utensile si grattugia il formaggio?",
+     "giusta": "La grattugia",
+     "sbagliata": "Il mestolo",
+     "rif": "Wikipedia: Grattugia"
+    },
+    {
+     "livello": "media",
+     "d": "La porcellana si fa soprattutto con il…",
+     "giusta": "Caolino",
+     "sbagliata": "Granito",
+     "rif": "Wikipedia: Porcellana"
+    },
+    {
+     "livello": "difficile",
+     "d": "Qual è la capitale del Ghana?",
+     "giusta": "Accra",
+     "sbagliata": "Kumasi",
+     "rif": "Wikipedia: Accra"
+    },
+    {
+     "livello": "facile",
+     "d": "Quale uccello apre la coda a ventaglio piena di “occhi”?",
+     "giusta": "Il pavone",
+     "sbagliata": "Il fagiano",
+     "rif": "Wikipedia: Pavo cristatus"
+    },
+    {
+     "livello": "media",
+     "d": "Quale animale vive nel deserto e può restare giorni senza bere?",
+     "giusta": "Il dromedario",
+     "sbagliata": "Il bufalo",
+     "rif": "Wikipedia: Camelus dromedarius"
+    },
+    {
+     "livello": "difficile",
+     "d": "Qual è la capitale della Tanzania?",
+     "giusta": "Dodoma",
+     "sbagliata": "Dar es Salaam",
+     "rif": "Wikipedia: Dodoma"
+    }
+   ]
+  },
+  {
+   "domande": [
+    {
+     "livello": "facile",
+     "d": "Quanti mesi ha un anno?",
+     "giusta": "Dodici",
+     "sbagliata": "Tredici",
+     "rif": "Wikipedia: Anno"
+    },
+    {
+     "livello": "media",
+     "d": "Qual è la capitale del Belgio?",
+     "giusta": "Bruxelles",
+     "sbagliata": "Anversa",
+     "rif": "Wikipedia: Belgio"
+    },
+    {
+     "livello": "facile",
+     "d": "Quale palla è più piccola?",
+     "giusta": "Da golf",
+     "sbagliata": "Da pallavolo",
+     "rif": "Wikipedia: Pallina da golf"
+    },
+    {
+     "livello": "media",
+     "d": "Il pecorino è fatto con latte di…",
+     "giusta": "Pecora",
+     "sbagliata": "Bufala",
+     "rif": "Wikipedia: Pecorino"
+    },
+    {
+     "livello": "difficile",
+     "d": "Chi compose la suite “I pianeti”?",
+     "giusta": "Holst",
+     "sbagliata": "Elgar",
+     "rif": "Wikipedia: I pianeti (Holst)"
+    },
+    {
+     "livello": "media",
+     "d": "Quale azienda produce la PlayStation?",
+     "giusta": "Sony",
+     "sbagliata": "Nintendo",
+     "rif": "Wikipedia: PlayStation"
+    },
+    {
+     "livello": "facile",
+     "d": "Con che cosa si serve la minestra nel piatto?",
+     "giusta": "Il mestolo",
+     "sbagliata": "La forchetta",
+     "rif": "Wikipedia: Mestolo"
+    },
+    {
+     "livello": "media",
+     "d": "In quale sport si usa la pagaia?",
+     "giusta": "Canoa",
+     "sbagliata": "Vela",
+     "rif": "Wikipedia: Canoa"
+    },
+    {
+     "livello": "difficile",
+     "d": "Qual è la capitale del Senegal?",
+     "giusta": "Dakar",
+     "sbagliata": "Bamako",
+     "rif": "Wikipedia: Dakar"
+    },
+    {
+     "livello": "facile",
+     "d": "Quale frutto estivo è grande, verde fuori e rosso dentro?",
+     "giusta": "L’anguria",
+     "sbagliata": "Il melone",
+     "rif": "Wikipedia: Citrullus lanatus"
+    },
+    {
+     "livello": "media",
+     "d": "Quale insetto maschio “canta” nelle giornate estive?",
+     "giusta": "La cicala",
+     "sbagliata": "La lucciola",
+     "rif": "Wikipedia: Cicadidae"
+    },
+    {
+     "livello": "difficile",
+     "d": "Qual è la capitale dell’Uzbekistan?",
+     "giusta": "Tashkent",
+     "sbagliata": "Samarcanda",
+     "rif": "Wikipedia: Tashkent"
+    }
+   ]
+  },
+  {
+   "domande": [
+    {
+     "livello": "facile",
+     "d": "L’acqua che bolle diventa…",
+     "giusta": "Vapore",
+     "sbagliata": "Ghiaccio",
+     "rif": "Wikipedia: Ebollizione"
+    },
+    {
+     "livello": "media",
+     "d": "In Formula 1 la bandiera a scacchi segnala…",
+     "giusta": "L’arrivo",
+     "sbagliata": "Un incidente",
+     "rif": "Wikipedia: Formula 1"
+    },
+    {
+     "livello": "facile",
+     "d": "Con quale arto si calcia il pallone?",
+     "giusta": "Il piede",
+     "sbagliata": "La mano",
+     "rif": "Wikipedia: Calcio (sport)"
+    },
+    {
+     "livello": "media",
+     "d": "Chi scrisse “Il libro della giungla”?",
+     "giusta": "Kipling",
+     "sbagliata": "Salgari",
+     "rif": "Wikipedia: Il libro della giungla"
+    },
+    {
+     "livello": "difficile",
+     "d": "Qual è la capitale dell’Uruguay?",
+     "giusta": "Montevideo",
+     "sbagliata": "Asunción",
+     "rif": "Wikipedia: Montevideo"
+    },
+    {
+     "livello": "media",
+     "d": "La parola inglese “mouse” significa…",
+     "giusta": "Topo",
+     "sbagliata": "Gatto",
+     "rif": "Wikipedia: Mouse"
+    },
+    {
+     "livello": "facile",
+     "d": "Quale elettrodomestico lava i vestiti?",
+     "giusta": "La lavatrice",
+     "sbagliata": "La lavastoviglie",
+     "rif": "Wikipedia: Lavatrice"
+    },
+    {
+     "livello": "media",
+     "d": "Quale sport unisce nuoto, bici e corsa?",
+     "giusta": "Triathlon",
+     "sbagliata": "Pentathlon",
+     "rif": "Wikipedia: Triathlon"
+    },
+    {
+     "livello": "difficile",
+     "d": "Chi scrisse “Il signore delle mosche”?",
+     "giusta": "Golding",
+     "sbagliata": "Orwell",
+     "rif": "Wikipedia: Il signore delle mosche"
+    },
+    {
+     "livello": "facile",
+     "d": "Quale ortaggio rosso si usa per fare la passata?",
+     "giusta": "Il pomodoro",
+     "sbagliata": "La barbabietola",
+     "rif": "Wikipedia: Solanum lycopersicum"
+    },
+    {
+     "livello": "media",
+     "d": "Quale uccello depone le uova nei nidi altrui?",
+     "giusta": "Il cuculo",
+     "sbagliata": "Il merlo",
+     "rif": "Wikipedia: Cuculus canorus"
+    },
+    {
+     "livello": "difficile",
+     "d": "Qual è la capitale del Paraguay?",
+     "giusta": "Asunción",
+     "sbagliata": "Concepción",
+     "rif": "Wikipedia: Asunción"
+    }
+   ]
+  },
+  {
+   "domande": [
+    {
+     "livello": "facile",
+     "d": "Chi è l’amico facocero di Timon?",
+     "giusta": "Pumbaa",
+     "sbagliata": "Baloo",
+     "rif": "Wikipedia: Timon e Pumbaa"
+    },
+    {
+     "livello": "media",
+     "d": "Qual è la capitale del Cile?",
+     "giusta": "Santiago",
+     "sbagliata": "Valparaíso",
+     "rif": "Wikipedia: Santiago del Cile"
+    },
+    {
+     "livello": "facile",
+     "d": "Di che colore è la cenere?",
+     "giusta": "Grigia",
+     "sbagliata": "Verde",
+     "rif": "Wikipedia: Cenere"
+    },
+    {
+     "livello": "media",
+     "d": "Chi scrisse “Alice nel paese delle meraviglie”?",
+     "giusta": "Lewis Carroll",
+     "sbagliata": "James Barrie",
+     "rif": "Wikipedia: Le avventure di Alice nel Paese delle Meraviglie"
+    },
+    {
+     "livello": "difficile",
+     "d": "Qual è la capitale delle Filippine?",
+     "giusta": "Manila",
+     "sbagliata": "Cebu",
+     "rif": "Wikipedia: Manila"
+    },
+    {
+     "livello": "media",
+     "d": "Quale animale si sfila la pelle tutta in una volta?",
+     "giusta": "Il serpente",
+     "sbagliata": "Il gatto",
+     "rif": "Wikipedia: Muta (biologia)"
+    },
+    {
+     "livello": "facile",
+     "d": "Quale elettrodomestico lava i piatti?",
+     "giusta": "La lavastoviglie",
+     "sbagliata": "La lavatrice",
+     "rif": "Wikipedia: Lavastoviglie"
+    },
+    {
+     "livello": "media",
+     "d": "Quante sono le gare del decathlon?",
+     "giusta": "Dieci",
+     "sbagliata": "Sette",
+     "rif": "Wikipedia: Decathlon"
+    },
+    {
+     "livello": "difficile",
+     "d": "Chi scrisse il romanzo intitolato “La storia”?",
+     "giusta": "Elsa Morante",
+     "sbagliata": "Natalia Ginzburg",
+     "rif": "Wikipedia: La storia (romanzo)"
+    },
+    {
+     "livello": "facile",
+     "d": "Come si chiama il piccolo della pecora?",
+     "giusta": "L’agnello",
+     "sbagliata": "Il puledro",
+     "rif": "Wikipedia: Agnello"
+    },
+    {
+     "livello": "media",
+     "d": "Qual è l’uccello più piccolo del mondo?",
+     "giusta": "Il colibrì",
+     "sbagliata": "Il passero",
+     "rif": "Wikipedia: Mellisuga helenae"
+    },
+    {
+     "livello": "difficile",
+     "d": "In quale città della Bolivia ha sede il governo?",
+     "giusta": "La Paz",
+     "sbagliata": "Cochabamba",
+     "rif": "Wikipedia: La Paz"
+    }
+   ]
+  },
+  {
+   "domande": [
+    {
+     "livello": "facile",
+     "d": "Quanti gradi misura un angolo retto?",
+     "giusta": "Novanta",
+     "sbagliata": "Centottanta",
+     "rif": "Wikipedia: Angolo retto"
+    },
+    {
+     "livello": "media",
+     "d": "Chi scrisse la storia di “Peter Pan”?",
+     "giusta": "James Barrie",
+     "sbagliata": "Lewis Carroll",
+     "rif": "Wikipedia: Peter Pan"
+    },
+    {
+     "livello": "facile",
+     "d": "Chi consegna le lettere a casa?",
+     "giusta": "Il postino",
+     "sbagliata": "Il vigile",
+     "rif": "Wikipedia: Portalettere"
+    },
+    {
+     "livello": "media",
+     "d": "Chi scrisse “La fabbrica di cioccolato”?",
+     "giusta": "Roald Dahl",
+     "sbagliata": "Michael Ende",
+     "rif": "Wikipedia: La fabbrica di cioccolato"
+    },
+    {
+     "livello": "difficile",
+     "d": "Chi compose la “Rapsodia in blu”?",
+     "giusta": "Gershwin",
+     "sbagliata": "Bernstein",
+     "rif": "Wikipedia: Rapsodia in blu"
+    },
+    {
+     "livello": "media",
+     "d": "Il simbolo Cu indica…",
+     "giusta": "Rame",
+     "sbagliata": "Piombo",
+     "rif": "Wikipedia: Rame"
+    },
+    {
+     "livello": "facile",
+     "d": "Quale attrezzo si usa per stirare?",
+     "giusta": "Il ferro da stiro",
+     "sbagliata": "Il phon",
+     "rif": "Wikipedia: Ferro da stiro"
+    },
+    {
+     "livello": "media",
+     "d": "Quante sono le gare dell’eptathlon?",
+     "giusta": "Sette",
+     "sbagliata": "Cinque",
+     "rif": "Wikipedia: Eptathlon"
+    },
+    {
+     "livello": "difficile",
+     "d": "Chi scrisse la poesia “X Agosto”?",
+     "giusta": "Pascoli",
+     "sbagliata": "Carducci",
+     "rif": "Wikipedia: X agosto"
+    },
+    {
+     "livello": "facile",
+     "d": "Il maschio della gallina si chiama…",
+     "giusta": "Gallo",
+     "sbagliata": "Tacchino",
+     "rif": "Wikipedia: Gallo"
+    },
+    {
+     "livello": "media",
+     "d": "Quale oggetto a forcella dà la nota “la” per accordare?",
+     "giusta": "Il diapason",
+     "sbagliata": "Il metronomo",
+     "rif": "Wikipedia: Diapason"
+    },
+    {
+     "livello": "difficile",
+     "d": "Qual è la capitale dell’Afghanistan?",
+     "giusta": "Kabul",
+     "sbagliata": "Herat",
+     "rif": "Wikipedia: Kabul"
+    }
+   ]
+  },
+  {
+   "domande": [
+    {
+     "livello": "facile",
+     "d": "Chi è la moglie di Homer Simpson?",
+     "giusta": "Marge",
+     "sbagliata": "Lisa",
+     "rif": "Wikipedia: Marge Simpson"
+    },
+    {
+     "livello": "media",
+     "d": "Chi scrisse “Don Chisciotte”?",
+     "giusta": "Cervantes",
+     "sbagliata": "Lope de Vega",
+     "rif": "Wikipedia: Don Chisciotte della Mancia"
+    },
+    {
+     "livello": "facile",
+     "d": "Quale attrezzo si usa per piantare un chiodo?",
+     "giusta": "Il martello",
+     "sbagliata": "La sega",
+     "rif": "Wikipedia: Martello"
+    },
+    {
+     "livello": "media",
+     "d": "Chi creò Topo Gigio?",
+     "giusta": "Maria Perego",
+     "sbagliata": "Bruno Bozzetto",
+     "rif": "Wikipedia: Topo Gigio"
+    },
+    {
+     "livello": "difficile",
+     "d": "Qual è la capitale della Slovacchia?",
+     "giusta": "Bratislava",
+     "sbagliata": "Košice",
+     "rif": "Wikipedia: Bratislava"
+    },
+    {
+     "livello": "media",
+     "d": "Il simbolo Pb indica…",
+     "giusta": "Piombo",
+     "sbagliata": "Platino",
+     "rif": "Wikipedia: Piombo"
+    },
+    {
+     "livello": "facile",
+     "d": "Quale apparecchio asciuga i capelli?",
+     "giusta": "Il phon",
+     "sbagliata": "Il frullatore",
+     "rif": "Wikipedia: Asciugacapelli"
+    },
+    {
+     "livello": "media",
+     "d": "Quanti giocatori ha in campo una squadra di baseball in difesa?",
+     "giusta": "Nove",
+     "sbagliata": "Undici",
+     "rif": "Wikipedia: Baseball"
+    },
+    {
+     "livello": "difficile",
+     "d": "Chi scrisse “Dei sepolcri”?",
+     "giusta": "Foscolo",
+     "sbagliata": "Monti",
+     "rif": "Wikipedia: Dei sepolcri"
+    },
+    {
+     "livello": "facile",
+     "d": "Dove si mettono le lettere da spedire?",
+     "giusta": "Nella buca",
+     "sbagliata": "Nel cestino",
+     "rif": "Wikipedia: Cassetta postale"
+    },
+    {
+     "livello": "media",
+     "d": "Quale strumento a fiato è fatto di canne e sacca d’aria?",
+     "giusta": "La cornamusa",
+     "sbagliata": "L’ocarina",
+     "rif": "Wikipedia: Cornamusa"
+    },
+    {
+     "livello": "difficile",
+     "d": "Qual è la capitale del Libano?",
+     "giusta": "Beirut",
+     "sbagliata": "Tripoli",
+     "rif": "Wikipedia: Beirut"
+    }
+   ]
+  },
+  {
+   "domande": [
+    {
+     "livello": "facile",
+     "d": "La pasta si butta nell’acqua…",
+     "giusta": "Bollente",
+     "sbagliata": "Gelata",
+     "rif": "Wikipedia: Pasta"
+    },
+    {
+     "livello": "media",
+     "d": "La fontina è un formaggio tipico…",
+     "giusta": "Valdostano",
+     "sbagliata": "Ligure",
+     "rif": "Wikipedia: Fontina"
+    },
+    {
+     "livello": "facile",
+     "d": "Con che cosa si taglia la carta?",
+     "giusta": "Le forbici",
+     "sbagliata": "Il cucchiaio",
+     "rif": "Wikipedia: Forbici"
+    },
+    {
+     "livello": "media",
+     "d": "Chi creò il fumetto “Sturmtruppen”?",
+     "giusta": "Bonvi",
+     "sbagliata": "Silver",
+     "rif": "Wikipedia: Sturmtruppen"
+    },
+    {
+     "livello": "difficile",
+     "d": "Qual è la capitale della Serbia?",
+     "giusta": "Belgrado",
+     "sbagliata": "Novi Sad",
+     "rif": "Wikipedia: Belgrado"
+    },
+    {
+     "livello": "media",
+     "d": "In quale sport la rete divide in due un tavolo?",
+     "giusta": "Tennistavolo",
+     "sbagliata": "Padel",
+     "rif": "Wikipedia: Tennistavolo"
+    },
+    {
+     "livello": "facile",
+     "d": "Quale oggetto segna l’ora con la sabbia?",
+     "giusta": "La clessidra",
+     "sbagliata": "La meridiana",
+     "rif": "Wikipedia: Clessidra"
+    },
+    {
+     "livello": "media",
+     "d": "Quanti pezzi ha ogni giocatore a inizio partita di scacchi?",
+     "giusta": "Sedici",
+     "sbagliata": "Dodici",
+     "rif": "Wikipedia: Scacchi"
+    },
+    {
+     "livello": "difficile",
+     "d": "Chi ideò il vaccino antipolio da prendere in gocce?",
+     "giusta": "Sabin",
+     "sbagliata": "Salk",
+     "rif": "Wikipedia: Albert Bruce Sabin"
+    },
+    {
+     "livello": "facile",
+     "d": "Quale insetto produce luce nelle sere d’estate?",
+     "giusta": "La lucciola",
+     "sbagliata": "La cicala",
+     "rif": "Wikipedia: Lampyridae"
+    },
+    {
+     "livello": "media",
+     "d": "Quale ballo nato in Argentina si balla in coppia stretta?",
+     "giusta": "Il tango",
+     "sbagliata": "La samba",
+     "rif": "Wikipedia: Tango"
+    },
+    {
+     "livello": "difficile",
+     "d": "Qual è la capitale del Montenegro?",
+     "giusta": "Podgorica",
+     "sbagliata": "Cattaro",
+     "rif": "Wikipedia: Podgorica"
+    }
+   ]
+  },
+  {
+   "domande": [
+    {
+     "livello": "facile",
+     "d": "Nel pugilato si indossano…",
+     "giusta": "I guantoni",
+     "sbagliata": "Le pinne",
+     "rif": "Wikipedia: Pugilato"
+    },
+    {
+     "livello": "media",
+     "d": "Chi dipinse “Colazione sull’erba” nel 1863?",
+     "giusta": "Manet",
+     "sbagliata": "Renoir",
+     "rif": "Wikipedia: Le déjeuner sur l'herbe"
+    },
+    {
+     "livello": "facile",
+     "d": "Dove atterrano e decollano gli aerei?",
+     "giusta": "In aeroporto",
+     "sbagliata": "In porto",
+     "rif": "Wikipedia: Aeroporto"
+    },
+    {
+     "livello": "media",
+     "d": "Chi creò i fumetti di “Diabolik”?",
+     "giusta": "Le sorelle Giussani",
+     "sbagliata": "Bonelli",
+     "rif": "Wikipedia: Diabolik"
+    },
+    {
+     "livello": "difficile",
+     "d": "Qual è la capitale dell’Ucraina?",
+     "giusta": "Kiev",
+     "sbagliata": "Leopoli",
+     "rif": "Wikipedia: Kiev"
+    },
+    {
+     "livello": "media",
+     "d": "Il judo è nato in…",
+     "giusta": "Giappone",
+     "sbagliata": "Cina",
+     "rif": "Wikipedia: Judo"
+    },
+    {
+     "livello": "facile",
+     "d": "Quale orologio funziona con l’ombra del sole?",
+     "giusta": "La meridiana",
+     "sbagliata": "La clessidra",
+     "rif": "Wikipedia: Meridiana"
+    },
+    {
+     "livello": "media",
+     "d": "Nel libro di Collodi, chi inghiotte Geppetto?",
+     "giusta": "Il Pesce-cane",
+     "sbagliata": "Il delfino",
+     "rif": "Wikipedia: Il Terribile Pesce-cane"
+    },
+    {
+     "livello": "difficile",
+     "d": "Chi scrisse “Il visconte dimezzato”?",
+     "giusta": "Calvino",
+     "sbagliata": "Buzzati",
+     "rif": "Wikipedia: Il visconte dimezzato"
+    },
+    {
+     "livello": "facile",
+     "d": "Quale felino ha le strisce arancioni e nere?",
+     "giusta": "La tigre",
+     "sbagliata": "Il leopardo",
+     "rif": "Wikipedia: Panthera tigris"
+    },
+    {
+     "livello": "media",
+     "d": "Quale ballo è tipico del Brasile?",
+     "giusta": "La samba",
+     "sbagliata": "Il tango",
+     "rif": "Wikipedia: Samba (musica)"
+    },
+    {
+     "livello": "difficile",
+     "d": "Qual è la capitale della Georgia, nel Caucaso?",
+     "giusta": "Tbilisi",
+     "sbagliata": "Batumi",
+     "rif": "Wikipedia: Tbilisi"
+    }
+   ]
+  }
+ ]
+}

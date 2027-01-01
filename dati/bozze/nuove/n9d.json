@@ -1,0 +1,1493 @@
+{
+ "versetti": [
+  {
+   "livello": "facile",
+   "testo": "Quanti lati ha un ottagono?",
+   "r": "8",
+   "altre": [
+    "6",
+    "7",
+    "9"
+   ],
+   "rif": "Conoscenza scolastica di base"
+  },
+  {
+   "livello": "facile",
+   "testo": "Come si chiama il piccolo del cavallo?",
+   "r": "Puledro",
+   "altre": [
+    "Vitello",
+    "Agnello",
+    "Cucciolo"
+   ],
+   "rif": "Treccani (estratto): puledro"
+  },
+  {
+   "livello": "facile",
+   "testo": "Quale eroe Marvel ha uno scudo rotondo con una stella bianca al centro?",
+   "r": "Capitan America",
+   "altre": [
+    "Iron Man",
+    "Thor",
+    "Hulk"
+   ],
+   "rif": "Smithsonian: Captain America’s shield"
+  },
+  {
+   "livello": "facile",
+   "testo": "Qual è l’oceano più grande della Terra?",
+   "r": "Il Pacifico",
+   "altre": [
+    "L’Atlantico",
+    "L’Indiano",
+    "L’Artico"
+   ],
+   "rif": "Conoscenza scolastica di base"
+  },
+  {
+   "livello": "facile",
+   "testo": "Come si chiama l’uva essiccata?",
+   "r": "Uvetta",
+   "altre": [
+    "Vinaccia",
+    "Mosto",
+    "Confettura"
+   ],
+   "rif": "Conoscenza scolastica di base"
+  },
+  {
+   "livello": "facile",
+   "testo": "Di che colore sono, per tradizione, le auto da corsa della Ferrari?",
+   "r": "Rosso",
+   "altre": [
+    "Verde",
+    "Blu",
+    "Argento"
+   ],
+   "rif": "Formula1.com: Rosso Corsa"
+  },
+  {
+   "livello": "facile",
+   "testo": "Quale fiume attraversa Londra?",
+   "r": "Il Tamigi",
+   "altre": [
+    "La Senna",
+    "Il Reno",
+    "Il Danubio"
+   ],
+   "rif": "Wikipedia: River Thames"
+  },
+  {
+   "livello": "facile",
+   "testo": "A quale numero corrisponde il numero romano X?",
+   "r": "10",
+   "altre": [
+    "5",
+    "50",
+    "100"
+   ],
+   "rif": "Conoscenza scolastica di base"
+  },
+  {
+   "livello": "facile",
+   "testo": "Quanti giorni ha febbraio negli anni non bisestili?",
+   "r": "28",
+   "altre": [
+    "27",
+    "30",
+    "31"
+   ],
+   "rif": "Conoscenza scolastica di base"
+  },
+  {
+   "livello": "facile",
+   "testo": "Quante sono le note musicali, dal do al si?",
+   "r": "7",
+   "altre": [
+    "5",
+    "8",
+    "12"
+   ],
+   "rif": "Conoscenza scolastica di base"
+  },
+  {
+   "livello": "facile",
+   "testo": "Quale colore si ottiene mescolando il rosso e il giallo?",
+   "r": "Arancione",
+   "altre": [
+    "Verde",
+    "Viola",
+    "Marrone"
+   ],
+   "rif": "Conoscenza scolastica di base"
+  },
+  {
+   "livello": "media",
+   "testo": "Chi scrisse il romanzo “Il nome della rosa”?",
+   "r": "Umberto Eco",
+   "altre": [
+    "Italo Calvino",
+    "Primo Levi",
+    "Alberto Moravia"
+   ],
+   "rif": "Wikipedia: Il nome della rosa"
+  },
+  {
+   "livello": "media",
+   "testo": "Quante caselle ha una scacchiera?",
+   "r": "64",
+   "altre": [
+    "48",
+    "81",
+    "100"
+   ],
+   "rif": "Conoscenza scolastica di base"
+  },
+  {
+   "livello": "media",
+   "testo": "Quale strumento registra le onde dei terremoti?",
+   "r": "Il sismografo",
+   "altre": [
+    "L’altimetro",
+    "Il barometro",
+    "Il pluviometro"
+   ],
+   "rif": "Wikipedia: Seismometer"
+  },
+  {
+   "livello": "media",
+   "testo": "Nella musica, quanti quarti dura una semibreve?",
+   "r": "4",
+   "altre": [
+    "1",
+    "2",
+    "8"
+   ],
+   "rif": "Conoscenza scolastica di base"
+  },
+  {
+   "livello": "media",
+   "testo": "Come si chiama il cagnolino bianco di Tintin?",
+   "r": "Milù",
+   "altre": [
+    "Pluto",
+    "Idefix",
+    "Rex"
+   ],
+   "rif": "Wikipedia: Snowy (Tintin)"
+  },
+  {
+   "livello": "media",
+   "testo": "Che cosa vuol dire “cadere dalle nuvole”?",
+   "r": "Restare molto sorpresi",
+   "altre": [
+    "Addormentarsi di colpo",
+    "Fare un sogno",
+    "Avere molta fretta"
+   ],
+   "rif": "Conoscenza scolastica di base"
+  },
+  {
+   "livello": "media",
+   "testo": "Chi dipinse “La scuola di Atene”, in Vaticano?",
+   "r": "Raffaello",
+   "altre": [
+    "Michelangelo",
+    "Tiziano",
+    "Caravaggio"
+   ],
+   "rif": "Musei Vaticani: Scuola di Atene"
+  },
+  {
+   "livello": "media",
+   "testo": "Di quale regione italiana è capoluogo Campobasso?",
+   "r": "Molise",
+   "altre": [
+    "Abruzzo",
+    "Basilicata",
+    "Marche"
+   ],
+   "rif": "Istat; elenco delle regioni"
+  },
+  {
+   "livello": "media",
+   "testo": "Quante sono le carte di un mazzo francese, senza i jolly?",
+   "r": "52",
+   "altre": [
+    "40",
+    "48",
+    "54"
+   ],
+   "rif": "Wikipedia: French-suited playing cards"
+  },
+  {
+   "livello": "media",
+   "testo": "Nel basket, quanti punti vale un canestro segnato da oltre l’arco?",
+   "r": "3",
+   "altre": [
+    "1",
+    "2",
+    "4"
+   ],
+   "rif": "Conoscenza scolastica di base"
+  },
+  {
+   "livello": "media",
+   "testo": "Quale catena montuosa è considerata il confine tra Europa e Asia?",
+   "r": "Gli Urali",
+   "altre": [
+    "I Carpazi",
+    "I Pirenei",
+    "Le Ande"
+   ],
+   "rif": "Wikipedia: Urals"
+  },
+  {
+   "livello": "media",
+   "testo": "Che cosa misura l’anemometro?",
+   "r": "La velocità del vento",
+   "altre": [
+    "La quantità di pioggia",
+    "L’umidità dell’aria",
+    "La temperatura del mare"
+   ],
+   "rif": "Meteoweb: anemometro"
+  },
+  {
+   "livello": "media",
+   "testo": "Nel film “Inside Out”, di che colore è il personaggio di Rabbia?",
+   "r": "Rosso",
+   "altre": [
+    "Blu",
+    "Verde",
+    "Viola"
+   ],
+   "rif": "Wikipedia: Inside Out"
+  },
+  {
+   "livello": "media",
+   "testo": "Nel film “Monsters & Co.”, come si chiama il mostro verde con un occhio solo?",
+   "r": "Mike Wazowski",
+   "altre": [
+    "James Sullivan",
+    "Randall Boggs",
+    "Henry Waternoose"
+   ],
+   "rif": "Wikipedia: Mike Wazowski"
+  },
+  {
+   "livello": "media",
+   "testo": "Quale farina dà il colore scuro ai pizzoccheri della Valtellina?",
+   "r": "Di grano saraceno",
+   "altre": [
+    "Di castagne",
+    "Di mais",
+    "Di ceci"
+   ],
+   "rif": "Altroconsumo: grano saraceno"
+  },
+  {
+   "livello": "media",
+   "testo": "Che cosa vuol dire la sigla PIN, quella del bancomat?",
+   "r": "Numero personale di identificazione",
+   "altre": [
+    "Password internazionale di rete",
+    "Punto di ingresso nazionale",
+    "Protezione interna del nome"
+   ],
+   "rif": "Conoscenza scolastica di base"
+  },
+  {
+   "livello": "media",
+   "testo": "Chi scrisse il romanzo “Piccole donne”?",
+   "r": "Louisa May Alcott",
+   "altre": [
+    "Jane Austen",
+    "Emily Brontë",
+    "Frances Burnett"
+   ],
+   "rif": "RSI: 150 anni di Piccole donne"
+  },
+  {
+   "livello": "media",
+   "testo": "Quale fiume è il più lungo d’Europa?",
+   "r": "Il Volga",
+   "altre": [
+    "Il Danubio",
+    "Il Reno",
+    "Il Dnepr"
+   ],
+   "rif": "Conoscenza scolastica di base"
+  },
+  {
+   "livello": "media",
+   "testo": "Quanti giocatori schiera in campo la squadra che difende nel baseball?",
+   "r": "9",
+   "altre": [
+    "7",
+    "10",
+    "11"
+   ],
+   "rif": "Conoscenza scolastica di base"
+  },
+  {
+   "livello": "media",
+   "testo": "Chi compose l’opera “Lucia di Lammermoor”?",
+   "r": "Gaetano Donizetti",
+   "altre": [
+    "Vincenzo Bellini",
+    "Giacomo Puccini",
+    "Gioachino Rossini"
+   ],
+   "rif": "Teatro alla Scala: Lucia di Lammermoor"
+  },
+  {
+   "livello": "media",
+   "testo": "In quale città si trova il Rijksmuseum?",
+   "r": "Amsterdam",
+   "altre": [
+    "Bruxelles",
+    "Rotterdam",
+    "Copenaghen"
+   ],
+   "rif": "Rijksmuseum.nl"
+  },
+  {
+   "livello": "media",
+   "testo": "“Veloce come un fulmine” è un esempio di quale figura retorica?",
+   "r": "Similitudine",
+   "altre": [
+    "Metafora",
+    "Iperbole",
+    "Personificazione"
+   ],
+   "rif": "Conoscenza scolastica di base"
+  },
+  {
+   "livello": "media",
+   "testo": "Chi scrisse “I viaggi di Gulliver”?",
+   "r": "Jonathan Swift",
+   "altre": [
+    "Daniel Defoe",
+    "Charles Dickens",
+    "Mark Twain"
+   ],
+   "rif": "Conoscenza scolastica di base"
+  },
+  {
+   "livello": "media",
+   "testo": "Quante lettere ha l’alfabeto inglese?",
+   "r": "26",
+   "altre": [
+    "21",
+    "24",
+    "28"
+   ],
+   "rif": "Conoscenza scolastica di base"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Qual è la capitale dell’Islanda?",
+   "r": "Reykjavík",
+   "altre": [
+    "Oslo",
+    "Nuuk",
+    "Tórshavn"
+   ],
+   "rif": "Wikipedia: List of national capitals"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Chi compose il balletto “La sagra della primavera”?",
+   "r": "Igor’ Stravinskij",
+   "altre": [
+    "Sergej Prokof’ev",
+    "Maurice Ravel",
+    "Claude Debussy"
+   ],
+   "rif": "Fanpage: I cent’anni della Sagra"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Quale scrittore creò il commissario Maigret?",
+   "r": "Georges Simenon",
+   "altre": [
+    "Agatha Christie",
+    "Maurice Leblanc",
+    "Gaston Leroux"
+   ],
+   "rif": "RSI: Georges Simenon"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Chi dipinse “La tempesta”, alle Gallerie dell’Accademia di Venezia?",
+   "r": "Giorgione",
+   "altre": [
+    "Tiziano",
+    "Tintoretto",
+    "Giovanni Bellini"
+   ],
+   "rif": "Ministero della Cultura: La Tempesta"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Chi annunciò nel 1882 la scoperta del batterio della tubercolosi?",
+   "r": "Robert Koch",
+   "altre": [
+    "Louis Pasteur",
+    "Alexander Fleming",
+    "Edward Jenner"
+   ],
+   "rif": "PBS: Robert Koch, 24 marzo 1882"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Quale elemento chimico ha numero atomico 2?",
+   "r": "Elio",
+   "altre": [
+    "Idrogeno",
+    "Litio",
+    "Neon"
+   ],
+   "rif": "WebElements (Univ. di Sheffield)"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Quale località italiana ospitò le Olimpiadi invernali del 1956?",
+   "r": "Cortina d’Ampezzo",
+   "altre": [
+    "Sestriere",
+    "Bormio",
+    "Courmayeur"
+   ],
+   "rif": "Olympics.com: Cortina 1956"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Da quale grande lago esce il Ticino diretto verso il Po?",
+   "r": "Lago Maggiore",
+   "altre": [
+    "Lago di Como",
+    "Lago d’Iseo",
+    "Lago d’Orta"
+   ],
+   "rif": "Wikipedia: Lake Maggiore"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Quali architetti italiano e inglese firmarono il Centre Pompidou?",
+   "r": "Piano e Rogers",
+   "altre": [
+    "Fuksas e Foster",
+    "Nervi e Hadid",
+    "Botta e Chipperfield"
+   ],
+   "rif": "Centrepompidou.fr: architecture"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Quale filosofo greco fondò l’Accademia ad Atene?",
+   "r": "Platone",
+   "altre": [
+    "Aristotele",
+    "Socrate",
+    "Epicuro"
+   ],
+   "rif": "World History Encyclopedia: Platone"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Chi scrisse i sonetti “Alla sera” e “A Zacinto”?",
+   "r": "Ugo Foscolo",
+   "altre": [
+    "Giacomo Leopardi",
+    "Vittorio Alfieri",
+    "Giosuè Carducci"
+   ],
+   "rif": "Wikisource: Sonetti (Foscolo)"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Qual è il metallo più leggero di tutti?",
+   "r": "Il litio",
+   "altre": [
+    "L’alluminio",
+    "Il magnesio",
+    "Il titanio"
+   ],
+   "rif": "Università di Bologna: litio"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Quale stretto di mare separa la Sardegna dalla Corsica?",
+   "r": "Le Bocche di Bonifacio",
+   "altre": [
+    "Il Canale di Piombino",
+    "Lo Stretto di Messina",
+    "Il Canale d’Otranto"
+   ],
+   "rif": "The Wom Travel: Bocche di Bonifacio"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Chi fu la prima donna a volare nello spazio?",
+   "r": "Valentina Tereškova",
+   "altre": [
+    "Sally Ride",
+    "Samantha Cristoforetti",
+    "Mae Jemison"
+   ],
+   "rif": "Wikipedia: Valentina Tereshkova"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Quale matematico pisano dà il nome alla serie 1, 1, 2, 3, 5, 8?",
+   "r": "Fibonacci",
+   "altre": [
+    "Pitagora",
+    "Cardano",
+    "Torricelli"
+   ],
+   "rif": "Rivaluta: successione di Fibonacci"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Chi dipinse “La zattera della Medusa”?",
+   "r": "Théodore Géricault",
+   "altre": [
+    "Eugène Delacroix",
+    "Jacques-Louis David",
+    "Gustave Courbet"
+   ],
+   "rif": "Louvre.fr: Romanticism"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Qual è il lago d’acqua dolce più esteso del mondo per superficie?",
+   "r": "Il Lago Superiore",
+   "altre": [
+    "Il Lago Vittoria",
+    "Il Lago Michigan",
+    "Il Lago Bajkal"
+   ],
+   "rif": "National Park Service: Lake Superior"
+  }
+ ],
+ "nonDirla": [
+  {
+   "livello": "facile",
+   "d": "Qual è la capitale della Russia?",
+   "vera": "Mosca",
+   "salve": [
+    "San Pietroburgo",
+    "Kiev",
+    "Minsk",
+    "Kazan’",
+    "Novosibirsk",
+    "Soči",
+    "Vladivostok",
+    "Volgograd"
+   ],
+   "rif": "Wikipedia: List of national capitals"
+  },
+  {
+   "livello": "facile",
+   "d": "Quanti lati ha un pentagono?",
+   "vera": "5",
+   "salve": [
+    "3",
+    "4",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "12"
+   ],
+   "rif": "Conoscenza scolastica di base"
+  },
+  {
+   "livello": "facile",
+   "d": "Quanti sono, per tradizione, i colori dell’arcobaleno?",
+   "vera": "7",
+   "salve": [
+    "3",
+    "4",
+    "5",
+    "6",
+    "8",
+    "9",
+    "10",
+    "12"
+   ],
+   "rif": "Conoscenza scolastica di base"
+  },
+  {
+   "livello": "facile",
+   "d": "Come si chiama il verso della pecora?",
+   "vera": "Belato",
+   "salve": [
+    "Muggito",
+    "Nitrito",
+    "Raglio",
+    "Grugnito",
+    "Ruggito",
+    "Ululato",
+    "Miagolio",
+    "Barrito"
+   ],
+   "rif": "Conoscenza scolastica di base"
+  },
+  {
+   "livello": "facile",
+   "d": "Quante facce ha un cubo?",
+   "vera": "6",
+   "salve": [
+    "3",
+    "4",
+    "5",
+    "8",
+    "9",
+    "10",
+    "12",
+    "14"
+   ],
+   "rif": "Conoscenza scolastica di base"
+  },
+  {
+   "livello": "facile",
+   "d": "Di che colore è l’ametista?",
+   "vera": "Viola",
+   "salve": [
+    "Verde",
+    "Blu",
+    "Giallo",
+    "Rosso",
+    "Bianco",
+    "Nero",
+    "Arancione",
+    "Azzurro"
+   ],
+   "rif": "Conoscenza scolastica di base"
+  },
+  {
+   "livello": "facile",
+   "d": "Quanti secondi ci sono in un’ora?",
+   "vera": "3600",
+   "salve": [
+    "60",
+    "360",
+    "600",
+    "1200",
+    "2400",
+    "6000",
+    "7200",
+    "36000"
+   ],
+   "rif": "Conoscenza scolastica di base"
+  },
+  {
+   "livello": "media",
+   "d": "Qual è la capitale della Polonia?",
+   "vera": "Varsavia",
+   "salve": [
+    "Cracovia",
+    "Danzica",
+    "Breslavia",
+    "Poznań",
+    "Praga",
+    "Bratislava",
+    "Vilnius",
+    "Łódź"
+   ],
+   "rif": "Wikipedia: List of national capitals"
+  },
+  {
+   "livello": "media",
+   "d": "Qual è la capitale del Perù?",
+   "vera": "Lima",
+   "salve": [
+    "Cusco",
+    "Arequipa",
+    "La Paz",
+    "Quito",
+    "Santiago",
+    "Caracas",
+    "Trujillo",
+    "Montevideo"
+   ],
+   "rif": "Wikipedia: List of national capitals"
+  },
+  {
+   "livello": "media",
+   "d": "Chi scrisse “Oliver Twist”?",
+   "vera": "Dickens",
+   "salve": [
+    "Twain",
+    "Stevenson",
+    "Kipling",
+    "Wilde",
+    "Carroll",
+    "London",
+    "Barrie",
+    "Hugo"
+   ],
+   "rif": "Edizioni Atlas: Charles Dickens"
+  },
+  {
+   "livello": "media",
+   "d": "Qual è il simbolo chimico del ferro?",
+   "vera": "Fe",
+   "salve": [
+    "F",
+    "Fr",
+    "Ir",
+    "Fm",
+    "Pb",
+    "Cu",
+    "Sn",
+    "Zn"
+   ],
+   "rif": "Wikipedia: List of elements"
+  },
+  {
+   "livello": "media",
+   "d": "In che anno entrarono in circolazione le monete e le banconote in euro?",
+   "vera": "2002",
+   "salve": [
+    "1992",
+    "1995",
+    "1998",
+    "1999",
+    "2000",
+    "2001",
+    "2004",
+    "2006"
+   ],
+   "rif": "BCE: changeover 2002"
+  },
+  {
+   "livello": "media",
+   "d": "Quanti cromosomi ha di norma una cellula del corpo umano?",
+   "vera": "46",
+   "salve": [
+    "22",
+    "23",
+    "24",
+    "42",
+    "44",
+    "48",
+    "52",
+    "64"
+   ],
+   "rif": "NHGRI: Chromosome"
+  },
+  {
+   "livello": "media",
+   "d": "Di quale regione italiana è capoluogo Catanzaro?",
+   "vera": "Calabria",
+   "salve": [
+    "Sicilia",
+    "Basilicata",
+    "Puglia",
+    "Campania",
+    "Molise",
+    "Abruzzo",
+    "Sardegna",
+    "Marche"
+   ],
+   "rif": "Istat; elenco delle regioni"
+  },
+  {
+   "livello": "media",
+   "d": "Qual è il paese più esteso del mondo?",
+   "vera": "Russia",
+   "salve": [
+    "Canada",
+    "Cina",
+    "Stati Uniti",
+    "Brasile",
+    "Australia",
+    "India",
+    "Argentina",
+    "Kazakistan"
+   ],
+   "rif": "Conoscenza scolastica di base"
+  },
+  {
+   "livello": "media",
+   "d": "Quanti gradi misura la somma degli angoli interni di un triangolo?",
+   "vera": "180",
+   "salve": [
+    "60",
+    "90",
+    "100",
+    "120",
+    "200",
+    "270",
+    "300",
+    "360"
+   ],
+   "rif": "Conoscenza scolastica di base"
+  },
+  {
+   "livello": "media",
+   "d": "Chi compose l’opera “Madama Butterfly”?",
+   "vera": "Puccini",
+   "salve": [
+    "Verdi",
+    "Rossini",
+    "Bellini",
+    "Donizetti",
+    "Mascagni",
+    "Leoncavallo",
+    "Boito",
+    "Ponchielli"
+   ],
+   "rif": "Teatro Metropolitan: Madama Butterfly"
+  },
+  {
+   "livello": "media",
+   "d": "A quale numero corrisponde il numero romano XL?",
+   "vera": "40",
+   "salve": [
+    "15",
+    "35",
+    "45",
+    "60",
+    "65",
+    "90",
+    "110",
+    "140"
+   ],
+   "rif": "Conoscenza scolastica di base"
+  },
+  {
+   "livello": "media",
+   "d": "In quale città si trova la Porta di Brandeburgo?",
+   "vera": "Berlino",
+   "salve": [
+    "Vienna",
+    "Monaco di Baviera",
+    "Amburgo",
+    "Francoforte",
+    "Dresda",
+    "Colonia",
+    "Lipsia",
+    "Praga"
+   ],
+   "rif": "Conoscenza scolastica di base"
+  },
+  {
+   "livello": "media",
+   "d": "Come si chiama l’unità di misura della forza nel Sistema Internazionale?",
+   "vera": "Newton",
+   "salve": [
+    "Joule",
+    "Watt",
+    "Pascal",
+    "Volt",
+    "Ampere",
+    "Hertz",
+    "Ohm",
+    "Kelvin"
+   ],
+   "rif": "NIST: unit of force"
+  },
+  {
+   "livello": "media",
+   "d": "Qual è la capitale della Romania?",
+   "vera": "Bucarest",
+   "salve": [
+    "Budapest",
+    "Sofia",
+    "Belgrado",
+    "Chișinău",
+    "Zagabria",
+    "Cluj",
+    "Timișoara",
+    "Tirana"
+   ],
+   "rif": "Wikipedia: List of national capitals"
+  },
+  {
+   "livello": "media",
+   "d": "Qual è il numero atomico del carbonio?",
+   "vera": "6",
+   "salve": [
+    "2",
+    "4",
+    "5",
+    "7",
+    "8",
+    "10",
+    "12",
+    "14"
+   ],
+   "rif": "WebElements (Univ. di Sheffield)"
+  },
+  {
+   "livello": "difficile",
+   "d": "Qual è la capitale del Kenya?",
+   "vera": "Nairobi",
+   "salve": [
+    "Mombasa",
+    "Kampala",
+    "Dodoma",
+    "Addis Abeba",
+    "Kigali",
+    "Kisumu",
+    "Lusaka",
+    "Harare"
+   ],
+   "rif": "Wikipedia: List of national capitals"
+  },
+  {
+   "livello": "difficile",
+   "d": "Qual è la capitale della Corea del Sud?",
+   "vera": "Seul",
+   "salve": [
+    "Busan",
+    "Pyongyang",
+    "Incheon",
+    "Daegu",
+    "Taipei",
+    "Osaka",
+    "Daejeon",
+    "Gwangju"
+   ],
+   "rif": "Wikipedia: List of national capitals"
+  },
+  {
+   "livello": "difficile",
+   "d": "Qual è la capitale del Vietnam?",
+   "vera": "Hanoi",
+   "salve": [
+    "Ho Chi Minh",
+    "Bangkok",
+    "Phnom Penh",
+    "Vientiane",
+    "Da Nang",
+    "Manila",
+    "Giacarta",
+    "Hué"
+   ],
+   "rif": "Wikipedia: List of national capitals"
+  },
+  {
+   "livello": "difficile",
+   "d": "Qual è la capitale della Colombia?",
+   "vera": "Bogotà",
+   "salve": [
+    "Medellín",
+    "Cali",
+    "Cartagena",
+    "Quito",
+    "Caracas",
+    "Barranquilla",
+    "La Paz",
+    "Panama"
+   ],
+   "rif": "Wikipedia: List of national capitals"
+  },
+  {
+   "livello": "difficile",
+   "d": "Qual è la capitale del Pakistan?",
+   "vera": "Islamabad",
+   "salve": [
+    "Karachi",
+    "Lahore",
+    "Peshawar",
+    "Kabul",
+    "Rawalpindi",
+    "Dacca",
+    "Faisalabad",
+    "Multan"
+   ],
+   "rif": "Wikipedia: List of national capitals"
+  },
+  {
+   "livello": "difficile",
+   "d": "Qual è il simbolo chimico dell’argento?",
+   "vera": "Ag",
+   "salve": [
+    "Ar",
+    "Au",
+    "As",
+    "Al",
+    "Am",
+    "At",
+    "Ac",
+    "Si"
+   ],
+   "rif": "RSC: Periodic Table"
+  },
+  {
+   "livello": "difficile",
+   "d": "Qual è la montagna più alta dell’America Meridionale?",
+   "vera": "Aconcagua",
+   "salve": [
+    "Chimborazo",
+    "Cotopaxi",
+    "Huascarán",
+    "Illimani",
+    "Fitz Roy",
+    "Ojos del Salado",
+    "Denali",
+    "Cerro Torre"
+   ],
+   "rif": "LiveScience: Aconcagua"
+  },
+  {
+   "livello": "difficile",
+   "d": "Quale pianeta impiega più tempo a compiere un giro su se stesso?",
+   "vera": "Venere",
+   "salve": [
+    "Mercurio",
+    "Terra",
+    "Marte",
+    "Giove",
+    "Saturno",
+    "Urano",
+    "Nettuno",
+    "Plutone"
+   ],
+   "rif": "NASA Space Place: Venus"
+  },
+  {
+   "livello": "difficile",
+   "d": "Qual è il simbolo chimico dello stagno?",
+   "vera": "Sn",
+   "salve": [
+    "St",
+    "S",
+    "Sg",
+    "Sb",
+    "Sr",
+    "Sm",
+    "Se",
+    "Pb"
+   ],
+   "rif": "Wikipedia: List of elements"
+  },
+  {
+   "livello": "difficile",
+   "d": "Qual è la capitale dell’Ecuador?",
+   "vera": "Quito",
+   "salve": [
+    "Guayaquil",
+    "Cuenca",
+    "Lima",
+    "Bogotà",
+    "La Paz",
+    "Sucre",
+    "Caracas",
+    "Manta"
+   ],
+   "rif": "Wikipedia: List of national capitals"
+  },
+  {
+   "livello": "difficile",
+   "d": "Qual è il numero atomico dell’ossigeno?",
+   "vera": "8",
+   "salve": [
+    "2",
+    "4",
+    "6",
+    "7",
+    "10",
+    "12",
+    "14",
+    "16"
+   ],
+   "rif": "WebElements (Univ. di Sheffield)"
+  }
+ ],
+ "finale": [
+  {
+   "parola": "CUORE",
+   "coppie": [
+    {
+     "giusta": "Carte da gioco",
+     "altra": "Scacchi",
+     "spiegazione": "I cuori sono uno dei semi delle carte francesi.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Carciofo",
+     "altra": "Zucchina",
+     "spiegazione": "La parte più tenera si chiama cuore di carciofo.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Riccardo",
+     "altra": "Enrico",
+     "spiegazione": "Riccardo Cuor di Leone, re d’Inghilterra.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Infranto",
+     "altra": "Scaduto",
+     "spiegazione": "Si dice “avere il cuore infranto”.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Battito",
+     "altra": "Sbadiglio",
+     "spiegazione": "Il battito è il ritmo del cuore.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    }
+   ]
+  },
+  {
+   "parola": "FUOCO",
+   "coppie": [
+    {
+     "giusta": "Vigili",
+     "altra": "Postini",
+     "spiegazione": "I Vigili del Fuoco.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Paglia",
+     "altra": "Lana",
+     "spiegazione": "Un “fuoco di paglia” dura pochissimo.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Artificio",
+     "altra": "Stoffa",
+     "spiegazione": "I fuochi d’artificio.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Patagonia",
+     "altra": "Siberia",
+     "spiegazione": "All’estremo sud della Patagonia c’è la Terra del Fuoco.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Prova",
+     "altra": "Merenda",
+     "spiegazione": "La “prova del fuoco” è quella decisiva.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    }
+   ]
+  },
+  {
+   "parola": "LEONE",
+   "coppie": [
+    {
+     "giusta": "Criniera",
+     "altra": "Proboscide",
+     "spiegazione": "La criniera è tipica del leone maschio.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Tastiera",
+     "altra": "Telecomando",
+     "spiegazione": "Il “leone da tastiera” è spavaldo solo in rete.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Dente",
+     "altra": "Tallone",
+     "spiegazione": "Il dente di leone è il tarassaco, il fiore del soffione.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Simba",
+     "altra": "Dumbo",
+     "spiegazione": "Simba è il protagonista de “Il re leone”.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Mostra del Cinema di Venezia",
+     "altra": "Festival di Sanremo",
+     "spiegazione": "A Venezia si assegna il Leone d’oro.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    }
+   ]
+  },
+  {
+   "parola": "PONTE",
+   "coppie": [
+    {
+     "giusta": "Rialto",
+     "altra": "Trevi",
+     "spiegazione": "Il Ponte di Rialto, a Venezia.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Levatoio",
+     "altra": "Blindato",
+     "spiegazione": "Il ponte levatoio dei castelli.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Dentista",
+     "altra": "Barbiere",
+     "spiegazione": "Il dentista può mettere un ponte al posto dei denti mancanti.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Nave",
+     "altra": "Bicicletta",
+     "spiegazione": "Il ponte è il piano di una nave.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Brooklyn",
+     "altra": "Hollywood",
+     "spiegazione": "Il ponte di Brooklyn, a New York.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    }
+   ]
+  },
+  {
+   "parola": "CHIAVE",
+   "coppie": [
+    {
+     "giusta": "Violino",
+     "altra": "Triangolo",
+     "spiegazione": "La chiave di violino apre il pentagramma.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Inglese",
+     "altra": "Spagnolo",
+     "spiegazione": "La chiave inglese è un attrezzo.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Serratura",
+     "altra": "Zerbino",
+     "spiegazione": "Nella serratura si gira la chiave.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Arco",
+     "altra": "Freccia",
+     "spiegazione": "La chiave di volta è la pietra in cima all’arco.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Lettura",
+     "altra": "Merenda",
+     "spiegazione": "La “chiave di lettura” serve a capire qualcosa.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    }
+   ]
+  },
+  {
+   "parola": "NEVE",
+   "coppie": [
+    {
+     "giusta": "Biancaneve",
+     "altra": "Cenerentola",
+     "spiegazione": "Il nome Biancaneve contiene la neve.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Albume",
+     "altra": "Tuorlo",
+     "spiegazione": "L’albume si monta a neve.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Catene",
+     "altra": "Cinture",
+     "spiegazione": "Le catene da neve per le auto.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Valanga",
+     "altra": "Eruzione",
+     "spiegazione": "La valanga è una massa di neve che scivola.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Slittino",
+     "altra": "Canoa",
+     "spiegazione": "Lo slittino scivola sulla neve.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    }
+   ]
+  },
+  {
+   "parola": "ROSSO",
+   "coppie": [
+    {
+     "giusta": "Espulsione",
+     "altra": "Ammonizione",
+     "spiegazione": "Nel calcio l’espulsione si dà con il cartellino rosso.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Rubino",
+     "altra": "Zaffiro",
+     "spiegazione": "Il rubino è rosso, lo zaffiro di solito è blu.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Imbarazzo",
+     "altra": "Noia",
+     "spiegazione": "Per l’imbarazzo si diventa rossi.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Cappuccetto",
+     "altra": "Pollicino",
+     "spiegazione": "Cappuccetto Rosso.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Debito",
+     "altra": "Risparmio",
+     "spiegazione": "Chi ha il conto “in rosso” è in debito.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    }
+   ]
+  },
+  {
+   "parola": "FERRO",
+   "coppie": [
+    {
+     "giusta": "Maniscalco",
+     "altra": "Falegname",
+     "spiegazione": "Il maniscalco mette i ferri ai cavalli.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Stiro",
+     "altra": "Cucito",
+     "spiegazione": "Il ferro da stiro.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Golf",
+     "altra": "Tennis",
+     "spiegazione": "Nel golf alcune mazze si chiamano ferri.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Ruggine",
+     "altra": "Muffa",
+     "spiegazione": "La ruggine si forma sul ferro.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Iron Man",
+     "altra": "Batman",
+     "spiegazione": "Iron Man vuol dire “uomo di ferro”.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    }
+   ]
+  },
+  {
+   "parola": "ALBERO",
+   "coppie": [
+    {
+     "giusta": "Vela",
+     "altra": "Remo",
+     "spiegazione": "L’albero di una nave regge le vele.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Camme",
+     "altra": "Freni",
+     "spiegazione": "L’albero a camme è un pezzo del motore.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Corteccia",
+     "altra": "Buccia",
+     "spiegazione": "La corteccia riveste il tronco degli alberi.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Genealogia",
+     "altra": "Geografia",
+     "spiegazione": "L’albero genealogico.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Cuccagna",
+     "altra": "Bonaccia",
+     "spiegazione": "L’albero della cuccagna delle feste di paese.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    }
+   ]
+  },
+  {
+   "parola": "MARE",
+   "coppie": [
+    {
+     "giusta": "Cozze",
+     "altra": "Funghi",
+     "spiegazione": "Le cozze sono frutti di mare.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Ippocampo",
+     "altra": "Criceto",
+     "spiegazione": "L’ippocampo è il cavalluccio marino.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Pirata",
+     "altra": "Cowboy",
+     "spiegazione": "Il pirata va per mare.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Baltico",
+     "altra": "Balcani",
+     "spiegazione": "Il Baltico è un mare, i Balcani sono una penisola.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Tsunami",
+     "altra": "Tornado",
+     "spiegazione": "Lo tsunami è il maremoto.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    }
+   ]
+  },
+  {
+   "parola": "LATTE",
+   "coppie": [
+    {
+     "giusta": "Mucca",
+     "altra": "Gallina",
+     "spiegazione": "La mucca dà il latte.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Dentini",
+     "altra": "Capelli",
+     "spiegazione": "I primi denti si chiamano denti da latte.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Galassia",
+     "altra": "Cometa",
+     "spiegazione": "La nostra galassia è la Via Lattea.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Caseificio",
+     "altra": "Frantoio",
+     "spiegazione": "Nel caseificio si lavora il latte.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    },
+    {
+     "giusta": "Cappuccino",
+     "altra": "Limonata",
+     "spiegazione": "Il cappuccino è caffè con latte.",
+     "rif": "Modo di dire o fatto di cultura comune"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,895 @@
+{
+ "dueParole": [
+  {
+   "livello": "facile",
+   "f": "Mangiatoia",
+   "rif": "Luca 2:7"
+  },
+  {
+   "livello": "facile",
+   "f": "Porta dell’arca chiusa",
+   "rif": "Genesi 7:16"
+  },
+  {
+   "livello": "facile",
+   "f": "Arcobaleno",
+   "rif": "Genesi 9:13"
+  },
+  {
+   "livello": "facile",
+   "f": "Vestiti di foglie",
+   "rif": "Genesi 3:7"
+  },
+  {
+   "livello": "facile",
+   "f": "Cetre sui pioppi",
+   "rif": "Salmo 137:2"
+  },
+  {
+   "livello": "facile",
+   "f": "Veste di Giuseppe",
+   "rif": "Genesi 37:3"
+  },
+  {
+   "livello": "facile",
+   "f": "Tenda di Abraamo",
+   "rif": "Genesi 18:1"
+  },
+  {
+   "livello": "facile",
+   "f": "Trenta monete d’argento",
+   "rif": "Matteo 26:15"
+  },
+  {
+   "livello": "facile",
+   "f": "Palo di tortura",
+   "rif": "Giovanni 19:17"
+  },
+  {
+   "livello": "facile",
+   "f": "Tomba vuota",
+   "rif": "Luca 24:2, 3"
+  },
+  {
+   "livello": "facile",
+   "f": "Dieci piaghe",
+   "rif": "Esodo 7:14-12:30"
+  },
+  {
+   "livello": "facile",
+   "f": "Rane in Egitto",
+   "rif": "Esodo 8:6"
+  },
+  {
+   "livello": "facile",
+   "f": "Invasione di locuste",
+   "rif": "Esodo 10:13, 14"
+  },
+  {
+   "livello": "facile",
+   "f": "Voto di nazireo",
+   "rif": "Numeri 6:2"
+  },
+  {
+   "livello": "facile",
+   "f": "Pecora e capro",
+   "rif": "Matteo 25:32"
+  },
+  {
+   "livello": "facile",
+   "f": "Angelo Gabriele",
+   "rif": "Luca 1:26"
+  },
+  {
+   "livello": "facile",
+   "f": "Re Salomone",
+   "rif": "1 Re 3:12"
+  },
+  {
+   "livello": "facile",
+   "f": "Vestito di sacco",
+   "rif": "Giona 3:5"
+  },
+  {
+   "livello": "facile",
+   "f": "Predica dalla barca",
+   "rif": "Luca 5:3"
+  },
+  {
+   "livello": "facile",
+   "f": "Saliva e fango",
+   "rif": "Giovanni 9:6"
+  },
+  {
+   "livello": "facile",
+   "f": "Porta chiamata Bella",
+   "rif": "Atti 3:2"
+  },
+  {
+   "livello": "facile",
+   "f": "Albero di fico",
+   "rif": "Matteo 21:19"
+  },
+  {
+   "livello": "facile",
+   "f": "Lupo e agnello",
+   "rif": "Isaia 11:6"
+  },
+  {
+   "livello": "media",
+   "f": "Pelle di capretto",
+   "rif": "Genesi 27:16"
+  },
+  {
+   "livello": "media",
+   "f": "Calice d’argento",
+   "rif": "Genesi 44:2"
+  },
+  {
+   "livello": "media",
+   "f": "Sette vacche magre",
+   "rif": "Genesi 41:3, 4"
+  },
+  {
+   "livello": "media",
+   "f": "Covoni che si inchinano",
+   "rif": "Genesi 37:7"
+  },
+  {
+   "livello": "media",
+   "f": "Mattoni senza paglia",
+   "rif": "Esodo 5:7"
+  },
+  {
+   "livello": "media",
+   "f": "Sangue sugli stipiti",
+   "rif": "Esodo 12:7"
+  },
+  {
+   "livello": "media",
+   "f": "Pane senza lievito",
+   "rif": "Esodo 12:8"
+  },
+  {
+   "livello": "media",
+   "f": "Colonna di fuoco",
+   "rif": "Esodo 13:21"
+  },
+  {
+   "livello": "media",
+   "f": "Acqua amara",
+   "rif": "Esodo 15:23"
+  },
+  {
+   "livello": "media",
+   "f": "Quaglie nel deserto",
+   "rif": "Esodo 16:13"
+  },
+  {
+   "livello": "media",
+   "f": "Tenda dell’incontro",
+   "rif": "Esodo 33:7"
+  },
+  {
+   "livello": "media",
+   "f": "Candelabro d’oro",
+   "rif": "Esodo 25:31"
+  },
+  {
+   "livello": "media",
+   "f": "Grappolo d’uva gigante",
+   "rif": "Numeri 13:23"
+  },
+  {
+   "livello": "media",
+   "f": "Dodici spie",
+   "rif": "Numeri 13:2, 16"
+  },
+  {
+   "livello": "media",
+   "f": "Città di rifugio",
+   "rif": "Numeri 35:11"
+  },
+  {
+   "livello": "media",
+   "f": "Monte Nebo",
+   "rif": "Deuteronomio 34:1"
+  },
+  {
+   "livello": "media",
+   "f": "Suono dei corni",
+   "rif": "Giosuè 6:5"
+  },
+  {
+   "livello": "media",
+   "f": "Altare di Bàal abbattuto",
+   "rif": "Giudici 6:25, 27"
+  },
+  {
+   "livello": "media",
+   "f": "Enigma di Sansone",
+   "rif": "Giudici 14:12-14"
+  },
+  {
+   "livello": "media",
+   "f": "Volpi con le torce",
+   "rif": "Giudici 15:4"
+  },
+  {
+   "livello": "media",
+   "f": "Spigolare nei campi",
+   "rif": "Rut 2:2"
+  },
+  {
+   "livello": "media",
+   "f": "Manto per Samuele",
+   "rif": "1 Samuele 2:18, 19"
+  },
+  {
+   "livello": "media",
+   "f": "Lancia di Sàul",
+   "rif": "1 Samuele 18:10, 11"
+  },
+  {
+   "livello": "media",
+   "f": "Frecce di Gionatan",
+   "rif": "1 Samuele 20:20-22"
+  },
+  {
+   "livello": "media",
+   "f": "Agnellina del povero",
+   "rif": "2 Samuele 12:3"
+  },
+  {
+   "livello": "media",
+   "f": "Spada per il bambino",
+   "rif": "1 Re 3:25"
+  },
+  {
+   "livello": "media",
+   "f": "Cedri del Libano",
+   "rif": "1 Re 5:6"
+  },
+  {
+   "livello": "media",
+   "f": "Vigna di Nàbot",
+   "rif": "1 Re 21:1"
+  },
+  {
+   "livello": "media",
+   "f": "Torrente prosciugato",
+   "rif": "1 Re 17:7"
+  },
+  {
+   "livello": "media",
+   "f": "Pioggia dopo la siccità",
+   "rif": "1 Re 18:45"
+  },
+  {
+   "livello": "media",
+   "f": "Camera sul tetto",
+   "rif": "2 Re 4:10"
+  },
+  {
+   "livello": "media",
+   "f": "Pentola velenosa",
+   "rif": "2 Re 4:40"
+  },
+  {
+   "livello": "media",
+   "f": "Ombra che torna indietro",
+   "rif": "2 Re 20:11"
+  },
+  {
+   "livello": "media",
+   "f": "Pietra angolare",
+   "rif": "Salmo 118:22"
+  },
+  {
+   "livello": "media",
+   "f": "Lampada al piede",
+   "rif": "Salmo 119:105"
+  },
+  {
+   "livello": "media",
+   "f": "Formica operosa",
+   "rif": "Proverbi 6:6"
+  },
+  {
+   "livello": "media",
+   "f": "Vasaio e argilla",
+   "rif": "Isaia 64:8"
+  },
+  {
+   "livello": "media",
+   "f": "Rotolo bruciato",
+   "rif": "Geremia 36:23"
+  },
+  {
+   "livello": "media",
+   "f": "Statua dai piedi d’argilla",
+   "rif": "Daniele 2:33"
+  },
+  {
+   "livello": "media",
+   "f": "Corvo fuori dall’arca",
+   "rif": "Genesi 8:7"
+  },
+  {
+   "livello": "media",
+   "f": "Betlemme Èfrata",
+   "rif": "Michea 5:2"
+  },
+  {
+   "livello": "media",
+   "f": "Macina al collo",
+   "rif": "Matteo 18:6"
+  },
+  {
+   "livello": "facile",
+   "f": "Cammello e ago",
+   "rif": "Matteo 19:24"
+  },
+  {
+   "livello": "media",
+   "f": "Lampada sotto il cesto",
+   "rif": "Matteo 5:15"
+  },
+  {
+   "livello": "media",
+   "f": "Perla di gran valore",
+   "rif": "Matteo 13:45, 46"
+  },
+  {
+   "livello": "facile",
+   "f": "Tesoro nel campo",
+   "rif": "Matteo 13:44"
+  },
+  {
+   "livello": "media",
+   "f": "Lievito nella farina",
+   "rif": "Matteo 13:33"
+  },
+  {
+   "livello": "media",
+   "f": "Rete a strascico",
+   "rif": "Matteo 13:47"
+  },
+  {
+   "livello": "media",
+   "f": "Operai della vigna",
+   "rif": "Matteo 20:1"
+  },
+  {
+   "livello": "media",
+   "f": "Spine e terreno roccioso",
+   "rif": "Marco 4:5-7"
+  },
+  {
+   "livello": "media",
+   "f": "Bastone e sandali",
+   "rif": "Marco 6:8, 9"
+  },
+  {
+   "livello": "media",
+   "f": "Esattore di tasse",
+   "rif": "Luca 5:27"
+  },
+  {
+   "livello": "media",
+   "f": "Carrube per i maiali",
+   "rif": "Luca 15:16"
+  },
+  {
+   "livello": "media",
+   "f": "Portico di Salomone",
+   "rif": "Atti 3:11"
+  },
+  {
+   "livello": "media",
+   "f": "Cesto dalle mura",
+   "rif": "Atti 9:25"
+  },
+  {
+   "livello": "media",
+   "f": "Fabbricante di tende",
+   "rif": "Atti 18:3"
+  },
+  {
+   "livello": "difficile",
+   "f": "Caccia per Isacco",
+   "rif": "Genesi 27:3, 4"
+  },
+  {
+   "livello": "difficile",
+   "f": "Rami sbucciati a chiazze",
+   "rif": "Genesi 30:37"
+  },
+  {
+   "livello": "difficile",
+   "f": "Statue terafìm",
+   "rif": "Genesi 31:19"
+  },
+  {
+   "livello": "difficile",
+   "f": "Anello con sigillo",
+   "rif": "Ester 8:2"
+  },
+  {
+   "livello": "difficile",
+   "f": "Bastone fiorito",
+   "rif": "Numeri 17:8"
+  },
+  {
+   "livello": "difficile",
+   "f": "Urìm e Tummìm",
+   "rif": "Esodo 28:30"
+  },
+  {
+   "livello": "difficile",
+   "f": "Capro per Azazèl",
+   "rif": "Levitico 16:8, 10"
+  },
+  {
+   "livello": "difficile",
+   "f": "Nappe sulle vesti",
+   "rif": "Numeri 15:38"
+  },
+  {
+   "livello": "difficile",
+   "f": "Veste di Sìnar",
+   "rif": "Giosuè 7:21"
+  },
+  {
+   "livello": "difficile",
+   "f": "Parola shibbòlet",
+   "rif": "Giudici 12:6"
+  },
+  {
+   "livello": "difficile",
+   "f": "Miele nella carcassa",
+   "rif": "Giudici 14:8"
+  },
+  {
+   "livello": "difficile",
+   "f": "Mascella d’asino",
+   "rif": "Giudici 15:15"
+  },
+  {
+   "livello": "difficile",
+   "f": "Sandalo tolto",
+   "rif": "Rut 4:7"
+  },
+  {
+   "livello": "difficile",
+   "f": "Lamina d’oro splendente",
+   "rif": "Esodo 28:36, 37"
+  },
+  {
+   "livello": "difficile",
+   "f": "Pane rotondo d’orzo",
+   "rif": "Giudici 7:13"
+  },
+  {
+   "livello": "difficile",
+   "f": "Efa d’orzo",
+   "rif": "Rut 2:17"
+  },
+  {
+   "livello": "difficile",
+   "f": "Pani di presentazione",
+   "rif": "1 Samuele 21:6"
+  },
+  {
+   "livello": "difficile",
+   "f": "Grotta di Adullàm",
+   "rif": "1 Samuele 22:1"
+  },
+  {
+   "livello": "difficile",
+   "f": "Acqua di Betlemme",
+   "rif": "2 Samuele 23:15, 16"
+  },
+  {
+   "livello": "difficile",
+   "f": "Galleria dell’acqua",
+   "rif": "2 Re 20:20"
+  },
+  {
+   "livello": "difficile",
+   "f": "Carbone ardente sulle labbra",
+   "rif": "Isaia 6:6, 7"
+  },
+  {
+   "livello": "difficile",
+   "f": "Cintura di lino",
+   "rif": "Geremia 13:1"
+  },
+  {
+   "livello": "difficile",
+   "f": "Giogo sul collo",
+   "rif": "Geremia 27:2"
+  },
+  {
+   "livello": "difficile",
+   "f": "Rotolo da mangiare",
+   "rif": "Ezechiele 3:1"
+  },
+  {
+   "livello": "difficile",
+   "f": "Mattone con Gerusalemme",
+   "rif": "Ezechiele 4:1"
+  },
+  {
+   "livello": "difficile",
+   "f": "Due bastoni uniti",
+   "rif": "Ezechiele 37:16, 17"
+  },
+  {
+   "livello": "difficile",
+   "f": "Verdure e acqua",
+   "rif": "Daniele 1:12"
+  },
+  {
+   "livello": "difficile",
+   "f": "Filo a piombo",
+   "rif": "Amos 7:7, 8"
+  },
+  {
+   "livello": "difficile",
+   "f": "Cesto di frutta estiva",
+   "rif": "Amos 8:1"
+  },
+  {
+   "livello": "difficile",
+   "f": "Raccoglitore di sicomori",
+   "rif": "Amos 7:14"
+  },
+  {
+   "livello": "difficile",
+   "f": "Rotolo volante",
+   "rif": "Zaccaria 5:1, 2"
+  },
+  {
+   "livello": "difficile",
+   "f": "Decima nel deposito",
+   "rif": "Malachia 3:10"
+  },
+  {
+   "livello": "difficile",
+   "f": "Astucci con le Scritture",
+   "rif": "Matteo 23:5"
+  },
+  {
+   "livello": "difficile",
+   "f": "Moneta nel pesce",
+   "rif": "Matteo 17:27"
+  },
+  {
+   "livello": "difficile",
+   "f": "Piscina di Betzàta",
+   "rif": "Giovanni 5:2"
+  },
+  {
+   "livello": "difficile",
+   "f": "Piscina di Sìloam",
+   "rif": "Giovanni 9:7"
+  },
+  {
+   "livello": "difficile",
+   "f": "Orecchio di Malco",
+   "rif": "Giovanni 18:10"
+  },
+  {
+   "livello": "difficile",
+   "f": "Fuoco di carbone",
+   "rif": "Giovanni 21:9"
+  },
+  {
+   "livello": "difficile",
+   "f": "Campo di sangue",
+   "rif": "Atti 1:19"
+  },
+  {
+   "livello": "difficile",
+   "f": "Venditrice di porpora",
+   "rif": "Atti 16:14"
+  }
+ ],
+ "mimi": [
+  {
+   "livello": "facile",
+   "chi": "Gesù",
+   "r": "Gesù e i bambini",
+   "scena": "Gesù apre le braccia ai bambini, li stringe a sé e li benedice posando le mani su di loro.",
+   "rif": "Marco 10:13-16"
+  },
+  {
+   "livello": "facile",
+   "chi": "Mosè",
+   "r": "Mosè spezza le tavole",
+   "scena": "Mosè scende dal monte con le tavole, vede il vitello e le danze, si infuria e le scaglia a terra.",
+   "rif": "Esodo 32:19"
+  },
+  {
+   "livello": "facile",
+   "chi": "Noè",
+   "r": "La colomba torna da Noè",
+   "scena": "Noè fa volare fuori la colomba, aspetta, poi stende la mano e la riprende con una foglia d’olivo.",
+   "rif": "Genesi 8:8-11"
+  },
+  {
+   "livello": "facile",
+   "chi": "Davide",
+   "r": "Davide salva la pecora",
+   "scena": "Davide pastore insegue il leone, gli strappa la pecora dalla bocca e la porta in salvo.",
+   "rif": "1 Samuele 17:34, 35"
+  },
+  {
+   "livello": "facile",
+   "chi": "Pietro",
+   "r": "La pesca miracolosa",
+   "scena": "Pietro cala le reti, poi tira con tutte le forze: sono così piene di pesci che si rompono.",
+   "rif": "Luca 5:4-7"
+  },
+  {
+   "livello": "facile",
+   "chi": "Gesù",
+   "r": "Gesù scaccia i mercanti",
+   "scena": "Gesù con una frusta di corde fa uscire pecore e buoi, rovescia i tavoli e sparge le monete.",
+   "rif": "Giovanni 2:14-16"
+  },
+  {
+   "livello": "facile",
+   "chi": "Mosè",
+   "r": "L’acqua dalla roccia",
+   "scena": "Mosè, con il popolo assetato intorno, colpisce la roccia con il bastone: l’acqua sgorga e tutti bevono.",
+   "rif": "Esodo 17:5, 6"
+  },
+  {
+   "livello": "facile",
+   "chi": "Pietro",
+   "r": "Il gallo canta",
+   "scena": "Pietro davanti al fuoco nega di conoscere Gesù, sente il gallo, incontra il suo sguardo e piange.",
+   "rif": "Luca 22:55-62"
+  },
+  {
+   "livello": "facile",
+   "chi": "Tommaso",
+   "r": "Tommaso vede le ferite di Gesù",
+   "scena": "Gesù invita Tommaso a toccargli le mani e il fianco: Tommaso, che non credeva, resta a bocca aperta.",
+   "rif": "Giovanni 20:27, 28"
+  },
+  {
+   "livello": "media",
+   "chi": "Rebecca",
+   "r": "Rebecca abbevera i cammelli",
+   "scena": "Rebecca abbassa la giara per dare da bere al servitore, poi corre avanti e indietro a riempirla per i cammelli.",
+   "rif": "Genesi 24:18-20"
+  },
+  {
+   "livello": "media",
+   "chi": "Miriam",
+   "r": "Miriam con il tamburello",
+   "scena": "Miriam prende il tamburello e danza di gioia, mentre le altre donne la seguono ballando.",
+   "rif": "Esodo 15:20"
+  },
+  {
+   "livello": "media",
+   "chi": "Anna",
+   "r": "Anna prega in silenzio",
+   "scena": "Anna piange e prega muovendo solo le labbra; il sacerdote Eli la guarda e pensa che sia ubriaca.",
+   "rif": "1 Samuele 1:10-14"
+  },
+  {
+   "livello": "media",
+   "chi": "Davide",
+   "r": "Davide danza davanti all’Arca",
+   "scena": "Davide, con una semplice veste di lino, salta e danza con tutte le forze mentre l’Arca viene portata su.",
+   "rif": "2 Samuele 6:14, 15"
+  },
+  {
+   "livello": "media",
+   "chi": "Elìa",
+   "r": "Elìa e la vedova",
+   "scena": "Elìa, stanco, chiede acqua e pane a una vedova che raccoglie legna; lei mostra che ha solo poca farina e olio.",
+   "rif": "1 Re 17:10-12"
+  },
+  {
+   "livello": "media",
+   "chi": "Ezechìa",
+   "r": "Ezechìa e le lettere",
+   "scena": "Il re Ezechìa legge le lettere minacciose, va al tempio, le apre davanti a Geova e prega.",
+   "rif": "2 Re 19:14, 15"
+  },
+  {
+   "livello": "media",
+   "chi": "Daniele",
+   "r": "Daniele prega alla finestra",
+   "scena": "Daniele apre la finestra verso Gerusalemme, si mette in ginocchio e prega, anche se è proibito.",
+   "rif": "Daniele 6:10, 11"
+  },
+  {
+   "livello": "media",
+   "chi": "Baldassarre",
+   "r": "La scritta sul muro",
+   "scena": "Il re Baldassarre beve al banchetto, vede una mano che scrive sul muro, sbianca e gli tremano le ginocchia.",
+   "rif": "Daniele 5:4-6"
+  },
+  {
+   "livello": "media",
+   "chi": "Giona",
+   "r": "Giona e la pianta di zucca",
+   "scena": "Giona si gode l’ombra della pianta, poi la pianta secca, il sole scotta e lui quasi sviene, arrabbiato.",
+   "rif": "Giona 4:6-8"
+  },
+  {
+   "livello": "media",
+   "chi": "Zaccarìa",
+   "r": "Zaccarìa scrive il nome",
+   "scena": "Zaccarìa, muto, chiede a gesti una tavoletta e scrive “Giovanni”; subito torna a parlare.",
+   "rif": "Luca 1:62-64"
+  },
+  {
+   "livello": "media",
+   "chi": "Marta",
+   "r": "Marta indaffarata",
+   "scena": "Marta corre tra pentole e piatti, poi si lamenta con Gesù perché Maria resta seduta ad ascoltare.",
+   "rif": "Luca 10:39, 40"
+  },
+  {
+   "livello": "media",
+   "chi": "Una donna",
+   "r": "La moneta perduta",
+   "scena": "Una donna accende la lampada, spazza tutta la casa, trova la moneta e chiama le amiche per festeggiare.",
+   "rif": "Luca 15:8, 9"
+  },
+  {
+   "livello": "media",
+   "chi": "Ananìa",
+   "r": "Sàulo recupera la vista",
+   "scena": "Ananìa posa le mani su Sàulo cieco: dagli occhi cadono come delle squame e Sàulo torna a vedere.",
+   "rif": "Atti 9:17, 18"
+  },
+  {
+   "livello": "media",
+   "chi": "Roda",
+   "r": "Roda lascia Pietro fuori",
+   "scena": "Roda riconosce la voce di Pietro e, per la gioia, corre ad avvisare senza aprirgli, mentre lui continua a bussare.",
+   "rif": "Atti 12:13-16"
+  },
+  {
+   "livello": "media",
+   "chi": "Giuseppe",
+   "r": "Giuseppe si fa riconoscere",
+   "scena": "Giuseppe non riesce più a trattenersi, scoppia a piangere, dice ai fratelli chi è e abbraccia Beniamino.",
+   "rif": "Genesi 45:1-4, 14"
+  },
+  {
+   "livello": "media",
+   "chi": "Pietro",
+   "r": "L’uomo zoppo guarito",
+   "scena": "Pietro afferra per la mano un uomo zoppo dalla nascita e lo alza: lui salta, cammina e loda Dio.",
+   "rif": "Atti 3:6-8"
+  },
+  {
+   "livello": "media",
+   "chi": "Mosè",
+   "r": "Le braccia di Mosè",
+   "scena": "Mosè tiene le braccia alzate ma è stanco; Aronne e Hur lo fanno sedere su una pietra e le sorreggono.",
+   "rif": "Esodo 17:11, 12"
+  },
+  {
+   "livello": "media",
+   "chi": "Pietro",
+   "r": "Pietro si tuffa",
+   "scena": "Pietro in barca capisce che sulla riva c’è Gesù, si mette la veste, si getta in mare e va da lui.",
+   "rif": "Giovanni 21:7"
+  },
+  {
+   "livello": "media",
+   "chi": "Isacco",
+   "r": "Isacco tocca Giacobbe",
+   "scena": "Isacco, quasi cieco, tasta le braccia coperte di pelle di Giacobbe e si chiede se sia davvero Esaù.",
+   "rif": "Genesi 27:21-23"
+  },
+  {
+   "livello": "difficile",
+   "chi": "Sàul",
+   "r": "Sàul nascosto tra i bagagli",
+   "scena": "Tutti cercano Sàul per farlo re, ma lui è nascosto tra i bagagli; lo tirano fuori ed è il più alto.",
+   "rif": "1 Samuele 10:21-23"
+  },
+  {
+   "livello": "difficile",
+   "chi": "Davide",
+   "r": "Davide e il lembo del manto",
+   "scena": "Nella grotta Davide si avvicina in punta di piedi e taglia di nascosto il lembo del manto di Sàul.",
+   "rif": "1 Samuele 24:3, 4"
+  },
+  {
+   "livello": "difficile",
+   "chi": "Eliseo",
+   "r": "L’olio della vedova",
+   "scena": "Eliseo fa chiedere tanti vasi ai vicini; la vedova, a porta chiusa, versa l’olio e i figli glieli porgono.",
+   "rif": "2 Re 4:3-6"
+  },
+  {
+   "livello": "difficile",
+   "chi": "Eliseo",
+   "r": "La scure che galleggia",
+   "scena": "Un uomo perde in acqua la testa della scure; Eliseo getta un pezzo di legno e il ferro viene a galla.",
+   "rif": "2 Re 6:5-7"
+  },
+  {
+   "livello": "difficile",
+   "chi": "Giosìa",
+   "r": "Giosìa si strappa le vesti",
+   "scena": "Il re Giosìa ascolta la lettura del libro della Legge ritrovato e, sconvolto, si strappa le vesti.",
+   "rif": "2 Re 22:10, 11"
+  },
+  {
+   "livello": "difficile",
+   "chi": "Èbed-Mèlec",
+   "r": "Geremia tirato su dalla cisterna",
+   "scena": "Èbed-Mèlec cala stracci con le funi; Geremia se li mette sotto le ascelle e viene tirato su dal fango.",
+   "rif": "Geremia 38:11-13"
+  },
+  {
+   "livello": "difficile",
+   "chi": "Geremia",
+   "r": "Geremia rompe la brocca",
+   "scena": "Geremia cammina con una brocca di terracotta e la frantuma davanti agli anziani, che restano a guardare.",
+   "rif": "Geremia 19:1, 10, 11"
+  },
+  {
+   "livello": "difficile",
+   "chi": "Esdra",
+   "r": "Esdra legge la Legge",
+   "scena": "Esdra sale su un podio di legno, apre il rotolo e benedice Geova; tutto il popolo alza le mani.",
+   "rif": "Neemia 8:4-6"
+  },
+  {
+   "livello": "difficile",
+   "chi": "Nabucodònosor",
+   "r": "Il re che mangia erba",
+   "scena": "Il re Nabucodònosor, cacciato tra gli animali, mangia erba come un toro, con capelli lunghi e unghie da uccello.",
+   "rif": "Daniele 4:33"
+  },
+  {
+   "livello": "difficile",
+   "chi": "Sansone",
+   "r": "Le porte di Gaza",
+   "scena": "Di notte Sansone strappa la porta della città con i due pilastri, se la carica sulle spalle e sale un monte.",
+   "rif": "Giudici 16:3"
+  },
+  {
+   "livello": "difficile",
+   "chi": "Ràab",
+   "r": "Ràab fa scappare le spie",
+   "scena": "Ràab cala i due esploratori con una corda dalla finestra della casa sulle mura e indica loro dove fuggire.",
+   "rif": "Giosuè 2:15, 16"
+  },
+  {
+   "livello": "difficile",
+   "chi": "Pietro",
+   "r": "Il lenzuolo dal cielo",
+   "scena": "Pietro sul tetto vede scendere un grande telo pieno di animali, sente “Mangia!” e rifiuta scuotendo la testa.",
+   "rif": "Atti 10:11-14"
+  },
+  {
+   "livello": "difficile",
+   "chi": "Marinai",
+   "r": "La nave nella tempesta",
+   "scena": "Sulla nave con Paolo, sbattuta dalla tempesta, i marinai buttano in mare il carico e poi l’attrezzatura.",
+   "rif": "Atti 27:18, 19"
+  },
+  {
+   "livello": "difficile",
+   "chi": "Un carceriere",
+   "r": "Il terremoto in prigione",
+   "scena": "Il carceriere si sveglia dopo il terremoto, vede le porte aperte, si dispera, poi Paolo grida che sono tutti lì.",
+   "rif": "Atti 16:25-29"
+  }
+ ]
+}

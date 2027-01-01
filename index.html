@@ -848,13 +848,50 @@ function livDi(x) { var l = LIV[x && x.livello]; return l == null ? 1 : l; }
 /* MIX: anche l'archivio (0 = Bibbia, 1 = cultura) va a giro. Il giro è lungo 8 e non 2, così Bibbia e cultura capitano
    in parti uguali a ogni livello (CICLO); S.flip, sorteggiato a ogni partita, decide da quale si comincia. */
 var GIRO_ORIG = [0, 1, 1, 0, 1, 0, 0, 1];
-function ordinaPerLivello(lista, gia, k, da, passo) {
+/* LO STESSO FATTO IN GIOCHI DIVERSI (chiesto dall'utente il 02/01/2027: alcune domande si ripetevano): ogni voce ha i suoi "temi", cioè i
+   versetti del riferimento e le parole della risposta. Nella stessa serata (S.usate) chi ha un tema già uscito costa COSTO_TEMA in più:
+   più di un livello sbagliato, meno di una domanda già giocata nelle serate passate. Scale e serie di Al Contrario (tante domande insieme)
+   pagano in proporzione a quanti temi sono già usciti. */
+var COSTO_TEMA = 2.2, TEMI = new WeakMap();
+var TEMA_NO = /^(vero|falso|della|delle|dello|degli|dalla|nella|figlio|figlia|padre|madre|moglie|fratello|apostolo|profeta|giorni|notti|anni|prima|grande|santo|santa|citta|monte|mare|acqua|dopo|quando|chiamato|anche)$/;
+function temiDi(x) {
+  if (!x || typeof x !== "object") return [];
+  var T = TEMI.get(x); if (T) return T;
+  var s = {};
+  function vers(r) {
+    var re = /((?:[123] )?[A-ZÀ-Ý][a-zà-ÿ]+(?: dei Cantici)?)? ?(\d+):(\d[\d, –-]*)/g, m, lib = "";
+    while ((m = re.exec(r || ""))) {
+      lib = m[1] || lib; if (!lib) continue;
+      m[3].split(",").forEach(function (q) { var z = q.split(/[–-]/).map(function (n) { return parseInt(n, 10); }), a = z[0], b = z[1] || a; if (a) for (; a <= b && a < 180; a++) s[lib + " " + m[2] + ":" + a] = 1; });
+    }
+  }
+  function ris(w) { String(w || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().split(/[^a-z]+/).forEach(function (p) { if (p.length > 3 && !TEMA_NO.test(p)) s["=" + p] = 1; }); }
+  vers(x.rif);
+  ["nome", "risposta", "r", "chi", "vera", "f", "intruso", "parola"].forEach(function (c) { if (typeof x[c] === "string") ris(x[c]); });
+  if (typeof x.giusta === "string") ris(x.giusta); else if (x.opzioni && typeof x.giusta === "number") ris(x.opzioni[x.giusta]);
+  (x.indizi || []).concat(x.e || []).forEach(function (y) { vers(y.rif); });
+  (x.domande || x.coppie || []).forEach(function (y) { temiDi(y).forEach(function (c) { s[c] = 1; }); });
+  T = Object.keys(s); TEMI.set(x, T); return T;
+}
+/* i temi già usciti in questa serata, in tutti i giochi */
+function temiUsciti() {
+  var s = {}; Object.keys(S.usate || {}).forEach(function (k) { if (!FONTI[k]) return; var P = pool(k); S.usate[k].forEach(function (i) { temiDi(P[i]).forEach(function (c) { s[c] = 1; }); }); });
+  return s;
+}
+/* quanti = quante ne servono (se manca: tutte in ordine) */
+function ordinaPerLivello(lista, gia, k, da, passo, quanti) {
+  var visti = k ? temiUsciti() : null;
+  function tema(x) {
+    if (!visti) return 0;
+    var T = temiDi(x), n = 0; for (var i = 0; i < T.length; i++) if (visti[T[i]]) n++;
+    return !n ? 0 : x.domande ? COSTO_TEMA * n / T.length : COSTO_TEMA;
+  }
   var lib = [], out = [], pos = da != null ? da : gia.length, st = k && aCaso() ? storico() : null, ps = passo || 1, fl = (S.flip || 0) + Math.max(0, Object.keys(FONTI).indexOf(k)), orig = null;
   for (var i = 0; i < lista.length; i++) if (gia.indexOf(i) < 0) lib.push(i);
   function costo(x, ob) {
-    return (ED === "mix" && x && x._o && x._o !== orig ? 2.5 : 0) + Math.abs(livDi(x) - ob) + (!aCaso() && x && String(x.serata) === "R" ? 1.5 : 0) + (st && giaGiocata(k, x, st) ? 3 : 0);
+    return tema(x) + (ED === "mix" && x && x._o && x._o !== orig ? 2.5 : 0) + Math.abs(livDi(x) - ob) + (!aCaso() && x && String(x.serata) === "R" ? 1.5 : 0) + (st && giaGiocata(k, x, st) ? 3 : 0);
   }
-  while (lib.length) {
+  while (lib.length && !(out.length >= quanti)) {
     orig = (GIRO_ORIG[Math.floor(pos / ps) % 8] + fl) % 2 ? "cultura" : "bibbia";
     var ob = S.profilo === "facile" ? 0 : (S.profilo === "difficile" ? 2 : CICLO[Math.floor(pos / ps) % CICLO.length]), m = 0, pari = 1;
     for (var j = 1; j < lib.length; j++) {
@@ -863,12 +900,13 @@ function ordinaPerLivello(lista, gia, k, da, passo) {
       else if (cj === cm && Math.random() * ++pari < 1) m = j; /* a parità sceglie a caso (uno su "pari") */
     }
     out.push(lib.splice(m, 1)[0]); pos++;
+    if (visti) temiDi(lista[out[out.length - 1]]).forEach(function (c) { visti[c] = 1; });
   }
   return out;
 }
 function usate(k) { if (!S.usate) S.usate = {}; return S.usate[k] || (S.usate[k] = []); }
 function prendi(k, n, da, passo) {
-  var P = pool(k), r = ordinaPerLivello(P, usate(k), k, da, passo).slice(0, n);
+  var P = pool(k), r = ordinaPerLivello(P, usate(k), k, da, passo, n);
   S.usate[k] = usate(k).concat(r);
   segnaStorico(k, r.map(function (i) { return P[i]; }));
   return r;

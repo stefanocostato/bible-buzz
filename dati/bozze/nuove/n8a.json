@@ -1,0 +1,906 @@
+{
+ "errore": [
+  {
+   "livello": "facile",
+   "testo": "Secondo un noto proverbio, l’erba del vicino è sempre più gialla.",
+   "sbagliata": "gialla",
+   "giusta": "verde",
+   "altre": [
+    "erba",
+    "vicino",
+    "sempre"
+   ],
+   "rif": "Proverbio"
+  },
+  {
+   "livello": "facile",
+   "testo": "Un proverbio avverte che chi va con lo zoppo impara a ballare.",
+   "sbagliata": "ballare",
+   "giusta": "zoppicare",
+   "altre": [
+    "proverbio",
+    "zoppo",
+    "impara"
+   ],
+   "rif": "Proverbio"
+  },
+  {
+   "livello": "facile",
+   "testo": "Secondo il proverbio, una rondine sola non basta a fare estate.",
+   "sbagliata": "estate",
+   "giusta": "primavera",
+   "altre": [
+    "rondine",
+    "sola",
+    "fare"
+   ],
+   "rif": "Proverbio"
+  },
+  {
+   "livello": "facile",
+   "testo": "Quando si è felicissimi, si dice che si tocca il cielo con un piede.",
+   "sbagliata": "piede",
+   "giusta": "dito",
+   "altre": [
+    "felicissimi",
+    "tocca",
+    "cielo"
+   ],
+   "rif": "Modo di dire"
+  },
+  {
+   "livello": "facile",
+   "testo": "Le tartarughe marine depongono le loro uova nella neve delle spiagge.",
+   "sbagliata": "neve",
+   "giusta": "sabbia",
+   "altre": [
+    "tartarughe",
+    "uova",
+    "spiagge"
+   ],
+   "rif": "WWF Italia: report tartarughe 2022"
+  },
+  {
+   "livello": "facile",
+   "testo": "Gli antichi Romani portavano l’acqua nelle città con grandi anfiteatri.",
+   "sbagliata": "anfiteatri",
+   "giusta": "acquedotti",
+   "altre": [
+    "Romani",
+    "acqua",
+    "città"
+   ],
+   "rif": "World History Encyclopedia: Acquedotto"
+  },
+  {
+   "livello": "facile",
+   "testo": "In una famosa favola di Esopo la tartaruga batte in gara la volpe.",
+   "sbagliata": "volpe",
+   "giusta": "lepre",
+   "altre": [
+    "favola",
+    "tartaruga",
+    "gara"
+   ],
+   "rif": "AnimeClick: La lepre e la tartaruga"
+  },
+  {
+   "livello": "facile",
+   "testo": "Nel film Disney “Aladdin” il Genio vive dentro una vecchia bottiglia.",
+   "sbagliata": "bottiglia",
+   "giusta": "lampada",
+   "altre": [
+    "film",
+    "Genio",
+    "vecchia"
+   ],
+   "rif": "Tom’s Hardware: curiosità su Aladdin"
+  },
+  {
+   "livello": "facile",
+   "testo": "Durante un terremoto, se sei in casa, puoi ripararti sotto un lampadario robusto.",
+   "sbagliata": "lampadario",
+   "giusta": "tavolo",
+   "altre": [
+    "terremoto",
+    "casa",
+    "robusto"
+   ],
+   "rif": "Protezione Civile: Io non rischio"
+  },
+  {
+   "livello": "media",
+   "testo": "Un vecchio proverbio dice che il riso abbonda sulla bocca degli studiosi.",
+   "sbagliata": "studiosi",
+   "giusta": "stolti",
+   "altre": [
+    "proverbio",
+    "riso",
+    "bocca"
+   ],
+   "rif": "Proverbio"
+  },
+  {
+   "livello": "media",
+   "testo": "Chi confonde una cosa con un’altra, si dice, prende lucciole per stelle.",
+   "sbagliata": "stelle",
+   "giusta": "lanterne",
+   "altre": [
+    "confonde",
+    "prende",
+    "lucciole"
+   ],
+   "rif": "Libreriamo: modi di dire"
+  },
+  {
+   "livello": "media",
+   "testo": "Chi finalmente confessa tutto quello che sa, si dice che vuota il secchio.",
+   "sbagliata": "secchio",
+   "giusta": "sacco",
+   "altre": [
+    "confessa",
+    "tutto",
+    "vuota"
+   ],
+   "rif": "Modo di dire"
+  },
+  {
+   "livello": "media",
+   "testo": "Gli anelli di Saturno sono fatti soprattutto di pezzi di lava e roccia.",
+   "sbagliata": "lava",
+   "giusta": "ghiaccio",
+   "altre": [
+    "anelli",
+    "Saturno",
+    "roccia"
+   ],
+   "rif": "NASA Science: Saturn facts"
+  },
+  {
+   "livello": "media",
+   "testo": "Il suono viaggia più lentamente nell’acqua del mare che nell’aria.",
+   "sbagliata": "lentamente",
+   "giusta": "veloce",
+   "altre": [
+    "suono",
+    "viaggia",
+    "mare"
+   ],
+   "rif": "Focus: suono nell’acqua"
+  },
+  {
+   "livello": "media",
+   "testo": "Il colore rosa dei fenicotteri dipende soprattutto dalla loro temperatura.",
+   "sbagliata": "temperatura",
+   "giusta": "alimentazione",
+   "altre": [
+    "colore",
+    "fenicotteri",
+    "soprattutto"
+   ],
+   "rif": "Focus: perché i fenicotteri sono rosa"
+  },
+  {
+   "livello": "media",
+   "testo": "La catena dei monti Urali segna parte del confine tra Europa e Africa.",
+   "sbagliata": "Africa",
+   "giusta": "Asia",
+   "altre": [
+    "catena",
+    "monti",
+    "confine"
+   ],
+   "rif": "Wikipedia: Urals"
+  },
+  {
+   "livello": "media",
+   "testo": "Il lago Trasimeno si trova in provincia di Potenza, vicino alla Toscana.",
+   "sbagliata": "Potenza",
+   "giusta": "Perugia",
+   "altre": [
+    "lago",
+    "provincia",
+    "Toscana"
+   ],
+   "rif": "italia.it: lago Trasimeno"
+  },
+  {
+   "livello": "media",
+   "testo": "Il koala si nutre quasi soltanto di foglie di acacia.",
+   "sbagliata": "acacia",
+   "giusta": "eucalipto",
+   "altre": [
+    "koala",
+    "quasi",
+    "foglie"
+   ],
+   "rif": "NSW Environment: koala"
+  },
+  {
+   "livello": "media",
+   "testo": "La città di Bronte, in Sicilia, è famosa per i suoi peperoni.",
+   "sbagliata": "peperoni",
+   "giusta": "pistacchi",
+   "altre": [
+    "città",
+    "Sicilia",
+    "famosa"
+   ],
+   "rif": "italia.it: pistacchio di Bronte"
+  },
+  {
+   "livello": "media",
+   "testo": "Il famoso affresco “La scuola di Sparta” fu dipinto da Raffaello in Vaticano.",
+   "sbagliata": "Sparta",
+   "giusta": "Atene",
+   "altre": [
+    "affresco",
+    "Raffaello",
+    "Vaticano"
+   ],
+   "rif": "Wikipedia: School of Athens"
+  },
+  {
+   "livello": "media",
+   "testo": "L’artista Andy Warhol divenne celebre anche per i quadri con lattine di vernice.",
+   "sbagliata": "vernice",
+   "giusta": "zuppa",
+   "altre": [
+    "artista",
+    "quadri",
+    "lattine"
+   ],
+   "rif": "MoMA: Campbell’s Soup Cans"
+  },
+  {
+   "livello": "media",
+   "testo": "“Le avventure di Tom Sawyer” è un famoso romanzo dello scrittore americano London.",
+   "sbagliata": "London",
+   "giusta": "Twain",
+   "altre": [
+    "romanzo",
+    "scrittore",
+    "americano"
+   ],
+   "rif": "Treccani: Mark Twain"
+  },
+  {
+   "livello": "media",
+   "testo": "Nel film “Toy Story” il bambino proprietario dei giocattoli si chiama Bobby.",
+   "sbagliata": "Bobby",
+   "giusta": "Andy",
+   "altre": [
+    "film",
+    "bambino",
+    "giocattoli"
+   ],
+   "rif": "Mubi: Toy Story"
+  },
+  {
+   "livello": "media",
+   "testo": "Nel judo chi è alle prime armi indossa di solito la cintura nera.",
+   "sbagliata": "nera",
+   "giusta": "bianca",
+   "altre": [
+    "judo",
+    "armi",
+    "cintura"
+   ],
+   "rif": "Wikipedia: Rank in judo"
+  },
+  {
+   "livello": "media",
+   "testo": "Un giro di una pista di atletica all’aperto misura di norma mille metri.",
+   "sbagliata": "mille",
+   "giusta": "quattrocento",
+   "altre": [
+    "giro",
+    "pista",
+    "metri"
+   ],
+   "rif": "World Athletics: 400 metres"
+  },
+  {
+   "livello": "media",
+   "testo": "Su Windows, premendo insieme Ctrl e Z, di solito si salva l’ultima azione.",
+   "sbagliata": "salva",
+   "giusta": "annulla",
+   "altre": [
+    "insieme",
+    "Ctrl",
+    "azione"
+   ],
+   "rif": "Microsoft: scelte rapide da tastiera"
+  },
+  {
+   "livello": "media",
+   "testo": "La sigla PDF indica un formato di file creato dall’azienda Apple.",
+   "sbagliata": "Apple",
+   "giusta": "Adobe",
+   "altre": [
+    "sigla",
+    "formato",
+    "file"
+   ],
+   "rif": "Adobe: about Adobe PDF"
+  },
+  {
+   "livello": "media",
+   "testo": "Il wasabi è una salsa verde e piccante tipica della cucina messicana.",
+   "sbagliata": "messicana",
+   "giusta": "giapponese",
+   "altre": [
+    "salsa",
+    "piccante",
+    "cucina"
+   ],
+   "rif": "Il Fatto Alimentare: wasabi"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Un vecchio detto afferma che l’ospite è come il pesce: dopo sette giorni puzza.",
+   "sbagliata": "sette",
+   "giusta": "tre",
+   "altre": [
+    "ospite",
+    "pesce",
+    "giorni"
+   ],
+   "rif": "Proverbio"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Chi lascia la strada vecchia per la nuova non sa quel che mangia.",
+   "sbagliata": "mangia",
+   "giusta": "trova",
+   "altre": [
+    "lascia",
+    "strada",
+    "nuova"
+   ],
+   "rif": "Proverbio"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Chi gira intorno a un argomento senza arrivare al punto mena il gatto per l’aia.",
+   "sbagliata": "gatto",
+   "giusta": "can",
+   "altre": [
+    "argomento",
+    "punto",
+    "aia"
+   ],
+   "rif": "Libreriamo: menare il can per l’aia"
+  },
+  {
+   "livello": "difficile",
+   "testo": "L’espressione “andare a Canossa” ricorda il gesto di umiltà dell’imperatore Federico IV.",
+   "sbagliata": "Federico",
+   "giusta": "Enrico",
+   "altre": [
+    "espressione",
+    "gesto",
+    "imperatore"
+   ],
+   "rif": "Il Post: andare a Canossa"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Il soprannome di Lorenzo de’ Medici, signore di Firenze, era “il Moro”.",
+   "sbagliata": "Moro",
+   "giusta": "Magnifico",
+   "altre": [
+    "Lorenzo",
+    "signore",
+    "Firenze"
+   ],
+   "rif": "Treccani: Medici, Lorenzo de’"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Il gruppo in marmo “Amore e Psiche” esposto al Louvre è opera di Donatello.",
+   "sbagliata": "Donatello",
+   "giusta": "Canova",
+   "altre": [
+    "gruppo",
+    "marmo",
+    "Louvre"
+   ],
+   "rif": "Louvre.fr: Bringing marble to life"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Le pareti delle cellule vegetali sono fatte in gran parte di cheratina.",
+   "sbagliata": "cheratina",
+   "giusta": "cellulosa",
+   "altre": [
+    "pareti",
+    "cellule",
+    "vegetali"
+   ],
+   "rif": "Treccani: cellulosa"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Nella crosta terrestre il secondo elemento più abbondante, dopo l’ossigeno, è il sodio.",
+   "sbagliata": "sodio",
+   "giusta": "silicio",
+   "altre": [
+    "crosta",
+    "elemento",
+    "abbondante"
+   ],
+   "rif": "Wikipedia: Abundance in Earth’s crust"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Lo scheletro esterno degli insetti è fatto soprattutto di una sostanza chiamata cheratina.",
+   "sbagliata": "cheratina",
+   "giusta": "chitina",
+   "altre": [
+    "scheletro",
+    "insetti",
+    "sostanza"
+   ],
+   "rif": "Treccani Ragazzi: insetti"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Su Marte si innalza l’Olympus Mons, il più grande lago del sistema solare.",
+   "sbagliata": "lago",
+   "giusta": "vulcano",
+   "altre": [
+    "Marte",
+    "grande",
+    "solare"
+   ],
+   "rif": "NASA Mars Odyssey: Olympus Mons"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Il grande compositore tedesco Händel scrisse i celebri “Concerti brandeburghesi”.",
+   "sbagliata": "Händel",
+   "giusta": "Bach",
+   "altre": [
+    "compositore",
+    "celebri",
+    "Concerti"
+   ],
+   "rif": "Treccani: Bach, Johann Sebastian"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Il compositore Nino Rota scrisse le musiche di molti film del regista Leone.",
+   "sbagliata": "Leone",
+   "giusta": "Fellini",
+   "altre": [
+    "compositore",
+    "musiche",
+    "regista"
+   ],
+   "rif": "Rolling Stone Italia: Nino Rota"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Nei fumetti di Tex Willer il suo grande amico e compagno è Kit Custer.",
+   "sbagliata": "Custer",
+   "giusta": "Carson",
+   "altre": [
+    "fumetti",
+    "amico",
+    "compagno"
+   ],
+   "rif": "Sergio Bonelli Editore: Tex"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Nel basket, secondo le regole FIBA, un giocatore esce dalla partita dopo due falli.",
+   "sbagliata": "due",
+   "giusta": "cinque",
+   "altre": [
+    "giocatore",
+    "partita",
+    "falli"
+   ],
+   "rif": "FIBA: Official Basketball Rules"
+  }
+ ],
+ "chiLhaDetto": [
+  {
+   "livello": "facile",
+   "frase": "“Gli orchi sono come le cipolle!”",
+   "chi": "Shrek",
+   "altri": [
+    "Ciuchino",
+    "Lord Farquaad",
+    "Il Gatto con gli stivali"
+   ],
+   "rif": "Wikiquote: Shrek"
+  },
+  {
+   "livello": "facile",
+   "frase": "“Ho un serpente nello stivale!”",
+   "chi": "Woody",
+   "altri": [
+    "Jessie",
+    "Rex",
+    "Mr. Potato"
+   ],
+   "rif": "Wikiquote: Toy Story"
+  },
+  {
+   "livello": "facile",
+   "frase": "“E amo i caldi abbracci!”",
+   "chi": "Olaf",
+   "altri": [
+    "Baymax",
+    "Timon",
+    "Sven"
+   ],
+   "rif": "Wikiquote: Frozen"
+  },
+  {
+   "livello": "facile",
+   "frase": "“Sono pazzi questi Romani!”",
+   "chi": "Obelix",
+   "altri": [
+    "Asterix",
+    "Panoramix",
+    "Abraracourcix"
+   ],
+   "rif": "Wikiquote: Asterix"
+  },
+  {
+   "livello": "facile",
+   "frase": "“Odio i lunedì!”",
+   "chi": "Garfield",
+   "altri": [
+    "Snoopy",
+    "Charlie Brown",
+    "Gatto Silvestro"
+   ],
+   "rif": "Wikiquote: Garfield"
+  },
+  {
+   "livello": "facile",
+   "frase": "“Ciucciati il calzino!”",
+   "chi": "Bart Simpson",
+   "altri": [
+    "Homer Simpson",
+    "Milhouse",
+    "Nelson"
+   ],
+   "rif": "Wikiquote: I Simpson"
+  },
+  {
+   "livello": "facile",
+   "frase": "“Al lupo! Al lupo!”",
+   "chi": "Il pastorello della favola",
+   "altri": [
+    "Il cacciatore di Cappuccetto Rosso",
+    "Il terzo porcellino",
+    "La nonna di Cappuccetto Rosso"
+   ],
+   "rif": "Favola di Esopo"
+  },
+  {
+   "livello": "facile",
+   "frase": "“Mi è semblato di vedele un gatto!”",
+   "chi": "Titti",
+   "altri": [
+    "Paperino",
+    "Porky Pig",
+    "Taddeo"
+   ],
+   "rif": "AGI e Qualcherisposta: Titti"
+  },
+  {
+   "livello": "media",
+   "frase": "“Soffro di perdita di memoria a breve termine.”",
+   "chi": "Dory",
+   "altri": [
+    "Marlin",
+    "Nemo",
+    "Branchia"
+   ],
+   "rif": "Wikiquote: Alla ricerca di Nemo"
+  },
+  {
+   "livello": "media",
+   "frase": "“Fare, o non fare! Non c’è provare!”",
+   "chi": "Il maestro Yoda",
+   "altri": [
+    "Obi-Wan Kenobi",
+    "Luke Skywalker",
+    "Qui-Gon Jinn"
+   ],
+   "rif": "Wikiquote: Yoda"
+  },
+  {
+   "livello": "media",
+   "frase": "“Houston, abbiamo un problema.” (dal film “Apollo 13”)",
+   "chi": "L’astronauta Jim Lovell",
+   "altri": [
+    "L’astronauta Neil Armstrong",
+    "L’astronauta Buzz Aldrin",
+    "L’astronauta John Glenn"
+   ],
+   "rif": "Il Post: morto Jim Lovell"
+  },
+  {
+   "livello": "media",
+   "frase": "“Dopotutto, domani è un altro giorno.”",
+   "chi": "Rossella O’Hara",
+   "altri": [
+    "Mary Poppins",
+    "Elizabeth Bennet",
+    "Jo March"
+   ],
+   "rif": "MYmovies: Via col vento"
+  },
+  {
+   "livello": "media",
+   "frase": "“Carpe diem”, cioè “cogli l’attimo”.",
+   "chi": "Il poeta Orazio",
+   "altri": [
+    "Il poeta Virgilio",
+    "Il poeta Ovidio",
+    "Il filosofo Seneca"
+   ],
+   "rif": "Wikipedia: Carpe diem"
+  },
+  {
+   "livello": "media",
+   "frase": "“Io non sono cattiva: è che mi disegnano così.”",
+   "chi": "Jessica Rabbit",
+   "altri": [
+    "Crudelia De Mon",
+    "Betty Boop",
+    "Catwoman"
+   ],
+   "rif": "Wikiquote: Chi ha incastrato Roger Rabbit"
+  },
+  {
+   "livello": "media",
+   "frase": "“Lo Stato sono io!” (frase attribuita)",
+   "chi": "Luigi XIV, il Re Sole",
+   "altri": [
+    "Napoleone Bonaparte",
+    "Carlo Magno",
+    "Enrico VIII"
+   ],
+   "rif": "SoloLibri: Lo Stato sono io"
+  },
+  {
+   "livello": "media",
+   "frase": "“Se non hanno pane, che mangino brioche!” (frase attribuita)",
+   "chi": "Maria Antonietta",
+   "altri": [
+    "Caterina de’ Medici",
+    "La regina Vittoria",
+    "Elisabetta I"
+   ],
+   "rif": "Rizzoli Education: le brioche"
+  },
+  {
+   "livello": "media",
+   "frase": "“Campioni del mondo! Campioni del mondo! Campioni del mondo!”",
+   "chi": "Nando Martellini",
+   "altri": [
+    "Bruno Pizzul",
+    "Sandro Ciotti",
+    "Enrico Ameri"
+   ],
+   "rif": "AGI: Italia campione nel 1982"
+  },
+  {
+   "livello": "media",
+   "frase": "“Il cuore ha le sue ragioni che la ragione non conosce.”",
+   "chi": "Blaise Pascal",
+   "altri": [
+    "Voltaire",
+    "Jean-Jacques Rousseau",
+    "Michel de Montaigne"
+   ],
+   "rif": "UniPa: tesi sul cuore in Pascal"
+  },
+  {
+   "livello": "media",
+   "frase": "“Un cavallo! Il mio regno per un cavallo!”",
+   "chi": "Riccardo III",
+   "altri": [
+    "Macbeth",
+    "Re Lear",
+    "Enrico V"
+   ],
+   "rif": "MYmovies: Riccardo III"
+  },
+  {
+   "livello": "media",
+   "frase": "“Carneade! Chi era costui?”",
+   "chi": "Don Abbondio",
+   "altri": [
+    "L’Azzecca-garbugli",
+    "Renzo Tramaglino",
+    "Fra Cristoforo"
+   ],
+   "rif": "Skuola.net: Promessi sposi, cap. VIII"
+  },
+  {
+   "livello": "media",
+   "frase": "“Questo matrimonio non s’ha da fare.”",
+   "chi": "Uno dei bravi di don Rodrigo",
+   "altri": [
+    "Don Abbondio",
+    "L’Innominato",
+    "La monaca di Monza"
+   ],
+   "rif": "Wikiquote: I promessi sposi"
+  },
+  {
+   "livello": "media",
+   "frase": "“Ohana significa famiglia.”",
+   "chi": "Lilo",
+   "altri": [
+    "Moana (Vaiana)",
+    "Mulan",
+    "Pocahontas"
+   ],
+   "rif": "Wikiquote: Lilo & Stitch"
+  },
+  {
+   "livello": "media",
+   "frase": "“Nessuno può mettere Baby in un angolo.”",
+   "chi": "Johnny, in “Dirty Dancing”",
+   "altri": [
+    "Danny, in “Grease”",
+    "Tony, in “La febbre del sabato sera”",
+    "Jack, in “Titanic”"
+   ],
+   "rif": "Wikiquote: Dirty Dancing"
+  },
+  {
+   "livello": "media",
+   "frase": "“Signori si nasce, e io lo nacqui, modestamente!”",
+   "chi": "Totò",
+   "altri": [
+    "Alberto Sordi",
+    "Aldo Fabrizi",
+    "Vittorio Gassman"
+   ],
+   "rif": "Sky TG24: frasi di Totò"
+  },
+  {
+   "livello": "difficile",
+   "frase": "“Chi vuol esser lieto, sia: di doman non c’è certezza.”",
+   "chi": "Lorenzo de’ Medici",
+   "altri": [
+    "Angelo Poliziano",
+    "Francesco Petrarca",
+    "Ludovico Ariosto"
+   ],
+   "rif": "Wikisource: Lorenzo de’ Medici, Opere"
+  },
+  {
+   "livello": "difficile",
+   "frase": "“Un uomo solo è al comando.” (radiocronaca su Coppi)",
+   "chi": "Mario Ferretti",
+   "altri": [
+    "Niccolò Carosio",
+    "Sandro Ciotti",
+    "Nando Martellini"
+   ],
+   "rif": "Archivio storico l’Unità (1986)"
+  },
+  {
+   "livello": "difficile",
+   "frase": "“Sono un uomo: nulla di ciò che è umano mi è estraneo.”",
+   "chi": "Il commediografo Terenzio",
+   "altri": [
+    "Il commediografo Plauto",
+    "L’oratore Cicerone",
+    "Il filosofo Seneca"
+   ],
+   "rif": "Wikipedia: Homo sum, humani nihil"
+  },
+  {
+   "livello": "difficile",
+   "frase": "“Tutto scorre” (frase attribuita).",
+   "chi": "Eraclito",
+   "altri": [
+    "Parmenide",
+    "Talete",
+    "Pitagora"
+   ],
+   "rif": "Il Post: Panta rei"
+  },
+  {
+   "livello": "difficile",
+   "frase": "“Alcuni animali sono più uguali degli altri.”",
+   "chi": "George Orwell",
+   "altri": [
+    "Aldous Huxley",
+    "Jack London",
+    "Rudyard Kipling"
+   ],
+   "rif": "Il Fatto Quotidiano: La fattoria degli animali"
+  },
+  {
+   "livello": "difficile",
+   "frase": "“Chiamatemi Ismaele.”",
+   "chi": "Il narratore di “Moby Dick”",
+   "altri": [
+    "Il narratore di “L’isola del tesoro”",
+    "Robinson Crusoe",
+    "Il capitano Nemo"
+   ],
+   "rif": "Wikiquote: Moby Dick"
+  },
+  {
+   "livello": "difficile",
+   "frase": "“Tutte le famiglie felici si somigliano.”",
+   "chi": "Lev Tolstoj",
+   "altri": [
+    "Fëdor Dostoevskij",
+    "Anton Čechov",
+    "Victor Hugo"
+   ],
+   "rif": "Libreriamo: Anna Karenina"
+  },
+  {
+   "livello": "difficile",
+   "frase": "“È una verità universalmente riconosciuta…”",
+   "chi": "Jane Austen",
+   "altri": [
+    "Charlotte Brontë",
+    "Louisa May Alcott",
+    "Virginia Woolf"
+   ],
+   "rif": "Wikiquote: Jane Austen"
+  },
+  {
+   "livello": "difficile",
+   "frase": "“Preferirei di no.”",
+   "chi": "Lo scrivano Bartleby",
+   "altri": [
+    "Oliver Twist",
+    "David Copperfield",
+    "Il dottor Watson"
+   ],
+   "rif": "Wikiquote: Bartleby lo scrivano"
+  },
+  {
+   "livello": "difficile",
+   "frase": "“C’è del marcio in Danimarca.”",
+   "chi": "Marcello, nell’“Amleto”",
+   "altri": [
+    "Orazio, nell’“Amleto”",
+    "Polonio, nell’“Amleto”",
+    "Laerte, nell’“Amleto”"
+   ],
+   "rif": "Wikiquote: Amleto"
+  },
+  {
+   "livello": "difficile",
+   "frase": "“Io ne ho viste cose che voi umani non potreste immaginarvi.”",
+   "chi": "Il replicante Roy Batty",
+   "altri": [
+    "Il cacciatore Rick Deckard",
+    "Il robot C-3PO",
+    "Il computer HAL 9000"
+   ],
+   "rif": "Wikiquote: Blade Runner"
+  },
+  {
+   "livello": "difficile",
+   "frase": "“La bellezza salverà il mondo.” (da “L’idiota”)",
+   "chi": "Fëdor Dostoevskij",
+   "altri": [
+    "Lev Tolstoj",
+    "Johann Wolfgang Goethe",
+    "Oscar Wilde"
+   ],
+   "rif": "Wikiquote: L’idiota"
+  }
+ ]
+}

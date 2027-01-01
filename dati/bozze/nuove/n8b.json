@@ -1,0 +1,817 @@
+{
+ "veroFalso": [
+  {
+   "livello": "facile",
+   "a": "Le zebre vivono allo stato selvatico nella foresta amazzonica.",
+   "v": false,
+   "perche": "Vivono in Africa, nelle savane e nelle praterie.",
+   "rif": "Wikipedia: Plains zebra"
+  },
+  {
+   "livello": "facile",
+   "a": "Le api costruiscono i favi con la cera che producono loro stesse.",
+   "v": true,
+   "perche": "Le operaie la producono con ghiandole sull’addome.",
+   "rif": "My-personaltrainer: cera d’api"
+  },
+  {
+   "livello": "facile",
+   "a": "Dumbo, il personaggio Disney dalle grandi orecchie, è un cucciolo di ippopotamo.",
+   "v": false,
+   "perche": "Dumbo è un piccolo elefante del circo.",
+   "rif": "Wikipedia: Dumbo"
+  },
+  {
+   "livello": "facile",
+   "a": "Nel film “Alla ricerca di Nemo” il piccolo Nemo è un pesce pagliaccio.",
+   "v": true,
+   "perche": "Lui e il papà Marlin sono pesci pagliaccio.",
+   "rif": "Wikipedia: Finding Nemo"
+  },
+  {
+   "livello": "facile",
+   "a": "Nel normale semaforo verticale per le auto la luce rossa è quella in basso.",
+   "v": false,
+   "perche": "Il rosso sta in alto, il giallo in mezzo e il verde in basso.",
+   "rif": "Regolamento del Codice della strada, art. 159"
+  },
+  {
+   "livello": "facile",
+   "a": "Nel calcio il portiere può prendere la palla con le mani in qualsiasi punto del campo.",
+   "v": false,
+   "perche": "Può farlo solo dentro la propria area di rigore.",
+   "rif": "The FA: Law 12"
+  },
+  {
+   "livello": "facile",
+   "a": "La Sicilia è la più grande isola del mar Mediterraneo.",
+   "v": true,
+   "perche": "È anche la regione italiana più estesa.",
+   "rif": "Wikipedia: Sicilia"
+  },
+  {
+   "livello": "facile",
+   "a": "Il lago di Como è il più grande lago italiano.",
+   "v": false,
+   "perche": "Il più grande è il lago di Garda.",
+   "rif": "Wikipedia: Lake Garda"
+  },
+  {
+   "livello": "facile",
+   "a": "Lo yogurt si ottiene semplicemente congelando il latte.",
+   "v": false,
+   "perche": "Si ottiene con la fermentazione fatta da batteri lattici.",
+   "rif": "Focus: come i fermenti fanno lo yogurt"
+  },
+  {
+   "livello": "facile",
+   "a": "Il camaleonte può muovere un occhio indipendentemente dall’altro.",
+   "v": true,
+   "perche": "Così può guardare in due direzioni diverse.",
+   "rif": "Focus Junior: camaleonte"
+  },
+  {
+   "livello": "facile",
+   "a": "“Avere il pollice verde” vuol dire essere molto invidiosi.",
+   "v": false,
+   "perche": "Vuol dire essere bravi a far crescere le piante.",
+   "rif": "Treccani (citata da dict.numerosamente.it)"
+  },
+  {
+   "livello": "facile",
+   "a": "Nei fumetti Asterix vive in un piccolo villaggio della Gallia.",
+   "v": true,
+   "perche": "È il villaggio che resiste ai Romani.",
+   "rif": "Wikipedia: Asterix"
+  },
+  {
+   "livello": "facile",
+   "a": "In gran parte dell’Australia il mese di luglio è in piena estate.",
+   "v": false,
+   "perche": "È nell’altro emisfero: a luglio è inverno.",
+   "rif": "Australia.com: le stagioni australiane"
+  },
+  {
+   "livello": "media",
+   "a": "Il colibrì è capace di volare anche all’indietro.",
+   "v": true,
+   "perche": "Il movimento particolare delle ali glielo permette.",
+   "rif": "Focus Junior: colibrì"
+  },
+  {
+   "livello": "media",
+   "a": "Un anno su Mercurio dura più di un anno sulla Terra.",
+   "v": false,
+   "perche": "Mercurio gira intorno al Sole in circa 88 giorni.",
+   "rif": "NASA: Mercury facts"
+  },
+  {
+   "livello": "media",
+   "a": "L’ottone è una lega di rame e zinco.",
+   "v": true,
+   "perche": "Il bronzo invece è fatto di rame e stagno.",
+   "rif": "Zanichelli: le leghe"
+  },
+  {
+   "livello": "media",
+   "a": "Il bronzo è una lega di ferro e carbonio.",
+   "v": false,
+   "perche": "È rame con stagno; ferro e carbonio danno l’acciaio.",
+   "rif": "Zanichelli: le leghe"
+  },
+  {
+   "livello": "media",
+   "a": "Nel rugby a 15 una meta vale 3 punti.",
+   "v": false,
+   "perche": "Ne vale 5; la trasformazione ne aggiunge 2.",
+   "rif": "World Rugby: Law 8"
+  },
+  {
+   "livello": "media",
+   "a": "Nel calcio non c’è fuorigioco se si riceve il pallone direttamente da una rimessa laterale.",
+   "v": true,
+   "perche": "Vale anche per rinvio dal fondo e calcio d’angolo.",
+   "rif": "The FA: Law 11"
+  },
+  {
+   "livello": "media",
+   "a": "Nel tennistavolo un set si vince arrivando a 21 punti.",
+   "v": false,
+   "perche": "Oggi si arriva a 11, con almeno due punti di scarto.",
+   "rif": "CONI: regolamento tecnico FITeT"
+  },
+  {
+   "livello": "media",
+   "a": "La mozzarella di bufala campana DOP si fa con latte di capra.",
+   "v": false,
+   "perche": "Si fa con latte intero di bufala.",
+   "rif": "mozzarelladop.it: caratteristiche"
+  },
+  {
+   "livello": "media",
+   "a": "La patata è originaria del Sud America.",
+   "v": true,
+   "perche": "Fu coltivata per la prima volta sulle Ande.",
+   "rif": "Il Post: la storia della patata"
+  },
+  {
+   "livello": "media",
+   "a": "Il kiwi è originario della Nuova Zelanda.",
+   "v": false,
+   "perche": "La pianta viene dalla Cina.",
+   "rif": "GreenMe: piante e origine dei frutti"
+  },
+  {
+   "livello": "media",
+   "a": "La grande cupola del duomo di Firenze fu progettata da Michelangelo.",
+   "v": false,
+   "perche": "La progettò Filippo Brunelleschi.",
+   "rif": "AGI: la cupola di Brunelleschi"
+  },
+  {
+   "livello": "media",
+   "a": "La torre di Pisa è il campanile del duomo della città.",
+   "v": true,
+   "perche": "È la torre campanaria della cattedrale.",
+   "rif": "italia.it: Torre di Pisa"
+  },
+  {
+   "livello": "media",
+   "a": "Il Madagascar è un’isola dell’oceano Pacifico.",
+   "v": false,
+   "perche": "È nell’oceano Indiano, di fronte all’Africa orientale.",
+   "rif": "Skuola.net: Madagascar"
+  },
+  {
+   "livello": "media",
+   "a": "Il deserto di Atacama si trova in Africa.",
+   "v": false,
+   "perche": "Si trova in Sud America, nel nord del Cile.",
+   "rif": "Wikipedia: Atacama Desert"
+  },
+  {
+   "livello": "media",
+   "a": "Il Portogallo ha un tratto di costa sul mar Mediterraneo.",
+   "v": false,
+   "perche": "Si affaccia solo sull’oceano Atlantico.",
+   "rif": "visitportugal.com"
+  },
+  {
+   "livello": "media",
+   "a": "Il cuore umano è diviso in quattro cavità.",
+   "v": true,
+   "perche": "Sono due atri e due ventricoli.",
+   "rif": "Manuale MSD: biologia del cuore"
+  },
+  {
+   "livello": "media",
+   "a": "Nel sangue sono i globuli bianchi a trasportare l’ossigeno.",
+   "v": false,
+   "perche": "Lo fanno i globuli rossi; i bianchi difendono l’organismo.",
+   "rif": "Manuale MSD: componenti del sangue"
+  },
+  {
+   "livello": "media",
+   "a": "L’insulina è un ormone prodotto dal fegato.",
+   "v": false,
+   "perche": "La produce il pancreas.",
+   "rif": "Top Doctors: insulina"
+  },
+  {
+   "livello": "media",
+   "a": "Durante una scossa di terremoto conviene precipitarsi subito giù per le scale.",
+   "v": false,
+   "perche": "Le scale possono essere la parte più debole: meglio ripararsi.",
+   "rif": "Protezione civile: Io non rischio"
+  },
+  {
+   "livello": "media",
+   "a": "Il monossido di carbonio è un gas senza colore e senza odore.",
+   "v": true,
+   "perche": "Per questo è pericoloso: non ci si accorge della sua presenza.",
+   "rif": "Vigili del Fuoco (PuntoSicuro)"
+  },
+  {
+   "livello": "media",
+   "a": "Il forno a microonde scalda i cibi usando i raggi X.",
+   "v": false,
+   "perche": "Usa microonde, che non sono radiazioni ionizzanti.",
+   "rif": "UFSP (admin.ch): forno a microonde"
+  },
+  {
+   "livello": "media",
+   "a": "In una mail, gli indirizzi messi in Ccn non sono visibili agli altri destinatari.",
+   "v": true,
+   "perche": "Ccn significa copia per conoscenza nascosta.",
+   "rif": "Guida di Gmail"
+  },
+  {
+   "livello": "media",
+   "a": "La “s” finale di https sta per “speed”, cioè velocità.",
+   "v": false,
+   "perche": "Sta per “secure”: il collegamento è cifrato.",
+   "rif": "Wikipedia: HTTPS"
+  },
+  {
+   "livello": "media",
+   "a": "L’anno luce è un’unità di misura del tempo.",
+   "v": false,
+   "perche": "È una distanza: quella che la luce percorre in un anno.",
+   "rif": "NASA: What is a light-year?"
+  },
+  {
+   "livello": "media",
+   "a": "Il tricolore italiano fu adottato a Reggio Emilia nel 1797.",
+   "v": true,
+   "perche": "Lo adottò la Repubblica Cispadana il 7 gennaio.",
+   "rif": "Archivio di Stato di Reggio Emilia"
+  },
+  {
+   "livello": "media",
+   "a": "Snoopy, il cane dei “Peanuts”, è un beagle.",
+   "v": true,
+   "perche": "In italiano è spesso chiamato bracchetto.",
+   "rif": "Focus Junior: che razza è Snoopy"
+  },
+  {
+   "livello": "media",
+   "a": "Il pulcino nero Calimero debuttò in televisione dentro Carosello.",
+   "v": true,
+   "perche": "Apparve per la prima volta nel 1963.",
+   "rif": "Sky TG24: Calimero 60 anni"
+  },
+  {
+   "livello": "media",
+   "a": "La parola “robot” viene dalla lingua ceca.",
+   "v": true,
+   "perche": "La diffuse Karel Čapek; “robota” è il lavoro forzato.",
+   "rif": "Ministero degli Esteri ceco: robot"
+  },
+  {
+   "livello": "difficile",
+   "a": "In media Saturno è meno denso dell’acqua.",
+   "v": true,
+   "perche": "È l’unico pianeta del sistema solare con questa caratteristica.",
+   "rif": "NASA: Saturn facts"
+  },
+  {
+   "livello": "difficile",
+   "a": "Le prime carote coltivate erano viola o gialle, non arancioni.",
+   "v": true,
+   "perche": "La varietà arancione si diffuse molto più tardi.",
+   "rif": "FirstOnline: la carota viola"
+  },
+  {
+   "livello": "difficile",
+   "a": "Il wasabi si ricava da una varietà di peperoncino verde.",
+   "v": false,
+   "perche": "È una pianta della famiglia del cavolo e della senape.",
+   "rif": "Wikipedia: Wasabi"
+  },
+  {
+   "livello": "difficile",
+   "a": "Il “David” di Donatello conservato al Bargello è di bronzo.",
+   "v": true,
+   "perche": "Quello di Michelangelo invece è di marmo.",
+   "rif": "Wikipedia: David (Donatello)"
+  },
+  {
+   "livello": "difficile",
+   "a": "La tecnologia Bluetooth prende il nome da un re vichingo.",
+   "v": true,
+   "perche": "È Harald “Dente Azzurro”, re di Danimarca nel X secolo.",
+   "rif": "bluetooth.com: origin of the name"
+  },
+  {
+   "livello": "difficile",
+   "a": "Tintin è stato creato da un disegnatore francese.",
+   "v": false,
+   "perche": "Hergé, il suo autore, era belga.",
+   "rif": "Wikipedia: Hergé"
+  },
+  {
+   "livello": "difficile",
+   "a": "Il fumetto di Lupo Alberto è stato creato da Jacovitti.",
+   "v": false,
+   "perche": "L’autore è Silver (Guido Silvestri).",
+   "rif": "Sorrisi: Lupo Alberto compie 50 anni"
+  },
+  {
+   "livello": "difficile",
+   "a": "Sotto la pelliccia chiara l’orso polare ha la pelle nera.",
+   "v": true,
+   "perche": "La pelle scura aiuta a trattenere il calore del sole.",
+   "rif": "Dire: orso polare (dati WWF)"
+  },
+  {
+   "livello": "difficile",
+   "a": "L’ornitorinco è un mammifero che depone le uova.",
+   "v": true,
+   "perche": "Fa parte dei monotremi, come le echidne.",
+   "rif": "Australian Museum: Platypus"
+  },
+  {
+   "livello": "difficile",
+   "a": "Tra i cavallucci marini è il maschio a portare le uova in una tasca.",
+   "v": true,
+   "perche": "La femmina le depone nella tasca del maschio.",
+   "rif": "University of Sydney: seahorses"
+  },
+  {
+   "livello": "difficile",
+   "a": "In Sudan ci sono più piramidi antiche che in Egitto.",
+   "v": true,
+   "perche": "Sono più piccole, ma circa il doppio di numero.",
+   "rif": "National Geographic: Sudan pyramids"
+  },
+  {
+   "livello": "difficile",
+   "a": "Meno 40 gradi Celsius e meno 40 gradi Fahrenheit sono la stessa temperatura.",
+   "v": true,
+   "perche": "È l’unico punto in cui le due scale coincidono.",
+   "rif": "Wikipedia: Fahrenheit"
+  },
+  {
+   "livello": "difficile",
+   "a": "Il pianeta Urano fu scoperto da Galileo Galilei.",
+   "v": false,
+   "perche": "Lo scoprì William Herschel nel 1781.",
+   "rif": "NASA: Herschel identifies Uranus"
+  },
+  {
+   "livello": "difficile",
+   "a": "L’inventore della pallacanestro, James Naismith, era nato in Canada.",
+   "v": true,
+   "perche": "La inventò nel 1891 negli Stati Uniti.",
+   "rif": "Olympics.com: basketball e volleyball"
+  },
+  {
+   "livello": "difficile",
+   "a": "La pallavolo fu inventata in Brasile.",
+   "v": false,
+   "perche": "Nacque negli Stati Uniti, a Holyoke, nel 1895.",
+   "rif": "FIVB: history of volleyball"
+  },
+  {
+   "livello": "difficile",
+   "a": "Contando i territori d’oltremare, la Francia ha più fusi orari della Russia.",
+   "v": true,
+   "perche": "La Francia ne ha 12, la Russia 11.",
+   "rif": "timeanddate.com"
+  },
+  {
+   "livello": "difficile",
+   "a": "A Londra “Big Ben” è, a rigore, il nome della grande campana e non della torre.",
+   "v": true,
+   "perche": "La torre si chiama Elizabeth Tower.",
+   "rif": "UK Parliament: Big Ben"
+  },
+  {
+   "livello": "difficile",
+   "a": "I koala hanno impronte digitali molto simili a quelle umane.",
+   "v": true,
+   "perche": "Si distinguono a fatica anche al microscopio.",
+   "rif": "PBS NOVA: koala fingerprints"
+  },
+  {
+   "livello": "difficile",
+   "a": "Il cioccolato bianco contiene più pasta di cacao di quello al latte.",
+   "v": false,
+   "perche": "Non ne contiene: ha solo il burro di cacao.",
+   "rif": "Wikipedia: White chocolate"
+  },
+  {
+   "livello": "difficile",
+   "a": "La Torre Eiffel fu costruita per l’Esposizione Universale di Parigi del 1900.",
+   "v": false,
+   "perche": "Fu costruita per quella del 1889.",
+   "rif": "toureiffel.paris"
+  }
+ ],
+ "ordine": [
+  {
+   "livello": "facile",
+   "tema": "La fiaba di Cappuccetto Rosso",
+   "e": [
+    "Cappuccetto incontra il lupo nel bosco",
+    "Il lupo arriva per primo a casa della nonna",
+    "Cappuccetto si stupisce di quelle orecchie così grandi",
+    "Il cacciatore libera nonna e nipote"
+   ],
+   "date": "trama (versione dei Grimm)",
+   "rif": "Fiaba dei Grimm (algoreducation)"
+  },
+  {
+   "livello": "facile",
+   "tema": "La fiaba di Biancaneve",
+   "e": [
+    "Lo specchio dice alla regina che Biancaneve è la più bella",
+    "Il cacciatore lascia scappare la ragazza",
+    "Biancaneve trova rifugio nella casetta dei nani",
+    "La regina le offre una mela avvelenata"
+   ],
+   "date": "trama (Grimm)",
+   "rif": "Focus Junior: la vera storia di Biancaneve"
+  },
+  {
+   "livello": "facile",
+   "tema": "Il brutto anatroccolo",
+   "e": [
+    "Da un uovo grosso esce un piccolo diverso dagli altri",
+    "Deriso da tutti, se ne va",
+    "Soffre il freddo durante il lungo inverno",
+    "Si specchia nell’acqua e scopre di essere un cigno"
+   ],
+   "date": "trama (Andersen)",
+   "rif": "SoloLibri: Il brutto anatroccolo"
+  },
+  {
+   "livello": "facile",
+   "tema": "Dal latte al formaggio",
+   "e": [
+    "Si munge il latte",
+    "Si aggiunge il caglio",
+    "Si mette la cagliata negli stampi",
+    "La forma viene fatta stagionare"
+   ],
+   "date": "fasi di lavorazione",
+   "rif": "My-personaltrainer: formaggio"
+  },
+  {
+   "livello": "facile",
+   "tema": "Come arriva il miele in tavola",
+   "e": [
+    "L’ape raccoglie il nettare dai fiori",
+    "Il nettare viene deposto nelle celle dell’alveare",
+    "Le celle piene vengono chiuse con la cera",
+    "L’apicoltore estrae il miele dai favi"
+   ],
+   "date": "fasi di produzione",
+   "rif": "My-personaltrainer: produzione del miele"
+  },
+  {
+   "livello": "facile",
+   "tema": "La seconda vita di un giornale",
+   "e": [
+    "Si butta il giornale nel contenitore della carta",
+    "Il camion del Comune ritira il contenuto",
+    "In cartiera la carta vecchia viene ridotta in poltiglia",
+    "Dalla nuova carta nascono scatole e imballaggi"
+   ],
+   "date": "fasi del riciclo",
+   "rif": "Comieco: il ciclo del riciclo"
+  },
+  {
+   "livello": "facile",
+   "tema": "Dalla pecora al filo di lana",
+   "e": [
+    "Si tosa la pecora",
+    "Si lava la lana grezza",
+    "Si cardano le fibre",
+    "Si fila la lana"
+   ],
+   "date": "fasi di lavorazione",
+   "rif": "Skuola.net: la lana"
+  },
+  {
+   "livello": "media",
+   "tema": "Film Pixar: dal più vecchio",
+   "e": [
+    "“Monsters & Co.”",
+    "“Ratatouille”",
+    "“Up”",
+    "“Coco”"
+   ],
+   "date": "2001; 2007; 2009; 2017",
+   "rif": "Wikipedia: List of Pixar films; AFI: Coco"
+  },
+  {
+   "livello": "media",
+   "tema": "Eroine Disney: l’uscita dei film",
+   "e": [
+    "“Cenerentola”",
+    "“La sirenetta”",
+    "“Mulan”",
+    "“Oceania”"
+   ],
+   "date": "1950; 1989; 1998; 2016",
+   "rif": "Wikipedia: film Disney"
+  },
+  {
+   "livello": "media",
+   "tema": "La rivoluzione digitale",
+   "e": [
+    "Viene inviato il primo SMS",
+    "Va online Wikipedia",
+    "Nasce Facebook",
+    "Nasce WhatsApp"
+   ],
+   "date": "1992; 2001; 2004; 2009",
+   "rif": "Pew Research: timeline del web"
+  },
+  {
+   "livello": "media",
+   "tema": "Console: dalla più vecchia",
+   "e": [
+    "Game Boy",
+    "PlayStation 2",
+    "Wii",
+    "Nintendo Switch"
+   ],
+   "date": "1989; 2000; 2006; 2017",
+   "rif": "Nintendo History"
+  },
+  {
+   "livello": "media",
+   "tema": "Grandi costruzioni: dalla più vecchia",
+   "e": [
+    "L’Empire State Building di New York",
+    "Il ponte Golden Gate di San Francisco",
+    "Il teatro dell’Opera di Sydney",
+    "Il grattacielo Burj Khalifa di Dubai"
+   ],
+   "date": "1931; 1937; 1973; 2010",
+   "rif": "Siti su monumenti (estratti di ricerca)"
+  },
+  {
+   "livello": "media",
+   "tema": "Dal cacao al cioccolato",
+   "e": [
+    "Si raccolgono i frutti, le cabosse",
+    "Le fave fermentano",
+    "Le fave vengono tostate",
+    "La massa liquida passa al concaggio"
+   ],
+   "date": "fasi di lavorazione",
+   "rif": "Fairtrade: dal cacao al cioccolato"
+  },
+  {
+   "livello": "media",
+   "tema": "Dall’oliva all’olio",
+   "e": [
+    "Si raccolgono le olive",
+    "Si lavano le olive",
+    "Le olive vengono frante in una pasta",
+    "La centrifuga separa l’olio dall’acqua"
+   ],
+   "date": "fasi di lavorazione",
+   "rif": "Zanichelli: l’olio di oliva"
+  },
+  {
+   "livello": "media",
+   "tema": "“I promessi sposi”",
+   "e": [
+    "I bravi minacciano don Abbondio",
+    "Lucia lascia il suo paese",
+    "Renzo si trova nei tumulti di Milano",
+    "Renzo e Lucia si sposano"
+   ],
+   "date": "capitoli 1, 8, 12, 38",
+   "rif": "Virgilio Sapere e Studenti.it: riassunti"
+  },
+  {
+   "livello": "media",
+   "tema": "“Il giro del mondo in ottanta giorni”",
+   "e": [
+    "Fogg scommette con i soci del suo club",
+    "In India salva la principessa Auda",
+    "Torna a Londra convinto di avere perso",
+    "Scopre di avere un giorno di vantaggio"
+   ],
+   "date": "trama (Verne)",
+   "rif": "Wikipedia: Around the World in Eighty Days"
+  },
+  {
+   "livello": "media",
+   "tema": "Campioni italiani: chi è nato prima?",
+   "e": [
+    "Fausto Coppi",
+    "Alberto Tomba",
+    "Federica Pellegrini",
+    "Jannik Sinner"
+   ],
+   "date": "1919; 1966; 1988; 2001",
+   "rif": "Sky Sport; Wikipedia; Fastweb: Sinner"
+  },
+  {
+   "livello": "media",
+   "tema": "La storia della Rai",
+   "e": [
+    "Iniziano le trasmissioni televisive regolari",
+    "Va in onda il primo Carosello",
+    "Nasce il secondo canale",
+    "Arriva ufficialmente la televisione a colori"
+   ],
+   "date": "1954; 1957; 1961; 1977",
+   "rif": "Il Post: Rai; Wikipedia: Carosello"
+  },
+  {
+   "livello": "media",
+   "tema": "Come si ascolta la musica",
+   "e": [
+    "Il disco in vinile a 33 giri",
+    "La musicassetta",
+    "Il compact disc",
+    "L’iPod"
+   ],
+   "date": "1948; 1963; 1982; 2001",
+   "rif": "EBSCO: audiocassette e CD"
+  },
+  {
+   "livello": "media",
+   "tema": "Compositori: chi è nato prima?",
+   "e": [
+    "Antonio Vivaldi",
+    "Wolfgang Amadeus Mozart",
+    "Giuseppe Verdi",
+    "Ennio Morricone"
+   ],
+   "date": "1678; 1756; 1813; 1928",
+   "rif": "Wikipedia: biografie dei compositori"
+  },
+  {
+   "livello": "media",
+   "tema": "Pagine di storia italiana",
+   "e": [
+    "Le donne votano per la prima volta",
+    "Si firmano i Trattati di Roma",
+    "Si completa l’Autostrada del Sole",
+    "Federica Pellegrini vince l’oro olimpico a Pechino"
+   ],
+   "date": "1946; 1957; 1964; 2008",
+   "rif": "Il Post; Wikipedia: Pellegrini"
+  },
+  {
+   "livello": "difficile",
+   "tema": "Il viaggio di Enea",
+   "e": [
+    "Enea fugge da Troia in fiamme",
+    "A Cartagine incontra la regina Didone",
+    "Scende nell’oltretomba e rivede il padre",
+    "Affronta Turno nel duello finale"
+   ],
+   "date": "trama dell’Eneide",
+   "rif": "Virgilio Sapere e Studenti.it: Eneide"
+  },
+  {
+   "livello": "difficile",
+   "tema": "I re di Roma",
+   "e": [
+    "Romolo",
+    "Numa Pompilio",
+    "Anco Marzio",
+    "Tarquinio il Superbo"
+   ],
+   "date": "1°, 2°, 4° e 7° re",
+   "rif": "Studenti.it: i sette re di Roma"
+  },
+  {
+   "livello": "difficile",
+   "tema": "Missioni spaziali",
+   "e": [
+    "Parte la sonda Voyager 1",
+    "Va in orbita il telescopio Hubble",
+    "Il rover Curiosity arriva su Marte",
+    "Parte il telescopio James Webb"
+   ],
+   "date": "1977; 1990; 2012; 2021",
+   "rif": "NASA e JPL"
+  },
+  {
+   "livello": "difficile",
+   "tema": "Verso le vette e gli abissi",
+   "e": [
+    "La prima salita sul Monte Bianco",
+    "Amundsen raggiunge il Polo Sud",
+    "Hillary e Tenzing arrivano in cima all’Everest",
+    "Il batiscafo Trieste tocca il fondo della Fossa delle Marianne"
+   ],
+   "date": "1786; 1911; 1953; 1960",
+   "rif": "Il Post: Monte Bianco; PBS"
+  },
+  {
+   "livello": "difficile",
+   "tema": "Capolavori: dal più antico",
+   "e": [
+    "Il “David” di Michelangelo",
+    "La “Ronda di notte” di Rembrandt",
+    "La “Notte stellata” di Van Gogh",
+    "Gli orologi molli di Dalí"
+   ],
+   "date": "1504; 1642; 1889; 1931",
+   "rif": "MoMA e Rijksmuseum (estratti di ricerca)"
+  },
+  {
+   "livello": "difficile",
+   "tema": "La storia della scrittura",
+   "e": [
+    "Le tavolette cuneiformi in Mesopotamia",
+    "L’alfabeto dei Fenici",
+    "In Cina Cai Lun perfeziona la carta",
+    "Louis Braille crea l’alfabeto per i ciechi"
+   ],
+   "date": "IV mill. a.C.; I mill. a.C.; 105; 1825",
+   "rif": "World History Encyclopedia; National Geographic"
+  },
+  {
+   "livello": "difficile",
+   "tema": "Fumetti: chi esordì prima?",
+   "e": [
+    "Superman",
+    "Tex",
+    "I “Peanuts”",
+    "Diabolik"
+   ],
+   "date": "1938; 1948; 1950; 1962",
+   "rif": "Wikipedia: cronologia dei fumetti"
+  },
+  {
+   "livello": "difficile",
+   "tema": "Lo sport: le prime edizioni",
+   "e": [
+    "La prima Olimpiade moderna ad Atene",
+    "Il primo Tour de France",
+    "Il primo Giro d’Italia",
+    "La prima Coppa dei Campioni di calcio"
+   ],
+   "date": "1896; 1903; 1909; 1955",
+   "rif": "Olympics.com; UEFA; Wikipedia: Giro 1909"
+  },
+  {
+   "livello": "difficile",
+   "tema": "Scrittori italiani: chi nacque prima?",
+   "e": [
+    "Giovanni Boccaccio",
+    "Ludovico Ariosto",
+    "Giacomo Leopardi",
+    "Italo Calvino"
+   ],
+   "date": "1313; 1474; 1798; 1923",
+   "rif": "Wikipedia: biografie degli scrittori"
+  },
+  {
+   "livello": "difficile",
+   "tema": "Vapore, rotaie e motori",
+   "e": [
+    "James Watt brevetta la sua macchina a vapore",
+    "La locomotiva Rocket di Stephenson vince la gara di Rainhill",
+    "A Londra apre la prima metropolitana",
+    "Karl Benz brevetta la sua automobile"
+   ],
+   "date": "1769; 1829; 1863; 1886",
+   "rif": "Science Museum; TfL; Wikipedia"
+  },
+  {
+   "livello": "difficile",
+   "tema": "Personaggi storici: chi nacque prima?",
+   "e": [
+    "Alessandro Magno",
+    "Attila, re degli Unni",
+    "L’imperatore Federico II di Svevia",
+    "Galileo Galilei"
+   ],
+   "date": "356 a.C.; circa 400; 1194; 1564",
+   "rif": "Dizionario storico svizzero; Wikipedia"
+  }
+ ]
+}

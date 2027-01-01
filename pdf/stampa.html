@@ -153,7 +153,7 @@
       lista.forEach(function (x, i) {
         var giusta = g === "versetti" ? x.r || x.rif : g === "intruso" ? x.intruso : x.chi, altre = x.altre || x.altri, testo = x.testo || x.frase || "Qual è l\u2019intruso?";
         var op = quattro(giusta, altre, giusta + testo.length);
-        h += '<div class="box"><b>' + (i + 1) + ".</b> " + (g === "intruso" || x.r || /^[«“]/.test(testo) ? esc(testo) : "«" + esc(testo) + "»") + lv(x) + "<ul>" +
+        h += '<div class="box"><b>' + (i + 1) + ".</b> " + (g === "intruso" || g === "chiLhaDetto" || x.r || /^[«“]/.test(testo) ? esc(testo) : "«" + esc(testo) + "»") + lv(x) + "<ul>" +
           op.map(function (o, k) { return "<li" + (o === giusta ? ' class="giusta"' : "") + "><b>" + LT[k] + ")</b> " + esc(o) + "</li>"; }).join("") +
           "</ul>" + (x.perche ? '<div class="r">' + esc(x.perche) + rif(x.rif) + "</div>" : g === "chiLhaDetto" || x.r ? '<div class="rif">' + esc(x.rif) + "</div>" : "") + "</div>";
       });

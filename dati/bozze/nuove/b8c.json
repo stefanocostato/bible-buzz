@@ -1,0 +1,726 @@
+{
+ "intruso": [
+  {
+   "livello": "facile",
+   "testo": "Quale personaggio della parabola non c’entra?",
+   "intruso": "Il fariseo",
+   "altre": [
+    "Il sacerdote",
+    "Il levita",
+    "Il samaritano"
+   ],
+   "perche": "Nel racconto del buon samaritano passano il sacerdote, il levita e il samaritano; non c’è un fariseo.",
+   "rif": "Luca 10:31-33"
+  },
+  {
+   "livello": "media",
+   "testo": "Quale frutto non c’entra?",
+   "intruso": "Datteri",
+   "altre": [
+    "Uva",
+    "Melagrane",
+    "Fichi"
+   ],
+   "perche": "Le spie tornarono da Cànaan portando uva, melagrane e fichi.",
+   "rif": "Numeri 13:23"
+  },
+  {
+   "livello": "media",
+   "testo": "Quale regola non c’entra?",
+   "intruso": "Non mangiare carne",
+   "altre": [
+    "Non bere vino",
+    "Non tagliarsi i capelli",
+    "Non avvicinarsi a un morto"
+   ],
+   "perche": "Le altre erano regole del nazireo; la carne non gli era vietata.",
+   "rif": "Numeri 6:3-6"
+  },
+  {
+   "livello": "media",
+   "testo": "Quale miracolo non c’entra?",
+   "intruso": "Far scendere il fuoco sull’altare",
+   "altre": [
+    "Risanare l’acqua di una sorgente",
+    "Riempire molti recipienti d’olio",
+    "Rendere innocua una minestra"
+   ],
+   "perche": "Le altre tre cose avvennero tramite Eliseo; il fuoco sull’altare tramite Elìa.",
+   "rif": "2 Re 2:21; 4:6, 41; 1 Re 18:38"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Quale non c’entra?",
+   "intruso": "Isacco",
+   "altre": [
+    "Bar-Gesù, o Èlima",
+    "I soldati siri a Dòtan",
+    "Gli uomini di Sòdoma"
+   ],
+   "perche": "Gli altri furono colpiti da cecità per intervento divino; Isacco perse la vista da vecchio.",
+   "rif": "Genesi 19:11; 27:1; Atti 13:11"
+  },
+  {
+   "livello": "media",
+   "testo": "Quale donna non c’entra?",
+   "intruso": "Àgar",
+   "altre": [
+    "Lea",
+    "Bila",
+    "Zilpa"
+   ],
+   "perche": "Lea, Bila e Zilpa diedero figli a Giacobbe; Àgar ad Abramo.",
+   "rif": "Genesi 16:3; 30:3-9"
+  },
+  {
+   "livello": "media",
+   "testo": "Quale città non c’entra?",
+   "intruso": "Corinto",
+   "altre": [
+    "Perga",
+    "Antiòchia di Pisìdia",
+    "Icònio"
+   ],
+   "perche": "Paolo passò dalle altre nel primo viaggio missionario; a Corinto arrivò nel secondo.",
+   "rif": "Atti 13:14, 51; 18:1"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Quale libro non c’entra?",
+   "intruso": "Aggèo",
+   "altre": [
+    "Abdìa",
+    "Filèmone",
+    "Giuda"
+   ],
+   "perche": "Gli altri tre hanno un solo capitolo; Aggèo ne ha due.",
+   "rif": "Aggèo 2:23; Abdìa 1; Giuda 1"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Quale tribù non c’entra?",
+   "intruso": "Ìssacar",
+   "altre": [
+    "Ruben",
+    "Gad",
+    "Mezza tribù di Manasse"
+   ],
+   "perche": "Le altre ricevettero il territorio a est del Giordano.",
+   "rif": "Numeri 32:33"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Quale re non c’entra?",
+   "intruso": "Ezechìa",
+   "altre": [
+    "Iòas",
+    "Manasse",
+    "Giosìa"
+   ],
+   "perche": "Gli altri diventarono re da ragazzi (7, 12 e 8 anni); Ezechìa a 25.",
+   "rif": "2 Re 11:21; 18:2; 21:1; 22:1"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Quale animale non c’entra?",
+   "intruso": "Le api",
+   "altre": [
+    "Le formiche",
+    "Le procavie",
+    "Il geco"
+   ],
+   "perche": "Gli altri sono tra le piccole creature sagge di Proverbi 30 (con le locuste).",
+   "rif": "Proverbi 30:24-28"
+  },
+  {
+   "livello": "media",
+   "testo": "Quale animale non c’entra?",
+   "intruso": "Il toro",
+   "altre": [
+    "Il leone",
+    "L’orso",
+    "Il leopardo"
+   ],
+   "perche": "Le prime tre bestie viste da Daniele somigliavano a leone, orso e leopardo.",
+   "rif": "Daniele 7:4-6"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Quale porta di Gerusalemme non c’entra?",
+   "intruso": "La Porta dei Leoni",
+   "altre": [
+    "La Porta delle Pecore",
+    "La Porta dei Pesci",
+    "La Porta dei Cavalli"
+   ],
+   "perche": "Le altre sono tra le porte riparate ai giorni di Neemia.",
+   "rif": "Neemia 3:1, 3, 28"
+  },
+  {
+   "livello": "media",
+   "testo": "Quale uomo non c’entra?",
+   "intruso": "Andrea",
+   "altre": [
+    "Giacomo",
+    "Simone",
+    "Giuda"
+   ],
+   "perche": "Gli altri nomi sono di fratellastri di Gesù; Andrea era fratello di Pietro.",
+   "rif": "Matteo 13:55"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Quale donna non c’entra?",
+   "intruso": "Tirza",
+   "altre": [
+    "Iemìma",
+    "Chèzia",
+    "Chèren-Appùc"
+   ],
+   "perche": "Le altre sono le figlie nate a Giobbe dopo la prova; Tirza era figlia di Zelofèad.",
+   "rif": "Giobbe 42:14; Numeri 27:1"
+  },
+  {
+   "livello": "media",
+   "testo": "Quale cibo non c’entra?",
+   "intruso": "Le olive",
+   "altre": [
+    "I cetrioli",
+    "Le cipolle",
+    "L’aglio"
+   ],
+   "perche": "Nel deserto il popolo rimpiangeva questi cibi d’Egitto, non le olive.",
+   "rif": "Numeri 11:5"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Quale nome non c’entra?",
+   "intruso": "Penièl",
+   "altre": [
+    "Èsec",
+    "Sitna",
+    "Reobòt"
+   ],
+   "perche": "Sono nomi di pozzi di Isacco; Penièl è il luogo dove lottò Giacobbe.",
+   "rif": "Genesi 26:20-22; 32:30"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Quale regalo non c’entra?",
+   "intruso": "Lo scudo",
+   "altre": [
+    "La spada",
+    "L’arco",
+    "La cintura"
+   ],
+   "perche": "Gionatan diede a Davide manto, vesti militari, spada, arco e cintura.",
+   "rif": "1 Samuele 18:4"
+  },
+  {
+   "livello": "media",
+   "testo": "Quale oggetto non c’entra?",
+   "intruso": "Una corona",
+   "altre": [
+    "Un anello con sigillo",
+    "Abiti di lino fine",
+    "Una collana d’oro"
+   ],
+   "perche": "Sono le cose che il faraone diede a Giuseppe.",
+   "rif": "Genesi 41:42"
+  },
+  {
+   "livello": "facile",
+   "testo": "Quale non c’entra?",
+   "intruso": "Rebecca",
+   "altre": [
+    "Abraamo",
+    "Sara",
+    "Giacobbe"
+   ],
+   "perche": "Agli altri Dio cambiò il nome; a Rebecca no.",
+   "rif": "Genesi 17:5, 15; 32:28"
+  },
+  {
+   "livello": "facile",
+   "testo": "Quale immagine non c’entra?",
+   "intruso": "Il sale della terra",
+   "altre": [
+    "Il pane della vita",
+    "La luce del mondo",
+    "Il pastore eccellente"
+   ],
+   "perche": "Gesù usò le altre tre per sé; “sale della terra” per i discepoli.",
+   "rif": "Matteo 5:13; Giovanni 6:35; 8:12; 10:11"
+  },
+  {
+   "livello": "facile",
+   "testo": "Quale libro non c’entra?",
+   "intruso": "Esdra",
+   "altre": [
+    "Gioele",
+    "Àmos",
+    "Abdìa"
+   ],
+   "perche": "Gli altri sono tre dei dodici profeti “minori”.",
+   "rif": "Gioele 1:1; Àmos 1:1; Abdìa 1"
+  },
+  {
+   "livello": "facile",
+   "testo": "Quale lettera non c’entra?",
+   "intruso": "Efesini",
+   "altre": [
+    "1 Timòteo",
+    "Tito",
+    "Filèmone"
+   ],
+   "perche": "Le altre sono indirizzate a una persona; Efesini a una congregazione.",
+   "rif": "Efesini 1:1; Filèmone 1"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Quale strumento non c’entra?",
+   "intruso": "I cembali",
+   "altre": [
+    "Il flauto",
+    "La zampogna",
+    "L’arpa triangolare"
+   ],
+   "perche": "Gli altri sono nominati tra quelli suonati per la statua di Nabucodònosor.",
+   "rif": "Daniele 3:5"
+  },
+  {
+   "livello": "facile",
+   "testo": "Quale donna non c’entra?",
+   "intruso": "Debora",
+   "altre": [
+    "Ìzebel",
+    "Atalìa",
+    "Vasti"
+   ],
+   "perche": "Le altre furono regine; Debora fu profetessa e giudice.",
+   "rif": "Giudici 4:4; 1 Re 21:25; Ester 1:11"
+  },
+  {
+   "livello": "facile",
+   "testo": "Quale libro non c’entra?",
+   "intruso": "Atti",
+   "altre": [
+    "Matteo",
+    "Marco",
+    "Luca"
+   ],
+   "perche": "Gli altri tre sono Vangeli.",
+   "rif": "Atti 1:1"
+  },
+  {
+   "livello": "facile",
+   "testo": "Quale uomo non c’entra?",
+   "intruso": "Nicodèmo",
+   "altre": [
+    "Filippo",
+    "Bartolomeo",
+    "Matteo"
+   ],
+   "perche": "Gli altri erano dei 12 apostoli; Nicodèmo era un capo dei giudei.",
+   "rif": "Matteo 10:3; Giovanni 3:1"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Quale non c’entra?",
+   "intruso": "Simone di Ioppe",
+   "altre": [
+    "Tùbal-Càin",
+    "Bezalèl",
+    "Alessandro"
+   ],
+   "perche": "Gli altri lavoravano i metalli; Simone era conciatore di pelli.",
+   "rif": "Genesi 4:22; Esodo 31:4; Atti 9:43; 2 Timoteo 4:14"
+  },
+  {
+   "livello": "media",
+   "testo": "Quale donna non c’entra?",
+   "intruso": "Lea",
+   "altre": [
+    "Sara",
+    "Rachele",
+    "Anna"
+   ],
+   "perche": "Le altre per molto tempo non poterono avere figli; Lea li ebbe subito.",
+   "rif": "Genesi 11:30; 29:31; 1 Samuele 1:5"
+  },
+  {
+   "livello": "media",
+   "testo": "Quale nome non c’entra?",
+   "intruso": "Chìson",
+   "altre": [
+    "Carmelo",
+    "Tàbor",
+    "Èrmon"
+   ],
+   "perche": "Gli altri sono monti; il Chìson è un torrente.",
+   "rif": "Giudici 4:6; 5:21"
+  },
+  {
+   "livello": "media",
+   "testo": "Quale uomo non c’entra?",
+   "intruso": "Agrìppa",
+   "altre": [
+    "Pilato",
+    "Felice",
+    "Festo"
+   ],
+   "perche": "Gli altri furono governatori romani; Agrìppa era un re.",
+   "rif": "Atti 24:27; 25:13"
+  },
+  {
+   "livello": "media",
+   "testo": "Quale donna non c’entra?",
+   "intruso": "Sara",
+   "altre": [
+    "Tàmar",
+    "Ràab",
+    "Rut"
+   ],
+   "perche": "Le altre sono nominate nella genealogia di Gesù in Matteo.",
+   "rif": "Matteo 1:3, 5"
+  },
+  {
+   "livello": "media",
+   "testo": "Quale città non c’entra?",
+   "intruso": "Èfeso",
+   "altre": [
+    "Filippi",
+    "Tessalonica",
+    "Neàpoli"
+   ],
+   "perche": "Le altre si trovavano in Macedonia; Èfeso in Asia.",
+   "rif": "Atti 16:11, 12; 17:1; 19:1, 10"
+  },
+  {
+   "livello": "media",
+   "testo": "Quale uomo non c’entra?",
+   "intruso": "Bòaz",
+   "altre": [
+    "Elimèlec",
+    "Màlon",
+    "Chìlion"
+   ],
+   "perche": "Gli altri sono il marito e i figli di Naomi, morti in Mòab.",
+   "rif": "Rut 1:1-5"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Quale uomo non c’entra?",
+   "intruso": "Gamalièle",
+   "altre": [
+    "Cornelio",
+    "Giulio",
+    "Claudio Lìsia"
+   ],
+   "perche": "Gli altri erano ufficiali romani; Gamalièle era un maestro della Legge.",
+   "rif": "Atti 5:34; 10:1; 23:26; 27:1"
+  },
+  {
+   "livello": "difficile",
+   "testo": "Quale figlio non c’entra?",
+   "intruso": "Adonìa",
+   "altre": [
+    "Gionatan",
+    "Abinadàb",
+    "Malchi-Sua"
+   ],
+   "perche": "Gli altri erano figli di Sàul; Adonìa era figlio di Davide.",
+   "rif": "1 Samuele 31:2; 1 Re 1:5"
+  }
+ ],
+ "legame": [
+  {
+   "livello": "facile",
+   "nome": "Daniele",
+   "indizi": [
+    "Il nome Baltassàr",
+    "Dieci giorni di cibi vegetali e acqua",
+    "Finestre aperte verso Gerusalemme",
+    "La fossa dei leoni"
+   ],
+   "perche": "Baltassàr è il nome che gli diedero a Babilonia, dove chiese cibi semplici, pregava alla finestra e finì tra i leoni.",
+   "rif": "Daniele 1:7, 12; 6:10, 16"
+  },
+  {
+   "livello": "facile",
+   "nome": "Rut",
+   "indizi": [
+    "Sei misure d’orzo",
+    "Il paese di Mòab",
+    "La spigolatura nei campi",
+    "La nuora di Naomi"
+   ],
+   "perche": "La moabita Rut spigolò per Naomi, sua suocera, e ricevette da Bòaz sei misure d’orzo.",
+   "rif": "Rut 2:2; 3:15-17"
+  },
+  {
+   "livello": "facile",
+   "nome": "Samuele",
+   "indizi": [
+    "Un piccolo manto nuovo ogni anno",
+    "La casa a Rama",
+    "Un corno d’olio per ungere un re",
+    "Una voce che chiama nella notte"
+   ],
+   "perche": "La madre gli portava il manto; abitava a Rama; unse Davide; da ragazzo fu chiamato da Geova.",
+   "rif": "1 Samuele 2:19; 3:4; 7:17; 16:13"
+  },
+  {
+   "livello": "facile",
+   "nome": "Salomone",
+   "indizi": [
+    "Il nome Iedidìa",
+    "3.000 proverbi",
+    "La visita della regina di Saba",
+    "Un bambino conteso da due donne"
+   ],
+   "perche": "Iedidìa fu il suo secondo nome; compose proverbi, ricevette la regina e giudicò il caso del bambino.",
+   "rif": "2 Samuele 12:25; 1 Re 3:25-27; 4:32; 10:1"
+  },
+  {
+   "livello": "facile",
+   "nome": "Abraamo",
+   "indizi": [
+    "318 servitori addestrati",
+    "Ur dei caldei",
+    "Tre visitatori e un pranzo sotto un albero",
+    "Un montone al posto del figlio"
+   ],
+   "perche": "Liberò Lot con 318 uomini, lasciò Ur, ospitò tre angeli e offrì un montone invece di Isacco.",
+   "rif": "Genesi 14:14; 15:7; 18:1-8; 22:13"
+  },
+  {
+   "livello": "media",
+   "nome": "Neemia",
+   "indizi": [
+    "Un’ispezione di notte",
+    "Coppiere di un re persiano",
+    "L’opposizione di Sanballàt",
+    "Mura ricostruite in 52 giorni"
+   ],
+   "perche": "Era coppiere di Artaserse, ispezionò di notte le mura e le ricostruì nonostante Sanballàt.",
+   "rif": "Neemia 1:11; 2:10-15; 6:15"
+  },
+  {
+   "livello": "media",
+   "nome": "Stefano",
+   "indizi": [
+    "Uno di sette uomini scelti",
+    "Un volto come quello di un angelo",
+    "Un lungo discorso davanti al Sinedrio",
+    "Lapidato mentre Sàulo approvava"
+   ],
+   "perche": "Fu uno dei sette, parlò davanti al Sinedrio e fu ucciso a sassate.",
+   "rif": "Atti 6:5, 15; 7:2, 58-60; 8:1"
+  },
+  {
+   "livello": "media",
+   "nome": "Timoteo",
+   "indizi": [
+    "La nonna Lòide",
+    "Frequenti disturbi di stomaco",
+    "Un giovane discepolo di Listra",
+    "Due lettere di Paolo portano il suo nome"
+   ],
+   "perche": "Nipote di Lòide, di Listra, ricevette da Paolo due lettere e un consiglio per lo stomaco.",
+   "rif": "Atti 16:1; 1 Timoteo 5:23; 2 Timoteo 1:5"
+  },
+  {
+   "livello": "media",
+   "nome": "L’arca del patto",
+   "indizi": [
+    "La casa di Òbed-Èdom",
+    "Il tempio di Dàgon",
+    "La morte di Uzza",
+    "Due cherubini d’oro sul coperchio"
+   ],
+   "perche": "Fu tenuta da Òbed-Èdom e nel tempio di Dàgon; Uzza la toccò; sopra aveva due cherubini.",
+   "rif": "Esodo 25:18; 1 Samuele 5:2; 2 Samuele 6:6-11"
+  },
+  {
+   "livello": "media",
+   "nome": "Giobbe",
+   "indizi": [
+    "Il paese di Uz",
+    "Un coccio per grattarsi",
+    "Tre amici venuti a consolarlo",
+    "Un esempio di perseveranza"
+   ],
+   "perche": "Viveva a Uz, fu colpito da piaghe, ricevette tre amici ed è ricordato per la sua perseveranza.",
+   "rif": "Giobbe 1:1; 2:8, 11; Giacomo 5:11"
+  },
+  {
+   "livello": "media",
+   "nome": "Raab",
+   "indizi": [
+    "Steli di lino sul tetto",
+    "La madre di Bòaz",
+    "Due spie nascoste",
+    "Salvata quando caddero le mura di Gèrico"
+   ],
+   "perche": "Nascose le spie sotto il lino, fu salvata con la famiglia e in seguito fu madre di Bòaz.",
+   "rif": "Giosuè 2:4-6; 6:25; Matteo 1:5"
+  },
+  {
+   "livello": "media",
+   "nome": "Bàrnaba",
+   "indizi": [
+    "La vendita di un terreno",
+    "Un levita di Cipro",
+    "Scambiato per Zeus a Listra",
+    "“Figlio di conforto”"
+   ],
+   "perche": "Vendette un campo, era di Cipro, a Listra lo chiamarono Zeus e il suo soprannome significa figlio di conforto.",
+   "rif": "Atti 4:36, 37; 14:12"
+  },
+  {
+   "livello": "media",
+   "nome": "Geremia",
+   "indizi": [
+    "Il paese di Anatòt",
+    "Una cintura nascosta presso l’Eufrate",
+    "Un giogo sul collo",
+    "Tirato fuori da una cisterna con stracci e funi"
+   ],
+   "perche": "Il profeta di Anatòt fece queste azioni simboliche e fu salvato dalla cisterna.",
+   "rif": "Geremia 1:1; 13:4-7; 27:2; 38:11-13"
+  },
+  {
+   "livello": "media",
+   "nome": "Ezechìa",
+   "indizi": [
+    "Una conduttura per portare l’acqua in città",
+    "Lettere stese nella casa di Geova",
+    "Un’ombra che torna indietro",
+    "15 anni di vita in più"
+   ],
+   "perche": "Sono tutti episodi del re di Giuda Ezechìa.",
+   "rif": "2 Re 19:14; 20:6, 11, 20"
+  },
+  {
+   "livello": "media",
+   "nome": "Cornelio",
+   "indizi": [
+    "La coorte Italica",
+    "Una visione verso l’ora nona",
+    "La città di Cesarèa",
+    "Pietro battezza i primi non circoncisi in casa sua"
+   ],
+   "perche": "Era un centurione di Cesarea; vide un angelo e accolse Pietro.",
+   "rif": "Atti 10:1-3, 45-48"
+  },
+  {
+   "livello": "media",
+   "nome": "Zaccaria",
+   "indizi": [
+    "La divisione di Abìa",
+    "Una tavoletta per scrivere un nome",
+    "L’offerta dell’incenso",
+    "Muto per non aver creduto a un angelo"
+   ],
+   "perche": "Il sacerdote padre di Giovanni il Battista.",
+   "rif": "Luca 1:5, 9, 20, 63"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Filippo",
+   "indizi": [
+    "Quattro figlie che profetizzavano",
+    "Predicazione in Samarìa",
+    "Una strada nel deserto verso Gaza",
+    "Il battesimo di un funzionario etiope"
+   ],
+   "perche": "È Filippo l’evangelizzatore, uno dei sette.",
+   "rif": "Atti 8:5, 26-38; 21:8, 9"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Corinto",
+   "indizi": [
+    "Crispo, capo della sinagoga",
+    "Il proconsole Gallióne",
+    "L’incontro di Paolo con Aquila e Priscilla",
+    "Due lettere ispirate ai cristiani di questa città"
+   ],
+   "perche": "Sono fatti legati al soggiorno di Paolo a Corinto.",
+   "rif": "Atti 18:1, 2, 8, 12"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Marco",
+   "indizi": [
+    "Un cugino di Bàrnaba",
+    "La casa di sua madre Maria, dove si pregava",
+    "Un acceso disaccordo tra Paolo e Bàrnaba",
+    "Il secondo Vangelo"
+   ],
+   "perche": "Giovanni Marco: cugino di Bàrnaba, causa del disaccordo e scrittore di un Vangelo.",
+   "rif": "Colossesi 4:10; Atti 12:12; 15:37-39"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Sìchem",
+   "indizi": [
+    "Il primo altare di Abramo in Cànaan",
+    "La sepoltura delle ossa di Giuseppe",
+    "Il discorso di Iòtam dal monte Gherizìm",
+    "Roboàmo vi andò per essere fatto re"
+   ],
+   "perche": "Tutti questi fatti riguardano la città di Sìchem.",
+   "rif": "Genesi 12:6, 7; Giosuè 24:32; Giudici 9:7; 1 Re 12:1"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Abigàil",
+   "indizi": [
+    "200 pagnotte caricate sugli asini",
+    "La tosatura a Càrmel",
+    "Un marito rude e malvagio",
+    "Diventò moglie di Davide"
+   ],
+   "perche": "La moglie di Nàbal portò cibo a Davide e poi lo sposò.",
+   "rif": "1 Samuele 25:2, 3, 18, 42"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Giosìa",
+   "indizi": [
+    "Il suo nome fu annunciato secoli prima che nascesse",
+    "La morte a Meghiddo contro il faraone",
+    "L’altare di Bètel demolito",
+    "Il libro della Legge ritrovato nel tempio"
+   ],
+   "perche": "Il re di Giuda annunciato a Bètel, che morì combattendo contro Neco.",
+   "rif": "1 Re 13:2; 2 Re 22:8; 23:15, 29"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Il corvo",
+   "indizi": [
+    "Capelli nerissimi nel Cantico dei Cantici",
+    "Non semina e non miete",
+    "Il primo uccello fatto uscire dall’arca",
+    "Portò pane e carne a un profeta"
+   ],
+   "perche": "Sono tutti riferimenti biblici a questo uccello.",
+   "rif": "Cantico 5:11; Luca 12:24; Genesi 8:7; 1 Re 17:6"
+  },
+  {
+   "livello": "difficile",
+   "nome": "Baruc",
+   "indizi": [
+    "Figlio di Nerìa",
+    "Gli fu detto di non cercare grandi cose per sé",
+    "Lesse un rotolo nella casa di Geova",
+    "Scriveva ciò che un profeta gli dettava"
+   ],
+   "perche": "Era il segretario di Geremia.",
+   "rif": "Geremia 36:4, 8; 45:5"
+  }
+ ]
+}

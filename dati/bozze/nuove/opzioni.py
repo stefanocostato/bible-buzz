@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Risposte da toccare per le domande che nel gioco a squadre si dicono a voce (Ruota, Lampo, Tutto o Niente): servono nel
 Quiz per tutti. Crea dati/opzioni.js = { sezione: { domanda: [giusta, sbagliata, sbagliata, sbagliata] } }.
-Ogni riga segue l'ORDINE delle domande nell'archivio: chi aggiunge domande aggiunge la riga in fondo alla sua lista.
+Ogni riga segue l'ORDINE delle domande nell'archivio: le domande aggiunte da gennaio 2027 hanno invece il campo "opz" e qui non servono.
 Uso: python\\python.exe -I dati\\bozze\\nuove\\opzioni.py"""
 import io, json, os, re
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
@@ -379,7 +379,7 @@ if __name__ == "__main__":
     for f, sez, campo, ris, righe in (("domande.js", "ruota", "domanda", "risposta", B_RUOTA), ("domande.js", "lampo", "d", "r", B_LAMPO), ("domande.js", "tuttoONiente", "d", "r", B_TUTTO),
                                       ("domande-cultura.js", "ruota", "domanda", "risposta", C_RUOTA), ("domande-cultura.js", "lampo", "d", "r", C_LAMPO), ("domande-cultura.js", "tuttoONiente", "d", "r", C_TUTTO)):
         L, R = domande(f, sez, campo, ris), righe.split("\n")
-        print(f, sez, len(L), len(R)); assert len(L) == len(R)
+        print(f, sez, len(L), len(R)); L = L[:len(R)]  # quelle aggiunte dopo hanno le opzioni nel campo "opz"
         for (d, r), x in zip(L, R):
             o = x.split("|"); assert len(set(o)) == len(o) and len(o) in (2, 4), (d, o)
             if not set(norm(o[0])) & set(norm(r)): dubbi.append((d, r, o[0]))

@@ -371,7 +371,7 @@ var CAT = {
     es: "«Chi costruì l’arca? Noè o Mosè?» → bisogna dire «Mosè!» → +10.",
     punti: "+10 per ogni risposta sbagliata… giusta" },
   versetto: { n: "Indovina il versetto", ico: "📖", tipo: "manche",
-    righe: ["Sullo schermo compare il testo di un versetto e 4 riferimenti: solo uno è quello giusto.",
+    righe: ["Compare un versetto, oppure un episodio raccontato in breve: dove si trova nella Bibbia? 4 riferimenti, solo uno è quello giusto.",
       function () { return RETE.online ? "Tutte le squadre rispondono insieme e in segreto sul telefono del caposquadra: " + tempoTxt(SQ_VERS, true) + "Attenti: la scelta non si può cambiare!" : "Tutte le squadre rispondono insieme: scrivete la lettera su un foglio prima che scada il tempo."; },
       "Risposta giusta: +" + VAL_VERS + " (le difficili +" + difV(VAL_VERS) + "). La velocità non conta: decidete insieme!"],
     es: "«Dio è amore» → A) Giovanni 3:16 · B) 1 Giovanni 4:8 · C) Romani 5:8 · D) Giovanni 15:13 → è la B!",
@@ -491,7 +491,7 @@ var QT_REGOLE = {
   nondirla: "9 risposte, una sola è quella vera: NON toccatela! Sceglietene una sbagliata.",
   filo: "5 coppie di parole: una delle due è legata alla parola misteriosa. Alla fine scoprite qual è, tra 4.",
   tutto: "Prima scegliete quanto puntare dei vostri punti, poi arriva una sola domanda difficile.",
-  versetto: "Leggete il versetto sullo schermo e scegliete il riferimento giusto tra 4.",
+  versetto: "Leggete il versetto o l’episodio sullo schermo e scegliete dove si trova, tra 4 riferimenti.",
   chidetto: "Leggete la frase sullo schermo e scegliete chi l’ha detta tra 4 personaggi.",
   verofalso: "L’affermazione è vera o falsa? Bisogna essere velocissimi!",
   ordine: "Toccate i 4 avvenimenti dal primo all’ultimo, poi premete Invia. Vale solo l’ordine perfetto.",
@@ -1222,7 +1222,8 @@ function vHome() {
     return "<li>" + NOMI_ARC[k] + ": <b>" + nuove + "</b> nuove su " + tot + "</li>";
   }).join("");
   var archivio = '<details class="arch"><summary>📚 Archivio domande</summary><p class="nota">“Nuove” = mai uscite nelle serate passate su questo computer. Con la pesca a caso escono prima le nuove; le già giocate tornano solo quando le nuove sono finite.</p>' +
-    '<ul class="nota">' + arch + "</ul>" + '<div class="riga">' + btn("dimentica", null, "🧹 Dimentica le serate passate") + "</div></details>";
+    '<ul class="nota">' + arch + "</ul>" + '<div class="riga">' + btn("dimentica", null, "🧹 Dimentica le serate passate") + "</div>" +
+    '<p class="nota">Cambi computer o indirizzo del gioco? Salva i tuoi dati in un file e ricaricali di là: domande già uscite, punti, scaletta e suoni registrati.</p><div class="riga">' + btn("salvaDati", null, "💾 Salva i miei dati") + btn("caricaDati", null, "📂 Ricarica i miei dati") + "</div></details>";
   var righe = S.scaletta.map(function (v, i) {
     var cl = (i === S.passo ? "cur " : "") + (v.fatto ? "fatto " : "") + (v.k === "lampo" ? "lampo " : "") + (v.k === "finale" ? "fin" : "");
     return '<li class="' + cl + '"><span class="n">' + (i + 1) + '</span><button class="nm" data-a="avvia" data-x="' + i + '" title="Gioca questa adesso">' + nomeVoce(v) + (v.fatto ? " ✔" : "") + "</button>" +
@@ -1750,8 +1751,10 @@ function opzOrdine(v) {
 /* parametri del quiz (con i valori di Indovina il versetto se il quiz non ne ha di suoi) */
 /* nelle manche a risposta contemporanea le domande difficili valgono il 50% in più (il bonus velocità del Quiz per tutti resta uguale) */
 /* la domanda da fare: nel Mix "A, B, C o D?" contiene anche versetti di cui trovare il riferimento */
-function versettoMix(k, v) { return ED === "mix" && k === "versetto" && v && !v.r; }
-function domQ(k, v) { return ED === "mix" && k === "versetto" ? (v.r ? "🔠 Qual è la risposta giusta?" : "📖 Quale versetto è?") : QUIZ[k].dom; }
+/* le domande bibliche nuove (con v.r) raccontano un episodio e chiedono dove si trova: lì la domanda va sempre scritta */
+function doveBib(v) { return !!(v && v.r && (ED === "bibbia" || v._o === "bibbia")); }
+function versettoMix(k, v) { return k === "versetto" && !!v && (doveBib(v) || (ED === "mix" && !v.r)); }
+function domQ(k, v) { return k === "versetto" && doveBib(v) ? "📖 Dove si trova nella Bibbia?" : ED === "mix" && k === "versetto" ? (v.r ? "🔠 Qual è la risposta giusta?" : "📖 Quale versetto è?") : QUIZ[k].dom; }
 function difV(n) { return Math.round(n * 1.5 / 5) * 5; }
 function valQ(k, v) { var n = qp(k, "val"); return livDi(v) === 2 ? difV(n) : n; }
 function pillVal(k, v) { return livDi(v) === 2 ? '<span class="pill oro">⭐ vale ' + valQ(k, v) + "</span>" : ""; }
@@ -1864,12 +1867,13 @@ function Qdi(k) { return QUIZ[k] || QTG[k]; }
 function qtInd(s, v, t) { return Math.max(0, Math.min(v.indizi.length - 1, Math.floor((t - s.ini) / (QT_PASSO * 1000)))); }
 function opzMesc(o) { return o.every(function (x) { return /^[\d.]+$/.test(x); }) ? o.slice().sort(function (a, b) { return a.replace(".", "") - b.replace(".", ""); }) : mescola(o.slice()); }
 /* Chi sono?: i 4 nomi sono dello stesso gruppo, altrimenti la risposta si capirebbe subito (es. una donna tra tre uomini). Chi non è qui sta
-   con tutti gli altri. Un personaggio nuovo femminile va aggiunto a questi elenchi. */
+   con tutti gli altri. I personaggi nuovi hanno il campo genere ("m" o "f") e non serve aggiungerli qui. */
 var QT_GRUPPI = [["Ester", "Rut", "Abigàil", "Tabìta", "Debora", "Iàel", "Lidia", "Marta"], ["Charles Taze Russell", "Joseph F. Rutherford", "Nathan H. Knorr", "Frederick W. Franz"],
   ["Marie Curie", "Rita Levi-Montalcini", "Heidi", "Pippi Calzelunghe", "Federica Pellegrini", "Maria Montessori", "Frida Kahlo", "Mafalda", "Grazia Deledda", "Amelia Earhart", "Ada Lovelace", "Florence Nightingale", "Elena Cornaro Piscopia", "Ondina Valla", "Margherita Hack"]];
 function qtAltri(k, v) {
-  var gr = QT_GRUPPI.filter(function (g) { return g.indexOf(v.nome) >= 0; })[0];
-  var L = gr || pool(k).filter(function (x) { return x._o === v._o && !QT_GRUPPI.some(function (g) { return g.indexOf(x.nome) >= 0; }); }).map(function (x) { return x.nome; });
+  function gruppo(x) { for (var i = 0; i < QT_GRUPPI.length; i++) if (QT_GRUPPI[i].indexOf(x.nome) >= 0) return i === 1 ? 1 : 2; return x.genere === "f" ? 2 : 0; } /* 1 = storia dei Testimoni, 2 = donne, 0 = tutti gli altri */
+  var gg = gruppo(v), gr = gg === 1 ? QT_GRUPPI[1] : null;
+  var L = gr || pool(k).filter(function (x) { return x._o === v._o && gruppo(x) === gg; }).map(function (x) { return x.nome; });
   return mescola(L.filter(function (n) { return n !== v.nome; })).slice(0, 3);
 }
 function qtIndizi(k) {
@@ -1880,15 +1884,15 @@ function qtIndizi(k) {
     pillola: function (s, v) { return s.fase === "domanda" ? "⭐ ora vale " + (50 - 10 * (s.ind || 0)) : ""; },
     righe: ["Prima indovinate, più punti prendete: 50 con il 1° indizio, poi 40, 30, 20… Ma avete un solo tentativo!"] };
 }
-/* Ruota, Lampo e Tutto o Niente: le opzioni stanno in dati/opzioni.js (la prima è quella giusta) */
-function qtOpz(sez, d) { return (window.OPZIONI && OPZIONI[sez] || {})[d]; }
-function qtCon(k, sez, campo, n) { return prendi(k, n).filter(function (i) { return qtOpz(sez, pool(k)[i][campo]); }); }
+/* Ruota, Lampo e Tutto o Niente: le opzioni (la prima è quella giusta) stanno nella domanda (opz) o, per quelle vecchie, in dati/opzioni.js */
+function qtOpz(sez, x) { return x.opz || (window.OPZIONI && OPZIONI[sez] || {})[x.domanda || x.d]; }
+function qtCon(k, sez, n) { return prendi(k, n).filter(function (i) { return qtOpz(sez, pool(k)[i]); }); }
 var QTG = {
   chi: qtIndizi("chi"), dove: qtIndizi("dove"), legame: qtIndizi("legame"),
-  lampo: { sec: 10, val: 10, bonus: 10, prendi: function () { return qtCon("lampo", "lampo", "d", QT_N.lampo); }, voce: function (x) { return pool("lampo")[x]; },
-    giusta: function (v) { return qtOpz("lampo", v.d)[0]; }, opz: function (v) { return opzMesc(qtOpz("lampo", v.d)); }, testo: function (v) { return v.d; }, rif: function (v) { return v.rif; } },
-  ruota: { sec: 15, bonus: 10, prendi: function () { return qtCon("ruota", "ruota", "domanda", QT_N.ruota); }, voce: function (x) { return pool("ruota")[x]; },
-    giusta: function (v) { return qtOpz("ruota", v.domanda)[0]; }, opz: function (v) { return opzMesc(qtOpz("ruota", v.domanda)); }, testo: function (v) { return v.domanda; }, sopra: function (v) { return v.tipo; }, rif: function (v) { return v.rif; },
+  lampo: { sec: 10, val: 10, bonus: 10, prendi: function () { return qtCon("lampo", "lampo", QT_N.lampo); }, voce: function (x) { return pool("lampo")[x]; },
+    giusta: function (v) { return qtOpz("lampo", v)[0]; }, opz: function (v) { return opzMesc(qtOpz("lampo", v)); }, testo: function (v) { return v.d; }, rif: function (v) { return v.rif; } },
+  ruota: { sec: 15, bonus: 10, prendi: function () { return qtCon("ruota", "ruota", QT_N.ruota); }, voce: function (x) { return pool("ruota")[x]; },
+    giusta: function (v) { return qtOpz("ruota", v)[0]; }, opz: function (v) { return opzMesc(qtOpz("ruota", v)); }, testo: function (v) { return v.domanda; }, sopra: function (v) { return v.tipo; }, rif: function (v) { return v.rif; },
     vale: function (p, s) { return s.vale; }, pillola: function (s) { return "🎡 vale " + s.vale; }, righe: ["Risposta giusta: i punti usciti sulla ruota, da 10 a 100. I 3 più veloci tra chi indovina prendono anche +10, +6, +3."] },
   scala: { bonus: 0, prendi: function () { var x = prendi("scala", 1); return x.length ? pool("scala")[x[0]].domande.map(function (d, i) { return { q: x[0], i: i }; }) : []; },
     voce: function (x) { var d = pool("scala")[x.q].domande[x.i]; return { d: d.d, opzioni: d.opzioni, g: d.giusta, rif: d.rif, livello: d.livello || ["facile", "facile", "media", "media", "difficile", "difficile"][x.i], _o: d._o }; },
@@ -1912,9 +1916,9 @@ var QTG = {
     testo: function (v) { return v.x ? "Quale delle due è legata alla parola misteriosa?" : "Qual è la parola misteriosa che le collega tutte?"; }, sopra: function (v) { return v.x ? "🧵 Coppia " + (v.c + 1) + " di 5" : "🧵 La parola misteriosa!"; },
     chips: function (v) { return v.F.coppie.slice(0, v.c).map(function (c) { return c.giusta; }); }, perche: function (v) { return v.x ? v.x.spiegazione : ""; }, rif: function (v) { return v.x ? v.x.rif : ""; },
     secV: function (v) { return v.x ? 10 : 20; }, vale: function (p, s, v) { return v.x ? 10 : 50; }, righe: ["Ogni coppia giusta +10, la parola misteriosa +50. I 3 più veloci tra chi indovina prendono anche +5, +3, +2."] },
-  tutto: { sec: 20, bonus: 0, noLiv: true, senza: true, prendi: function () { var x = qtCon("tutto", "tuttoONiente", "d", 1); return x.length ? [{ q: x[0], f: 0 }, { q: x[0], f: 1 }] : []; },
-    voce: function (x) { var T = pool("tutto")[x.q]; return { T: T, f: x.f, _o: T._o }; }, neutro: function (v) { return v.f === 0; }, giusta: function (v) { return v.f ? qtOpz("tuttoONiente", v.T.d)[0] : ""; },
-    opz: function (v) { return v.f ? opzMesc(qtOpz("tuttoONiente", v.T.d)) : QT_PUNTE.map(function (x) { return x[0]; }); }, testo: function (v) { return v.f ? v.T.d : "Quanto puntate sulla prossima domanda?"; },
+  tutto: { sec: 20, bonus: 0, noLiv: true, senza: true, prendi: function () { var x = qtCon("tutto", "tuttoONiente", 1); return x.length ? [{ q: x[0], f: 0 }, { q: x[0], f: 1 }] : []; },
+    voce: function (x) { var T = pool("tutto")[x.q]; return { T: T, f: x.f, _o: T._o }; }, neutro: function (v) { return v.f === 0; }, giusta: function (v) { return v.f ? qtOpz("tuttoONiente", v.T)[0] : ""; },
+    opz: function (v) { return v.f ? opzMesc(qtOpz("tuttoONiente", v.T)) : QT_PUNTE.map(function (x) { return x[0]; }); }, testo: function (v) { return v.f ? v.T.d : "Quanto puntate sulla prossima domanda?"; },
     sopra: function (v) { return v.f ? "🎯 Tutto o Niente!" : "🎯 La puntata segreta"; }, rif: function (v) { return v.f ? v.T.rif : ""; },
     vale: function (p, s) { return s.punt[p] || 0; }, perde: function (p, s) { return s.punt[p] || 0; },
     /* chi ha meno di 50 punti punta come se ne avesse 50 */
@@ -2597,6 +2601,27 @@ function azzeraSerata() {
   ["usate", "flip", "scop", "pen", "penFatta", "attesa", "seg", "sceglie", "inCorso"].concat(STATI).forEach(function (k) { S[k] = n[k]; });
   S.scaletta.forEach(function (v) { v.fatto = false; delete v.scelta; });
   S.passo = -1; S.schermo = "home"; zeraPunti(); chiudiBuzz(); fermaTimer();
+}
+/* i dati del gioco in un file: per passare a un altro computer, browser o indirizzo. Restano fuori la stanza online e le cose dei telefoni */
+var DATI_NO = /\.(stanza|stanzaTel|squadra|scelte|giocatore|qtRisp|mioSuono)$/;
+function datiMiei(k) { return [EDIZIONI.bibbia.pre, EDIZIONI.cultura.pre, EDIZIONI.mix.pre].some(function (x) { return k.indexOf(x) === 0; }) && !DATI_NO.test(k); }
+AZ.salvaDati = function () {
+  var o = {}; for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (datiMiei(k)) o[k] = localStorage.getItem(k); }
+  var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ gioco: "bible-buzz", dati: o })], { type: "application/json" }));
+  a.download = "dati-gioco.json"; document.body.appendChild(a); a.click(); a.remove();
+};
+AZ.caricaDati = function () {
+  var f = document.createElement("input"); f.type = "file"; f.accept = ".json,application/json";
+  f.onchange = function () { var r = new FileReader(); r.onload = function () { ricaricaDati(String(r.result)); }; if (f.files[0]) r.readAsText(f.files[0]); };
+  f.click();
+};
+function ricaricaDati(testo) {
+  var x = null; try { x = JSON.parse(testo); } catch (e) {}
+  var K = x && x.gioco === "bible-buzz" && x.dati ? Object.keys(x.dati).filter(function (k) { return datiMiei(k) && typeof x.dati[k] === "string"; }) : [];
+  if (!K.length) { alert("Questo file non contiene i dati del gioco."); return; }
+  if (!confirm("Ricaricare i dati dal file? Prendono il posto di quelli che ci sono adesso su questo computer.")) return;
+  try { K.forEach(function (k) { localStorage.setItem(k, x.dati[k]); }); } catch (e) { alert("Non c’è abbastanza spazio nel browser."); return; }
+  location.reload();
 }
 AZ.dimentica = function () { if (confirm("Dimenticare quali domande sono uscite nelle serate passate? Tutte le domande torneranno “nuove”." + (ED === "mix" ? " Vale anche per Bible Buzz e Lo So Io!" : ""))) { try { (ED === "mix" ? [EDIZIONI.bibbia.pre + "storico", EDIZIONI.cultura.pre + "storico"] : [CHIAVE_ST]).forEach(function (c) { localStorage.removeItem(c); }); } catch (e) {} } };
 /* nuova partita: punti e domande azzerati e una nuova scaletta a caso */
